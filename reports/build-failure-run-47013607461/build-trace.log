@@ -1,0 +1,252 @@
+=== STEP: Prepare and validate the offline Python runtime ===
+Looking in links: /Users/runner/work/_temp/macos-inputs/wheelhouse
+Processing /Users/runner/work/_temp/macos-inputs/wheelhouse/paddlepaddle-3.3.1-cp312-cp312-macosx_11_0_arm64.whl
+Processing /Users/runner/work/_temp/macos-inputs/wheelhouse/paddleocr-3.7.0-py3-none-any.whl
+Processing /Users/runner/work/_temp/macos-inputs/wheelhouse/paddlex-3.7.2-py3-none-any.whl (from paddlex[ocr]==3.7.2)
+Processing /Users/runner/work/_temp/macos-inputs/wheelhouse/pypdfium2-5.15.2-py3-none-macosx_13_0_arm64.whl
+Processing /Users/runner/work/_temp/macos-inputs/wheelhouse/httpx-0.29.0-py3-none-any.whl (from paddlepaddle==3.3.1)
+Processing /Users/runner/work/_temp/macos-inputs/wheelhouse/numpy-2.3.5-cp312-cp312-macosx_14_0_arm64.whl (from paddlepaddle==3.3.1)
+Processing /Users/runner/work/_temp/macos-inputs/wheelhouse/protobuf-7.36.2-cp310-abi3-macosx_10_9_universal2.whl (from paddlepaddle==3.3.1)
+Processing /Users/runner/work/_temp/macos-inputs/wheelhouse/pillow-13.0.0-cp312-cp312-macosx_11_0_arm64.whl (from paddlepaddle==3.3.1)
+Processing /Users/runner/work/_temp/macos-inputs/wheelhouse/opt_einsum-3.3.0-py3-none-any.whl (from paddlepaddle==3.3.1)
+Processing /Users/runner/work/_temp/macos-inputs/wheelhouse/networkx-3.7-py3-none-any.whl (from paddlepaddle==3.3.1)
+Processing /Users/runner/work/_temp/macos-inputs/wheelhouse/typing_extensions-4.16.0-py3-none-any.whl (from paddlepaddle==3.3.1)
+Processing /Users/runner/work/_temp/macos-inputs/wheelhouse/safetensors-0.8.0-cp310-abi3-macosx_11_0_arm64.whl (from paddlepaddle==3.3.1)
+Processing /Users/runner/work/_temp/macos-inputs/wheelhouse/setuptools-84.2.1-py3-none-any.whl (from paddlepaddle==3.3.1)
+Processing /Users/runner/work/_temp/macos-inputs/wheelhouse/PyYAML-6.0.2-cp312-cp312-macosx_11_0_arm64.whl (from paddleocr==3.7.0)
+Processing /Users/runner/work/_temp/macos-inputs/wheelhouse/requests-2.34.2-py3-none-any.whl (from paddleocr==3.7.0)
+Processing /Users/runner/work/_temp/macos-inputs/wheelhouse/aiohttp-3.14.5-cp312-cp312-macosx_11_0_arm64.whl (from paddleocr==3.7.0)
+Processing /Users/runner/work/_temp/macos-inputs/wheelhouse/aistudio_sdk-0.3.9-py3-none-any.whl (from paddlex==3.7.2->paddlex[ocr]==3.7.2)
+Processing /Users/runner/work/_temp/macos-inputs/wheelhouse/chardet-7.7.0-cp312-cp312-macosx_11_0_arm64.whl (from paddlex==3.7.2->paddlex[ocr]==3.7.2)
+Processing /Users/runner/work/_temp/macos-inputs/wheelhouse/colorlog-6.12.0-py3-none-any.whl (from paddlex==3.7.2->paddlex[ocr]==3.7.2)
+Processing /Users/runner/work/_temp/macos-inputs/wheelhouse/filelock-4.3.2-py3-none-any.whl (from paddlex==3.7.2->paddlex[ocr]==3.7.2)
+Processing /Users/runner/work/_temp/macos-inputs/wheelhouse/huggingface_hub-2.5.0-py3-none-any.whl (from paddlex==3.7.2->paddlex[ocr]==3.7.2)
+Processing /Users/runner/work/_temp/macos-inputs/wheelhouse/modelscope-1.40.3-py3-none-any.whl (from paddlex==3.7.2->paddlex[ocr]==3.7.2)
+Processing /Users/runner/work/_temp/macos-inputs/wheelhouse/packaging-26.4-py3-none-any.whl (from paddlex==3.7.2->paddlex[ocr]==3.7.2)
+Processing /Users/runner/work/_temp/macos-inputs/wheelhouse/pandas-3.1.2-cp312-cp312-macosx_11_0_arm64.whl (from paddlex==3.7.2->paddlex[ocr]==3.7.2)
+Processing /Users/runner/work/_temp/macos-inputs/wheelhouse/prettytable-3.19.0-py3-none-any.whl (from paddlex==3.7.2->paddlex[ocr]==3.7.2)
+Processing /Users/runner/work/_temp/macos-inputs/wheelhouse/py_cpuinfo-9.0.0-py3-none-any.whl (from paddlex==3.7.2->paddlex[ocr]==3.7.2)
+Processing /Users/runner/work/_temp/macos-inputs/wheelhouse/pydantic-2.14.4-py3-none-any.whl (from paddlex==3.7.2->paddlex[ocr]==3.7.2)
+Processing /Users/runner/work/_temp/macos-inputs/wheelhouse/ruamel_yaml-0.19.1-py3-none-any.whl (from paddlex==3.7.2->paddlex[ocr]==3.7.2)
+Processing /Users/runner/work/_temp/macos-inputs/wheelhouse/ujson-6.1.0-cp312-cp312-macosx_11_0_arm64.whl (from paddlex==3.7.2->paddlex[ocr]==3.7.2)
+Processing /Users/runner/work/_temp/macos-inputs/wheelhouse/beautifulsoup4-4.15.0-py3-none-any.whl (from paddlex[ocr]==3.7.2)
+Processing /Users/runner/work/_temp/macos-inputs/wheelhouse/einops-0.8.2-py3-none-any.whl (from paddlex[ocr]==3.7.2)
+Processing /Users/runner/work/_temp/macos-inputs/wheelhouse/ftfy-6.3.1-py3-none-any.whl (from paddlex[ocr]==3.7.2)
+Processing /Users/runner/work/_temp/macos-inputs/wheelhouse/imagesize-2.0.1-py3-none-any.whl (from paddlex[ocr]==3.7.2)
+Processing /Users/runner/work/_temp/macos-inputs/wheelhouse/jinja2-3.1.6-py3-none-any.whl (from paddlex[ocr]==3.7.2)
+Processing /Users/runner/work/_temp/macos-inputs/wheelhouse/latex2mathml-3.81.1-py3-none-any.whl (from paddlex[ocr]==3.7.2)
+Processing /Users/runner/work/_temp/macos-inputs/wheelhouse/lxml-6.2.1-cp312-cp312-macosx_10_13_universal2.whl (from paddlex[ocr]==3.7.2)
+Processing /Users/runner/work/_temp/macos-inputs/wheelhouse/opencv_contrib_python-4.10.0.84-cp37-abi3-macosx_11_0_arm64.whl (from paddlex[ocr]==3.7.2)
+Processing /Users/runner/work/_temp/macos-inputs/wheelhouse/openpyxl-3.1.5-py2.py3-none-any.whl (from paddlex[ocr]==3.7.2)
+Processing /Users/runner/work/_temp/macos-inputs/wheelhouse/premailer-3.10.0-py2.py3-none-any.whl (from paddlex[ocr]==3.7.2)
+Processing /Users/runner/work/_temp/macos-inputs/wheelhouse/pyclipper-1.4.0-cp312-cp312-macosx_10_13_universal2.whl (from paddlex[ocr]==3.7.2)
+Processing /Users/runner/work/_temp/macos-inputs/wheelhouse/python_bidi-0.6.12-cp312-cp312-macosx_11_0_arm64.whl (from paddlex[ocr]==3.7.2)
+Processing /Users/runner/work/_temp/macos-inputs/wheelhouse/regex-2026.12.2-cp312-cp312-macosx_11_0_arm64.whl (from paddlex[ocr]==3.7.2)
+Processing /Users/runner/work/_temp/macos-inputs/wheelhouse/scikit_learn-1.9.1-cp312-cp312-macosx_12_0_arm64.whl (from paddlex[ocr]==3.7.2)
+Processing /Users/runner/work/_temp/macos-inputs/wheelhouse/scipy-1.18.1-cp312-cp312-macosx_14_0_arm64.whl (from paddlex[ocr]==3.7.2)
+Processing /Users/runner/work/_temp/macos-inputs/wheelhouse/sentencepiece-0.2.3-cp312-cp312-macosx_11_0_arm64.whl (from paddlex[ocr]==3.7.2)
+Processing /Users/runner/work/_temp/macos-inputs/wheelhouse/shapely-2.2.0-cp312-cp312-macosx_11_0_arm64.whl (from paddlex[ocr]==3.7.2)
+Processing /Users/runner/work/_temp/macos-inputs/wheelhouse/tiktoken-0.14.0-cp312-cp312-macosx_11_0_arm64.whl (from paddlex[ocr]==3.7.2)
+Processing /Users/runner/work/_temp/macos-inputs/wheelhouse/tokenizers-0.23.3-cp310-abi3-macosx_11_0_arm64.whl (from paddlex[ocr]==3.7.2)
+Processing /Users/runner/work/_temp/macos-inputs/wheelhouse/aiohappyeyeballs-2.7.1-py3-none-any.whl (from aiohttp>=3.8.0->paddleocr==3.7.0)
+Processing /Users/runner/work/_temp/macos-inputs/wheelhouse/aiosignal-1.4.0-py3-none-any.whl (from aiohttp>=3.8.0->paddleocr==3.7.0)
+Processing /Users/runner/work/_temp/macos-inputs/wheelhouse/attrs-26.1.0-py3-none-any.whl (from aiohttp>=3.8.0->paddleocr==3.7.0)
+Processing /Users/runner/work/_temp/macos-inputs/wheelhouse/frozenlist-1.8.0-cp312-cp312-macosx_11_0_arm64.whl (from aiohttp>=3.8.0->paddleocr==3.7.0)
+Processing /Users/runner/work/_temp/macos-inputs/wheelhouse/multidict-7.2.1-cp312-cp312-macosx_11_0_arm64.whl (from aiohttp>=3.8.0->paddleocr==3.7.0)
+Processing /Users/runner/work/_temp/macos-inputs/wheelhouse/propcache-0.5.4-cp312-cp312-macosx_11_0_arm64.whl (from aiohttp>=3.8.0->paddleocr==3.7.0)
+Processing /Users/runner/work/_temp/macos-inputs/wheelhouse/yarl-1.25.1-cp312-cp312-macosx_11_0_arm64.whl (from aiohttp>=3.8.0->paddleocr==3.7.0)
+Processing /Users/runner/work/_temp/macos-inputs/wheelhouse/idna-3.20-py3-none-any.whl (from yarl<2.0,>=1.25.1->aiohttp>=3.8.0->paddleocr==3.7.0)
+Processing /Users/runner/work/_temp/macos-inputs/wheelhouse/psutil-7.2.2-cp36-abi3-macosx_11_0_arm64.whl (from aistudio-sdk>=0.3.5->paddlex==3.7.2->paddlex[ocr]==3.7.2)
+Processing /Users/runner/work/_temp/macos-inputs/wheelhouse/tqdm-4.70.1-py3-none-any.whl (from aistudio-sdk>=0.3.5->paddlex==3.7.2->paddlex[ocr]==3.7.2)
+Processing /Users/runner/work/_temp/macos-inputs/wheelhouse/bce_python_sdk-0.9.79-py3-none-any.whl (from aistudio-sdk>=0.3.5->paddlex==3.7.2->paddlex[ocr]==3.7.2)
+Processing /Users/runner/work/_temp/macos-inputs/wheelhouse/click-8.5.1-py3-none-any.whl (from aistudio-sdk>=0.3.5->paddlex==3.7.2->paddlex[ocr]==3.7.2)
+Processing /Users/runner/work/_temp/macos-inputs/wheelhouse/modelscope_hub-0.7.2-py3-none-any.whl (from modelscope>=1.28.0->paddlex==3.7.2->paddlex[ocr]==3.7.2)
+Processing /Users/runner/work/_temp/macos-inputs/wheelhouse/urllib3-2.8.0-py3-none-any.whl (from modelscope>=1.28.0->paddlex==3.7.2->paddlex[ocr]==3.7.2)
+Processing /Users/runner/work/_temp/macos-inputs/wheelhouse/cryptography-51.0.0-cp311-abi3-macosx_11_0_arm64.whl (from modelscope-hub>=0.7.0->modelscope>=1.28.0->paddlex==3.7.2->paddlex[ocr]==3.7.2)
+Processing /Users/runner/work/_temp/macos-inputs/wheelhouse/cffi-2.1.1-cp312-cp312-macosx_11_0_arm64.whl (from cryptography>=41->modelscope-hub>=0.7.0->modelscope>=1.28.0->paddlex==3.7.2->paddlex[ocr]==3.7.2)
+Processing /Users/runner/work/_temp/macos-inputs/wheelhouse/pycparser-3.12-py3-none-any.whl (from cffi>=2.0.0->cryptography>=41->modelscope-hub>=0.7.0->modelscope>=1.28.0->paddlex==3.7.2->paddlex[ocr]==3.7.2)
+Processing /Users/runner/work/_temp/macos-inputs/wheelhouse/python_dateutil-4.0.0-py3-none-any.whl (from pandas>=1.3->paddlex==3.7.2->paddlex[ocr]==3.7.2)
+Processing /Users/runner/work/_temp/macos-inputs/wheelhouse/annotated_types-0.8.0-py3-none-any.whl (from pydantic>=2->paddlex==3.7.2->paddlex[ocr]==3.7.2)
+Processing /Users/runner/work/_temp/macos-inputs/wheelhouse/pydantic_core-2.50.5-cp312-cp312-macosx_11_0_arm64.whl (from pydantic>=2->paddlex==3.7.2->paddlex[ocr]==3.7.2)
+Processing /Users/runner/work/_temp/macos-inputs/wheelhouse/typing_inspection-0.4.5-py3-none-any.whl (from pydantic>=2->paddlex==3.7.2->paddlex[ocr]==3.7.2)
+Processing /Users/runner/work/_temp/macos-inputs/wheelhouse/tzdata-2026.6-py2.py3-none-any.whl (from python-dateutil>=2.9.0->pandas>=1.3->paddlex==3.7.2->paddlex[ocr]==3.7.2)
+Processing /Users/runner/work/_temp/macos-inputs/wheelhouse/charset_normalizer-3.5.3-cp312-cp312-macosx_10_13_universal2.whl (from requests->paddleocr==3.7.0)
+Processing /Users/runner/work/_temp/macos-inputs/wheelhouse/certifi-2026.11.20-py3-none-any.whl (from requests->paddleocr==3.7.0)
+Processing /Users/runner/work/_temp/macos-inputs/wheelhouse/fsspec-2026.9.0-py3-none-any.whl (from huggingface-hub->paddlex==3.7.2->paddlex[ocr]==3.7.2)
+Processing /Users/runner/work/_temp/macos-inputs/wheelhouse/hf_xet-1.8.0-cp38-abi3-macosx_11_0_arm64.whl (from huggingface-hub->paddlex==3.7.2->paddlex[ocr]==3.7.2)
+Processing /Users/runner/work/_temp/macos-inputs/wheelhouse/httpx2-2.17.0-py3-none-any.whl (from huggingface-hub->paddlex==3.7.2->paddlex[ocr]==3.7.2)
+Processing /Users/runner/work/_temp/macos-inputs/wheelhouse/anyio-4.16.0-py3-none-any.whl (from httpx2<3,>=2.0.0->huggingface-hub->paddlex==3.7.2->paddlex[ocr]==3.7.2)
+Processing /Users/runner/work/_temp/macos-inputs/wheelhouse/httpcore2-2.17.0-py3-none-any.whl (from httpx2<3,>=2.0.0->huggingface-hub->paddlex==3.7.2->paddlex[ocr]==3.7.2)
+Processing /Users/runner/work/_temp/macos-inputs/wheelhouse/truststore-0.10.5-py3-none-any.whl (from httpx2<3,>=2.0.0->huggingface-hub->paddlex==3.7.2->paddlex[ocr]==3.7.2)
+Processing /Users/runner/work/_temp/macos-inputs/wheelhouse/h11-0.16.0-py3-none-any.whl (from httpcore2==2.17.0->httpx2<3,>=2.0.0->huggingface-hub->paddlex==3.7.2->paddlex[ocr]==3.7.2)
+Processing /Users/runner/work/_temp/macos-inputs/wheelhouse/pycryptodome-4.7.0-cp39-abi3-macosx_10_9_universal2.whl (from bce-python-sdk->aistudio-sdk>=0.3.5->paddlex==3.7.2->paddlex[ocr]==3.7.2)
+Processing /Users/runner/work/_temp/macos-inputs/wheelhouse/future-1.0.0-py3-none-any.whl (from bce-python-sdk->aistudio-sdk>=0.3.5->paddlex==3.7.2->paddlex[ocr]==3.7.2)
+Processing /Users/runner/work/_temp/macos-inputs/wheelhouse/six-1.17.0-py2.py3-none-any.whl (from bce-python-sdk->aistudio-sdk>=0.3.5->paddlex==3.7.2->paddlex[ocr]==3.7.2)
+Processing /Users/runner/work/_temp/macos-inputs/wheelhouse/crc32c-2.9.post0-cp312-cp312-macosx_11_0_arm64.whl (from bce-python-sdk->aistudio-sdk>=0.3.5->paddlex==3.7.2->paddlex[ocr]==3.7.2)
+Processing /Users/runner/work/_temp/macos-inputs/wheelhouse/soupsieve-4.1.4-py3-none-any.whl (from beautifulsoup4->paddlex[ocr]==3.7.2)
+Processing /Users/runner/work/_temp/macos-inputs/wheelhouse/wcwidth-0.9.5-cp310-abi3-macosx_11_0_arm64.whl (from ftfy->paddlex[ocr]==3.7.2)
+Processing /Users/runner/work/_temp/macos-inputs/wheelhouse/httpcore-1.0.9-py3-none-any.whl (from httpx->paddlepaddle==3.3.1)
+Processing /Users/runner/work/_temp/macos-inputs/wheelhouse/markupsafe-3.0.4-cp312-cp312-macosx_11_0_arm64.whl (from Jinja2->paddlex[ocr]==3.7.2)
+Processing /Users/runner/work/_temp/macos-inputs/wheelhouse/et_xmlfile-2.0.0-py3-none-any.whl (from openpyxl->paddlex[ocr]==3.7.2)
+Processing /Users/runner/work/_temp/macos-inputs/wheelhouse/cssselect-1.6.0-py3-none-any.whl (from premailer->paddlex[ocr]==3.7.2)
+Processing /Users/runner/work/_temp/macos-inputs/wheelhouse/cssutils-2.15.0-py3-none-any.whl (from premailer->paddlex[ocr]==3.7.2)
+Processing /Users/runner/work/_temp/macos-inputs/wheelhouse/cachetools-8.0.5-py3-none-any.whl (from premailer->paddlex[ocr]==3.7.2)
+Processing /Users/runner/work/_temp/macos-inputs/wheelhouse/more_itertools-11.2.1-py3-none-any.whl (from cssutils->premailer->paddlex[ocr]==3.7.2)
+Processing /Users/runner/work/_temp/macos-inputs/wheelhouse/encutils-1.0.0-py3-none-any.whl (from cssutils->premailer->paddlex[ocr]==3.7.2)
+Processing /Users/runner/work/_temp/macos-inputs/wheelhouse/joblib-1.6.0-py3-none-any.whl (from scikit-learn->paddlex[ocr]==3.7.2)
+Processing /Users/runner/work/_temp/macos-inputs/wheelhouse/narwhals-2.30.0-py3-none-any.whl (from scikit-learn->paddlex[ocr]==3.7.2)
+Processing /Users/runner/work/_temp/macos-inputs/wheelhouse/threadpoolctl-3.8.0-py3-none-any.whl (from scikit-learn->paddlex[ocr]==3.7.2)
+Processing /Users/runner/work/_temp/macos-inputs/wheelhouse/cloudpickle-3.1.3-py3-none-any.whl (from joblib>=1.4.0->scikit-learn->paddlex[ocr]==3.7.2)
+Installing collected packages: py-cpuinfo, wcwidth, urllib3, ujson, tzdata, typing_extensions, truststore, tqdm, threadpoolctl, soupsieve, six, setuptools, sentencepiece, safetensors, ruamel.yaml, regex, PyYAML, python-bidi, pypdfium2, pycryptodome, pycparser, pyclipper, psutil, protobuf, propcache, Pillow, packaging, numpy, networkx, narwhals, multidict, more_itertools, MarkupSafe, lxml, latex2mathml, imagesize, idna, hf-xet, h11, future, fsspec, frozenlist, filelock, et-xmlfile, einops, cssselect, crc32c, colorlog, cloudpickle, click, charset_normalizer, chardet, certifi, cachetools, attrs, annotated-types, aiohappyeyeballs, yarl, typing-inspection, shapely, scipy, requests, python-dateutil, pydantic-core, prettytable, opt_einsum, openpyxl, opencv-contrib-python, joblib, Jinja2, httpcore2, httpcore, ftfy, encutils, cffi, beautifulsoup4, bce-python-sdk, anyio, aiosignal, tiktoken, scikit-learn, pydantic, pandas, httpx2, httpx, cssutils, cryptography, aistudio-sdk, aiohttp, premailer, paddlepaddle, modelscope-hub, huggingface-hub, tokenizers, modelscope, paddlex, paddleocr
+
+Successfully installed Jinja2-3.1.6 MarkupSafe-3.0.4 Pillow-13.0.0 PyYAML-6.0.2 aiohappyeyeballs-2.7.1 aiohttp-3.14.5 aiosignal-1.4.0 aistudio-sdk-0.3.9 annotated-types-0.8.0 anyio-4.16.0 attrs-26.1.0 bce-python-sdk-0.9.79 beautifulsoup4-4.15.0 cachetools-8.0.5 certifi-2026.11.20 cffi-2.1.1 chardet-7.7.0 charset_normalizer-3.5.3 click-8.5.1 cloudpickle-3.1.3 colorlog-6.12.0 crc32c-2.9.post0 cryptography-51.0.0 cssselect-1.6.0 cssutils-2.15.0 einops-0.8.2 encutils-1.0.0 et-xmlfile-2.0.0 filelock-4.3.2 frozenlist-1.8.0 fsspec-2026.9.0 ftfy-6.3.1 future-1.0.0 h11-0.16.0 hf-xet-1.8.0 httpcore-1.0.9 httpcore2-2.17.0 httpx-0.29.0 httpx2-2.17.0 huggingface-hub-2.5.0 idna-3.20 imagesize-2.0.1 joblib-1.6.0 latex2mathml-3.81.1 lxml-6.2.1 modelscope-1.40.3 modelscope-hub-0.7.2 more_itertools-11.2.1 multidict-7.2.1 narwhals-2.30.0 networkx-3.7 numpy-2.3.5 opencv-contrib-python-4.10.0.84 openpyxl-3.1.5 opt_einsum-3.3.0 packaging-26.4 paddleocr-3.7.0 paddlepaddle-3.3.1 paddlex-3.7.2 pandas-3.1.2 premailer-3.10.0 prettytable-3.19.0 propcache-0.5.4 protobuf-7.36.2 psutil-7.2.2 py-cpuinfo-9.0.0 pyclipper-1.4.0 pycparser-3.12 pycryptodome-4.7.0 pydantic-2.14.4 pydantic-core-2.50.5 pypdfium2-5.15.2 python-bidi-0.6.12 python-dateutil-4.0.0 regex-2026.12.2 requests-2.34.2 ruamel.yaml-0.19.1 safetensors-0.8.0 scikit-learn-1.9.1 scipy-1.18.1 sentencepiece-0.2.3 setuptools-84.2.1 shapely-2.2.0 six-1.17.0 soupsieve-4.1.4 threadpoolctl-3.8.0 tiktoken-0.14.0 tokenizers-0.23.3 tqdm-4.70.1 truststore-0.10.5 typing-inspection-0.4.5 typing_extensions-4.16.0 tzdata-2026.6 ujson-6.1.0 urllib3-2.8.0 wcwidth-0.9.5 yarl-1.25.1
+No broken requirements found.
+/Users/runner/work/mac-legal-document-desensitizer/mac-legal-document-desensitizer/.runtime/.macos-python.YT0GN8sz/python/lib/python3.12/site-packages/paddle/utils/cpp_extension/extension_utils.py:712: UserWarning: No ccache found. Please be aware that recompiling all source files may be required. You can download and install ccache from: https://github.com/ccache/ccache/blob/master/doc/INSTALL.md
+  warnings.warn(warning_message)
+[32mCreating model: ('PP-LCNet_x1_0_textline_ori', '/Users/runner/work/mac-legal-document-desensitizer/mac-legal-document-desensitizer/.runtime/.macos-python.YT0GN8sz/paddleocr-cpu/models/PP-LCNet_x1_0_textline_ori', 'paddle_static')[0m
+[32mCreating model: ('PP-OCRv6_small_det', '/Users/runner/work/mac-legal-document-desensitizer/mac-legal-document-desensitizer/.runtime/.macos-python.YT0GN8sz/paddleocr-cpu/models/PP-OCRv6_small_det', 'paddle_static')[0m
+[32mCreating model: ('PP-OCRv6_small_rec', '/Users/runner/work/mac-legal-document-desensitizer/mac-legal-document-desensitizer/.runtime/.macos-python.YT0GN8sz/paddleocr-cpu/models/PP-OCRv6_small_rec', 'paddle_static')[0m
+Prepared .runtime/python/bin/python3 and .runtime/paddleocr-cpu/models (arm64)
+=== STEP: Run Mac acceptance tests ===
+✔ 安装与重装复用卷内和复制后的清单校验，擦除已安装应用前再次检查使用后的内容 (0.849125ms)
+✔ 默认 ad-hoc 实测安装与内外层严格签名，同时展示 Gatekeeper 的真实拒绝 (0.64925ms)
+✔ ad-hoc 的签名损坏、模式不符或系统评估命令异常均失败并保留原始诊断 (0.376042ms)
+✔ spctl 以退出码区分系统正常拒绝和执行错误，不依赖 macOS 语言或诊断格式 (0.301833ms)
+✔ 每种模式都要求安装、真实窗口和建案逐项取证；受阻、失败和漏测均不能通过 (0.439542ms)
+✔ release 分别验证应用执行、实际 DMG 的打开策略与装订票据，并核对两层 TeamIdentifier (0.145416ms)
+✔ release 任一独立证据失败时不得通过，包括错误、缺失或歧义的 TeamIdentifier (0.560458ms)
+✔ Info.plist is well-formed XML with the Finder launch and transport settings (10.826208ms)
+✔ two relocated synthetic bundles have identical inventories and detect equal-size edits (146.1975ms)
+✔ explicit manifest CLI reseals nested signatures, excluding exactly the outer signing changes (345.486292ms)
+✔ manifest writer refuses redirected signature, manifest and app resources (130.428625ms)
+✔ framework-style internal links are measured and links into excluded signing content fail (101.861625ms)
+✔ v1 stores the launcher digest and remains read-only for historical verification (104.021667ms)
+✔ native Finder launcher preserves cwd, one app argument and the entire clean environment (59.495959ms)
+✔ broker binds descriptor-relative paths, identity and operation codes to the Electron contract (0.708833ms)
+✔ host uses bounded binary secret frames and process-group cleanup; prompt outputs metadata only (0.566708ms)
+✔ build scripts compile every helper, verify locked offline inputs and create a verified DMG (0.259292ms)
+✔ Electron darwin branch resolves POSIX paths and strips inherited developer variables (24.739958ms)
+✔ built PathBroker on macOS checks symlinks, conditional appends and held files (58.565834ms)
+✔ macOS scans an imported TXT through the native case channel and reads the committed receipt (1059.133792ms)
+✔ real macOS SidecarHost returns core.status and reaps its worker before cleanup (105.561958ms)
+✔ 发布的扫描页必须与渲染回执、清单和磁盘字节三者相符 (8.023584ms)
+﹣ macOS 安装包从真实合成扫描、区域渲染到发布，再回读文书、图像及 POSIX 权限 (0.1925ms) # requires the assembled macOS app in MACOS_TEST_INSTALL_ROOT
+✔ conversion parameters and OCR requests preserve absolute macOS and Windows paths (4.107375ms)
+✔ conversion parameters and OCR requests reject malformed input and output paths (2.120083ms)
+✔ macOS publication roots retain the allowed directory names and path checks (1.505792ms)
+✔ Swift host supplies its prepared job SID in the POSIX spawn environment (0.623708ms)
+﹣ packaged MineruHost loads the locked CPU models from the Chinese app bundle (0.223417ms) # SKIP
+file:///Users/runner/work/mac-legal-document-desensitizer/mac-legal-document-desensitizer/tools/macos/build-macos-app.mjs:36
+  if (!condition) throw new Error(message);
+                        ^
+
+Error: Synthetic bundle cannot be packaged for installation
+    at requireThat (file:///Users/runner/work/mac-legal-document-desensitizer/mac-legal-document-desensitizer/tools/macos/build-macos-app.mjs:36:25)
+    at file:///Users/runner/work/mac-legal-document-desensitizer/mac-legal-document-desensitizer/tools/macos/build-macos-app.mjs:461:5
+    at ModuleJob.run (node:internal/modules/esm/module_job:561:25)
+    at async node:internal/modules/esm/loader:647:26
+    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:101:5)
+
+Node.js v24.22.3
+/private/var/folders/9d/l02zfgrs7c16twd3wbpdmhkc0000gn/T/real apple signatures GE9BbG/材料脱敏助手.app/Contents/Frameworks/Electron.app/Contents/Frameworks/Electron Framework.framework/Versions/A/Helpers/chrome_crashpad_handler: replacing existing signature
+/private/var/folders/9d/l02zfgrs7c16twd3wbpdmhkc0000gn/T/real apple signatures GE9BbG/材料脱敏助手.app/Contents/Frameworks/Electron.app/Contents/Frameworks/Electron Framework.framework: replacing existing signature
+/private/var/folders/9d/l02zfgrs7c16twd3wbpdmhkc0000gn/T/real apple signatures GE9BbG/材料脱敏助手.app/Contents/Frameworks/Electron.app: replacing existing signature
+/private/var/folders/9d/l02zfgrs7c16twd3wbpdmhkc0000gn/T/real apple signatures GE9BbG/材料脱敏助手.app/Contents/Resources/app/.runtime/python/lib/site-packages/test/unlisted.so: replacing existing signature
+/private/var/folders/9d/l02zfgrs7c16twd3wbpdmhkc0000gn/T/real apple signatures GE9BbG/材料脱敏助手.app: replacing existing signature
+--prepared:/private/var/folders/9d/l02zfgrs7c16twd3wbpdmhkc0000gn/T/real apple signatures GE9BbG/材料脱敏助手.app/Contents/Frameworks/Electron.app/Contents/Frameworks/Electron Framework.framework/Versions/Current/.
+--prepared:/private/var/folders/9d/l02zfgrs7c16twd3wbpdmhkc0000gn/T/real apple signatures GE9BbG/材料脱敏助手.app/Contents/Frameworks/Electron.app/Contents/Frameworks/Electron Framework.framework/Versions/Current/Helpers/chrome_crashpad_handler
+--validated:/private/var/folders/9d/l02zfgrs7c16twd3wbpdmhkc0000gn/T/real apple signatures GE9BbG/材料脱敏助手.app/Contents/Frameworks/Electron.app/Contents/Frameworks/Electron Framework.framework/Versions/Current/Helpers/chrome_crashpad_handler
+--validated:/private/var/folders/9d/l02zfgrs7c16twd3wbpdmhkc0000gn/T/real apple signatures GE9BbG/材料脱敏助手.app/Contents/Frameworks/Electron.app/Contents/Frameworks/Electron Framework.framework/Versions/Current/.
+/private/var/folders/9d/l02zfgrs7c16twd3wbpdmhkc0000gn/T/real apple signatures GE9BbG/材料脱敏助手.app/Contents/Frameworks/Electron.app: valid on disk
+/private/var/folders/9d/l02zfgrs7c16twd3wbpdmhkc0000gn/T/real apple signatures GE9BbG/材料脱敏助手.app/Contents/Frameworks/Electron.app: satisfies its Designated Requirement
+--prepared:/private/var/folders/9d/l02zfgrs7c16twd3wbpdmhkc0000gn/T/real apple signatures GE9BbG/材料脱敏助手.app/Contents/Frameworks/Electron.app
+--prepared:/private/var/folders/9d/l02zfgrs7c16twd3wbpdmhkc0000gn/T/real apple signatures GE9BbG/材料脱敏助手.app/Contents/Frameworks/Electron.app/Contents/Frameworks/Electron Framework.framework/Versions/Current/.
+--prepared:/private/var/folders/9d/l02zfgrs7c16twd3wbpdmhkc0000gn/T/real apple signatures GE9BbG/材料脱敏助手.app/Contents/Frameworks/Electron.app/Contents/Frameworks/Electron Framework.framework/Versions/Current/Helpers/chrome_crashpad_handler
+--validated:/private/var/folders/9d/l02zfgrs7c16twd3wbpdmhkc0000gn/T/real apple signatures GE9BbG/材料脱敏助手.app/Contents/Frameworks/Electron.app/Contents/Frameworks/Electron Framework.framework/Versions/Current/Helpers/chrome_crashpad_handler
+--validated:/private/var/folders/9d/l02zfgrs7c16twd3wbpdmhkc0000gn/T/real apple signatures GE9BbG/材料脱敏助手.app/Contents/Frameworks/Electron.app/Contents/Frameworks/Electron Framework.framework/Versions/Current/.
+--validated:/private/var/folders/9d/l02zfgrs7c16twd3wbpdmhkc0000gn/T/real apple signatures GE9BbG/材料脱敏助手.app/Contents/Frameworks/Electron.app
+/private/var/folders/9d/l02zfgrs7c16twd3wbpdmhkc0000gn/T/real apple signatures GE9BbG/材料脱敏助手.app: valid on disk
+/private/var/folders/9d/l02zfgrs7c16twd3wbpdmhkc0000gn/T/real apple signatures GE9BbG/材料脱敏助手.app: satisfies its Designated Requirement
+--prepared:/private/var/folders/9d/l02zfgrs7c16twd3wbpdmhkc0000gn/T/real apple signatures GE9BbG/材料脱敏助手.app/Contents/Frameworks/Electron.app/Contents/Frameworks/Electron Framework.framework/Versions/Current/.
+--prepared:/private/var/folders/9d/l02zfgrs7c16twd3wbpdmhkc0000gn/T/real apple signatures GE9BbG/材料脱敏助手.app/Contents/Frameworks/Electron.app/Contents/Frameworks/Electron Framework.framework/Versions/Current/Helpers/chrome_crashpad_handler
+--validated:/private/var/folders/9d/l02zfgrs7c16twd3wbpdmhkc0000gn/T/real apple signatures GE9BbG/材料脱敏助手.app/Contents/Frameworks/Electron.app/Contents/Frameworks/Electron Framework.framework/Versions/Current/Helpers/chrome_crashpad_handler
+--validated:/private/var/folders/9d/l02zfgrs7c16twd3wbpdmhkc0000gn/T/real apple signatures GE9BbG/材料脱敏助手.app/Contents/Frameworks/Electron.app/Contents/Frameworks/Electron Framework.framework/Versions/Current/.
+/private/var/folders/9d/l02zfgrs7c16twd3wbpdmhkc0000gn/T/real apple signatures GE9BbG/材料脱敏助手.app/Contents/Frameworks/Electron.app: valid on disk
+/private/var/folders/9d/l02zfgrs7c16twd3wbpdmhkc0000gn/T/real apple signatures GE9BbG/材料脱敏助手.app/Contents/Frameworks/Electron.app: satisfies its Designated Requirement
+--prepared:/private/var/folders/9d/l02zfgrs7c16twd3wbpdmhkc0000gn/T/real apple signatures GE9BbG/材料脱敏助手.app/Contents/Frameworks/Electron.app
+--prepared:/private/var/folders/9d/l02zfgrs7c16twd3wbpdmhkc0000gn/T/real apple signatures GE9BbG/材料脱敏助手.app/Contents/Frameworks/Electron.app/Contents/Frameworks/Electron Framework.framework/Versions/Current/.
+--prepared:/private/var/folders/9d/l02zfgrs7c16twd3wbpdmhkc0000gn/T/real apple signatures GE9BbG/材料脱敏助手.app/Contents/Frameworks/Electron.app/Contents/Frameworks/Electron Framework.framework/Versions/Current/Helpers/chrome_crashpad_handler
+--validated:/private/var/folders/9d/l02zfgrs7c16twd3wbpdmhkc0000gn/T/real apple signatures GE9BbG/材料脱敏助手.app/Contents/Frameworks/Electron.app/Contents/Frameworks/Electron Framework.framework/Versions/Current/Helpers/chrome_crashpad_handler
+--validated:/private/var/folders/9d/l02zfgrs7c16twd3wbpdmhkc0000gn/T/real apple signatures GE9BbG/材料脱敏助手.app/Contents/Frameworks/Electron.app/Contents/Frameworks/Electron Framework.framework/Versions/Current/.
+--validated:/private/var/folders/9d/l02zfgrs7c16twd3wbpdmhkc0000gn/T/real apple signatures GE9BbG/材料脱敏助手.app/Contents/Frameworks/Electron.app
+/private/var/folders/9d/l02zfgrs7c16twd3wbpdmhkc0000gn/T/real apple signatures GE9BbG/材料脱敏助手.app: valid on disk
+/private/var/folders/9d/l02zfgrs7c16twd3wbpdmhkc0000gn/T/real apple signatures GE9BbG/材料脱敏助手.app: satisfies its Designated Requirement
+/private/var/folders/9d/l02zfgrs7c16twd3wbpdmhkc0000gn/T/real apple signatures GE9BbG/材料脱敏助手.app: replacing existing signature
+--prepared:/private/var/folders/9d/l02zfgrs7c16twd3wbpdmhkc0000gn/T/real apple signatures GE9BbG/材料脱敏助手.app/Contents/Frameworks/Electron.app/Contents/Frameworks/Electron Framework.framework/Versions/Current/.
+--prepared:/private/var/folders/9d/l02zfgrs7c16twd3wbpdmhkc0000gn/T/real apple signatures GE9BbG/材料脱敏助手.app/Contents/Frameworks/Electron.app/Contents/Frameworks/Electron Framework.framework/Versions/Current/Helpers/chrome_crashpad_handler
+--validated:/private/var/folders/9d/l02zfgrs7c16twd3wbpdmhkc0000gn/T/real apple signatures GE9BbG/材料脱敏助手.app/Contents/Frameworks/Electron.app/Contents/Frameworks/Electron Framework.framework/Versions/Current/Helpers/chrome_crashpad_handler
+--validated:/private/var/folders/9d/l02zfgrs7c16twd3wbpdmhkc0000gn/T/real apple signatures GE9BbG/材料脱敏助手.app/Contents/Frameworks/Electron.app/Contents/Frameworks/Electron Framework.framework/Versions/Current/.
+/private/var/folders/9d/l02zfgrs7c16twd3wbpdmhkc0000gn/T/real apple signatures GE9BbG/材料脱敏助手.app/Contents/Frameworks/Electron.app: valid on disk
+/private/var/folders/9d/l02zfgrs7c16twd3wbpdmhkc0000gn/T/real apple signatures GE9BbG/材料脱敏助手.app/Contents/Frameworks/Electron.app: satisfies its Designated Requirement
+/private/var/folders/9d/l02zfgrs7c16twd3wbpdmhkc0000gn/T/real apple signatures GE9BbG/材料脱敏助手.app/Contents/Resources/app/.runtime/python/lib/site-packages/test/unlisted.so: code object is not signed at all
+In architecture: arm64
+✔ signs each nested code object before its container, verifies Resource code, and reseals the manifest (13.979875ms)
+✔ ad hoc uses no credential or timestamp and a failing nested signature prevents sealing (7.170791ms)
+✔ mounted verification fails on an invalid Resource extension without writing anything (13.669208ms)
+✔ discovery keeps framework aliases intact (8.397333ms)
+✔ an external directory link fails before the first signature write (6.082292ms)
+✔ Apple codesign accepts the sealed fixture and detects unsigned code in Resources after a fresh outer seal (1091.328333ms)
+✔ 仅按第 9 次映像摘要选择卷内的历史包名和启动入口 (1.161792ms)
+✔ worker failures retain closed-set stages and exit facts without free-form output (91.574709ms)
+✔ only a silent MineruHost exit without a terminal frame uses its bootstrap code (3.068791ms)
+✔ 验收工作流使用 UTF-8、独立推送分支、run 9 默认输入和 Apple Silicon runner (3.347167ms)
+✔ 下载指定产物、传播验收退出码、上传报告，并把两份脱敏文件推回证据分支 (0.214042ms)
+✔ 验收脚本可由 Node 直接解析，并通过仓库锁定版本的 oxlint (113.647625ms)
+✔ 不匹配的 DMG 摘要产生五项真实报告并阻止安装 (95.790792ms)
+✔ 下载失败后仍向两种报告写入原始失败阶段和退出码 (55.066709ms)
+✔ 窗口探针区分不可用窗口表、空表及目标 PID 的可见窗口 (2.174125ms)
+✔ JXA 在按键权限接口缺失或权限不足时，于读取口令前标记 GUI 受阻 (0.983042ms)
+✔ Electron GUI 入口完成模块求值后才等待 ready，后台入口等待完整任务 (27.937375ms)
+✔ 导出逐项要求四个合成原值来自 OCR、被识别、以复核代称替换 (0.55925ms)
+✔ macOS workflow exists and uses UTF-8 without a BOM or tab indentation (1.424792ms)
+✔ push and manual builds select the requested Mac architecture (0.159209ms)
+✔ macOS build, acceptance, real-bundle verification and DMG upload run in order (0.13725ms)
+✔ release credentials are checked before dependencies and signing mode reaches acceptance (0.239375ms)
+✔ DMG finalization signs nested app before packing and hashes the stapled image (0.573458ms)
+✔ release preflight accepts either complete notarization method and fails closed on missing secrets (17.724375ms)
+✔ model archives come from a separate commit and are checked against the original archive lock (5.963625ms)
+ℹ tests 53
+ℹ suites 0
+ℹ pass 51
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 2
+ℹ todo 0
+ℹ duration_ms 2212.198208
+...........{"event":"paddle-network-probe","attempt":"sandbox-check","outcome":"access-denied","errno":null,"winerror":null}
+{"event":"paddle-network-probe","attempt":"precondition","outcome":"isolation-unverified","errno":null,"winerror":null}
+.........
+----------------------------------------------------------------------
+Ran 20 tests in 0.046s
+
+OK
+.
+----------------------------------------------------------------------
+Ran 1 test in 0.122s
+
+OK
+=== STEP: Assemble and verify the real app ===
+/Users/runner/work/mac-legal-document-desensitizer/mac-legal-document-desensitizer/build/macos/材料脱敏助手.app
+{"arch":"arm64","appVersion":"0.1.0","synthetic":false,"fileCount":22156,"totalBytes":1378519215}
+✔ packaged MineruHost loads the locked CPU models from the Chinese app bundle (8450.861125ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 1
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 8643.495792
+=== STEP: Create the verified DMG ===
+{"arch":"arm64","appVersion":"0.1.0","synthetic":false,"fileCount":22156,"totalBytes":1378519215}
+Invalid CFBundleExecutable in /Users/runner/work/mac-legal-document-desensitizer/mac-legal-document-desensitizer/releases/macos/.dmg.ErxUWhvc/volume/材料脱敏助手.app/Contents/Frameworks/Electron.app/Contents/Frameworks/Electron Helper (GPU).app/Contents/Info.plist

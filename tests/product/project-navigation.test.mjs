@@ -386,6 +386,20 @@ test('release links use matching package reports on the homepage and in the inde
   }
 });
 
+test('agent installation verifies release downloads before trying either platform', () => {
+  const guide = read('README.md').split('\n## 用 Agent 安装\n')[1]?.split('\n## ')[0];
+  assert.ok(guide, 'Missing Agent installation guide');
+  assert.match(guide, /Release[\s\S]+Assets[\s\S]+SHA256SUMS\.txt/);
+  for (const [checksum, install] of [
+    ['Get-FileHash -Algorithm SHA256', '运行 EXE'],
+    ['shasum -a 256', '打开 DMG'],
+  ]) {
+    const checksumIndex = guide.indexOf(checksum);
+    assert.ok(checksumIndex >= 0 && guide.indexOf(install) > checksumIndex, `Verify the download before ${install}`);
+  }
+  assert.match(guide, /Gatekeeper[\s\S]+停止/);
+});
+
 test('reader guide follows the desktop stages in their displayed order', () => {
   const labels = [...read('desktop/renderer/src/shell-model.ts').matchAll(/\bid: '[^']+', label: '([^']+)'/g)]
     .map(match => match[1]);

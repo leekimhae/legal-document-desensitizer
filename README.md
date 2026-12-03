@@ -2,11 +2,11 @@
 
 署名：金桥百信（深圳）律师事务所 李金海
 
-材料脱敏助手帮助律师在自己的电脑上处理案件材料。把文书交给他人或 AI 助手之前，你可以把姓名、手机号、证件号码等换成代称，逐项确认后再导出。原件和代称对照表保存在本机。
+**材料脱敏助手是供律师和法务在本机处理案件材料的工具。** 把文书交给他人或 AI 助手之前，可以识别姓名、手机号、证件号码等敏感信息，逐项复核后换成代称，再导出脱敏稿。原件和代称对照表保存在本机。
 
 ## 安装与试用
 
-下载需要访问本私有仓库的权限。两个下载页都提供 SHA-256 校验文件。
+两个下载页都提供安装包和 SHA-256 校验文件。若 GitHub 要求登录，请用已有仓库访问权限的账号。
 
 | 你的电脑 | 从哪里开始 |
 | --- | --- |
@@ -14,6 +14,17 @@
 | Mac（Apple 芯片，arm64） | [下载内测包](https://github.com/leekimhae/mac-legal-document-desensitizer/releases/tag/v0.1.0-macos) · [这份内测包的测试记录](https://github.com/leekimhae/mac-legal-document-desensitizer/blob/57b87d6dedbfdc135263bfa666cfde756e265e6a/reports/run-47016941237/summary.md)。在 **Assets** 中选择以 `macOS-arm64.dmg` 结尾的文件。正式 Apple Developer ID 签名和 Apple 公证待完成。 |
 
 想先了解操作？[律师离线演示](demo-standalone/lawyer-showcase/README.md)用一宗虚构的房屋买卖纠纷展示从导入到导出的过程。
+
+## 用 Agent 安装
+
+把本页链接和下面的话一起发给能操作这台电脑的 Agent。
+
+> 请按这个 GitHub 页面上的「用 Agent 安装」帮我安装材料脱敏助手。先识别我的系统和处理器，下载对应版本并核对文件，再安装并打开软件。遇到权限、校验或系统拦截，请停下来告诉我原因。
+
+- **下载**　从上表打开对应的 Release，在 **Assets** 下载 EXE 或 DMG 和 `SHA256SUMS.txt`。无法访问时，请用自己的 GitHub 账号登录并向发送链接的人确认权限。
+- **校验**　对实际下载的文件计算 SHA-256。Windows 可用 `Get-FileHash -Algorithm SHA256 -LiteralPath "实际 EXE 路径"`，Mac 可用 `shasum -a 256 "实际 DMG 路径"`。将结果与该发布页或校验文件中的值比对，匹配后再安装。GitHub 可能调整显示的附件文件名，以校验值为准。
+- **Windows x64**　运行 EXE，点「立即安装」。安装完成后，从开始菜单打开「材料脱敏助手」，看到主界面即完成安装与启动检查。
+- **Apple 芯片 Mac 内测**　打开 DMG，把「材料脱敏助手」拖到「应用程序」，再尝试打开。若 Gatekeeper 拦截，停止并报告原提示。应用主界面正常打开后才记为启动成功。
 
 ## 处理一份材料
 

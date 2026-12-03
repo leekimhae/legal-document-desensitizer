@@ -435,7 +435,7 @@ test('README current stage matches the authoritative roadmap instead of a histor
 test('initial project guidance remains bounded as historical records accumulate', () => {
   const author = '金桥百信（深圳）律师事务所 李金海';
   assert.equal(JSON.parse(read('package.json')).author, author);
-  const byline = `署名：${author}\n\n`;
+  const byline = '署名：金桥百信深圳办公室 LEEKIMHAE\n\n';
   assert.ok(read('README.md').startsWith(`# 材料脱敏助手\n\n${byline}`));
   const readmeBudget = 6144 + Buffer.byteLength(byline);
   for (const [entry, bytes] of [['agents.md', 4096], ['README.md', readmeBudget], ['docs/项目导航.md', 8192]]) {

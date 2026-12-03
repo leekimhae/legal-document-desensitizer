@@ -8,7 +8,8 @@ import test from 'node:test';
 
 const root = fileURLToPath(new URL('../..', import.meta.url));
 const read = path => readFileSync(resolve(root, path), 'utf8').replaceAll('\r\n', '\n');
-const entries = ['agents.md', 'README.md', 'docs/项目导航.md', 'docs/WorkBuddy交付收口任务书.md',
+const entries = ['agents.md', 'README.md', 'docs/项目导航.md', 'docs/记录索引.md', 'docs/模块索引.md',
+  'docs/WorkBuddy交付收口任务书.md',
   'docs/superpowers/specs/2026-10-07-wb05-content-activation-design.md',
   'docs/superpowers/plans/2026-10-07-wb05-generation-store.md'];
 
@@ -365,6 +366,35 @@ test('project entry links resolve inside this checkout without requiring local r
   }
 });
 
+test('release links use matching package reports on the homepage and in the index', () => {
+  const repo = 'https://github.com/leekimhae/mac-legal-document-desensitizer';
+  const rows = page => read(page).split('\n').filter(line => line.startsWith('|'));
+  const links = row => [...row.matchAll(/\[[^\]\n]+\]\(([^)\n]+)\)/g)].map(([, url]) => url);
+  const homeRows = rows('README.md');
+  const indexLinks = rows('docs/记录索引.md').map(links);
+  for (const platform of ['windows', 'macos']) {
+    const suffix = new RegExp('-' + platform + '(?:[.-].+)?$');
+    const record = indexLinks.find(urls => urls.some(url =>
+      url.startsWith(repo + '/releases/tag/') && suffix.test(url)));
+    assert.ok(record, 'Missing ' + platform + ' release in the records index');
+    const release = record.find(url => url.startsWith(repo + '/releases/tag/') && suffix.test(url));
+    const report = record.find(url => url.startsWith(repo + '/blob/') &&
+      /\/blob\/[0-9a-f]{40}\/reports\/run-\d+\/summary\.md$/.test(url));
+    assert.ok(report, 'Missing immutable package report for ' + platform);
+    const home = homeRows.map(links).find(urls => urls.includes(release));
+    assert.ok(home?.includes(report), 'Homepage must pair the ' + platform + ' release with its package report');
+  }
+});
+
+test('reader guide follows the desktop stages in their displayed order', () => {
+  const labels = [...read('desktop/renderer/src/shell-model.ts').matchAll(/\bid: '[^']+', label: '([^']+)'/g)]
+    .map(match => match[1]);
+  const steps = [...read('README.md').matchAll(/^\d+\. \*\*([^*（]+)(?:（按需）)?\*\*/gm)]
+    .map(match => match[1]);
+  assert.ok(labels.length > 0, 'Expected desktop stage labels');
+  assert.deepEqual(steps, labels);
+});
+
 test('README current stage matches the authoritative roadmap instead of a historical handoff', () => {
   const stage = text => text.match(/^> 当前阶段：(.+)$/m)?.[1].trim();
   const authoritative = stage(read('docs/产品设计与分阶段任务书.md'));
@@ -384,7 +414,7 @@ test('initial project guidance remains bounded as historical records accumulate'
   const author = '金桥百信（深圳）律师事务所 李金海';
   assert.equal(JSON.parse(read('package.json')).author, author);
   const byline = `署名：${author}\n\n`;
-  assert.ok(read('README.md').startsWith(`# 中国法律文书脱敏工具\n\n${byline}`));
+  assert.ok(read('README.md').startsWith(`# 材料脱敏助手\n\n${byline}`));
   const readmeBudget = 6144 + Buffer.byteLength(byline);
   for (const [entry, bytes] of [['agents.md', 4096], ['README.md', readmeBudget], ['docs/项目导航.md', 8192]]) {
     assert.ok(existsSync(resolve(root, entry)), `Missing entry: ${entry}`);

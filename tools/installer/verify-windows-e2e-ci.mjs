@@ -6,6 +6,7 @@ import * as fs from 'node:fs/promises';
 import { registerHooks } from 'node:module';
 import * as os from 'node:os';
 import * as path from 'node:path';
+import { createInterface } from 'node:readline';
 import { setTimeout as delay } from 'node:timers/promises';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { parseArgs } from 'node:util';
@@ -454,29 +455,82 @@ function businessHash(bytes) {
   return createHash('sha256').update(bytes).digest('hex');
 }
 
+// The installed case and release controllers run several isolated jobs in sequence.
+// Plan and publish use the real-window limits in release-ipc-acceptance-budget.ts.
+const exerciseSteps = [
+  ['已安装窗口模块', 60_000], ['纯图像合成扫描 PDF', 120_000], ['扫描件导入', 120_000],
+  ['扫描件 OCR', 600_000], ['OCR 文本回读', 120_000], ['四类识别', 300_000],
+  ['候选项分组', 240_000], ['四类字段复核', 300_000], ['区域脱敏计划', 300_000],
+  ['区域脱敏渲染', 900_000], ['复核预览', 300_000], ['复核预览确认', 300_000],
+  ['脱敏发布计划', 1_300_000], ['脱敏发布', 1_900_000], ['脱敏发布核验', 120_000],
+  ['Word正文准备', 90_000], ['Word复敏映射', 120_000], ['Word渲染', 90_000],
+  ['Word复敏导出', 90_000], ['Word正文回读', 90_000], ['业务进程退出', 120_000],
+];
+
+export function watchExercise(onTimeout, onStep) {
+  let index = 0, timer;
+  function arm() {
+    const [label, timeoutMs] = exerciseSteps[index];
+    timer = setTimeout(() => {
+      timer = undefined;
+      onTimeout(label);
+    }, timeoutMs);
+    onStep(label, timeoutMs);
+  }
+  arm();
+  return {
+    completed(label) {
+      if (!timer || index === exerciseSteps.length - 1 || exerciseSteps[index][0] !== label) return;
+      clearTimeout(timer);
+      index++;
+      arm();
+    },
+    get pending() { return exerciseSteps[index][0]; },
+    stop() { clearTimeout(timer); timer = undefined; },
+  };
+}
+
 async function runInstalledBusiness(mode, { appRoot, electron, scratch, workspaceRoot, workspaceId, env }, evidence) {
   const dir = await fs.mkdtemp(path.join(scratch, mode + '-'));
   const job = { mode, appRoot, scratch, workspaceRoot, workspaceId };
   await fs.writeFile(path.join(dir, 'job.json'), JSON.stringify(job), { flag: 'wx' });
-  const timeout = { create: 60000, exercise: 780000, vault: 180000, snapshot: 90000 }[mode];
-  businessCheck(timeout, '未知案件验收阶段');
+  const timeout = { create: 60000, vault: 180000, snapshot: 90000 }[mode];
+  businessCheck(mode === 'exercise' || timeout, '未知案件验收阶段');
   const proc = spawn(electron, [fileURLToPath(import.meta.url), '--installed-business-worker', dir], {
-    cwd: appRoot, env: { ...env, ELECTRON_RUN_AS_NODE: '1' }, windowsHide: true, stdio: 'ignore',
+    cwd: appRoot, env: { ...env, ELECTRON_RUN_AS_NODE: '1' }, windowsHide: true,
+    stdio: mode === 'exercise' ? ['ignore', 'pipe', 'ignore'] : 'ignore',
   });
   const done = new Promise((resolve, reject) => {
     proc.once('error', reject);
     proc.once('close', resolve);
   });
-  let timedOut = false;
-  const timer = setTimeout(() => {
-    timedOut = true;
+  let stalled;
+  function terminate(label) {
+    stalled = label;
     if (proc.pid) spawnSync(path.join(env.SystemRoot, 'System32/taskkill.exe'),
       ['/pid', String(proc.pid), '/t', '/f'], { windowsHide: true, stdio: 'ignore', timeout: 15000 });
     proc.kill();
-  }, timeout);
+  }
+  let watchdog, lines, timer;
+  if (mode === 'exercise') {
+    let previous, started;
+    watchdog = watchExercise(terminate, (label, ms) => {
+      const now = performance.now();
+      const completed = previous ? previous + '已完成（' + ((now - started) / 1000).toFixed(1) + ' 秒），' : '';
+      console.log('[exercise] ' + completed + '等待' + label + '（上限 ' + ms / 1000 + ' 秒）');
+      previous = label;
+      started = now;
+    });
+    lines = createInterface({ input: proc.stdout });
+    lines.on('line', label => watchdog.completed(label));
+  } else {
+    timer = setTimeout(() => terminate(mode), timeout);
+  }
   let exit;
   try { exit = await done; } finally {
     clearTimeout(timer);
+    lines?.close();
+    watchdog?.stop();
     const events = await fs.readFile(path.join(dir, 'events.jsonl'), 'utf8').catch(error => {
       if (error.code !== 'ENOENT') throw error;
       return '';
@@ -486,9 +540,10 @@ async function runInstalledBusiness(mode, { appRoot, electron, scratch, workspac
       await evidence(label, facts);
     }
   }
-  businessCheck(!timedOut, '已安装 Electron 业务阶段超时 / ' + mode);
+  businessCheck(!stalled, '已安装 Electron 业务阶段超时 / ' + mode + ' / ' + stalled);
   const receipt = await fs.readFile(path.join(dir, 'result.json'), 'utf8').then(JSON.parse).catch(() => null);
   businessCheck(receipt && receipt.ok && exit === 0, receipt?.reason ?? ('已安装 Electron 业务进程退出 / ' + mode + ' / ' + exit), receipt?.blocked === true);
+  if (watchdog) businessCheck(watchdog.pending === '业务进程退出', '缺少业务步骤回执 / ' + watchdog.pending);
   return receipt.value;
 }
 
@@ -677,24 +732,30 @@ async function recognizeBusinessScan(ctx) {
   businessCheck(imported.lastBatch?.rejected.length === 0 && imported.documents.length === 1 &&
     material.sha256 === fixture.sha256, '合成扫描件未成功导入');
   const { materialId } = material;
+  ctx.evidence('扫描件导入', { materialId, sha256: material.sha256 });
   const router = new api.DocumentRoutingService(store, { mineru: new api.MineruOcrService(store, ctx.appRoot) });
-  let token, tokenError;
+  let route, token, tokenError;
+  const routeFacts = () => ({ materialId, status: route?.status, attempts: route?.attempts, token });
   try {
-    const route = await router.route({ workspaceId, materialId, mode: 'auto', timeoutMs: 420000 }, {
+    route = await router.route({ workspaceId, materialId, mode: 'auto', timeoutMs: 420000 }, {
       onStarted(pid) {
         try { token = inspectOcrToken(ctx, pid); }
         catch (error) { tokenError = error; }
       },
     });
-    ctx.evidence('扫描件 OCR', { materialId, status: route.status, attempts: route.attempts, token });
     businessCheck(route.status === 'succeeded' && route.finalEngine === 'mineru' &&
       route.attempts.some(item => item.status === 'succeeded' && item.engineVersion.startsWith('paddleocr-')),
     '离线 Paddle OCR 失败 / ' + (route.errorCode ?? route.status));
     if (tokenError) throw tokenError;
     businessCheck(token?.isAppContainer === 1 && token.capabilityCount === 0, 'OCR 工作进程隔离凭据不符');
+  } catch (error) {
+    ctx.evidence('扫描件 OCR 诊断', routeFacts());
+    throw error;
   } finally { await router.close(); }
+  ctx.evidence('扫描件 OCR', routeFacts());
   const source = await new api.RouteRecordStore(store).parsedTextSource(workspaceId, materialId);
   businessCheck(source?.sourceKind === 'ocr' && source.sourceSha256 === fixture.sha256, 'OCR 收据与合成扫描件不符');
+  ctx.evidence('OCR 文本回读', { materialId, sourceSha256: source.sourceSha256 });
   return { materialId, ocrText: source.material.text };
 }
 
@@ -708,13 +769,16 @@ async function reviewBusinessScan(ctx, materialId, ocrText) {
     timeoutMs: 120000, clientToken: randomUUID() });
   const scanned = await ask('scan.receipt');
   businessCheck(scanned.receipt && !scanned.stale, '缺少本次识别收据');
-  await ask('resolve.run', { scanReceiptDigest: businessHash(api.canonicalJson(scanned.receipt)), clientToken: randomUUID() });
+  const scanReceiptDigest = businessHash(api.canonicalJson(scanned.receipt));
+  ctx.evidence('四类识别', { scanReceiptDigest });
+  await ask('resolve.run', { scanReceiptDigest, clientToken: randomUUID() });
   const listing = await ask('review.list');
   const fields = Object.entries(fieldValues).map(([category, raw]) => {
     const row = listing.rows.find(item => item.categoryId === category && item.text === raw);
     return { category, raw, token: row?.suggestedToken };
   });
   businessCheck(fields.every(field => field.token && ocrText.includes(field.raw)), '四类字段未全部通过 OCR 与识别');
+  ctx.evidence('候选项分组', { rowCount: listing.rows.length, categoryCount: fields.length });
   const reviewContextDigest = await api.reviewContextDigest(listing);
   for (const row of listing.rows) {
     const state = await ask('decisions.state');
@@ -722,8 +786,8 @@ async function reviewBusinessScan(ctx, materialId, ocrText) {
       expectedDecisionDigest: api.decisionTrailDigest(state), reviewContextDigest, clientToken: randomUUID() });
   }
   const snapshot = await ask('review.snapshot');
-  ctx.evidence('四类字段复核', { categories: fields.map(field => field.category), stats: snapshot.decision.stats });
   businessCheck(snapshot.decision.stats.readyToPublish, '复核决定尚未就绪');
+  ctx.evidence('四类字段复核', { categories: fields.map(field => field.category), stats: snapshot.decision.stats });
   const plan = await ask('region.final-plan');
   const [document] = plan.materials;
   businessCheck(plan.publishable && plan.materials.length === 1 && document.documentId === materialId &&
@@ -731,30 +795,41 @@ async function reviewBusinessScan(ctx, materialId, ocrText) {
   const [page] = document.pages;
   const covered = new Set(page.boxes.flatMap(box => box.rowIds));
   businessCheck(listing.rows.every(row => covered.has(row.rowId)), '区域计划未覆盖全部复核项');
+  ctx.evidence('区域脱敏计划', { planDigest: plan.planDigest, coveredRows: covered.size });
   const rendered = await ask('region.render', { planDigest: plan.planDigest, clientToken: randomUUID() });
   const [painted] = rendered.pages;
   businessCheck(rendered.planDigest === plan.planDigest && rendered.pages.length === 1 && painted.documentId === materialId &&
     painted.sourceSha256 === page.imageSha256 && painted.changedPixelCount > 0 && painted.outsideChangedPixelCount === 0,
   '扫描页脱敏渲染结果不符');
+  ctx.evidence('区域脱敏渲染', { sha256: painted.sha256, changedPixels: painted.changedPixelCount,
+    outsideChangedPixels: painted.outsideChangedPixelCount });
   const preview = await ask('review.preview');
   businessCheck(preview.publishable, '复核预览未允许发布');
   const expectedPreviewDigest = await api.readinessPreviewDigest(preview, plan.contextDigest);
-  await ask('review.confirm-preview', { expectedPreviewDigest, clientToken: randomUUID() });
+  ctx.evidence('复核预览', { expectedPreviewDigest });
+  const confirmation = await ask('review.confirm-preview', { expectedPreviewDigest, clientToken: randomUUID() });
+  businessCheck(confirmation.previewDigest === expectedPreviewDigest, '预览确认摘要不符');
+  ctx.evidence('复核预览确认', { previewDigest: confirmation.previewDigest });
   return { fields, painted, expectedPreviewDigest };
 }
 
 async function verifyBusinessWord(ctx, publishRoot, markdownText, fields) {
   const { api, appRoot, store, workspaceId } = ctx;
   const model = await api.prepareWordText(markdownText, 'md', appRoot);
+  ctx.evidence('Word正文准备', { textLength: model.text.length });
   const destination = path.join(ctx.scratch, '复敏正文.docx');
   const protectedRoots = [publishRoot, store.internalRoot, ...await store.registeredPublishRoots()];
-  await ctx.channel.controller.withArtifactRestoreMapping(workspaceId, async (pairs, signal) => {
+  const byteLength = await ctx.channel.controller.withArtifactRestoreMapping(workspaceId, async (pairs, signal) => {
     const restored = api.restoreArtifactText(model.text, pairs);
     businessCheck(restored.count >= fields.length && !restored.unmatched.length && !restored.ambiguous.length,
       '复敏映射数量或代称不符');
+    ctx.evidence('Word复敏映射', { replacements: restored.count });
     const bytes = await api.renderWord(model, pairs, restored.restoredText, appRoot, signal);
+    ctx.evidence('Word渲染', { bytes: bytes.length });
     await api.saveWord(protectedRoots, destination, bytes, () => signal.throwIfAborted());
+    return bytes.length;
   });
+  ctx.evidence('Word复敏导出', { bytes: byteLength });
   const body = packagedPython(ctx, `import json, sys
 from zipfile import ZipFile
 from xml.etree import ElementTree
@@ -764,7 +839,9 @@ with ZipFile(sys.argv[1]) as doc:
     paragraphs = [''.join(run.text or '' for run in p.findall('.//w:t', ns)) for p in body.findall('.//w:p', ns)]
     print(json.dumps('\\n'.join(paragraphs)))`, [destination]);
   businessCheck(fields.every(field => body.includes(field.raw) && !body.includes(field.token)), 'Word 正文未逐项还原');
-  return { sha256: digestFile(destination), checkedCategories: fields.map(field => field.category) };
+  const word = { sha256: digestFile(destination), checkedCategories: fields.map(field => field.category) };
+  ctx.evidence('Word正文回读', word);
+  return word;
 }
 
 async function exerciseBusiness(ctx) {
@@ -772,9 +849,11 @@ async function exerciseBusiness(ctx) {
   const { fields, painted, expectedPreviewDigest } = await reviewBusinessScan(ctx, materialId, ocrText);
   const plan = await ctx.publish('release.plan', { expectedPreviewDigest });
   businessCheck(plan.publishable, '发布计划受阻 / ' + plan.blockers.join(','));
+  ctx.evidence('脱敏发布计划', { releaseId: plan.releaseId, planDigest: plan.planDigest });
   const result = await ctx.publish('release.publish', { releaseId: plan.releaseId, planDigest: plan.planDigest,
     reviewer: 'lawyer-1', expectedPreviewDigest, clientToken: randomUUID() });
   businessCheck(result.current.releaseId === plan.releaseId, '发布版本与计划不符');
+  ctx.evidence('脱敏发布', { releaseId: result.current.releaseId, manifestSha256: result.current.manifestSha256 });
   const { publishRoot } = await ctx.store.businessContext(ctx.workspaceId);
   const version = path.join(publishRoot, 'versions', plan.releaseId);
   const manifestBytes = await fs.readFile(path.join(version, 'manifest.json'));
@@ -791,6 +870,7 @@ async function exerciseBusiness(ctx) {
   businessCheck(exported.length === doc.byteSize && businessHash(exported) === doc.digest, '发布文书摘要不符');
   const text = new TextDecoder('utf8', { fatal: true }).decode(exported);
   businessCheck(fields.every(field => text.includes(field.token) && !text.includes(field.raw)), '发布文书字段脱敏不符');
+  ctx.evidence('脱敏发布核验', { documentSha256: doc.digest, imageSha256: painted.sha256, fieldsChecked: fields.length });
   const word = await verifyBusinessWord(ctx, publishRoot, text, fields);
   return { workspaceId: ctx.workspaceId, materialId, exportedSha256: doc.digest, renderedSha256: painted.sha256, word };
 }
@@ -825,8 +905,10 @@ finally:
 
 async function runBusinessWorker(dir) {
   const job = await readJson(path.join(dir, 'job.json'));
-  const evidence = (label, facts) => appendFileSync(path.join(dir, 'events.jsonl'),
-    JSON.stringify({ label, facts }) + '\n');
+  const evidence = (label, facts) => {
+    appendFileSync(path.join(dir, 'events.jsonl'), JSON.stringify({ label, facts }) + '\n');
+    if (job.mode === 'exercise') process.stdout.write(label + '\n');
+  };
   let receipt;
   try {
     businessCheck(process.versions.electron && process.env.ELECTRON_RUN_AS_NODE === '1',

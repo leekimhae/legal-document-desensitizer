@@ -23,7 +23,9 @@ jobs:
   verify-windows-e2e:
     if: github.repository == 'leekimhae/mac-legal-document-desensitizer' && github.event.repository.private == true
     runs-on: windows-latest
-    timeout-minutes: 30
+    # Item 3 has bounded steps totalling about 126 minutes. Reserve time for installation,
+    # the other acceptance items, cleanup and uploading the report on a slow runner.
+    timeout-minutes: 170
     defaults:
       run:
         shell: pwsh

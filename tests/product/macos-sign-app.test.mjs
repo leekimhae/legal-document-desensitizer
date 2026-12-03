@@ -9,6 +9,7 @@ const signer = new URL('../../tools/macos/sign-macos-code.mjs', import.meta.url)
 const electron = 'Contents/Frameworks/Electron.app';
 const framework = electron + '/Contents/Frameworks/Electron Framework.framework';
 const renderer = electron + '/Contents/Frameworks/Electron Helper (Renderer).app';
+const gpu = electron + '/Contents/Frameworks/Electron Helper (GPU).app';
 const resources = 'Contents/Resources/app';
 const crashpad = framework + '/Versions/A/Helpers/chrome_crashpad_handler';
 const runtime = resources + '/.runtime/python';
@@ -64,7 +65,7 @@ function fixture(t) {
     if (file === '/usr/bin/plutil') return readFileSync(argv.at(-1), 'utf8');
     args.push(argv);
   }
-  return { app, args, run };
+  return { app, args, run, write };
 }
 
 test('signs each nested code object before its container, verifies Resource code, and reseals the manifest', async t => {
@@ -112,6 +113,41 @@ test('signs each nested code object before its container, verifies Resource code
     framework + '/Versions/A/Electron Framework', runtime + '/lib/C.class',
     runtime + '/lib/libstatic.a', runtime + '/lib/build.o', runtime + '/bin/pip'])
     assert.equal(index('--sign', path), -1, 'unexpected standalone signature ' + path);
+});
+
+test('signs nested helpers and framework versions by bundle name when their executable key is absent', async t => {
+  const { signMacOSApp } = await import(signer);
+  const { app, args, run, write } = fixture(t);
+  const helperMain = gpu + '/Contents/MacOS/Electron Helper (GPU)';
+  const frameworkMain = framework + '/Versions/A/Electron Framework';
+  write(gpu + '/Contents/Info.plist', '{}');
+  write(helperMain, thin());
+  write(framework + '/Versions/A/Resources/Info.plist', '{}');
+  signMacOSApp({ app }, run);
+  for (const flag of ['--sign', '--verify']) {
+    const calls = args.filter(a => a.includes(flag));
+    assert.ok(calls.some(a => a.at(-1) === join(app, gpu)));
+    assert.ok(calls.some(a => a.at(-1) === join(app, framework) && a.includes('A')));
+    for (const main of [helperMain, frameworkMain])
+      assert.ok(!calls.some(a => a.at(-1) === join(app, main)));
+  }
+});
+
+test('only infers an exact Mach-O for a missing key and diagnoses invalid or unresolved declarations', async t => {
+  const { signMacOSApp } = await import(signer);
+  const { app, args, run, write } = fixture(t);
+  const info = gpu + '/Contents/Info.plist';
+  const main = gpu + '/Contents/MacOS/Electron Helper (GPU)';
+  write(main, 'not a Mach-O');
+  write(gpu + '/Contents/MacOS/other', thin());
+  for (const value of [undefined, null, '', '.', '..', 'a/b', 'a\\b', 'a\0b', 'other-missing']) {
+    if (value !== undefined) write(main, thin());
+    write(info, JSON.stringify({ CFBundleExecutable: value }));
+    assert.throws(() => signMacOSApp({ app }, run), err =>
+      !err.message.includes('\0') && err.message.includes(join(app, info)) && err.message.includes('CFBundleExecutable')
+      && err.message.includes(String(JSON.stringify(value))));
+  }
+  assert.ok(!args.some(a => a.includes('--sign')));
 });
 
 test('ad hoc uses no credential or timestamp and a failing nested signature prevents sealing', async t => {
@@ -188,7 +224,8 @@ test('Apple codesign accepts the sealed fixture and detects unsigned code in Res
     }
     function plist(path, id, name, type) {
       const values = { CFBundleIdentifier: id, CFBundleVersion: '1',
-        CFBundlePackageType: type, CFBundleExecutable: name };
+        CFBundlePackageType: type };
+      if (name !== undefined) values.CFBundleExecutable = name;
       const items = Object.entries(values).map(([key, value]) => '<key>' + key + '</key><string>' + value + '</string>');
       mkdirSync(dirname(join(app, path)), { recursive: true });
       writeFileSync(join(app, path), '<?xml version="1.0"?><plist version="1.0"><dict>' + items.join('') + '</dict></plist>');
@@ -197,6 +234,8 @@ test('Apple codesign accepts the sealed fixture and detects unsigned code in Res
     copy('Contents/MacOS/材料脱敏助手', binary);
     copy(electron + '/Contents/MacOS/Electron', binary);
     plist(electron + '/Contents/Info.plist', 'org.test.electron', 'Electron', 'APPL');
+    copy(gpu + '/Contents/MacOS/Electron Helper (GPU)', binary);
+    plist(gpu + '/Contents/Info.plist', 'org.test.helper.gpu', undefined, 'APPL');
     copy(framework + '/Versions/A/Electron Framework', library);
     plist(framework + '/Versions/A/Resources/Info.plist', 'org.test.framework', 'Electron Framework', 'FMWK');
     symlinkSync('A', join(app, framework, 'Versions/Current'));

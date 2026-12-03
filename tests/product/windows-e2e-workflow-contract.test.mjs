@@ -7,6 +7,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import test from 'node:test';
 import { fileURLToPath } from 'node:url';
+import { watchExercise } from '../../tools/installer/verify-windows-e2e-ci.mjs';
 
 const root = fileURLToPath(new URL('../../', import.meta.url));
 const workflow = '.github/workflows/verify-windows-e2e.yml';
@@ -54,7 +55,6 @@ test('Windows 作业受私有仓库守卫保护，下载 EXE 后即使验收失�
   assert.ok(job);
   assert.match(job, /if: [^\n]*github\.repository == 'leekimhae\/mac-legal-document-desensitizer'\s*&&\s*github\.event\.repository\.private == true/u);
   assert.match(job, /^ +runs-on: *['"]?windows-latest['"]? *$/mu);
-  assert.match(job, /^ +timeout-minutes: *30 *$/mu);
   assert.match(source, /^ +shell: *pwsh *$/mu);
   assert.match(source, /permissions:\s*(?:\{\s*)?contents: write/u);
   const steps = job.split(/^      - /mu).slice(1);
@@ -84,6 +84,93 @@ test('仓库锁定的 oxlint 检查验收脚本与本契约', () => {
   const cli = join(root, 'node_modules/oxlint', pkg.bin.oxlint);
   const result = node([cli, '--deny-warnings', script, contract]);
   assert.equal(result.status, 0, result.stdout + result.stderr);
+});
+
+test('第 3 项在下一项业务调用前留下上一步的完成证据', () => {
+  const source = readFileSync(join(root, script), 'utf8');
+  const groups = [
+    [
+      ["await ask('region.final-plan'", '区域脱敏计划'], ["await ask('region.render'", '区域脱敏渲染'],
+      ["await ask('review.preview'", '复核预览'], ["await ask('review.confirm-preview'", '复核预览确认'],
+      ['return { fields, painted'],
+    ],
+    [
+      ["await ctx.publish('release.plan'", '脱敏发布计划'], ["await ctx.publish('release.publish'", '脱敏发布'],
+      ['await ctx.store.businessContext', '脱敏发布核验'], ['await verifyBusinessWord('],
+    ],
+    [
+      ['await api.prepareWordText(', 'Word正文准备'], ['await ctx.channel.controller.withArtifactRestoreMapping(', 'Word复敏映射'],
+      ['await api.renderWord(', 'Word渲染'], ['await api.saveWord(', 'Word复敏导出'],
+      ['const body = packagedPython(', 'Word正文回读'], ['return word;'],
+    ],
+  ];
+  for (const steps of groups) {
+    let start = source.indexOf(steps[0][0]);
+    assert.ok(start >= 0, steps[0][0]);
+    for (let i = 0; i < steps.length - 1; i++) {
+      const [, label] = steps[i];
+      const [next] = steps[i + 1];
+      const end = source.indexOf(next, start + 1);
+      assert.ok(end > start, next);
+      assert.ok(source.slice(start, end).includes("ctx.evidence('" + label + "'"), '缺少下一步之前的回执 / ' + label);
+      start = end;
+    }
+  }
+});
+
+test('作业上限覆盖所有业务步骤的等待上限和另外四项验收', t => {
+  const seen = new Set();
+  let exerciseBudgetMs = 0;
+  const watch = watchExercise(assert.fail, (label, ms) => {
+    assert.ok(Number.isSafeInteger(ms) && ms > 0);
+    assert.ok(!seen.has(label), '重复的步骤 / ' + label);
+    seen.add(label);
+    exerciseBudgetMs += ms;
+  });
+  t.after(() => watch.stop());
+  while (watch.pending !== '业务进程退出') {
+    const label = watch.pending;
+    watch.completed(label);
+    assert.notEqual(watch.pending, label);
+  }
+  const timeoutMinutes = Number(workflowSource().match(/^ +timeout-minutes: *(\d+) *$/mu)?.[1]);
+  // Reserve time for download, installation, vault checks, upgrade/uninstall, and reporting.
+  assert.ok(timeoutMinutes * 60_000 >= exerciseBudgetMs + 30 * 60_000,
+    '作业总时限不足以容纳各阶段和安装验收');
+});
+
+test('第 3 项的发布时限从该步骤开始，重复或无关的进度不能延长等待', t => {
+  t.mock.timers.enable({ apis: ['setTimeout'] });
+  const expired = [];
+  const steps = [];
+  const watch = watchExercise(label => expired.push(label), (label, timeoutMs) => steps.push({ label, timeoutMs }));
+  t.after(() => watch.stop());
+  // Allow elapsed time from the preceding work, but keep each real step inside its own limit.
+  while (steps.at(-1).label !== '脱敏发布计划') {
+    const { label, timeoutMs } = steps.at(-1);
+    t.mock.timers.tick(timeoutMs - 1);
+    watch.completed(label);
+    assert.notEqual(steps.at(-1).label, label);
+  }
+  const plan = steps.at(-1);
+  assert.ok(plan.timeoutMs >= 1_300_000);
+  t.mock.timers.tick(plan.timeoutMs - 1);
+  watch.completed(plan.label);
+  const publish = steps.at(-1);
+  assert.equal(publish.label, '脱敏发布');
+  assert.ok(publish.timeoutMs >= 1_900_000);
+  t.mock.timers.tick(publish.timeoutMs - 1);
+  watch.completed('无关输出');
+  watch.completed(plan.label);
+  watch.completed('Word正文回读');
+  assert.deepEqual(expired, []);
+  assert.equal(steps.at(-1), publish);
+  t.mock.timers.tick(1);
+  assert.deepEqual(expired, [publish.label]);
+  // Buffered worker output can arrive after the parent has already started killing the process.
+  watch.completed(publish.label);
+  assert.equal(watch.pending, publish.label);
+  assert.equal(steps.at(-1), publish);
 });
 
 test('实测摘要不符立即拒绝执行安装器，五项结果写入 JSON 和中文摘要', t => {

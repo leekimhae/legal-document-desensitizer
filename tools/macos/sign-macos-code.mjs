@@ -65,11 +65,22 @@ function discover(app, run) {
     const optional = extname(path) === '.bundle';
     if (optional && !existsSync(info)) return;
     const { CFBundleExecutable: executable } = JSON.parse(run('/usr/bin/plutil', ['-convert', 'json', '-o', '-', info]));
-    if (optional && executable === undefined) return;
-    requireThat(typeof executable === 'string' && executable && basename(executable) === executable
-      && executable !== '.' && executable !== '..', 'Invalid CFBundleExecutable in ' + info);
-    const main = realpathSync.native(join(base, framework ? '' : 'Contents/MacOS', executable));
-    requireThat(binaries.has(main), 'Bundle main executable is not a regular loadable Mach-O: ' + main);
+    const declaration = 'CFBundleExecutable in ' + info + ': ' + JSON.stringify(executable);
+    const mainDir = framework ? base : join(base, 'Contents/MacOS');
+    let main;
+    if (executable === undefined && path !== app) {
+      // Some nested Electron bundles omit the key. Accept only the conventional
+      // path seen as a regular Mach-O during this traversal.
+      main = join(mainDir, basename(path, extname(path)));
+      if (optional && !binaries.has(main)) return;
+    } else {
+      requireThat(typeof executable === 'string' && executable && basename(executable) === executable
+        && !executable.includes('\\') && !executable.includes('\0')
+        && executable !== '.' && executable !== '..', 'Invalid ' + declaration);
+      main = join(mainDir, executable);
+      if (existsSync(main)) main = realpathSync.native(main);
+    }
+    requireThat(binaries.has(main), 'Bundle main executable is not a regular loadable Mach-O: ' + main + ' (' + declaration + ')');
     // Signing a bundle main directly can seal its bundle prematurely. codesign signs
     // the main together with Info.plist and CodeResources when given the container.
     bundleMains.add(main);

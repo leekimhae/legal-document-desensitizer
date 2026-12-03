@@ -47,21 +47,32 @@ test('push and manual builds select the requested Mac architecture', () => {
   }
 });
 
-test('manual release tag is optional and the workflow serializes publication without canceling a run', () => {
+test('manual builds are validation-only by default and publication is serialized', () => {
   const source = readFileSync(workflow, 'utf8').replaceAll('\r\n', '\n');
   const inputs = source.split('  workflow_dispatch:\n')[1].split('\n  push:')[0];
+  const publish = inputs.match(/^      publish_release:\n((?:^        [^\n]*(?:\n|$))+)/mu);
+  assert.ok(publish, 'missing explicit manual publication input');
+  assert.match(publish[1], /^        type: boolean$/mu);
+  assert.match(publish[1], /^        default: false$/mu);
   const tag = inputs.match(/^      release_tag:\n((?:^        [^\n]*(?:\n|$))+)/mu);
   assert.ok(tag, 'missing manual release_tag input');
   assert.match(tag[1], /^        type: string$/mu);
-  assert.match(tag[1], /^        default: ["']?v0\.1\.0-macos["']?$/mu);
-  assert.doesNotMatch(tag[1], /^        required:\s*true/mu);
+  assert.doesNotMatch(tag[1], /^        default:.*\S$|^        required:\s*true/mu);
   assert.match(source.split('\njobs:')[0], /^concurrency:\n  group: macos-dmg-publication\n  cancel-in-progress: false$/mu);
 });
 
-test('Release publication depends on build and acceptance and runs only on the designated arm64 repository', () => {
+test('Release publication requires an explicit manual dispatch, successful acceptance and the designated arm64 repository', () => {
   const job = publicationJob().split('\n    steps:')[0];
   assert.match(job, /^    needs:\s*\[\s*build-macos,\s*verify-macos-dmg\s*\]$/mu);
-  assert.match(job, /^    if: \$\{\{ success\(\) && github\.repository == 'leekimhae\/mac-legal-document-desensitizer' && github\.event\.repository\.private == true && \(inputs\.arch \|\| 'arm64'\) == 'arm64' \}\}$/mu);
+  const condition = job.match(/^    if: \$\{\{ ([^\n]+) \}\}$/mu)?.[1];
+  assert.ok(condition, 'missing publication condition');
+  for (const predicate of [
+    "github.event_name == 'workflow_dispatch'", 'inputs.publish_release == true', 'success()',
+    "github.repository == 'leekimhae/mac-legal-document-desensitizer'", 'github.event.repository.private == true',
+    "(inputs.arch || 'arm64') == 'arm64'",
+  ]) {
+    assert.ok(condition.split(/\s+&&\s+/u).includes(predicate), 'missing required predicate: ' + predicate);
+  }
   assert.match(job, /^    runs-on: ubuntu-latest$/mu);
   const permissions = job.match(/^    permissions:\n((?:^      [\w-]+: [\w-]+\n?)+)/mu);
   assert.ok(permissions, 'missing job permissions');
@@ -69,20 +80,20 @@ test('Release publication depends on build and acceptance and runs only on the d
   assert.ok(job.includes("SIGNING_MODE: ${{ inputs.signing_mode || 'adhoc' }}"), 'missing SIGNING_MODE env in publish-macos-release');
 });
 
-test('Release publication rejects invalid tag refs and accepts the default and custom tags', () => {
+test('Release publication requires an explicit nonempty valid tag ref', () => {
   const job = publicationJob();
-  assert.ok(job.includes("RELEASE_TAG: ${{ inputs.release_tag || 'v0.1.0-macos' }}"));
-  const guard = job.match(/^          set -euo pipefail\n\s*tag="\$RELEASE_TAG"\n[^\n]*git check-ref-format[^\n]*$/mu);
-  assert.ok(guard, 'missing tag preflight');
+  assert.ok(job.includes('RELEASE_TAG: ${{ inputs.release_tag }}'));
+  const guard = job.match(/^          set -euo pipefail\n[\s\S]*?\btag="\$RELEASE_TAG"\n([\s\S]*?)(?=^          dmg_name=)/mu);
+  assert.ok(guard && guard[1].includes('git check-ref-format'), 'missing tag preflight');
   const shell = testShell();
-  for (const [tag, valid] of [['v0.1.0-macos', true], ['v0.2.0-rc.1', true], ['-option', false], ['v1..2', false], ['', false]]) {
+  for (const [tag, valid] of [['v0.2.0-rc.1', true], ['-option', false], ['v1..2', false], ['', false]]) {
     const result = spawnSync(shell, ['-s'], { input: guard[0], env: { ...process.env, RELEASE_TAG: tag }, encoding: 'utf8' });
     assert.ifError(result.error);
-    assert.equal(result.status === 0, valid, `unexpected tag preflight result for ${JSON.stringify(tag)}: ${result.stderr}`);
+    assert.equal(result.status === 0, valid, "unexpected tag preflight result for " + JSON.stringify(tag) + ': ' + result.stderr);
   }
 });
 
-test('Release publication checks downloaded bytes against the build and verifies both asset digests after uploading', () => {
+test('Release publication creates a new source-bound draft, verifies both asset digests, then publishes', () => {
   const job = publicationJob();
   assertStagesInOrder(job, [
     'actions/download-artifact@v4', 'name: ${{ needs.build-macos.outputs.artifact_name }}',
@@ -90,18 +101,24 @@ test('Release publication checks downloaded bytes against the build and verifies
     'set -euo pipefail', 'dmg_name="$DMG_NAME"', 'dmg_path="./$dmg_name"', 'dmg_sha256=$(sha256sum -- "$dmg_path"',
     'if [[ "$dmg_sha256" != "$EXPECTED_SHA256" ]]; then', 'exit 1', 'fi',
     'printf \'%s  %s\\n\' "$dmg_sha256" "$dmg_name" | cmp - SHA256SUMS.txt', 'sums_sha256=$(sha256sum -- SHA256SUMS.txt',
-    "title='材料脱敏助手 0.1.0 (macOS arm64)'", '金桥百信（深圳）律师事务所 李金海',
+    '金桥百信（深圳）律师事务所 李金海',
     '来源 commit SHA: $GITHUB_SHA', 'Actions run ID: $GITHUB_RUN_ID', '签名模式: $SIGNING_MODE', 'DMG SHA-256: $dmg_sha256',
-    'if [[ "$SIGNING_MODE" == adhoc ]]; then', '系统设置 → 隐私与安全性 → 仍要打开', '>> "$notes"', 'fi',
-    'assets=("$dmg_path#$dmg_name" SHA256SUMS.txt)', 'gh release view "$tag" --json id',
-    'gh release upload "$tag" "${assets[@]}" --clobber', 'gh release edit "$tag" --draft=false',
-    'gh release create "$tag" "${assets[@]}" --target "$GITHUB_SHA"', 'gh release view "$tag" --json url,assets |',
+    'gh api --method POST', 'gh release create ', 'gh release view "$tag" --json assets |',
     'jq -e', '--arg dmgName "$dmg_name" --arg dmgSha256 "$dmg_sha256"', '--arg sumsSha256 "$sums_sha256"',
     'def verify_asset($name; $sha):', '[.assets[] | select(.name == $name or .label == $name) | .digest] == ["sha256:" + $sha]',
     'if verify_asset($dmgName; $dmgSha256) and verify_asset("SHA256SUMS.txt"; $sumsSha256) then',
-    'else error(', 'end\' > "$RUNNER_TEMP/release.json"',
+    'else error(', 'end\' > "$RUNNER_TEMP/release-assets.json"',
+    'release_url=$(gh release edit "$tag" --draft=false --verify-tag)',
+    'jq --arg url "$release_url" \'. + { $url }\' "$RUNNER_TEMP/release-assets.json" > "$RUNNER_TEMP/release.json"',
   ]);
-  assert.doesNotMatch(job, /continue-on-error:\s*true|if:\s*(?:\$\{\{\s*)?(?:always|failure)\(/u);
+  const tagCreation = job.slice(job.indexOf('gh api --method POST'), job.indexOf('gh release create '));
+  assert.match(tagCreation, /refs\/tags\/\$(?:tag|\{tag\})/u);
+  assert.match(tagCreation, /\bsha=\$(?:GITHUB_SHA|\{GITHUB_SHA\})/u);
+  const draft = job.match(/^ *gh release create [^\n]*(?:\\\n[^\n]*)*/mu)?.[0];
+  assert.match(draft, /--verify-tag\b/u);
+  assert.match(draft, /--draft\b/u);
+  assert.match(job, /if \[\[ "\$SIGNING_MODE" == adhoc \]\]; then(?:(?!\bfi\b)[\s\S])*?--prerelease\b/u);
+  assert.doesNotMatch(job, /--clobber\b|\bgh release upload\b|continue-on-error:\s*true|if:\s*(?:\$\{\{\s*)?(?:always|failure)\(/u);
 });
 
 test('Release evidence is added to both the run directory and latest on the acceptance branch', () => {
@@ -109,7 +126,8 @@ test('Release evidence is added to both the run directory and latest on the acce
   assertStagesInOrder(job, [
     'bytes=$(stat -c %s -- "$dmg_path")', '--arg tag "$tag"', '--argjson bytes "$bytes" --arg signingMode "$SIGNING_MODE"',
     '--arg runId "$GITHUB_RUN_ID" --arg commitSha "$GITHUB_SHA"',
-    '{ $tag, url: .url, $dmgName, $dmgSha256, $bytes, $signingMode, $runId, $commitSha,', 'verifiedAt: (now | todateiso8601)',
+    '{ $tag, $dmgName, $dmgSha256, $bytes, $signingMode, $runId, $commitSha,', 'verifiedAt: (now | todateiso8601)',
+    'jq --arg url "$release_url" \'. + { $url }\' "$RUNNER_TEMP/release-assets.json" > "$RUNNER_TEMP/release.json"',
     'receipt="reports/run-${GITHUB_RUN_ID}/release.json"', 'for attempt in 1 2 3 4 5; do',
     'git fetch --no-tags --depth=1 origin refs/heads/ci/macos-dmg-acceptance', 'git checkout -q -f -B evidence FETCH_HEAD',
     'cp "$RUNNER_TEMP/release.json" "$receipt"', 'cp "$RUNNER_TEMP/release.json" latest/release.json',

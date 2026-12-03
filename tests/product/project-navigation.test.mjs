@@ -366,6 +366,26 @@ test('project entry links resolve inside this checkout without requiring local r
   }
 });
 
+test('release links use matching package reports on the homepage and in the index', () => {
+  const repo = 'https://github.com/leekimhae/mac-legal-document-desensitizer';
+  const rows = page => read(page).split('\n').filter(line => line.startsWith('|'));
+  const links = row => [...row.matchAll(/\[[^\]\n]+\]\(([^)\n]+)\)/g)].map(([, url]) => url);
+  const homeRows = rows('README.md');
+  const indexLinks = rows('docs/记录索引.md').map(links);
+  for (const platform of ['windows', 'macos']) {
+    const suffix = new RegExp('-' + platform + '(?:[.-].+)?$');
+    const record = indexLinks.find(urls => urls.some(url =>
+      url.startsWith(repo + '/releases/tag/') && suffix.test(url)));
+    assert.ok(record, 'Missing ' + platform + ' release in the records index');
+    const release = record.find(url => url.startsWith(repo + '/releases/tag/') && suffix.test(url));
+    const report = record.find(url => url.startsWith(repo + '/blob/') &&
+      /\/blob\/[0-9a-f]{40}\/reports\/run-\d+\/summary\.md$/.test(url));
+    assert.ok(report, 'Missing immutable package report for ' + platform);
+    const home = homeRows.map(links).find(urls => urls.includes(release));
+    assert.ok(home?.includes(report), 'Homepage must pair the ' + platform + ' release with its package report');
+  }
+});
+
 test('reader guide follows the desktop stages in their displayed order', () => {
   const labels = [...read('desktop/renderer/src/shell-model.ts').matchAll(/\bid: '[^']+', label: '([^']+)'/g)]
     .map(match => match[1]);

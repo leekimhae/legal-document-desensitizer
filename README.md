@@ -6,10 +6,12 @@
 
 ## 安装与试用
 
+下载需要访问本私有仓库的权限。两个下载页都提供 SHA-256 校验文件。
+
 | 你的电脑 | 从哪里开始 |
 | --- | --- |
-| Windows 64 位（x64） | 有仓库访问权限的用户可打开 [Windows 0.1.0 下载页](https://github.com/leekimhae/mac-legal-document-desensitizer/releases/tag/v0.1.0-windows)，在 **Assets** 中选择以 `Windows-x64-Setup.exe` 结尾的文件。双击安装，再从开始菜单打开「材料脱敏助手」。同页提供 SHA-256 校验文件。 |
-| Mac（苹果芯片） | 目前只有内测包，正式签名与公证仍待完成。对外可下载的安装包以[发布列表](https://github.com/leekimhae/mac-legal-document-desensitizer/releases)为准。 |
+| Windows 64 位（x64） | [下载安装包](https://github.com/leekimhae/mac-legal-document-desensitizer/releases/tag/v0.1.0-windows) · [这份安装包的测试记录](https://github.com/leekimhae/mac-legal-document-desensitizer/blob/b9fc919164c7fe78afc16cfc55f2e7e2ccb81b85/reports/run-47016940935/summary.md)。在 **Assets** 中选择以 `Windows-x64-Setup.exe` 结尾的文件。双击安装，再从开始菜单打开「材料脱敏助手」。 |
+| Mac（Apple 芯片，arm64） | [下载内测包](https://github.com/leekimhae/mac-legal-document-desensitizer/releases/tag/v0.1.0-macos) · [这份内测包的测试记录](https://github.com/leekimhae/mac-legal-document-desensitizer/blob/57b87d6dedbfdc135263bfa666cfde756e265e6a/reports/run-47016941237/summary.md)。在 **Assets** 中选择以 `macOS-arm64.dmg` 结尾的文件。正式 Apple Developer ID 签名和 Apple 公证待完成。 |
 
 想先了解操作？[律师离线演示](demo-standalone/lawyer-showcase/README.md)用一宗虚构的房屋买卖纠纷展示从导入到导出的过程。
 

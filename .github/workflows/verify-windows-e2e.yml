@@ -1,0 +1,172 @@
+name: Verify Windows Installer E2E
+
+on:
+  workflow_dispatch:
+    inputs:
+      release_tag:
+        description: 私有 Windows Release 标签
+        type: string
+        required: true
+        default: 'v0.1.0-windows'
+      expected_sha256:
+        description: 预期安装包 SHA-256
+        type: string
+        required: true
+        default: '6cc40722007eb1d29ebe2ec13b03d4ed71171964b052513c3fc2892b3ab8fd75'
+  push:
+    branches:
+      - verify/windows-e2e
+
+permissions: { contents: write }
+
+jobs:
+  verify-windows-e2e:
+    if: github.repository == 'leekimhae/mac-legal-document-desensitizer' && github.event.repository.private == true
+    runs-on: windows-latest
+    timeout-minutes: 30
+    defaults:
+      run:
+        shell: pwsh
+    env:
+      TAG: ${{ inputs.release_tag || 'v0.1.0-windows' }}
+      EXPECTED_SHA256: ${{ inputs.expected_sha256 || '6cc40722007eb1d29ebe2ec13b03d4ed71171964b052513c3fc2892b3ab8fd75' }}
+    steps:
+      - uses: actions/checkout@v4
+        id: source
+        with:
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /.github/workflows/verify-windows-e2e.yml
+            /tools/installer/
+            /tools/portable/
+            /tools/windows/pin-pe-volatile.mjs
+            /tests/product/windows-e2e-workflow-contract.test.mjs
+            /artifacts/T04.4/task3-ui/recognition.png
+            /package.json
+
+      - uses: actions/setup-node@v4
+        id: node
+        with:
+          node-version: '24'
+
+      - name: 下载私有 Release 中唯一的 EXE
+        id: download
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          $PSNativeCommandUseErrorActionPreference = $true
+          $TAG = $env:TAG
+          if ($TAG.StartsWith('-') -or $env:EXPECTED_SHA256 -notmatch '^[a-fA-F0-9]{64}$') {
+            throw 'Release 标签或预期 SHA-256 无效'
+          }
+          git check-ref-format "refs/tags/$TAG"
+          gh release download "$TAG" --pattern "*.exe" --dir "$env:RUNNER_TEMP\win-release" --repo "$env:GITHUB_REPOSITORY"
+          $assets = @(Get-ChildItem -LiteralPath "$env:RUNNER_TEMP\win-release" -File -Filter '*.exe')
+          if ($assets.Count -ne 1) { throw "Release 必须含唯一一个 EXE，实际找到 $($assets.Count) 个" }
+
+      - name: 运行五项端到端验收并写入摘要
+        if: always()
+        env:
+          SOURCE_OUTCOME: ${{ steps.source.outcome }}
+          NODE_OUTCOME: ${{ steps.node.outcome }}
+          DOWNLOAD_OUTCOME: ${{ steps.download.outcome }}
+        run: |
+          $reportDir = "$env:RUNNER_TEMP\win-e2e-report"
+          $start = [DateTimeOffset]::UtcNow.ToString('o')
+          $result = 1
+          $stage = '验收器启动或报告生成'
+          try {
+            foreach ($step in @('SOURCE', 'NODE', 'DOWNLOAD')) {
+              $outcome = [Environment]::GetEnvironmentVariable("${step}_OUTCOME")
+              if ($outcome -ne 'success') { $stage = "$step ($outcome)"; throw "前置步骤受阻 $stage" }
+            }
+            $exe = (Get-ChildItem -LiteralPath "$env:RUNNER_TEMP\win-release" -Filter '*.exe' -File).FullName
+            $EXPECTED_SHA256 = $env:EXPECTED_SHA256
+            node tools/installer/verify-windows-e2e-ci.mjs --installer "$exe" --expected-sha256 "$EXPECTED_SHA256" --report-dir "$env:RUNNER_TEMP\win-e2e-report"
+            $result = $LASTEXITCODE
+          } finally {
+            $report = Join-Path $reportDir 'report.json'
+            $summary = Join-Path $reportDir 'summary.md'
+            if (!(Test-Path -LiteralPath $report) -and !(Test-Path -LiteralPath $summary)) {
+              # Even a checkout or download failure gets an explicit unmeasured report.
+              $result = 1
+              New-Item -ItemType Directory -Force $reportDir | Out-Null
+              $system = [ordered]@{version=[Environment]::OSVersion.VersionString; arch=$env:PROCESSOR_ARCHITECTURE; cpu=$env:PROCESSOR_IDENTIFIER}
+              $names = @('安装包摘要、PE64 与署名', '静默安装、自检与建案', '扫描件识别、导出与 Word 复敏', '口令封印与重开', '覆盖升级、卸载与重装')
+              $items = @(for ($i=0; $i -lt $names.Count; $i++) {
+                [ordered]@{id=$i+1; name=$names[$i]; status='blocked'; actual="未取得验收结果，受阻步骤为 $stage"; evidence=@{stage=$stage}}
+              })
+              [ordered]@{
+                passed=$false; startedAt=$start; finishedAt=[DateTimeOffset]::UtcNow.ToString('o'); system=$system
+                installer=@{sha256=$null}; items=$items; runId=$env:GITHUB_RUN_ID; runAttempt=$env:GITHUB_RUN_ATTEMPT
+              } | ConvertTo-Json -Depth 6 | Set-Content -Encoding utf8NoBOM -LiteralPath $report
+              @('# Windows 安装包端到端验收', '', "系统 $($system.version) / $($system.arch)。CPU $($system.cpu)。",
+                '实测 EXE SHA-256 未取得。', '', '| 测试项 | 通过／失败／受阻 | 实际现象 | 证据 |', '|---|---|---|---|'
+                foreach ($item in $items) { "| $($item.name) | 受阻 | $($item.actual) | Actions run $env:GITHUB_RUN_ID |" }
+              ) | Set-Content -Encoding utf8NoBOM -LiteralPath $summary
+            }
+            Get-Content -Raw -Encoding utf8 -LiteralPath $summary >> $env:GITHUB_STEP_SUMMARY
+          }
+          exit $result
+
+      - name: 保存私有验收报告
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: windows-e2e-acceptance-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/win-e2e-report
+          if-no-files-found: error
+          retention-days: 14
+
+      - name: 将两份报告存入私有证据分支
+        if: always()
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GIT_CONFIG_COUNT: '1'
+          GIT_CONFIG_KEY_0: credential.https://github.com.helper
+          GIT_CONFIG_VALUE_0: '!gh auth git-credential'
+        run: |
+          $PSNativeCommandUseErrorActionPreference = $true
+          $reportDir = "$env:RUNNER_TEMP\win-e2e-report"
+          $files = @('report.json', 'summary.md')
+          foreach ($file in $files) {
+            $item = Get-Item -LiteralPath (Join-Path $reportDir $file)
+            if ($item.PSIsContainer -or $item.LinkType -or !$item.Length) { throw "无有效报告 $file" }
+          }
+          Get-Content -Raw -Encoding utf8 -LiteralPath "$reportDir/report.json" | ConvertFrom-Json | Out-Null
+          $ref = 'refs/heads/ci/windows-e2e-acceptance'
+          $dest = "reports/run-$env:GITHUB_RUN_ID"
+          $repo = Join-Path $env:RUNNER_TEMP 'windows-e2e-evidence'
+          git init --quiet --initial-branch=evidence "$repo"
+          Set-Location -LiteralPath $repo
+          git remote add origin "$env:GITHUB_SERVER_URL/$env:GITHUB_REPOSITORY.git"
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          for ($attempt=1; $attempt -le 5; $attempt++) {
+            if (git ls-remote --heads origin "$ref") {
+              git fetch --quiet --no-tags --depth=1 origin "$ref"
+              git checkout --quiet -f -B evidence FETCH_HEAD
+            }
+            $newerRun = Get-ChildItem reports -Directory -ErrorAction SilentlyContinue | Where-Object {
+              $_.Name -match '^run-(\d+)$' -and [long]$Matches[1] -gt [long]$env:GITHUB_RUN_ID
+            } | Select-Object -First 1
+            $dirs = @($dest)
+            if (!$newerRun) { $dirs += 'latest' }
+            foreach ($dir in $dirs) {
+              New-Item -ItemType Directory -Force $dir | Out-Null
+              foreach ($file in $files) { Copy-Item -LiteralPath (Join-Path $reportDir $file) -Destination $dir }
+            }
+            git add -- @dirs
+            if (git status --porcelain) {
+              git commit --quiet -m "Record Windows E2E run $env:GITHUB_RUN_ID attempt $env:GITHUB_RUN_ATTEMPT"
+            }
+            # A racing runner may advance the branch after fetch. Reapply on its commit.
+            $PSNativeCommandUseErrorActionPreference = $false
+            git push --quiet origin "HEAD:$ref"
+            $pushed = $LASTEXITCODE -eq 0
+            $PSNativeCommandUseErrorActionPreference = $true
+            if ($pushed) { exit 0 }
+            Start-Sleep -Seconds $attempt
+          }
+          throw '五次尝试后，验收报告仍未写入私有证据分支'

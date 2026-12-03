@@ -89,3 +89,11 @@ Windows 上可运行 `node --test tests/product/macos-platform-contract.test.mjs
 5. **卸载与保留。** 在 `~/Library/Application Support/CaseRedactor/workspaces` 确认测试案件存在，记录其测试编号和材料数量。完全退出应用，只将「应用程序」中的 `材料脱敏助手.app` 移到废纸篓，确认案件目录仍在。重新安装同一 DMG，从应用内打开原案件，核对编号、材料数量和复核结果。
 
 分别记录所测 Mac 芯片、macOS 版本、应用版本、DMG 摘要和上述各项结果。一次 `arm64` 启动只覆盖该架构；`universal` 候选需在两种芯片上分别启动与执行离线验收。
+
+## 5. 从私有仓库下载已验收的 arm64 安装包
+
+**Build macOS DMG** 成功构建 arm64 包后，会在 Mac 上逐项验证该次 DMG 的摘要、安装启动与建案、离线 OCR 至导出、口令操作、卸载重装后重开原案。五项全部通过后，工作流自动把安装包和校验文件长期保存在私有仓库 `leekimhae/mac-legal-document-desensitizer` 的 GitHub Release。默认标签为 `v0.1.0-macos`。手动运行时可填写 `release_tag` 指定其他标签。
+
+打开对应标签的 **Assets**，把显示为 `材料脱敏助手-0.1.0-macOS-arm64.dmg` 的安装包和 `SHA256SUMS.txt` 下载到同一目录。如果下载后的 DMG 文件名与校验文件中列出的名称不同，先将 DMG 改为校验文件中的名称，再运行 `shasum -a 256 -c SHA256SUMS.txt`。确认输出 `OK` 后再安装。[默认版本下载页](https://github.com/leekimhae/mac-legal-document-desensitizer/releases/tag/v0.1.0-macos)
+
+要核对某次发布，在同一仓库的 `ci/macos-dmg-acceptance` 分支打开 `reports/run-<run_id>/release.json`，其中 `<run_id>` 是 Actions 运行编号。同目录的 `summary.md` 和 `report.json` 记录五项验收结果。最近一次发布的回执在 `latest/release.json`。

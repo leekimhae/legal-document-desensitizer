@@ -7,6 +7,28 @@ import test from 'node:test';
 
 const workflow = new URL('../../.github/workflows/build-macos-dmg.yml', import.meta.url);
 
+function publicationJob() {
+  const source = readFileSync(workflow, 'utf8').replaceAll('\r\n', '\n');
+  const afterHeading = source.split(/^  publish-macos-release:\n/mu)[1];
+  assert.ok(afterHeading, 'missing publish-macos-release job');
+  return afterHeading.split(/^  [\w-]+:\n/mu, 1)[0];
+}
+
+function assertStagesInOrder(source, stages) {
+  let offset = 0;
+  for (const stage of stages) {
+    const index = source.indexOf(stage, offset);
+    assert.notEqual(index, -1, 'Missing or out-of-order stage: ' + stage);
+    offset = index + stage.length;
+  }
+}
+
+function testShell() {
+  return process.platform === 'win32'
+    ? resolve(spawnSync('git', ['--exec-path'], { encoding: 'utf8' }).stdout.trim(), '../../../usr/bin/sh.exe')
+    : '/bin/bash';
+}
+
 test('macOS workflow exists and uses UTF-8 without a BOM or tab indentation', () => {
   const bytes = readFileSync(workflow);
   assert.ok(isUtf8(bytes), 'workflow must be valid UTF-8');
@@ -23,6 +45,77 @@ test('push and manual builds select the requested Mac architecture', () => {
   ]) {
     assert.ok(source.includes(setting), 'Missing workflow setting: ' + setting);
   }
+});
+
+test('manual release tag is optional and the workflow serializes publication without canceling a run', () => {
+  const source = readFileSync(workflow, 'utf8').replaceAll('\r\n', '\n');
+  const inputs = source.split('  workflow_dispatch:\n')[1].split('\n  push:')[0];
+  const tag = inputs.match(/^      release_tag:\n((?:^        [^\n]*(?:\n|$))+)/mu);
+  assert.ok(tag, 'missing manual release_tag input');
+  assert.match(tag[1], /^        type: string$/mu);
+  assert.match(tag[1], /^        default: ["']?v0\.1\.0-macos["']?$/mu);
+  assert.doesNotMatch(tag[1], /^        required:\s*true/mu);
+  assert.match(source.split('\njobs:')[0], /^concurrency:\n  group: macos-dmg-publication\n  cancel-in-progress: false$/mu);
+});
+
+test('Release publication depends on build and acceptance and runs only on the designated arm64 repository', () => {
+  const job = publicationJob().split('\n    steps:')[0];
+  assert.match(job, /^    needs:\s*\[\s*build-macos,\s*verify-macos-dmg\s*\]$/mu);
+  assert.match(job, /^    if: \$\{\{ success\(\) && github\.repository == 'leekimhae\/mac-legal-document-desensitizer' && github\.event\.repository\.private == true && \(inputs\.arch \|\| 'arm64'\) == 'arm64' \}\}$/mu);
+  assert.match(job, /^    runs-on: ubuntu-latest$/mu);
+  const permissions = job.match(/^    permissions:\n((?:^      [\w-]+: [\w-]+\n?)+)/mu);
+  assert.ok(permissions, 'missing job permissions');
+  assert.deepEqual(permissions[1].trim().split('\n').map(line => line.trim()).sort(), ['actions: read', 'contents: write']);
+});
+
+test('Release publication rejects invalid tag refs and accepts the default and custom tags', () => {
+  const job = publicationJob();
+  assert.ok(job.includes("RELEASE_TAG: ${{ inputs.release_tag || 'v0.1.0-macos' }}"));
+  const guard = job.match(/^          set -euo pipefail\n\s*tag="\$RELEASE_TAG"\n[^\n]*git check-ref-format[^\n]*$/mu);
+  assert.ok(guard, 'missing tag preflight');
+  const shell = testShell();
+  for (const [tag, valid] of [['v0.1.0-macos', true], ['v0.2.0-rc.1', true], ['-option', false], ['v1..2', false], ['', false]]) {
+    const result = spawnSync(shell, ['-s'], { input: guard[0], env: { ...process.env, RELEASE_TAG: tag }, encoding: 'utf8' });
+    assert.ifError(result.error);
+    assert.equal(result.status === 0, valid, `unexpected tag preflight result for ${JSON.stringify(tag)}: ${result.stderr}`);
+  }
+});
+
+test('Release publication checks downloaded bytes against the build and verifies both asset digests after uploading', () => {
+  const job = publicationJob();
+  assertStagesInOrder(job, [
+    'actions/download-artifact@v4', 'name: ${{ needs.build-macos.outputs.artifact_name }}',
+    'DMG_NAME: ${{ needs.build-macos.outputs.dmg_name }}', 'EXPECTED_SHA256: ${{ needs.build-macos.outputs.dmg_sha256 }}',
+    'set -euo pipefail', 'dmg_name="$DMG_NAME"', 'dmg_path="./$dmg_name"', 'dmg_sha256=$(sha256sum -- "$dmg_path"',
+    'if [[ "$dmg_sha256" != "$EXPECTED_SHA256" ]]; then', 'exit 1', 'fi',
+    'printf \'%s  %s\\n\' "$dmg_sha256" "$dmg_name" | cmp - SHA256SUMS.txt', 'sums_sha256=$(sha256sum -- SHA256SUMS.txt',
+    "title='材料脱敏助手 0.1.0 (macOS arm64)'", '金桥百信（深圳）律师事务所 李金海',
+    '来源 commit SHA: $GITHUB_SHA', 'Actions run ID: $GITHUB_RUN_ID', '签名模式: $SIGNING_MODE', 'DMG SHA-256: $dmg_sha256',
+    'if [[ "$SIGNING_MODE" == adhoc ]]; then', '系统设置 → 隐私与安全性 → 仍要打开', '>> "$notes"', 'fi',
+    'assets=("$dmg_path#$dmg_name" SHA256SUMS.txt)', 'gh release view "$tag" --json id',
+    'gh release upload "$tag" "${assets[@]}" --clobber', 'gh release edit "$tag" --draft=false',
+    'gh release create "$tag" "${assets[@]}" --target "$GITHUB_SHA"', 'gh release view "$tag" --json url,assets |',
+    'jq -e', '--arg dmgName "$dmg_name" --arg dmgSha256 "$dmg_sha256"', '--arg sumsSha256 "$sums_sha256"',
+    'def verify_asset($name; $sha):', '[.assets[] | select(.name == $name or .label == $name) | .digest] == ["sha256:" + $sha]',
+    'if verify_asset($dmgName; $dmgSha256) and verify_asset("SHA256SUMS.txt"; $sumsSha256) then',
+    'else error(', 'end\' > "$RUNNER_TEMP/release.json"',
+  ]);
+  assert.doesNotMatch(job, /continue-on-error:\s*true|if:\s*(?:\$\{\{\s*)?(?:always|failure)\(/u);
+});
+
+test('Release evidence is added to both the run directory and latest on the acceptance branch', () => {
+  const job = publicationJob();
+  assertStagesInOrder(job, [
+    'bytes=$(stat -c %s -- "$dmg_path")', '--arg tag "$tag"', '--argjson bytes "$bytes" --arg signingMode "$SIGNING_MODE"',
+    '--arg runId "$GITHUB_RUN_ID" --arg commitSha "$GITHUB_SHA"',
+    '{ $tag, url: .url, $dmgName, $dmgSha256, $bytes, $signingMode, $runId, $commitSha,', 'verifiedAt: (now | todateiso8601)',
+    'receipt="reports/run-${GITHUB_RUN_ID}/release.json"', 'for attempt in 1 2 3 4 5; do',
+    'git fetch --no-tags --depth=1 origin refs/heads/ci/macos-dmg-acceptance', 'git checkout -q -f -B evidence FETCH_HEAD',
+    'cp "$RUNNER_TEMP/release.json" "$receipt"', 'cp "$RUNNER_TEMP/release.json" latest/release.json',
+    'git add -- "$receipt" latest/release.json', 'git diff --cached --quiet', 'git commit',
+    'if git push origin HEAD:ci/macos-dmg-acceptance; then exit 0; fi', 'sleep "$attempt"', 'done', 'exit 1',
+  ]);
+  assert.doesNotMatch(job, /\bgit rm\b|git push [^\n]*(?:--force|\+HEAD)|\brm\b[^\n]*(?:latest|reports)\//u);
 });
 
 test('macOS build, acceptance, real-bundle verification and DMG upload run in order', () => {
@@ -48,12 +141,7 @@ test('macOS build, acceptance, real-bundle verification and DMG upload run in or
     'releases/macos/${{ steps.dmg.outputs.name }}',
     'releases/macos/SHA256SUMS.txt',
   ];
-  let offset = 0;
-  for (const stage of stages) {
-    const index = source.indexOf(stage, offset);
-    assert.notEqual(index, -1, 'Missing or out-of-order stage: ' + stage);
-    offset = index + stage.length;
-  }
+  assertStagesInOrder(source, stages);
 });
 
 test('release credentials are checked before dependencies and signing mode reaches acceptance', () => {
@@ -86,9 +174,7 @@ test('DMG finalization signs nested app before packing and hashes the stapled im
 
 test('release preflight accepts either complete notarization method and fails closed on missing secrets', () => {
   const script = readFileSync(new URL('../../tools/macos/build-macos-dmg.sh', import.meta.url), 'utf8').replaceAll('\r\n', '\n');
-  const shell = process.platform === 'win32'
-    ? resolve(spawnSync('git', ['--exec-path'], { encoding: 'utf8' }).stdout.trim(), '../../../usr/bin/sh.exe')
-    : '/bin/bash';
+  const shell = testShell();
   const base = { MACOS_CERT_P12_B64: 'test', MACOS_CERT_PASSWORD: 'test', APPLE_TEAM_ID: 'AB1234CD56' };
   const api = { ASC_KEY_P8_B64: 'test', ASC_KEY_ID: 'test', ASC_ISSUER_ID: 'test' };
   const account = { APPLE_ID: 'tester@example.invalid', APPLE_APP_SPECIFIC_PASSWORD: 'test' };

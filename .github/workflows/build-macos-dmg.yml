@@ -19,12 +19,21 @@ on:
         options:
           - adhoc
           - release
+      release_tag:
+        description: Private macOS Release tag
+        type: string
+        required: false
+        default: v0.1.0-macos
   push:
     branches:
       - codex/candidate-11-paddle-default-and-remove-failed
       - main
 
 permissions: { contents: read }
+
+concurrency:
+  group: macos-dmg-publication
+  cancel-in-progress: false
 
 env:
   SIGNING_MODE: ${{ inputs.signing_mode || 'adhoc' }}
@@ -339,3 +348,107 @@ jobs:
           git push -q origin HEAD:refs/heads/ci/macos-dmg-acceptance
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+  publish-macos-release:
+    needs: [build-macos, verify-macos-dmg]
+    if: ${{ success() && github.repository == 'leekimhae/mac-legal-document-desensitizer' && github.event.repository.private == true && (inputs.arch || 'arm64') == 'arm64' }}
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      actions: read
+    defaults:
+      run:
+        shell: bash
+    env:
+      GH_REPO: ${{ github.repository }}
+      GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+    steps:
+      - name: Download the accepted DMG and checksum file
+        uses: actions/download-artifact@v4
+        with:
+          name: ${{ needs.build-macos.outputs.artifact_name }}
+          path: ${{ runner.temp }}/dmg-artifact
+
+      - name: Publish the private Release and verify both asset digests
+        working-directory: ${{ runner.temp }}/dmg-artifact
+        env:
+          RELEASE_TAG: ${{ inputs.release_tag || 'v0.1.0-macos' }}
+          DMG_NAME: ${{ needs.build-macos.outputs.dmg_name }}
+          EXPECTED_SHA256: ${{ needs.build-macos.outputs.dmg_sha256 }}
+        run: |
+          set -euo pipefail
+          tag="$RELEASE_TAG"
+          [[ "$tag" != -* ]] && git check-ref-format "refs/tags/$tag" || { echo "Invalid release tag" >&2; exit 1; }
+          dmg_name="$DMG_NAME"
+          [[ "$dmg_name" == '材料脱敏助手-0.1.0-macOS-arm64.dmg' ]]
+          dmg_path="./$dmg_name"
+          dmg_sha256=$(sha256sum -- "$dmg_path" | cut -d' ' -f1)
+          if [[ "$dmg_sha256" != "$EXPECTED_SHA256" ]]; then
+            echo "Downloaded DMG digest differs from the build output" >&2
+            exit 1
+          fi
+          printf '%s  %s\n' "$dmg_sha256" "$dmg_name" | cmp - SHA256SUMS.txt
+          sums_sha256=$(sha256sum -- SHA256SUMS.txt | cut -d' ' -f1)
+          bytes=$(stat -c %s -- "$dmg_path")
+
+          title='材料脱敏助手 0.1.0 (macOS arm64)'
+          notes="$RUNNER_TEMP/release-notes.md"
+          cat > "$notes" <<EOF
+          金桥百信（深圳）律师事务所 李金海
+
+          - 来源 commit SHA: $GITHUB_SHA
+          - Actions run ID: $GITHUB_RUN_ID
+          - 签名模式: $SIGNING_MODE
+          - DMG SHA-256: $dmg_sha256
+          EOF
+          if [[ "$SIGNING_MODE" == adhoc ]]; then
+            printf '\n首次打开如被 macOS 拦截，请前往「系统设置 → 隐私与安全性 → 仍要打开」。\n' >> "$notes"
+          fi
+          assets=("$dmg_path#$dmg_name" SHA256SUMS.txt)
+          if gh release view "$tag" --json id >/dev/null; then
+            gh release upload "$tag" "${assets[@]}" --clobber
+            gh release edit "$tag" --draft=false --title "$title" --notes-file "$notes"
+          else
+            gh release create "$tag" "${assets[@]}" --target "$GITHUB_SHA" --title "$title" --notes-file "$notes"
+          fi
+
+          gh release view "$tag" --json url,assets |
+            jq -e --arg tag "$tag" --arg dmgName "$dmg_name" --arg dmgSha256 "$dmg_sha256" \
+              --arg sumsSha256 "$sums_sha256" --argjson bytes "$bytes" --arg signingMode "$SIGNING_MODE" \
+              --arg runId "$GITHUB_RUN_ID" --arg commitSha "$GITHUB_SHA" '
+              def verify_asset($name; $sha):
+                [.assets[] | select(.name == $name or .label == $name) | .digest] == ["sha256:" + $sha];
+              if verify_asset($dmgName; $dmgSha256) and verify_asset("SHA256SUMS.txt"; $sumsSha256) then
+                { $tag, url: .url, $dmgName, $dmgSha256, $bytes, $signingMode, $runId, $commitSha,
+                  verifiedAt: (now | todateiso8601) }
+              else error("Published Release asset missing, ambiguous or digest mismatch")
+              end' > "$RUNNER_TEMP/release.json"
+
+      - name: Record the verified Release on the private evidence branch
+        env:
+          GIT_CONFIG_COUNT: '1'
+          GIT_CONFIG_KEY_0: credential.https://github.com.helper
+          GIT_CONFIG_VALUE_0: '!gh auth git-credential'
+        run: |
+          set -euo pipefail
+          evidence=$(mktemp -d "$RUNNER_TEMP/evidence.XXXXXXXX")
+          git init -q -b evidence "$evidence"
+          cd "$evidence"
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git remote add origin "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY.git"
+          receipt="reports/run-${GITHUB_RUN_ID}/release.json"
+          for attempt in 1 2 3 4 5; do
+            git fetch --no-tags --depth=1 origin refs/heads/ci/macos-dmg-acceptance
+            git checkout -q -f -B evidence FETCH_HEAD
+            mkdir -p "$(dirname "$receipt")" latest
+            cp "$RUNNER_TEMP/release.json" "$receipt"
+            cp "$RUNNER_TEMP/release.json" latest/release.json
+            git add -- "$receipt" latest/release.json
+            if ! git diff --cached --quiet; then
+              git commit -q -m "Record macOS Release for run $GITHUB_RUN_ID attempt $GITHUB_RUN_ATTEMPT"
+            fi
+            if git push origin HEAD:ci/macos-dmg-acceptance; then exit 0; fi
+            sleep "$attempt"
+          done
+          exit 1

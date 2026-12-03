@@ -20,13 +20,15 @@ stage=$(mktemp -d "$out/.compile.XXXXXXXX")
 trap 'rm -rf "$stage"' EXIT
 for target in "${targets[@]}"; do
   mkdir "$stage/$target"
+  xcrun --sdk macosx clang -O2 -Wall -Wextra -Werror -target "$target-apple-macosx13.0" \
+    -isysroot "$sdk" "$src/Launcher.c" -o "$stage/$target/Launcher"
   for program in PathBroker SidecarHost SecretPrompt; do
     xcrun --sdk macosx swiftc -O -swift-version 5 -target "$target-apple-macosx13.0" \
       -sdk "$sdk" "$src/$program.swift" -o "$stage/$target/$program"
   done
 done
 mkdir "$stage/ready"
-for program in PathBroker SidecarHost SecretPrompt; do
+for program in Launcher PathBroker SidecarHost SecretPrompt; do
   binary="$stage/ready/$program"
   if [[ $arch == universal ]]; then
     xcrun lipo -create "$stage/arm64/$program" "$stage/x86_64/$program" -output "$binary"
@@ -36,7 +38,7 @@ for program in PathBroker SidecarHost SecretPrompt; do
 done
 # The same executable selects its worker by its installed basename.
 cp "$stage/ready/SidecarHost" "$stage/ready/MineruHost"
-for program in PathBroker SidecarHost MineruHost SecretPrompt; do
+for program in Launcher PathBroker SidecarHost MineruHost SecretPrompt; do
   binary="$stage/ready/$program"
   chmod 755 "$binary"
   [[ -x "$binary" ]]
@@ -48,9 +50,9 @@ for program in PathBroker SidecarHost MineruHost SecretPrompt; do
   done
   echo "$program  $description"
 done
-for program in PathBroker SidecarHost MineruHost SecretPrompt; do
+for program in Launcher PathBroker SidecarHost MineruHost SecretPrompt; do
   [[ ! -d "$out/$program" ]] || { echo "Unexpected directory: $out/$program" >&2; exit 1; }
 done
-for program in PathBroker SidecarHost MineruHost SecretPrompt; do
+for program in Launcher PathBroker SidecarHost MineruHost SecretPrompt; do
   mv -f "$stage/ready/$program" "$out/$program"
 done

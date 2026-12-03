@@ -83,8 +83,10 @@ async function attachAndInstall(dmg, scratch, log, digest) {
     const link = path.join(mount, 'Applications');
     ensure((await fs.lstat(link)).isSymbolicLink() && await fs.readlink(link) === '/Applications', '卷内 Applications 链接异常');
     log('卷内结构', { app: bundleName, applicationsLink: await fs.readlink(link) });
+    manifestCheck(log, source, digest, '挂载后');
     await fs.mkdir(appBundle, { mode: 0o755 });
     checkedCommand(log, '/usr/bin/ditto', [source, appBundle], { timeout: 180_000 });
+    manifestCheck(log, appBundle, digest, '复制至 /Applications 后');
   } catch (error) { copyError = error; }
   // Detach errors and any preceding copy error are both retained.
   const eject = command('/usr/bin/hdiutil', ['detach', mount], { timeout: 60_000 });
@@ -94,34 +96,69 @@ async function attachAndInstall(dmg, scratch, log, digest) {
   return layout;
 }
 
-function manifestCheck(log, appBundle, digest) {
-  const { arch, appVersion, synthetic, fileCount, totalBytes } = verifyMacOSAppBundle(appBundle, { run9: digest === run9Sha256 });
-  log('macos-manifest.json 全量重新计量', { arch, appVersion, synthetic, fileCount, totalBytes });
+function manifestCheck(log, appBundle, digest, stage) {
+  const run9 = digest === run9Sha256;
+  const { schemaVersion, arch, appVersion, synthetic, fileCount, totalBytes } = verifyMacOSAppBundle(appBundle, { run9, requireCurrent: !run9 });
+  log(stage + ' macos-manifest.json 重新计量', { appBundle, schemaVersion, arch, appVersion, synthetic, fileCount, totalBytes });
   ensure(!synthetic && arch === 'arm64', '需要 arm64 实际安装包');
 }
 
-export function assessInstallation(issues, gatekeeper, signature, electronSignature, appBundle = '/Applications/' + MACOS_BUNDLE_NAME) {
-  const passed = result => result.exit === 0 && !result.error && !result.signal;
-  const unsignedDiagnostic = (result, exit, message) => result.exit === exit && !result.error && !result.signal
-    && !result.stdout.trim() && result.stderr.trim() === appBundle + ': ' + message;
-  const unsigned = unsignedDiagnostic(gatekeeper, 3, 'rejected\nsource=no usable signature')
-    && unsignedDiagnostic(signature, 1, 'code object is not signed at all');
-  function outcome(name, result) {
-    if (passed(result)) return name + '通过';
-    return name + '失败（' + (result.error || result.signal || result.stderr.trim() || '退出码 ' + result.exit) + '）';
+function validateSigningMode(mode, teamId) {
+  ensure(mode === 'adhoc' || mode === 'release', 'SIGNING_MODE 必须为 adhoc 或 release');
+  if (mode === 'release') ensure(/^[A-Z0-9]{10}$/u.test(teamId ?? ''), 'release 验收需要有效的 APPLE_TEAM_ID');
+}
+
+export function assessInstallation(functions, { mode = 'adhoc', teamId, appBundle, dmg, log, run = command }) {
+  validateSigningMode(mode, teamId);
+  const issues = [];
+  for (const name of ['安装', '外层入口', '生产窗口就绪', '中文页面', '创建合成案件']) {
+    const receipt = functions[name];
+    if (receipt?.status !== '通过') issues.push({ name, status: receipt?.status === '失败' ? '失败' : '受阻', error: receipt?.error || '未取得实测结果' });
   }
   const installation = issues.some(issue => issue.status === '失败') ? '失败' : issues.length ? '受阻' : '通过';
-  const outer = unsigned ? '未签名' : passed(gatekeeper) && passed(signature) ? '通过' : '失败';
-  const inner = passed(electronSignature) ? '通过' : '失败';
-  const functionalSummary = issues.length ? issues.map(issue => issue.name + ' ' + issue.status + ' ' + issue.error).join('；')
-    : '安装、启动及建案通过（DMG 挂载、复制至 /Applications、弹出、包清单、外层入口和中文窗口均已验证）';
-  const outerSummary = unsigned ? '外层应用未做 Apple Developer ID 商业签名，Gatekeeper 拒绝（no usable signature），未取得公证通过证据'
-    : [outcome('Gatekeeper ', gatekeeper), outcome('外层签名信息读取', signature)].join('，');
-  return {
-    status: outer === '失败' || inner === '失败' ? '失败' : installation,
-    checks: { installation, outerSignature: outer, electronSignature: inner },
-    observation: [functionalSummary, outerSummary, outcome('包内 Electron 严格验签', electronSignature)].join('。'),
-  };
+  const checks = { installation };
+  const observations = [issues.length ? issues.map(issue => issue.name + ' ' + issue.status + ' ' + issue.error).join('；')
+    : '安装、启动及建案通过（DMG 挂载、复制、弹出、清单、外层入口及中文窗口均已验证）'];
+  const passed = r => r.exit === 0 && !r.error && !r.signal;
+  const passOrFail = r => passed(r) ? '通过' : '失败';
+  function check(key, name, program, args, assess = passOrFail) {
+    const receipt = run(program, args, { timeout: 180_000 });
+    log(name, receipt);
+    checks[key] = assess(receipt);
+    const diagnostic = receipt.error || receipt.signal || receipt.stderr.trim() || receipt.stdout.trim() || '退出码 ' + receipt.exit;
+    observations.push(name + ' ' + checks[key] + (checks[key] === '通过' ? '' : '（' + diagnostic + '）'));
+  }
+  function identity(receipt) {
+    if (!passed(receipt)) return '失败';
+    const lines = (receipt.stderr + '\n' + receipt.stdout).split(/\r?\n/u);
+    if (mode === 'adhoc') return lines.includes('Signature=adhoc') ? '通过' : '失败';
+    const teams = lines.filter(line => line.startsWith('TeamIdentifier='));
+    return teams.length === 1 && teams[0] === 'TeamIdentifier=' + teamId
+      && lines.some(line => line.startsWith('Authority=Developer ID Application: ')) ? '通过' : '失败';
+  }
+  function gatekeeper(key, label, target, args) {
+    check(key, label, '/usr/sbin/spctl', ['--assess', '--verbose=4', '--type', ...args, target], receipt => {
+      if (receipt.error || receipt.signal) return '失败';
+      // spctl(8) assigns 3 specifically to a completed assessment that denied the target.
+      if (receipt.exit === 3) return '拒绝';
+      if (receipt.exit === 0 && !/^override=/mu.test(receipt.stderr + '\n' + receipt.stdout)) return '通过';
+      return '失败';
+    });
+  }
+  for (const [key, label, target] of [['outer', '外层应用', appBundle], ['electron', '包内 Electron', path.join(appBundle, 'Contents/Frameworks/Electron.app')]]) {
+    check(key + 'Signature', label + '严格验签', '/usr/bin/codesign', ['--verify', '--deep', '--strict', target]);
+    check(key + 'Identity', label + (mode === 'release' ? ' Developer ID / TeamIdentifier ' + teamId : ' ad-hoc 签名类型'),
+      '/usr/bin/codesign', ['--display', '--verbose=4', target], identity);
+  }
+  if (mode === 'release') {
+    check('dmgStapler', 'DMG 公证票据', '/usr/bin/xcrun', ['stapler', 'validate', dmg]);
+    gatekeeper('dmgGatekeeper', 'DMG Gatekeeper', dmg, ['open', '--context', 'context:primary-signature']);
+  }
+  gatekeeper('appGatekeeper', '应用 Gatekeeper', appBundle, ['execute']);
+  if (mode === 'adhoc' && [checks.outerSignature, checks.outerIdentity, checks.electronSignature, checks.electronIdentity].every(value => value === '通过'))
+    observations.push('ad-hoc 内测签名通过，未做 Apple Developer ID 商业签名/公证（正式对外发布待配置证书）');
+  const failed = Object.values(checks).includes('失败') || (mode === 'release' && Object.values(checks).includes('拒绝'));
+  return { status: failed ? '失败' : installation, checks, observation: observations.join('。') };
 }
 
 export const launcherWindowQuery = `
@@ -141,7 +178,7 @@ function run(args) {
   return JSON.stringify({ available: true, populated: rows.length > 0, windows });
 }`;
 
-// The shipped shell launcher intentionally clears T011_SMOKE. Verify its own visible
+// The shipped launcher intentionally clears T011_SMOKE. Verify its own visible
 // window by PID, then exercise the installed Electron's did-finish-load receipt separately.
 async function observeLauncher(log, scratch, { launcher, appRoot }) {
   const errFile = path.join(scratch, 'launcher.stderr');
@@ -360,6 +397,10 @@ async function reinstall(state, opts, log) {
   log('卸载前工作区树', original);
   ensure(await fs.realpath(appBundle) === appBundle && (await fs.lstat(appBundle, { bigint: true })).ino === state.installedInode,
     '已安装应用身份变化，停止卸载');
+  manifestCheck(log, appBundle, opts.expected, '业务验收后、卸载前');
+  if (state.strictSignaturePassed) {
+    checkedCommand(log, '/usr/bin/codesign', ['--verify', '--deep', '--strict', appBundle], { timeout: 180_000 });
+  }
   await fs.rm(appBundle, { recursive: true });
   ensure(await missing(appBundle), '卸载后应用仍存在');
   const preserved = await digestTree(workspaceRoot);
@@ -370,7 +411,6 @@ async function reinstall(state, opts, log) {
   log('重装前再次读取同一 DMG', { sha256: sameDmg });
   ensure(sameDmg === opts.expected, '重装前 DMG 内容已改变');
   state.layout = await attachAndInstall(opts.dmg, state.scratch, log, sameDmg);
-  manifestCheck(log, state.layout.appBundle, sameDmg);
   const installedTree = await digestTree(workspaceRoot);
   log('重装后、重开前工作区树', installedTree);
   ensure(isDeepStrictEqual(original, installedTree), '重装改变了工作区目录树');
@@ -391,6 +431,7 @@ function reportMd(r) {
     '', 'macOS ' + escape(r.host.macOS), '', 'DMG 实测 SHA-256 ' + escape(r.dmg.sha256), '',
     'DMG 预期 SHA-256 ' + escape(r.dmg.expectedSha256) + '，文件大小 ' + escape(r.dmg.bytes) + ' 字节。', '',
     '构建 run ' + escape(r.source.buildRun) + '，artifact ' + escape(r.source.artifactId) + '，验收 run ' + escape(r.source.verifyRun) + '。', '',
+    '签名验收模式 ' + escape(r.signingMode) + '。', '',
     r.networkBoundary, '', '| 测试项 | 通过／失败／受阻 | 实际现象 | 证据 |', '| --- | --- | --- | --- |'];
   for (const row of r.items) {
     const evidence = row.evidence.length ? 'report.json 第 ' + row.id + ' 项（' + row.evidence.length + ' 条）' : '前置条件见实际现象';
@@ -410,6 +451,7 @@ async function verify(opts) {
   const report = { schemaVersion: 1, startedAt: new Date().toISOString(), source: { artifactId: process.env.ARTIFACT_ID ?? null,
     buildRun: process.env.SOURCE_RUN_ID ?? null, buildCommit: process.env.SOURCE_HEAD_SHA ?? null,
     verifyRun: process.env.GITHUB_RUN_ID ?? null, attempt: process.env.GITHUB_RUN_ATTEMPT ?? null },
+    signingMode: process.env.SIGNING_MODE ?? 'adhoc',
     host: { chip: null, architecture: null, macOS: null }, dmg: { expectedSha256: opts.expected, sha256: null, bytes: null },
     networkBoundary, items: stageNames.map((name, i) => ({ id: i + 1, name, status: '受阻', observation: '尚未执行', evidence: [] })) };
   await fs.mkdir(opts.dir, { recursive: true, mode: 0o700 });
@@ -468,26 +510,20 @@ async function verify(opts) {
     }
     state.scratch = await fs.realpath(await fs.mkdtemp(path.join(tmpdir(), 'dmg-accept-')));
     await item(2, async log => {
+      const mode = report.signingMode, teamId = process.env.APPLE_TEAM_ID;
+      validateSigningMode(mode, teamId);
       state.layout = await attachAndInstall(opts.dmg, state.scratch, log, report.dmg.sha256);
-      const { appBundle, contents } = state.layout;
+      const { appBundle } = state.layout;
       state.installedInode = (await fs.lstat(appBundle, { bigint: true })).ino;
-      const issues = [];
-      async function check(name, fn) {
-        try { await fn(); }
-        catch (error) {
-          const detail = { status: error.blocked ? '受阻' : '失败', error: reason(error) };
-          log(name, detail);
-          issues.push({ name, ...detail });
-        }
-      }
-      const gatekeeper = command('/usr/sbin/spctl', ['--assess', '--verbose=4', '--type', 'execute', appBundle]);
-      log('spctl', gatekeeper);
-      const signature = command('/usr/bin/codesign', ['-dvv', appBundle]);
-      log('codesign', signature);
-      const electronSignature = command('/usr/bin/codesign', ['--verify', '--deep', '--strict', path.join(contents, 'Frameworks/Electron.app')]);
-      log('包内 Electron 签名核验', electronSignature);
-      manifestCheck(log, appBundle, report.dmg.sha256);
       state.verified = true;
+      const functions = { 安装: { status: '通过' } };
+      async function check(name, fn) {
+        try { await fn(); functions[name] = { status: '通过' }; }
+        catch (error) {
+          functions[name] = { status: error.blocked ? '受阻' : '失败', error: reason(error) };
+        }
+        log(name, functions[name]);
+      }
       const session = command('/bin/launchctl', ['print', 'gui/' + process.getuid()], { stdio: ['ignore', 'ignore', 'pipe'] });
       log('窗口 GUI 会话', { exit: session.exit, signal: session.signal });
       if (session.exit === 0) {
@@ -495,7 +531,7 @@ async function verify(opts) {
         await check('生产窗口就绪', () => smoke(log, state.layout));
         await check('中文页面', async () => log('实际窗口 DOM', await worker('window', state, log)));
       } else {
-        issues.push({ name: '外层入口、生产窗口及中文页面', status: '受阻', error: '无法访问当前用户的 GUI 会话' });
+        for (const name of ['外层入口', '生产窗口就绪', '中文页面']) functions[name] = { status: '受阻', error: '无法访问当前用户的 GUI 会话' };
       }
       await check('创建合成案件', async () => {
         const result = await worker('create', state, log);
@@ -503,7 +539,8 @@ async function verify(opts) {
         state.workspaceId = result.workspaceId;
         log('新建案件', result);
       });
-      const assessment = assessInstallation(issues, gatekeeper, signature, electronSignature, appBundle);
+      const assessment = assessInstallation(functions, { mode, teamId, appBundle, dmg: opts.dmg, log });
+      state.strictSignaturePassed = assessment.checks.outerSignature === '通过';
       log('安装功能与签名分项结果', assessment.checks);
       return assessment;
     });

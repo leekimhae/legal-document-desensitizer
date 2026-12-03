@@ -1,5 +1,5 @@
 import { execFileSync } from 'node:child_process';
-import { createHash } from 'node:crypto';
+import { createHash, randomUUID } from 'node:crypto';
 import {
   accessSync, chmodSync, closeSync, constants, cpSync, existsSync, lstatSync, mkdirSync,
   mkdtempSync, openSync, readdirSync, readFileSync, readlinkSync, readSync, realpathSync,
@@ -21,6 +21,8 @@ const sips = '/usr/bin/sips';
 const iconutil = '/usr/bin/iconutil';
 const electron = 'Contents/Frameworks/Electron.app';
 const manifestPath = 'Contents/Resources/macos-manifest.json';
+const outerLauncher = 'Contents/MacOS/' + product;
+const signatureDir = 'Contents/_CodeSignature';
 const receipt = '.runtime/paddleocr-cpu/macos-runtime.json';
 const modelRoot = '.runtime/paddleocr-cpu';
 const lockPath = 'references/paddle/runtime-lock.json';
@@ -62,16 +64,6 @@ ${copyright}  <key>NSHighResolutionCapable</key><true/>
 `;
 }
 
-const launcher = `#!/bin/sh
-set -eu
-contents=$(CDPATH='' cd -P "$(/usr/bin/dirname "$0")/.." && pwd -P)
-cd "$contents/Resources/app"
-exec /usr/bin/env -i HOME="$HOME" USER="\${USER:-}" LOGNAME="\${LOGNAME:-}" \\
-  PATH=/usr/bin:/bin:/usr/sbin:/sbin LANG="\${LANG:-en_US.UTF-8}" TMPDIR="\${TMPDIR:-/tmp}" \\
-  PYTHONNOUSERSITE=1 PYTHONDONTWRITEBYTECODE=1 CASE_REDACTOR_PORTABLE=1 \\
-  "$contents/Frameworks/Electron.app/Contents/MacOS/Electron" "$contents/Resources/app"
-`;
-
 function write(rootDir, path, data, executable = false) {
   const name = join(rootDir, path);
   mkdirSync(dirname(name), { recursive: true });
@@ -89,7 +81,7 @@ function selectInputs(input, electronSource) {
   for (const path of [
     'out/main', 'out/preload', 'out/renderer', 'python-core', ...windowIcons,
     'references', 'node_modules/zod', 'package.json', '.runtime/python', modelRoot + '/models', receipt,
-    ...helpers.map(name => 'out/native/macos/' + name), notices,
+    ...helpers.map(name => 'out/native/macos/' + name), 'out/native/macos/Launcher', notices,
   ]) {
     const selected = join(base, path);
     const source = realpathSync.native(selected);
@@ -100,7 +92,9 @@ function selectInputs(input, electronSource) {
       const manifest = join(source, 'package.json');
       requireThat(lstatSync(manifest).isFile() && jsonFile(manifest).name === 'zod', 'Invalid zod package input');
     }
-    entries.push({ source, path: app + '/' + (path === notices ? 'THIRD-PARTY-NOTICES.md' : path) });
+    const destination = path === 'out/native/macos/Launcher' ? outerLauncher :
+      app + '/' + (path === notices ? 'THIRD-PARTY-NOTICES.md' : path);
+    entries.push({ source, path: destination });
   }
   return entries;
 }
@@ -138,6 +132,7 @@ function fixture(input, appVersion, arch) {
   ]) write(input, path, 'Synthetic fixture\n');
   write(input, 'node_modules/zod/package.json', '{"name":"zod","main":"index.js"}\n');
   const shellStub = '#!/bin/sh\n# Synthetic macOS fixture\nexit 78\n';
+  write(input, 'out/native/macos/Launcher', shellStub, true);
   for (const path of [
     'Electron.app/Contents/MacOS/Electron', '.runtime/python/bin/python3',
     ...helpers.map(name => 'out/native/macos/' + name),
@@ -188,7 +183,13 @@ function machSlices(header, fileSize) {
   return slices;
 }
 
-function inventory(bundle) {
+// Only the outer signature and its principal executable change when the
+// caller seals the outer bundle. Nested signatures remain measured resources.
+function outerSigningPath(path) {
+  return path === outerLauncher || path === signatureDir || path.startsWith(signatureDir + '/');
+}
+
+function inventory(bundle, schemaVersion) {
   const files = [];
   const mach = new Map();
   const buffer = Buffer.allocUnsafe(256 * 1024);
@@ -197,14 +198,24 @@ function inventory(bundle) {
       const path = prefix ? prefix + '/' + name : name;
       const absolute = join(dir, name);
       const st = lstatSync(absolute);
+      if (schemaVersion === 2) {
+        if (path === signatureDir) requireThat(st.isDirectory(), 'Invalid outer signature directory');
+        if (path === outerLauncher) requireThat(st.isFile(), 'Invalid outer launcher');
+      }
       if (path === manifestPath) {
         requireThat(st.isFile(), 'Manifest must be a regular file');
       } else if (st.isDirectory()) {
         visit(absolute, path);
       } else if (st.isSymbolicLink()) {
         const target = readlinkSync(absolute);
+        const resolved = realpathSync.native(absolute);
         requireThat(!isAbsolute(target) && inside(bundle, resolve(dir, target))
-          && inside(bundle, realpathSync.native(absolute)), 'External bundle symlink: ' + path);
+          && inside(bundle, resolved), 'External bundle symlink: ' + path);
+        const targetPath = relative(bundle, resolved).split(sep).join('/');
+        if (schemaVersion === 2 && !outerSigningPath(path)) {
+          requireThat(!outerSigningPath(targetPath) && targetPath !== manifestPath,
+            'Bundle symlink targets a manifest exclusion: ' + path);
+        }
         files.push({ path, kind: 'symlink', target, bytes: Buffer.byteLength(target),
           sha256: createHash('sha256').update(target).digest('hex') });
       } else {
@@ -233,7 +244,7 @@ function inventory(bundle) {
   return { files, mach };
 }
 
-function checkLayout(bundle, inventoryResult, run9) {
+function checkLayout(bundle, inventoryResult, run9, schemaVersion) {
   const { files, mach } = inventoryResult;
   const byPath = new Map(files.map(file => [file.path, file]));
   const regular = path => {
@@ -293,7 +304,8 @@ function checkLayout(bundle, inventoryResult, run9) {
   for (const path of [launcherPath, ...executables]) {
     const entry = regular(path);
     if (process.platform !== 'win32') accessSync(join(bundle, entry.path), constants.X_OK);
-    if (path !== launcherPath && !synthetic) requireThat(mach.has(entry.path), 'Expected a Mach-O executable: ' + path);
+    if (!synthetic && (schemaVersion === 2 || path !== launcherPath))
+      requireThat(mach.has(entry.path), 'Expected a Mach-O executable: ' + path);
   }
 
   const lock = read(app + '/' + lockPath);
@@ -313,25 +325,63 @@ function checkLayout(bundle, inventoryResult, run9) {
       requireThat(member.bytes === bytes && member.sha256 === sha256, 'Offline model hash mismatch: ' + path);
     }
   }
-  return { schemaVersion: 1, bundleId: MACOS_BUNDLE_ID, appVersion, arch, synthetic,
-    fileCount: files.length, totalBytes: files.reduce((n, file) => n + file.bytes, 0), files };
+  const recorded = schemaVersion === 2 ? files.filter(file => !outerSigningPath(file.path)) : files;
+  return { schemaVersion, bundleId: MACOS_BUNDLE_ID, appVersion, arch, synthetic,
+    fileCount: recorded.length, totalBytes: recorded.reduce((n, file) => n + file.bytes, 0), files: recorded };
 }
 
-function measure(bundle, run9 = false) {
-  return checkLayout(bundle, inventory(bundle), run9);
+function measure(bundle, schemaVersion, run9 = false) {
+  return checkLayout(bundle, inventory(bundle, schemaVersion), run9, schemaVersion);
 }
 
 function manifestText(value) {
   return JSON.stringify(value, null, 2) + '\n';
 }
 
-export function verifyMacOSAppBundle(appPath, { run9 = false } = {}) {
+function bundleRoot(appPath) {
   requireThat(lstatSync(appPath).isDirectory(), 'Expected an app bundle directory');
   const bundle = realpathSync.native(appPath);
-  const expected = measure(bundle, run9);
-  requireThat(readFileSync(join(bundle, manifestPath), 'utf8') === manifestText(expected),
+  for (const path of ['Contents', 'Contents/Resources', 'Contents/MacOS']) {
+    requireThat(lstatSync(join(bundle, path)).isDirectory(), 'Invalid bundle directory: ' + path);
+  }
+  return bundle;
+}
+
+function readManifest(path) {
+  requireThat(lstatSync(path).isFile(), 'Manifest must be a regular file');
+  return readFileSync(path, 'utf8');
+}
+
+export function verifyMacOSAppBundle(appPath, { run9 = false, requireCurrent = false } = {}) {
+  const bundle = bundleRoot(appPath);
+  const stored = readManifest(join(bundle, manifestPath));
+  const { schemaVersion } = JSON.parse(stored);
+  requireThat([1, 2].includes(schemaVersion) && (!run9 || schemaVersion === 1)
+    && (!requireCurrent || schemaVersion === 2), 'Unexpected macOS manifest version');
+  const expected = measure(bundle, schemaVersion, run9);
+  requireThat(stored === manifestText(expected),
     'macOS manifest mismatch (bundle member, size, SHA-256, or metadata changed)');
   return expected;
+}
+
+export function writeMacOSManifest(appPath, { requireReal = false } = {}) {
+  const bundle = bundleRoot(appPath);
+  const path = join(bundle, manifestPath);
+  if (lstatSync(path, { throwIfNoEntry: false })) {
+    requireThat(JSON.parse(readManifest(path)).schemaVersion === 2, 'Historical macOS manifests are read-only');
+  }
+  const measured = measure(bundle, 2);
+  requireThat(!requireReal || !measured.synthetic, 'Synthetic bundle cannot be packaged for installation');
+  // Keep the temporary file outside the measured tree even for concurrent readers.
+  const temporary = join(dirname(bundle), '.macos-manifest-' + randomUUID() + '.tmp');
+  const fd = openSync(temporary, 'wx');
+  try {
+    try { writeFileSync(fd, manifestText(measured)); }
+    finally { closeSync(fd); }
+    renameSync(temporary, path);
+  }
+  finally { rmSync(temporary, { force: true }); }
+  return measured;
 }
 
 function generateBundleIcon(bundle, staging) {
@@ -377,10 +427,8 @@ export function buildMacOSAppBundle({ rootDir = root, outDir = join(rootDir, 'bu
     populate(inputs ?? selectInputs(input, join(input, 'Electron.app')), bundle);
     if (hasIcon) generateBundleIcon(bundle, staging);
     write(bundle, 'Contents/Info.plist', plist);
-    write(bundle, 'Contents/MacOS/' + product, launcher, true);
-    const manifest = measure(realpathSync.native(bundle));
+    const manifest = writeMacOSManifest(bundle, { requireReal: !synthetic });
     requireThat(manifest.synthetic === synthetic, 'Runtime and build modes disagree');
-    write(bundle, manifestPath, manifestText(manifest));
     // mkdir is exclusive even when another builder has just created an empty
     // destination. The finished Contents tree is published with one rename.
     mkdirSync(destination);
@@ -398,15 +446,23 @@ export function buildMacOSAppBundle({ rootDir = root, outDir = join(rootDir, 'bu
 if (process.argv[1] && pathToFileURL(resolve(process.argv[1])).href === import.meta.url) {
   const { values } = parseArgs({ options: {
     arch: { type: 'string' }, 'out-dir': { type: 'string' }, synthetic: { type: 'boolean' },
-    verify: { type: 'string' }, 'require-real': { type: 'boolean' },
+    verify: { type: 'string' }, 'verify-manifest': { type: 'string' }, 'write-manifest': { type: 'string' },
+    'require-real': { type: 'boolean' },
   } });
-  if (values.verify) {
-    const result = verifyMacOSAppBundle(values.verify);
+  const operations = ['verify', 'verify-manifest', 'write-manifest'].filter(key => values[key] !== undefined);
+  requireThat(operations.length <= 1, 'Choose one macOS manifest operation');
+  if (operations.length) {
+    const [operation] = operations;
+    requireThat(values[operation] && !('out-dir' in values || 'arch' in values || 'synthetic' in values),
+      'Manifest operations require an app path and no build options');
+    const result = operation === 'write-manifest'
+      ? writeMacOSManifest(values[operation], { requireReal: values['require-real'] })
+      : verifyMacOSAppBundle(values[operation], { requireCurrent: operation === 'verify-manifest' });
     requireThat(!values['require-real'] || !result.synthetic, 'Synthetic bundle cannot be packaged for installation');
     console.log(JSON.stringify({ arch: result.arch, appVersion: result.appVersion, synthetic: result.synthetic,
       fileCount: result.fileCount, totalBytes: result.totalBytes }));
   } else {
-    requireThat(!values['require-real'], '--require-real requires --verify');
+    requireThat(!values['require-real'], '--require-real requires a manifest operation');
     console.log(buildMacOSAppBundle({ outDir: values['out-dir'], arch: values.arch, synthetic: values.synthetic }));
   }
 }

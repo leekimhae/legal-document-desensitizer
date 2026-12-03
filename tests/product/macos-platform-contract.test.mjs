@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
 import { createHash, randomUUID } from 'node:crypto';
-import { existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, realpathSync, rmSync, statSync, symlinkSync, writeFileSync } from 'node:fs';
+import { copyFileSync, existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, realpathSync, rmSync, statSync, symlinkSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { basename, join } from 'node:path';
 import test from 'node:test';
@@ -108,7 +108,8 @@ test('two relocated synthetic bundles have identical inventories and detect equa
   const plist = parsePlist(readFileSync(join(a, 'Contents/Info.plist'), 'utf8'));
   assert.equal(plist.CFBundleIconFile, undefined);
   assert.equal(plist.NSHumanReadableCopyright, '© 金桥百信（深圳）律师事务所 李金海');
-  for (const path of ['Contents/Info.plist', 'Contents/MacOS/' + product,
+  assert.ok(!names.includes('Contents/MacOS/' + product));
+  for (const path of ['Contents/Info.plist',
     app + 'THIRD-PARTY-NOTICES.md', app + 'package.json', app + 'node_modules/zod/package.json',
     app + '.runtime/python/bin/python3', ...helpers.map(h => app + 'out/native/macos/' + h)]) {
     assert.ok(names.includes(path), path);
@@ -130,6 +131,154 @@ test('two relocated synthetic bundles have identical inventories and detect equa
     '--require-real'], { encoding: 'utf8' });
   assert.ifError(real.error);
   assert.notEqual(real.status, 0, 'DMG input check must reject a synthetic bundle');
+});
+
+test('explicit manifest CLI reseals nested signatures, excluding exactly the outer signing changes', t => {
+  const dir = temp(t);
+  const bundle = buildMacOSAppBundle({ outDir: dir, arch: 'arm64', synthetic: true });
+  const path = join(bundle, manifestPath);
+  const launcher = join(bundle, 'Contents/MacOS', product);
+  const cli = (...args) => {
+    const result = spawnSync(process.execPath, [join(root, 'tools/macos/build-macos-app.mjs'), ...args],
+      { encoding: 'utf8' });
+    assert.ifError(result.error);
+    return result;
+  };
+  const run = (...args) => {
+    const result = cli(...args);
+    assert.equal(result.status, 0, result.stderr);
+  };
+  const original = readFileSync(path);
+  assert.equal(JSON.parse(original).schemaVersion, 2);
+  writeFileSync(launcher, '\nfixture signature', { flag: 'a' });
+  const outer = join(bundle, 'Contents/_CodeSignature');
+  mkdirSync(outer);
+  writeFileSync(join(outer, 'CodeResources'), 'outer signature');
+  run('--verify-manifest', bundle);
+  const nested = 'Contents/Frameworks/Electron.app/Contents/_CodeSignature';
+  mkdirSync(join(bundle, nested));
+  writeFileSync(join(bundle, nested, 'CodeResources'), 'nested signature');
+  const adjacent = ['Contents/CodeResources', 'Contents/_CodeSignature.backup', 'Contents/MacOS/' + product + '.old'];
+  for (const member of adjacent) writeFileSync(join(bundle, member), 'measured');
+  assert.notEqual(cli('--verify-manifest', bundle).status, 0);
+  assert.notEqual(cli('--write-manifest', bundle, '--require-real').status, 0);
+  assert.deepEqual(readFileSync(path), original);
+  run('--write-manifest', bundle);
+  run('--verify-manifest', bundle);
+  const names = JSON.parse(readFileSync(path)).files.map(entry => entry.path);
+  assert.ok(names.includes(nested + '/CodeResources'));
+  for (const member of adjacent) assert.ok(names.includes(member));
+  assert.ok(!names.includes(manifestPath));
+  assert.ok(!names.includes('Contents/_CodeSignature/CodeResources'));
+  assert.ok(!names.includes('Contents/MacOS/' + product));
+  writeFileSync(join(bundle, nested, 'CodeResources'), 'changed');
+  assert.notEqual(cli('--verify-manifest', bundle).status, 0);
+  rmSync(launcher);
+  assert.notEqual(cli('--write-manifest', bundle).status, 0, 'missing excluded launcher must fail layout');
+});
+
+test('manifest writer refuses redirected signature, manifest and app resources', t => {
+  const dir = temp(t);
+  const bundle = buildMacOSAppBundle({ outDir: dir, synthetic: true });
+  const external = join(dir, 'outside');
+  mkdirSync(external);
+  for (const relative of ['Contents/_CodeSignature', manifestPath, 'Contents/Resources']) {
+    const target = join(bundle, relative);
+    if (existsSync(target)) rmSync(target, { recursive: true });
+    symlinkSync(external, target, process.platform === 'win32' ? 'junction' : 'dir');
+    const result = spawnSync(process.execPath, [join(root, 'tools/macos/build-macos-app.mjs'),
+      '--write-manifest', bundle], { encoding: 'utf8' });
+    assert.ifError(result.error);
+    assert.notEqual(result.status, 0);
+    assert.deepEqual(readdirSync(external), []);
+    rmSync(target);
+  }
+});
+
+test('framework-style internal links are measured and links into excluded signing content fail', {
+  skip: process.platform === 'win32' && 'requires relative POSIX symlinks',
+}, t => {
+  const bundle = buildMacOSAppBundle({ outDir: temp(t), synthetic: true });
+  const framework = join(bundle, 'Contents/Frameworks/Fixture.framework');
+  mkdirSync(join(framework, 'Versions/A/Resources'), { recursive: true });
+  writeFileSync(join(framework, 'Versions/A/Resources/content'), 'inner');
+  symlinkSync('A', join(framework, 'Versions/Current'));
+  symlinkSync('Versions/Current/Resources', join(framework, 'Resources'));
+  const cli = () => spawnSync(process.execPath, [join(root, 'tools/macos/build-macos-app.mjs'),
+    '--write-manifest', bundle], { encoding: 'utf8' });
+  const good = cli();
+  assert.equal(good.status, 0, good.stderr);
+  const { files } = verifyMacOSAppBundle(bundle);
+  assert.ok(files.some(f => f.kind === 'symlink' && f.target === 'Versions/Current/Resources'));
+  symlinkSync('../../MacOS/' + product, join(framework, 'ResourceAlias'));
+  const redirected = cli();
+  assert.notEqual(redirected.status, 0);
+  assert.match(redirected.stderr, /manifest exclusion/u);
+});
+
+test('v1 stores the launcher digest and remains read-only for historical verification', t => {
+  const bundle = buildMacOSAppBundle({ outDir: temp(t), arch: 'arm64', synthetic: true });
+  const legacy = JSON.parse(readFileSync(join(bundle, manifestPath)));
+  const path = 'Contents/MacOS/' + product;
+  const content = readFileSync(join(bundle, path));
+  legacy.schemaVersion = 1;
+  legacy.files.push({ path, kind: 'file', bytes: content.length, sha256: createHash('sha256').update(content).digest('hex') });
+  legacy.files.sort((a, b) => Buffer.compare(Buffer.from(a.path), Buffer.from(b.path)));
+  legacy.totalBytes += content.length;
+  legacy.fileCount++;
+  writeFileSync(join(bundle, manifestPath), JSON.stringify(legacy, null, 2) + '\n');
+  assert.equal(verifyMacOSAppBundle(bundle).schemaVersion, 1);
+  const explicit = spawnSync(process.execPath, [join(root, 'tools/macos/build-macos-app.mjs'),
+    '--verify-manifest', bundle], { encoding: 'utf8' });
+  assert.notEqual(explicit.status, 0);
+  const rewrite = spawnSync(process.execPath, [join(root, 'tools/macos/build-macos-app.mjs'),
+    '--write-manifest', bundle], { encoding: 'utf8' });
+  assert.notEqual(rewrite.status, 0);
+  assert.equal(JSON.parse(readFileSync(join(bundle, manifestPath))).schemaVersion, 1);
+  writeFileSync(join(bundle, path), 'changed fixture launcher');
+  assert.throws(() => verifyMacOSAppBundle(bundle), /manifest mismatch/u);
+});
+
+test('native Finder launcher preserves cwd, one app argument and the entire clean environment', {
+  skip: process.platform !== 'darwin' && 'requires a compiled native macOS launcher',
+}, t => {
+  const dir = temp(t);
+  const contents = join(dir, '移动位置 和空格.app/Contents');
+  const appDir = join(contents, 'Resources/app');
+  const mainDir = join(contents, 'MacOS');
+  const innerDir = join(contents, 'Frameworks/Electron.app/Contents/MacOS');
+  for (const d of [appDir, mainDir, innerDir]) mkdirSync(d, { recursive: true });
+  const launcher = join(mainDir, product);
+  copyFileSync(join(root, 'out/native/macos/Launcher'), launcher);
+  const probe = join(dir, 'probe.c');
+  writeFileSync(probe, `#include <stdio.h>
+#include <unistd.h>
+#include <limits.h>
+int main(int argc, char **argv, char **envp) {
+  char cwd[PATH_MAX];
+  if (argc != 2 || !getcwd(cwd, sizeof cwd)) return 1;
+  puts(cwd); puts(argv[0]); puts(argv[1]);
+  for (char **p = envp; *p; p++) puts(*p);
+  return 0;
+}\n`);
+  const electron = join(innerDir, 'Electron');
+  const compile = spawnSync('/usr/bin/xcrun', ['clang', probe, '-o', electron], { encoding: 'utf8' });
+  assert.equal(compile.status, 0, compile.stderr);
+  const env = { HOME: '/Users/测试 A', USER: 'local', LOGNAME: 'login', LANG: 'zh_CN.UTF-8', TMPDIR: '/tmp/with spaces',
+    PATH: '/untrusted', NODE_OPTIONS: 'injected', ELECTRON_RUN_AS_NODE: '1', PYTHONPATH: '/bad', CASE_REDACTOR_PORTABLE: '0' };
+  for (const optional of [true, false]) {
+    const input = optional ? env : { HOME: env.HOME, TMPDIR: '', LANG: '' };
+    const result = spawnSync(launcher, ['--extra-argument'], { cwd: dir, env: input, encoding: 'utf8' });
+    assert.equal(result.status, 0, result.stderr);
+    const [cwd, executable, argument, ...variables] = result.stdout.trimEnd().split('\n');
+    assert.deepEqual([cwd, executable, argument], [appDir, electron, appDir]);
+    assert.deepEqual(variables.sort(), [
+      'HOME=' + input.HOME, 'USER=' + (input.USER || ''), 'LOGNAME=' + (input.LOGNAME || ''),
+      'LANG=' + (input.LANG || 'en_US.UTF-8'), 'TMPDIR=' + (input.TMPDIR || '/tmp'), 'PATH=/usr/bin:/bin:/usr/sbin:/sbin',
+      'PYTHONNOUSERSITE=1', 'PYTHONDONTWRITEBYTECODE=1', 'CASE_REDACTOR_PORTABLE=1',
+    ].sort());
+  }
+  assert.notEqual(spawnSync(launcher, [], { env: {} }).status, 0);
 });
 
 test('broker binds descriptor-relative paths, identity and operation codes to the Electron contract', () => {
@@ -165,7 +314,7 @@ test('host uses bounded binary secret frames and process-group cleanup; prompt o
 
 test('build scripts compile every helper, verify locked offline inputs and create a verified DMG', () => {
   const native = source('tools/macos/build-macos-native.sh');
-  for (const term of ['swiftc -O', 'lipo -create', '-verify_arch', 'file -b', ...helpers]) assert.ok(native.includes(term), term);
+  for (const term of ['swiftc -O', 'clang -O', 'Launcher.c', 'lipo -create', '-verify_arch', 'file -b', ...helpers]) assert.ok(native.includes(term), term);
   const runtime = source('tools/macos/prepare-macos-python.sh');
   for (const term of ['--no-index', '--only-binary=:all:', 'deny network*', 'runtime-lock.json', 'modelRevision',
     'PP-OCRv6_small_det', 'PP-OCRv6_small_rec', 'PP-LCNet_x1_0_textline_ori', 'record["sha256"]']) assert.ok(runtime.includes(term), term);

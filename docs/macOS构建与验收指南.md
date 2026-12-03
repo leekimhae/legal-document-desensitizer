@@ -29,7 +29,7 @@ bash tools/macos/prepare-macos-python.sh --arch "$ARCH" \
   --models-dir /path/to/models
 ```
 
-第一条命令在 `out/native/macos/` 生成四个可执行文件，逐个检查 Mach-O 架构。第二条命令在禁止联网的子进程中安装本地 wheels，检查 Python、Paddle CPU 运算和模型摘要，成功后才放入 `.runtime/`。两个宿主均使用 `.runtime/python/bin/python3`。离线材料缺失时可补齐材料重试。[pip 离线安装参数](https://pip.pypa.io/en/stable/cli/pip_install/)
+第一条命令在 `out/native/macos/` 生成原生启动器 `Launcher` 和四个 Swift 宿主，逐个检查 Mach-O 架构。第二条命令在禁止联网的子进程中安装本地 wheels，检查 Python、Paddle CPU 运算和模型摘要，成功后才放入 `.runtime/`。两个 Python 工作进程宿主均使用 `.runtime/python/bin/python3`。[pip 离线安装参数](https://pip.pypa.io/en/stable/cli/pip_install/)
 
 桌面界面需要同一源码版本生成的 `out/main`、`out/preload` 和 `out/renderer`。可以从同版本的前端构建复制这三个目录。若在 Mac 从源码构建，而现有 Vite 配置仍调用 Windows 编译脚本，可在项目根目录执行下面的命令。它沿用原有前端配置，把已经完成的原生编译从此次前端构建中移出。
 
@@ -57,14 +57,33 @@ node tools/macos/build-macos-app.mjs --verify "$APP" --require-real
 bash tools/macos/build-macos-dmg.sh --app "$APP"
 ```
 
-应用位于 `build/macos/`，也可用 `--out-dir` 选择另一个新输出目录。启动器从包内打开 Electron 和 `Contents/Resources/app`。在 macOS 上构建实际应用时，打包脚本使用系统自带的 `sips` 和 `iconutil` 将窗口图标转换为 Finder 使用的 `Contents/Resources/AppIcon.icns`。清单位于 `Contents/Resources/macos-manifest.json`，记录相对路径、字节数、SHA-256 和总数；清单自身不参加自校验。DMG 脚本会再核一次待装盘的副本，生成 `releases/macos/材料脱敏助手-<版本>-macOS-<架构>.dmg`，校验映像并打印 SHA-256。同名应用或映像已存在时，请换输出目录或使用新工作树。
+组装目录默认为 `build/macos/`，可用 `--out-dir` 指定新目录。外层原生启动器清理环境变量后，从 `Contents/Resources/app` 调起内置的 `Contents/Frameworks/Electron.app`。真实构建使用系统的 `sips` 和 `iconutil` 生成 Finder 图标。
+
+DMG 脚本在临时卷目录内签署应用副本。它先签 Python、Paddle、Swift 宿主和 Electron 的嵌套组件，再刷新 `Contents/Resources/macos-manifest.json`，最后签外层应用。清单逐文件校验字节数和 SHA-256，仅排除清单自身、外层主启动器和外层 `Contents/_CodeSignature/` 签名目录。外层严格验签覆盖启动器，内层 Electron 的签名资源也进入清单。DMG 通过映像校验和只读挂载复核后，脚本输出 `releases/macos/材料脱敏助手-<版本>-macOS-<架构>.dmg` 及最终 SHA-256。同名映像已存在时使用新的构建工作树。
+
+只需要已签名的独立应用时，可对新组装的包执行 `bash tools/macos/sign-macos-app.sh --app "$APP" --mode adhoc`。单独签署已有 Developer ID 的构建可传 `--mode release --identity "<Developer ID Application 证书名称或指纹>"`。可用 `node tools/macos/build-macos-app.mjs --verify-manifest "$APP" --require-real` 复核签名后的清单。
 
 Windows 上可运行 `node --test tests/product/macos-platform-contract.test.mjs` 演练构建。要单独查看合成应用，可运行 `node tools/macos/build-macos-app.mjs --synthetic --arch arm64 --out-dir <新目录>`。合成文件可用于检测漏装、篡改和清单差异；DMG 构建要求真实二进制。
+
+### 选择签名模式
+
+| 用途 | GitHub Actions 的 `signing_mode` | 验收依据 |
+| --- | --- | --- |
+| 同事内测，无需 Apple 付费账号 | `adhoc`，手动运行和分支推送的默认值 | 安装、中文窗口、建案及内外两层严格验签均须通过。报告保留 Gatekeeper 对内测应用的实际判定。 |
+| 正式分发，有 Developer ID Application 证书 | `release`，手动选择 | 对包内代码启用 Hardened Runtime，用指定团队身份签署应用和 DMG，向 Apple 提交最终映像。公证获准后装订票据并验证，再生成 SHA-256。安装验收核对两层应用签名的 Team ID、DMG 票据及 Gatekeeper 对映像和已装应用的放行结果。 |
+
+**内测同事第一次打开。** 从可信渠道取得 DMG 和该次构建的 `SHA256SUMS.txt`，在同一目录执行 `shasum -a 256 -c SHA256SUMS.txt`。摘要匹配后，把应用拖入「应用程序」，弹出 DMG，再双击应用。如果 macOS 提示无法验证开发者，打开「系统设置 → 隐私与安全性」，在该应用的提示旁点「仍要打开」，按系统提示确认。仅对这次核对过的内测应用操作。[Apple 首次打开说明](https://support.apple.com/zh-cn/102445)
+
+**配置正式签名。**
+
+1. 从「钥匙串访问」导出同一团队的 **Developer ID Application** 证书及其私钥为带密码的 `.p12`。在 GitHub 仓库打开 **Settings → Secrets and variables → Actions → New repository secret**。将 `base64 -i signing.p12 | pbcopy` 复制的内容存为 `MACOS_CERT_P12_B64`，导出密码存为 `MACOS_CERT_PASSWORD`，开发者团队的 10 位标识存为 `APPLE_TEAM_ID`。
+2. 配置一组公证凭证。使用 App Store Connect 团队 API 密钥时，分别添加 `ASC_KEY_P8_B64`（以相同方法编码的 .p8 私钥）、`ASC_KEY_ID` 和 `ASC_ISSUER_ID`。使用 Apple 账号时，添加 `APPLE_ID` 和专为该应用生成的 `APPLE_APP_SPECIFIC_PASSWORD`。两套都齐备时优先使用 API 密钥。[Apple 公证凭证说明](https://developer.apple.com/documentation/technotes/tn3147-migrating-to-the-latest-notarization-tool)
+3. 在 **Actions → Build macOS DMG → Run workflow** 选择 `arm64` 和 `release`。缺必需的 Secret 会在安装依赖前终止。签名步骤把证书导入临时钥匙串，公证最外层 DMG，验证装订结果后才输出摘要。下载该次运行的 DMG、`SHA256SUMS.txt` 及五项真机报告。交付本地构建时，也可在 Mac 上设置同名环境变量并运行 `bash tools/macos/build-macos-dmg.sh --app "$APP" --mode release`。[Apple 嵌套容器分发指南](https://developer.apple.com/documentation/xcode/packaging-mac-software-for-distribution)
 
 ## 4. Mac 真机验收
 
 1. **宿主与运行时。** 在准备好的 Mac 工作树运行 `node --test tests/product/macos-platform-contract.test.mjs`。真机测试通过管道检查文件身份、符号链接拒绝、旧摘要追加拒绝和租约释放，还用 SidecarHost 和 Python 执行 `core.status`，核对进程退出、回收和清理。macOS 的 `flock` 是协作锁，其他程序仍可能改写文件；路径代理在使用租约时重新核对文件身份和摘要。保存退出码和失败阶段。
-2. **安装与启动。** 对照构建端输出检查 `shasum -a 256 "<DMG 路径>"`，双击打开 DMG，把应用拖到卷内的「Applications」，弹出映像。断网后从「应用程序」双击启动，检查中文标题、窗口和新建案件。若 Gatekeeper 阻止启动，记录系统版本和提示。此构建链未执行 Developer ID 签名或公证。
+2. **安装与启动。** 核对该次 DMG 的摘要，把应用拖到卷内的「Applications」后弹出映像。断网后从「应用程序」双击启动，检查中文标题、窗口和新建案件。保存外层应用和内层 Electron 各自的 `codesign --verify --deep --strict` 退出码及 Gatekeeper 实际判定。正式模式还需与上表的团队、公证和放行记录相符。
 3. **离线解析。** OCR 已接入 Seatbelt 外连拒绝检查，并核对包内 CPython 3.12 的启动路径、三个离线模型的文件摘要与组合版本。Sidecar 已支持 POSIX 绝对路径，发布模块已支持私有目录（`0700`）和排他创建的私有文件（`0600`）。这三处 macOS 适配已完成，待 Mac 真机实跑验收。在新的测试案件中导入一份合成扫描件，走完识别、复核与导出。核对识别正文、本地输出及发布权限，记录失败阶段和错误码。
 4. **口令。** 对合成案件启动口令操作，各测一次取消和确认。取消应返回业务取消状态；确认应能使用同一测试口令重开。只记录状态和字节数。原始口令通过 fd 3 的二进制管道传递。
 5. **卸载与保留。** 在 `~/Library/Application Support/CaseRedactor/workspaces` 确认测试案件存在，记录其测试编号和材料数量。完全退出应用，只将「应用程序」中的 `材料脱敏助手.app` 移到废纸篓，确认案件目录仍在。重新安装同一 DMG，从应用内打开原案件，核对编号、材料数量和复核结果。

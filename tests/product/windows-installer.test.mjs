@@ -19,6 +19,7 @@ import { buildPortableLauncher } from '../../tools/windows/build-portable-launch
 
 const rootDir = fileURLToPath(new URL('../..', import.meta.url));
 const product = '材料脱敏助手';
+const publisher = '金桥百信（深圳）律师事务所 李金海';
 const launcher = `${product}.exe`;
 const archiveRoot = 'CaseRedactor-Paddle';
 const deepPath = [...Array(5).fill('nested-resources-for-testing-long-windows-paths'), '深层文件.txt'].join('/');
@@ -251,6 +252,7 @@ test('assembled PE contains the original ZIP and rejects a one-byte payload chan
     assert.equal(bytes.toString('ascii', bytes.length - 56, bytes.length - 48), 'CRSETUP1');
     assert.ok(metadataLength > 0 && metadataOffset + metadataLength <= bytes.length - 56);
     assert.deepEqual(JSON.parse(bytes.toString('utf8', metadataOffset, metadataOffset + metadataLength)), pkg.metadata);
+    assert.equal(trailer.metadata.publisher, publisher);
     assert.equal(trailer.metadata.payloadSha256, digestFile(pkg.zipPath));
     assert.deepEqual(bytes.subarray(payloadOffset, payloadOffset + payloadLength), readFileSync(pkg.zipPath));
     runSetup(box, pkg.outPath, '--verify-only', 'verify.log');
@@ -391,11 +393,10 @@ test('install, running-app protection, upgrade and self-removing uninstall prese
     }
     const registry = readRegistry(box);
     const required = {
-      DisplayName: product, DisplayVersion: '0.1.0', Publisher: v1.metadata.publisher,
+      DisplayName: product, DisplayVersion: '0.1.0', Publisher: publisher,
       InstallLocation: box.install, DisplayIcon: `${exe},0`, UninstallString: `"${uninstall}"`,
       QuietUninstallString: `"${uninstall}" --silent`, NoModify: 1, NoRepair: 1,
     };
-    assert.ok(typeof registry.Publisher === 'string' && registry.Publisher.trim());
     for (const [field, value] of Object.entries(required)) assert.equal(registry[field], value, field);
     assert.ok(Number.isInteger(registry.EstimatedSize) && registry.EstimatedSize > 0, 'EstimatedSize');
     assert.equal(digestFile(caseFile), caseHash);

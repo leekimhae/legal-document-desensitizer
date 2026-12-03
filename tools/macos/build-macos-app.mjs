@@ -34,11 +34,12 @@ function requireThat(condition, message) {
   if (!condition) throw new Error(message);
 }
 
-export function renderInfoPlist({ appVersion, arch, displayName = product, hasIcon = false }) {
+export function renderInfoPlist({ appVersion, arch, displayName = product, hasIcon = false, run9 = false }) {
   requireThat(typeof appVersion === 'string' && /^\d+(?:\.\d+){0,2}$/u.test(appVersion),
     'The macOS bundle version requires one to three numeric components');
   requireThat(arches.includes(arch), 'Unsupported macOS architecture');
   requireThat(/^\p{Script=Han}+$/u.test(displayName), 'Invalid bundle display name');
+  const copyright = run9 ? '' : '  <key>NSHumanReadableCopyright</key><string>© 金桥百信（深圳）律师事务所 李金海</string>\n';
   return `<?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <plist version="1.0">
@@ -53,7 +54,7 @@ export function renderInfoPlist({ appVersion, arch, displayName = product, hasIc
   <key>CFBundleShortVersionString</key><string>${appVersion}</string>
   <key>CFBundleExecutable</key><string>${displayName}</string>
 ${hasIcon ? '  <key>CFBundleIconFile</key><string>AppIcon</string>\n' : ''}  <key>LSMinimumSystemVersion</key><string>13.0</string>
-  <key>NSHighResolutionCapable</key><true/>
+${copyright}  <key>NSHighResolutionCapable</key><true/>
   <key>NSAppTransportSecurity</key><dict><key>NSAllowsArbitraryLoads</key><false/></dict>
   <key>CaseRedactorArchitecture</key><string>${arch}</string>
 </dict>
@@ -251,7 +252,7 @@ function checkLayout(bundle, inventoryResult, run9) {
   if (!run9) requireThat(pkg.productName === displayName, 'Electron productName does not match the macOS bundle');
   const hasIcon = !run9 && byPath.has(bundleIcon);
   if (hasIcon) regular(bundleIcon);
-  const expectedPlist = renderInfoPlist({ appVersion, arch, displayName, hasIcon });
+  const expectedPlist = renderInfoPlist({ appVersion, arch, displayName, hasIcon, run9 });
   requireThat(readFileSync(join(bundle, regular('Contents/Info.plist').path), 'utf8') === expectedPlist,
     'Info.plist does not match the packaged version and architecture');
   requireThat(pkg.type === 'module' && ['out/main/index.js', './out/main/index.js'].includes(pkg.main),

@@ -40,7 +40,7 @@ app.whenReady().then(async()=>{
   await wait("document.querySelectorAll('[data-project-id]').length === 14");
   await wait("document.querySelector('[data-board-state]')?.textContent === '等待操作'");
   const measurements=[],scrollProof=[];
-  for(const [name,width,height,font] of [['screenshot-narrow-sidebar',1200,780,'standard'],['normal',1440,900,'standard'],['narrow-window',1000,700,'standard'],['minimum-window',960,640,'standard'],['large-font',1200,780,'large'],['largest-font',1200,780,'largest'],['narrow-largest',1000,700,'largest'],['minimum-largest',960,640,'largest']]){
+  for(const [name,width,height,font] of [['screenshot-narrow-sidebar',1200,780,'standard'],['normal',1440,900,'standard'],['narrow-window',1000,700,'standard'],['minimum-window',960,640,'standard'],['large-font',1200,780,'large'],['minimum-large',960,640,'large'],['largest-font',1200,780,'largest'],['narrow-largest',1000,700,'largest'],['minimum-largest',960,640,'largest']]){
     view.setContentSize(width,height);
     await read(`(()=>{const e=document.querySelector('[data-action=font-scale]');e.value='${font}';e.dispatchEvent(new Event('change',{bubbles:true}));document.querySelector('[data-projects-list]').scrollTop=0})()`);
     await wait(`document.querySelector('.app-shell').dataset.font === '${font}'`);await frame();
@@ -61,6 +61,29 @@ app.whenReady().then(async()=>{
       await writeFile(join(evidence,`${name}-card.png`),(await view.capturePage(crop)).toPNG());
     }
     if(!baseline){
+      const brand = await read(`(() => {
+        const credit = document.querySelector('.brand-credit');
+        if (!credit) return null;
+        const header = document.querySelector('.titlebar').getBoundingClientRect();
+        const glyphs = document.createRange();
+        glyphs.selectNodeContents(credit);
+        const lines = [...glyphs.getClientRects()];
+        const list = document.querySelector('[data-projects-list]');
+        credit.hidden = true;
+        const listWithoutCredit = { width: list.clientWidth, height: list.clientHeight };
+        credit.hidden = false;
+        return {
+          text: credit.textContent,
+          visible: lines.length > 0 && lines.every(r => r.width > 0 && r.height > 0 &&
+            r.left >= header.left && r.right <= Math.min(header.right, innerWidth) &&
+            r.top >= header.top && r.bottom <= header.bottom),
+          listWithoutCredit,
+        };
+      })()`);
+      assert.equal(brand?.text, '金桥百信（深圳）律师事务所 李金海', `${name}: exact credit is present`);
+      assert.ok(brand.visible, `${name}: every line of the credit fits inside the title bar`);
+      assert.deepEqual({ width: measured.list.clientWidth, height: measured.list.clientHeight },
+        brand.listWithoutCredit, `${name}: credit preserves project list dimensions`);
       assert.equal(measured.list.scrollWidth,measured.list.clientWidth,`${name}: list must have no horizontal overflow`);
       assert.ok(measured.list.clientHeight>=96,`${name}: internal list must remain usable`);
       assert.ok(measured.list.bottom<=measured.board.bottom,`${name}: list must not be cut off by the board`);

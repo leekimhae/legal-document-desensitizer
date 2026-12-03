@@ -125,7 +125,7 @@ function verifyRegistry(record, installDir, launcher, uninstaller, appVersion) {
   assert.ok(record, 'HKCU test registration is missing');
   assert.equal(record.DisplayName, product);
   assert.equal(record.DisplayVersion, appVersion);
-  assert.ok(typeof record.Publisher === 'string' && record.Publisher.trim().length > 0);
+  assert.equal(record.Publisher, '金桥百信（深圳）律师事务所 李金海');
   assertPath(record.InstallLocation, installDir);
   assertPath(record.DisplayIcon.replace(/,0$/u, '').replace(/^"|"$/gu, ''), launcher);
   assert.ok([uninstaller, '"' + uninstaller + '"'].includes(record.UninstallString));

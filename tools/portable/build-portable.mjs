@@ -44,7 +44,7 @@ const SOURCE_MANIFEST = 'package.json';
 /** The application's identity, read from the same manifest Electron reads. */
 export function appInfo(rootDir = ROOT) {
   const manifest = JSON.parse(readFileSync(join(rootDir, SOURCE_MANIFEST), 'utf8'));
-  return { name: manifest.name, version: manifest.version, entry: manifest.main };
+  return { name: manifest.name, version: manifest.version, entry: manifest.main, author: manifest.author };
 }
 
 /**
@@ -106,6 +106,7 @@ export function appManifestText(app) {
     version: app.version,
     type: 'module',
     productName: P.PRODUCT_NAME,
+    author: app.author,
     private: true,
     main: `./${P.APP_ENTRY}`,
   }, null, 2)}\n`;
@@ -144,6 +145,7 @@ export function instructionsText(profile, facts, roles) {
     .join('，');
   return [
     `${P.PRODUCT_NAME} · 便携版（${profile.label}）`,
+    '署名：金桥百信（深圳）律师事务所 李金海',
     '',
     '一、这是什么',
     `本目录是${P.PRODUCT_NAME}的便携发行包。解压后不需要安装，也不需要这台机器上`,

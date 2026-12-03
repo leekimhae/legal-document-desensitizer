@@ -15,7 +15,7 @@ import { installationRoot } from '../../desktop/electron/sidecar/service.ts';
 const success = { protocolVersion: 1, requestId: '00000000-0000-4000-8000-000000000001', ok: true,
   result: { application: 'case-redactor', ipcVersion: 1, core: 'not-connected' } };
 
-test('the rendered brand mark inlines the canonical SVG beside the product name', async (t) => {
+test('the shared brand header renders the canonical SVG, product name and attribution', async (t) => {
   const server = await createServer({
     configFile: false, logLevel: 'error', esbuild: { jsx: 'automatic' },
     server: { middlewareMode: true, hmr: false, watch: null },
@@ -26,6 +26,7 @@ test('the rendered brand mark inlines the canonical SVG beside the product name'
   const logo = await readFile(resolve('desktop/assets/brand-logo.svg'), 'utf8');
   assert.ok(markup.includes(logo.trim()));
   assert.match(markup, /<strong>材料脱敏助手<\/strong>/u);
+  assert.match(markup, /<small class="brand-credit">金桥百信（深圳）律师事务所 李金海<\/small>/u);
 });
 
 test('the window title and recovery screen use the product name, and the window icon resolves from the installation', async () => {

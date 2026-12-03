@@ -105,7 +105,9 @@ test('two relocated synthetic bundles have identical inventories and detect equa
     assert.deepEqual(readFileSync(join(a, app, path)), readFileSync(join(root, path)));
   }
   assert.ok(!names.includes('Contents/Resources/AppIcon.icns'));
-  assert.doesNotMatch(readFileSync(join(a, 'Contents/Info.plist'), 'utf8'), /CFBundleIconFile/u);
+  const plist = parsePlist(readFileSync(join(a, 'Contents/Info.plist'), 'utf8'));
+  assert.equal(plist.CFBundleIconFile, undefined);
+  assert.equal(plist.NSHumanReadableCopyright, '© 金桥百信（深圳）律师事务所 李金海');
   for (const path of ['Contents/Info.plist', 'Contents/MacOS/' + product,
     app + 'THIRD-PARTY-NOTICES.md', app + 'package.json', app + 'node_modules/zod/package.json',
     app + '.runtime/python/bin/python3', ...helpers.map(h => app + 'out/native/macos/' + h)]) {

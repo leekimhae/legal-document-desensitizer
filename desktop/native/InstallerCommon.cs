@@ -16,7 +16,7 @@ namespace CaseRedactor.Installer {
         public const int FooterSize = 56;
         public const uint FooterVersion = 1;
         public const string DefaultProductName = "材料脱敏助手";
-        public const string DefaultPublisher = "CaseRedactor";
+        public const string DefaultPublisher = "金桥百信（深圳）律师事务所 李金海";
         public const string DefaultInstallFolderName = "CaseRedactor";
         public const string DefaultUninstallRegSubkey = @"Software\Microsoft\Windows\CurrentVersion\Uninstall\CaseRedactor";
         public const string UninstallerExeName = "卸载程序.exe";

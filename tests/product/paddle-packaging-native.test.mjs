@@ -9,7 +9,7 @@ import { pathToFileURL } from 'node:url';
 import * as mineruBuilder from '../../tools/windows/build-mineru-host.mjs';
 import * as sidecarBuilder from '../../tools/windows/build-sidecar-host.mjs';
 import * as P from '../../tools/portable/profile.mjs';
-import { composeArchive, instructionsText } from '../../tools/portable/build-portable.mjs';
+import { appInfo, appManifestText, composeArchive, instructionsText } from '../../tools/portable/build-portable.mjs';
 import { selectRoots } from '../../tools/portable/walk.mjs';
 
 const REVISION = 'a'.repeat(64);
@@ -58,8 +58,14 @@ test('Paddle full profile selects only the local Paddle runtime and current OCR 
     assert.ok(P.FORBIDDEN_ENTRY_PATTERNS.some(rule => rule.pattern.test(path)), `${path} must be forbidden`);
 });
 
+test('the packaged Electron manifest credits the repository author', () => {
+  const manifest = JSON.parse(appManifestText(appInfo()));
+  assert.equal(manifest.author, '金桥百信（深圳）律师事务所 李金海');
+});
+
 test('portable instructions require an ASCII extraction root and explain bundled offline Paddle models', () => {
   const text = instructionsText(P.profileById('full'), {}, {});
+  assert.match(text.split(P.FACTS_BEGIN)[0], /^署名：金桥百信（深圳）律师事务所 李金海$/mu);
   assert.match(text, /PaddleOCR/);
   assert.match(text, /C:\\CaseRedactor-Paddle/);
   assert.match(text, /ASCII/);

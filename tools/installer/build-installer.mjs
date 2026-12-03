@@ -156,7 +156,7 @@ async function writeImage(file, binaries, zipPath, portable) {
   }
   const payload = await appendFile(zipPath);
   const metadata = {
-    schemaVersion: 1, productName: PRODUCT_NAME, publisher: 'CaseRedactor', ...portable,
+    schemaVersion: 1, productName: PRODUCT_NAME, publisher: '金桥百信（深圳）律师事务所 李金海', ...portable,
     payloadSha256: payload.sha256, payloadBytes: payload.length,
     uninstallerSha256: uninstall.sha256, uninstallerBytes: uninstall.length,
     defaultInstallSubdir: 'CaseRedactor',

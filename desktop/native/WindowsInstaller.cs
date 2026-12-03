@@ -356,7 +356,8 @@ namespace CaseRedactor.Installer {
                 MaximizeBox = false;
                 StartPosition = FormStartPosition.CenterScreen;
                 ClientSize = new Size(600, 370);
-                Add(new Label(), "此程序可离线安装，全程无需联网。\n既有案件数据保存在用户目录中，升级和卸载都会保留。", 22, 20, 556, 50);
+                Add(new Label(), "此程序可离线安装，全程无需联网。\n既有案件数据保存在用户目录中，升级和卸载都会保留。\n署名：" +
+                    InstallerConstants.DefaultPublisher, 22, 14, 556, 66);
                 Add(new Label(), "安装目录", 22, 84, 100, 25);
                 Add(directory, o.Dir, 22, 112, 455, 28);
                 Add(browse, "浏览...", 485, 110, 90, 30);

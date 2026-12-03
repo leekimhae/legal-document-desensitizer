@@ -896,6 +896,15 @@ a:focus-visible {
 }
 .soft-cards-shell .brand-lockup strong { font-size: 15px; letter-spacing: 0; }
 .soft-cards-shell .brand-lockup div > span { font-size: 11px; color: var(--soft-muted); letter-spacing: 0; }
+.soft-cards-shell .brand-credit {
+  min-width: 0;
+  padding-inline-start: 12px;
+  border-inline-start: 1px solid var(--soft-line);
+  color: var(--soft-muted);
+  font-size: .8em;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+}
 .soft-cards-shell .connection-state {
   margin-inline-start: auto; max-width: 100%; min-width: 0; gap: 6px 10px;
   flex-flow: row wrap; align-items: center; justify-content: flex-end;

@@ -409,6 +409,14 @@ test('reader guide follows the desktop stages in their displayed order', () => {
   assert.deepEqual(steps, labels);
 });
 
+test('reader guide permits paid work and preserves original authorship', () => {
+  const terms = read('README.md').split('\n## 使用与署名\n')[1]?.split('\n## ')[0];
+  assert.ok(terms, 'Missing use and attribution terms');
+  assert.match(terms, /允许个人和组织安装、运行.+在有偿业务中使用/);
+  assert.match(terms, /原作者署名.+原仓库链接/);
+  assert.match(terms, /不得.+冒充.+独立开发.+以此名义.+收费/);
+});
+
 test('README current stage matches the authoritative roadmap instead of a historical handoff', () => {
   const stage = text => text.match(/^> 当前阶段：(.+)$/m)?.[1].trim();
   const authoritative = stage(read('docs/产品设计与分阶段任务书.md'));

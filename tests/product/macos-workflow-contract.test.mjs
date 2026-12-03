@@ -66,6 +66,7 @@ test('Release publication depends on build and acceptance and runs only on the d
   const permissions = job.match(/^    permissions:\n((?:^      [\w-]+: [\w-]+\n?)+)/mu);
   assert.ok(permissions, 'missing job permissions');
   assert.deepEqual(permissions[1].trim().split('\n').map(line => line.trim()).sort(), ['actions: read', 'contents: write']);
+  assert.ok(job.includes("SIGNING_MODE: ${{ inputs.signing_mode || 'adhoc' }}"), 'missing SIGNING_MODE env in publish-macos-release');
 });
 
 test('Release publication rejects invalid tag refs and accepts the default and custom tags', () => {

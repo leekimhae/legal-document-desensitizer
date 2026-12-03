@@ -362,6 +362,7 @@ jobs:
     env:
       GH_REPO: ${{ github.repository }}
       GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      SIGNING_MODE: ${{ inputs.signing_mode || 'adhoc' }}
     steps:
       - name: Download the accepted DMG and checksum file
         uses: actions/download-artifact@v4

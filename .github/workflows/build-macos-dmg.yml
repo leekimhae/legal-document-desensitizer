@@ -384,7 +384,7 @@ jobs:
           tag="$RELEASE_TAG"
           [[ -n "$tag" && "$tag" != -* ]] && git check-ref-format "refs/tags/$tag" || { echo "Invalid release tag" >&2; exit 1; }
           dmg_name="$DMG_NAME"
-          [[ "$dmg_name" == '材料脱敏助手-0.1.0-macOS-arm64.dmg' ]]
+          [[ "$dmg_name" == '材料脱敏助手-0.1.1-macOS-arm64.dmg' ]]
           dmg_path="./$dmg_name"
           dmg_sha256=$(sha256sum -- "$dmg_path" | cut -d' ' -f1)
           if [[ "$dmg_sha256" != "$EXPECTED_SHA256" ]]; then
@@ -395,7 +395,7 @@ jobs:
           sums_sha256=$(sha256sum -- SHA256SUMS.txt | cut -d' ' -f1)
           bytes=$(stat -c %s -- "$dmg_path")
 
-          title='材料脱敏助手 0.1.0 (macOS arm64)'
+          title='材料脱敏助手 0.1.1 (macOS arm64)'
           notes="$RUNNER_TEMP/release-notes.md"
           cat > "$notes" <<EOF
           金桥百信（深圳）律师事务所 李金海

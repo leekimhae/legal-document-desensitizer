@@ -32,7 +32,7 @@ jobs:
       run:
         shell: pwsh
     env:
-      INSTALLER_NAME: 材料脱敏助手-0.1.0-Windows-x64-Setup.exe
+      INSTALLER_NAME: 材料脱敏助手-0.1.1-Windows-x64-Setup.exe
     steps:
       - uses: actions/checkout@v4
         id: source
@@ -207,7 +207,7 @@ jobs:
           git check-ref-format "refs/tags/$tag"
           # GitHub can normalize asset filenames. Keep the Chinese filename as the display label.
           $assets = @("releases/installer/$env:INSTALLER_NAME#$env:INSTALLER_NAME", 'releases/installer/SHA256SUMS.txt')
-          $title = '材料脱敏助手 0.1.0 (Windows x64)'
+          $title = '材料脱敏助手 0.1.1 (Windows x64)'
           $notes = "Built and verified from $env:GITHUB_SHA (Actions run $env:GITHUB_RUN_ID, attempt $env:GITHUB_RUN_ATTEMPT)."
           gh api --method POST "repos/$env:GITHUB_REPOSITORY/git/refs" -f "ref=refs/tags/$tag" -f "sha=$env:GITHUB_SHA" | Out-Null
           gh release create "$tag" @assets --verify-tag --draft --title "$title" --notes "$notes"

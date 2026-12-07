@@ -4,7 +4,7 @@ import { readFileSync } from 'node:fs';
 import test from 'node:test';
 
 const workflow = new URL('../../.github/workflows/build-windows-installer.yml', import.meta.url);
-const setupName = '材料脱敏助手-0.1.0-Windows-x64-Setup.exe';
+const setupName = '材料脱敏助手-0.1.1-Windows-x64-Setup.exe';
 
 function workflowSource() {
   return readFileSync(workflow, 'utf8').replaceAll('\r\n', '\n').replace(/^ *#.*$/gmu, '');

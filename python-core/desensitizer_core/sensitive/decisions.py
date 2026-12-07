@@ -117,6 +117,7 @@ class DecisionError(Exception):
     """
 
     CODES = ('SENSITIVE_DECISION_INPUT_INVALID',
+             'SENSITIVE_DECISION_LIMIT_EXCEEDED',
              'SENSITIVE_DECISION_KIND_INVALID',
              'SENSITIVE_DECISION_ROW_UNKNOWN',
              'SENSITIVE_DECISION_ROW_UNPLACED',
@@ -243,8 +244,10 @@ def _journal_of(raw):
     if type(raw.get('saltFingerprint')) is not str or not _DIGEST.match(raw['saltFingerprint']):
         raise DecisionError('SENSITIVE_DECISION_JOURNAL_TAMPERED')
     records = raw.get('records')
-    if type(records) is not list or len(records) > MAX_RECORDS:
+    if type(records) is not list:
         raise DecisionError('SENSITIVE_DECISION_JOURNAL_TAMPERED')
+    if len(records) > MAX_RECORDS:
+        raise DecisionError('SENSITIVE_DECISION_LIMIT_EXCEEDED')
     legacy_count = len(records) if version == LEGACY_DECISIONS_VERSION else raw['legacyRecordCount']
     if version == DECISIONS_VERSION:
         if (type(raw['legacyHeaderPresent']) is not bool or type(legacy_count) is not int
@@ -288,8 +291,10 @@ def _rows_of(listing):
     if not bindings_valid(listing.get('documents')):
         raise DecisionError()
     rows, stats = listing.get('rows'), listing.get('stats')
-    if type(rows) is not list or len(rows) > MAX_RECORDS:
+    if type(rows) is not list:
         raise DecisionError()
+    if len(rows) > MAX_RECORDS:
+        raise DecisionError('SENSITIVE_DECISION_LIMIT_EXCEEDED')
     if type(stats) is not dict or stats.get('rowCount') != len(rows):
         raise DecisionError()
     seen = set()
@@ -323,7 +328,24 @@ def group_digest(rows, row):
     return _sha256(_canonical(payload).encode('utf-8'))
 
 
-def context_digest(rows, row, kind, token=None):
+def _indexed_group_digests(rows):
+    groups, cached = {}, {}
+    for row in rows:
+        if row['entityId'] is not None:
+            groups.setdefault(row['entityId'], []).append(row)
+
+    def digest_for(row):
+        entity = row['entityId']
+        if entity is None:
+            return group_digest((row,), row)
+        if entity not in cached:
+            cached[entity] = group_digest(groups[entity], row)
+        return cached[entity]
+
+    return digest_for
+
+
+def context_digest(rows, row, kind, token=None, *, indexed_digest=None):
     """The group and exact printable replacement approved by one decision."""
     if kind == REVOKE_KIND:
         return None
@@ -332,7 +354,7 @@ def context_digest(rows, row, kind, token=None):
     if type(replacement) is not str:
         raise DecisionError('SENSITIVE_DECISION_TOKEN_INVALID')
     return _sha256(_canonical({
-        'groupDigest': group_digest(rows, row),
+        'groupDigest': group_digest(rows, row) if indexed_digest is None else indexed_digest(row),
         'substitutionDigest': _sha256(_canonical(replacement).encode('utf-8')),
     }).encode('utf-8'))
 
@@ -357,13 +379,18 @@ def _effective(records, applicable=None):
 
 
 def _applicable(current, rows):
-    by_id = {row['rowId']: row for row in rows}
     legacy_count = (len(current['records']) if current['decisionsVersion'] == LEGACY_DECISIONS_VERSION
                     else current['legacyRecordCount'])
-    return {record['seq'] for record in current['records'][legacy_count:]
+    records = current['records'][legacy_count:]
+    if not records:
+        return set()
+    by_id = {row['rowId']: row for row in rows}
+    indexed_digest = _indexed_group_digests(rows)
+    return {record['seq'] for record in records
             if record['kind'] != REVOKE_KIND and
             record['contextDigest'] == context_digest(rows, by_id[record['rowId']],
-                                                       record['kind'], record['token'])}
+                                                       record['kind'], record['token'],
+                                                       indexed_digest=indexed_digest)}
 
 
 def _token_of(record, row):
@@ -513,15 +540,16 @@ def _append_validated_changes(current, listing, salt, rows, changes, actor, at):
     """Encode the final changes validated by decide or by a complete batch plan."""
     records = list(current['records'])
     if len(records) + len(changes) > MAX_RECORDS:
-        raise DecisionError()
+        raise DecisionError('SENSITIVE_DECISION_LIMIT_EXCEEDED')
     by_id = {row['rowId']: row for row in rows}
+    indexed_digest = _indexed_group_digests(rows) if len(changes) > 1 else None
     for row_id, kind, token, revokes in changes:
         row = by_id[row_id]
         seq = len(records) + 1
         record = {'seq': seq, 'rowId': row_id, 'kind': kind, 'actor': actor, 'at': at,
                   'token': token, 'revokes': revokes,
                   'valueDigest': _bound_value_digest(salt, row, listing),
-                  'contextDigest': context_digest(rows, row, kind, token),
+                  'contextDigest': context_digest(rows, row, kind, token, indexed_digest=indexed_digest),
                   'previousDigest': records[-1]['digest'] if records else None, 'digest': None}
         record['digest'] = _record_digest(record)
         _record_of(record, seq, record['previousDigest'], 'SENSITIVE_DECISION_INPUT_INVALID')

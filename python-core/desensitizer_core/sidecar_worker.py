@@ -37,6 +37,7 @@ if _CORE_ROOT not in sys.path:
 from desensitizer_core.stdio_runtime import redirect_standard_output
 MAX_INPUT_BYTES = 32 * 1024 * 1024
 MAX_FRAME_BYTES = 1048576
+MAX_CASE_FRAME_BYTES = 64 * 1024 * 1024
 MAX_SECRET_BYTES = 4096
 _UUID = re.compile(r"[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}\Z")
 _HASH = re.compile(r"[0-9a-f]{64}\Z")
@@ -57,6 +58,11 @@ _ENGINE_MESSAGE = "操作未能完成。"
 _CASE_METHODS = ("sensitive.migrate-vault", "sensitive.audit-read", "sensitive.audit-verify", "sensitive.recovery-session", "sensitive.signature", "sensitive.scan", "sensitive.resolve", "sensitive.vault-seal",
                  "sensitive.manual", "sensitive.region-plan", "sensitive.region-final-plan",
                  "sensitive.region-render", "sensitive.publish-safe-text")
+_CASE_FRAME_LIMIT_ERRORS = {
+    "sensitive.scan": "SENSITIVE_SCAN_LIMIT_EXCEEDED",
+    "sensitive.resolve": "SENSITIVE_RESOLUTION_LIMIT_EXCEEDED",
+    "sensitive.vault-seal": "SENSITIVE_VAULT_LIMIT_EXCEEDED",
+}
 _CASE_PARAMS = frozenset(("inputPath", "outputPath", "inputIdentity", "outputDirectoryIdentity",
                           "format", "sourceSha256", "input"))
 _PUBLISH_METHODS = ("publish.inspect", "publish.recover", "publish.rollback", "publish.publish",
@@ -116,6 +122,15 @@ def _object(pairs):
 
 
 def _read_exact(stream, length):
+    if length > MAX_FRAME_BYTES and hasattr(stream, 'readinto'):
+        data = bytearray(length)
+        remainder = memoryview(data)
+        while remainder:
+            count = stream.readinto(remainder)
+            if not count:
+                raise ProtocolError()
+            remainder = remainder[count:]
+        return data
     data = bytearray()
     while len(data) < length:
         chunk = stream.read(length - len(data))
@@ -123,6 +138,15 @@ def _read_exact(stream, length):
             raise ProtocolError()
         data.extend(chunk)
     return bytes(data)
+
+
+def _write_all(stream, data):
+    remaining = memoryview(data)
+    while remaining:
+        written = stream.write(remaining)
+        if not written:
+            raise OSError("Incomplete frame write")
+        remaining = remaining[written:]
 
 
 def _uuid(value):
@@ -374,16 +398,14 @@ def _validate(value):
 
 
 def read_message(stream):
-    try:
-        length = struct.unpack(">I", _read_exact(stream, 4))[0]
-        if not 1 <= length <= MAX_FRAME_BYTES:
-            raise ProtocolError()
-        body = _read_exact(stream, length).decode("utf-8", errors="strict")
-        def invalid_constant(_):
-            raise ProtocolError()
-        return _validate(json.loads(body, object_pairs_hook=_object, parse_constant=invalid_constant))
-    except (ValueError, TypeError, KeyError, UnicodeError, RecursionError, OSError):
-        raise ProtocolError() from None
+    frame = read_frame(stream)
+    if frame is None:
+        raise ProtocolError()
+    kind, value = frame
+    if kind == "secret":
+        value.wipe()
+        raise ProtocolError()
+    return value
 
 
 class SecretFrame:
@@ -409,7 +431,7 @@ class SecretFrame:
         self._body = bytearray()
 
 
-def read_frame(stream):
+def read_frame(stream, *, allow_case_request=True):
     """Read one frame off the wire and say which of the two shapes it is.
 
     A secret frame is `SEN1` + 8 bytes of salt + a 4-byte big-endian length + the
@@ -425,7 +447,8 @@ def read_frame(stream):
     if header is None:
         return None
     length = struct.unpack(">I", header)[0]
-    if not 1 <= length <= MAX_FRAME_BYTES:
+    maximum = MAX_CASE_FRAME_BYTES if allow_case_request else MAX_FRAME_BYTES
+    if not 1 <= length <= maximum:
         raise ProtocolError()
     body = _read_exact(stream, length)
     if len(body) >= 16 and body[:4] == _SECRET_LABEL:
@@ -440,8 +463,11 @@ def read_frame(stream):
         raise ProtocolError()
     try:
         text = body.decode("utf-8", errors="strict")
-        return "message", _validate(json.loads(text, object_pairs_hook=_object,
-                                               parse_constant=invalid_constant))
+        value = _validate(json.loads(text, object_pairs_hook=_object, parse_constant=invalid_constant))
+        if length > MAX_FRAME_BYTES and (value['type'] != 'request'
+                                         or value['method'] not in _CASE_FRAME_LIMIT_ERRORS):
+            raise ProtocolError()
+        return "message", value
     except (ValueError, TypeError, KeyError, UnicodeError, RecursionError, OSError):
         raise ProtocolError() from None
 
@@ -616,6 +642,7 @@ def case_scan(request, cwd):
     # that owns it.  `importlib` names the module unambiguously.
     scan_module = importlib.import_module("desensitizer_core.sensitive.scan")
     categories_module = importlib.import_module("desensitizer_core.sensitive.categories")
+    resolution_module = importlib.import_module("desensitizer_core.sensitive.resolution")
     _case_inputs(request, cwd)
     payload = request["params"]["input"]
     policy = payload.get("policy")
@@ -623,10 +650,20 @@ def case_scan(request, cwd):
     receipts = []
     provenance = {}
     from desensitizer_core.sensitive import folding, organization_aliases
-    aliases = organization_aliases.declared_aliases(folding.project(doc['text']).text for doc in documents)
     try:
+        if len(documents) > resolution_module.MAX_DOCUMENTS:
+            raise scan_module.ScanError('SENSITIVE_SCAN_LIMIT_EXCEEDED')
+        for document in documents:
+            scan_module.validate_text(document['text'])
+        enabled = categories_module.resolve_policy(policy)['enabled']
+        aliases = (organization_aliases.declared_aliases(folding.project(doc['text']).text for doc in documents)
+                   if 'organization' in enabled else {})
+        finding_count = 0
         for document in documents:
             receipt = scan_module.scan(document["text"], policy, aliases=aliases)
+            finding_count += len(receipt['findings'])
+            if finding_count > scan_module.MAX_CASE_FINDINGS:
+                raise scan_module.ScanError('SENSITIVE_SCAN_LIMIT_EXCEEDED')
             if not receipts:
                 # These five are properties of the *run*, not of the document, so
                 # they travel once beside the list instead of being repeated in
@@ -2161,7 +2198,7 @@ class _Control:
             with self.lock:
                 self._adopt_early()
             while True:
-                frame = read_frame(stream)
+                frame = read_frame(stream, allow_case_request=False)
                 if frame is None:
                     # The stream ended between frames.  What that means is not
                     # decided here: `check()` reports it as the protocol failure
@@ -2262,10 +2299,20 @@ def run_worker(input_stream, output_stream, cwd):
     sequence = 0
     def emit(kind, **payload):
         nonlocal sequence
-        sequence += 1
         body = json.dumps({**{key: request[key] for key in _IDENTITY}, "type": kind,
-                           "sequence": sequence, **payload}, ensure_ascii=False, separators=(",", ":")).encode("utf-8")
-        output_stream.write(struct.pack(">I", len(body)) + body)
+                           "sequence": sequence + 1, **payload}, ensure_ascii=False, separators=(",", ":")).encode("utf-8")
+        limit_code = _CASE_FRAME_LIMIT_ERRORS.get(request['method']) if kind == 'result' else None
+        if len(body) > (MAX_CASE_FRAME_BYTES if limit_code else MAX_FRAME_BYTES):
+            if limit_code:
+                raise EngineError(limit_code)
+            raise WorkerError("RESOURCE_LIMIT")
+        sequence += 1
+        header = struct.pack(">I", len(body))
+        if len(body) > MAX_FRAME_BYTES:
+            _write_all(output_stream, header)
+            _write_all(output_stream, body)
+        else:
+            _write_all(output_stream, header + body)
         output_stream.flush()
     control = _Control(request, early)
     control.emit = emit

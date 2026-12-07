@@ -86,13 +86,14 @@ from .source_binding import binding, matches
 import sys
 sys.dont_write_bytecode = True
 
-import re
 import hashlib
-from bisect import bisect_left
+import re
+from array import array
+from bisect import bisect_left, bisect_right
 
 from . import categories
 from .rules._lexicon import COMPOUND_SURNAMES, NAME_MIN_CHARS
-from .scan import scan as _scan_text
+from .scan import MAX_CASE_FINDINGS, MAX_FINDINGS, ScanError, scan as _scan_text, validate_text
 
 RESOLUTION_VERSION = 'sensitive-resolution-v1'
 NORMALIZATION_VERSION = 'resolution-normalization-v1'
@@ -119,7 +120,8 @@ OUTCOMES = ('identity', 'single', 'split', 'conflict')
 CONFLICT_KINDS = ('ambiguous-name',)
 DECISION_KINDS = ('partition',)
 MAX_DOCUMENTS = 64
-MAX_MENTIONS = 20_000
+MAX_MENTIONS = MAX_CASE_FINDINGS
+MAX_CONFLICT_REFERENCES = 4 * MAX_MENTIONS
 
 LINKED_CATEGORIES = IDENTITY_CATEGORIES + AMBIGUOUS_CATEGORIES
 # A category the catalogue can select must have a resolution rule, and this module
@@ -203,7 +205,7 @@ def _documents(raw):
 
 
 def _sentence_breaks(text):
-    return [index for index, char in enumerate(text) if char in SEGMENT_BREAKS]
+    return array('I', (index for index, char in enumerate(text) if char in SEGMENT_BREAKS))
 
 
 def _legacy_receipts(documents, policy, scan_receipt):
@@ -240,14 +242,19 @@ def _collect(documents, policy, scan_receipt=None):
     """Scan new cases, or flatten already-validated legacy evidence unchanged."""
     from . import folding, organization_aliases
     historical = _legacy_receipts(documents, policy, scan_receipt) if scan_receipt is not None else None
-    aliases = {} if historical is not None else organization_aliases.declared_aliases(
-        folding.project(doc['text']).text for doc in documents)
+    enabled = categories.resolve_policy(policy)['enabled']
+    aliases = (organization_aliases.declared_aliases(folding.project(doc['text']).text for doc in documents)
+               if historical is None and 'organization' in enabled else {})
+    use_anchors = 'name' in enabled and any(category in enabled for category in ANCHOR_CATEGORIES)
     receipts, mentions, anchors = [], [], []
     for document_index, document in enumerate(documents):
         receipt = historical[document_index] if historical is not None else _scan_text(document['text'], policy, aliases=aliases)
+        findings = receipt['findings']
+        if len(findings) > MAX_FINDINGS or len(mentions) + len(findings) > MAX_MENTIONS:
+            raise ResolutionError('SENSITIVE_RESOLUTION_LIMIT_EXCEEDED')
         receipts.append(receipt)
-        breaks = _sentence_breaks(document['text'])
-        for finding in receipt['findings']:
+        breaks = _sentence_breaks(document['text']) if use_anchors else ()
+        for finding in findings:
             mention = {'index': len(mentions), 'documentIndex': document_index,
                        'documentId': document['documentId'],
                        'mentionId': '%s:%d' % (document['documentId'], finding['start']),
@@ -261,7 +268,7 @@ def _collect(documents, policy, scan_receipt=None):
             # Only a *verified* identifier may anchor a person.  An `-unverified`
             # number is by definition one that failed its own arithmetic, so
             # building an identity on it would be building on sand.
-            if finding['categoryId'] in ANCHOR_CATEGORIES and finding['verified']:
+            if use_anchors and finding['categoryId'] in ANCHOR_CATEGORIES and finding['verified']:
                 anchors.append({'index': len(anchors), 'documentIndex': document_index,
                                 'start': finding['start'], 'end': finding['end'],
                                 'sentence': mention['sentence'],
@@ -285,14 +292,32 @@ def _signatures(mentions, anchors):
     tie-break is (gap, mention order, anchor order), which makes the assignment
     depend on nothing but the documents' own text.
     """
+    by_sentence = {}
+    for anchor in anchors:
+        key = (anchor['documentIndex'], anchor['sentence'])
+        by_sentence.setdefault(key, []).append(anchor)
+    for key, candidates in by_sentence.items():
+        candidates.sort(key=lambda anchor: anchor['start'])
+        starts, furthest_ends = [], []
+        furthest = 0
+        for anchor in candidates:
+            starts.append(anchor['start'])
+            furthest = max(furthest, anchor['end'])
+            furthest_ends.append(furthest)
+        by_sentence[key] = (candidates, starts, furthest_ends)
+
     pairs = []
     for mention in mentions:
         if mention['categoryId'] not in AMBIGUOUS_CATEGORIES:
             continue
-        for anchor in anchors:
-            if (anchor['documentIndex'] != mention['documentIndex']
-                    or anchor['sentence'] != mention['sentence']):
-                continue
+        key = (mention['documentIndex'], mention['sentence'])
+        if key not in by_sentence:
+            continue
+        candidates, starts, furthest_ends = by_sentence[key]
+        first = bisect_left(furthest_ends, mention['start'] - ANCHOR_MAX_GAP)
+        last = bisect_right(starts, mention['end'] + ANCHOR_MAX_GAP)
+        for index in range(first, last):
+            anchor = candidates[index]
             gap = _gap(mention, anchor)
             if gap <= ANCHOR_MAX_GAP:
                 pairs.append((gap, mention['index'], anchor['index']))
@@ -307,31 +332,11 @@ def _signatures(mentions, anchors):
     return signature
 
 
-def _surname_length(surface):
-    return 2 if surface[:2] in COMPOUND_SURNAMES else 1
-
-
-def _compatible(left, right):
-    """Whether two name spellings can be the same written name.
-
-    They must agree **past the surname**: the common prefix has to be at least
-    `NAME_MIN_CHARS` long and longer than the surname itself.  That is the exact
-    shape of the only known way this pipeline turns one person's name into two
-    strings - the T05.3 name rule takes up to `NAME_GIVEN_MAX` characters past the
-    end of a real name rather than cut one, so `证人张三出庭作证` yields `张三出`
-    and the same person legitimately appears as `张三` and `张三出`.
-
-    It is not a similarity score, and the two cases it must refuse are the reason
-    for the "past the surname" clause: `张三` and `张四` share only a surname, and
-    `欧阳锋` and `欧阳明` share only a compound surname.  Both are different people
-    and neither is related by this rule.
-    """
-    shared = 0
-    for left_char, right_char in zip(left, right):
-        if left_char != right_char:
-            break
-        shared += 1
-    return shared >= NAME_MIN_CHARS and shared > max(_surname_length(left), _surname_length(right))
+def _name_prefix(surface):
+    """Names can share a cluster only if their prefix agrees past the surname."""
+    surname_length = 2 if surface[:2] in COMPOUND_SURNAMES else 1
+    width = max(NAME_MIN_CHARS, surname_length + 1)
+    return surface[:width] if len(surface) >= width else None
 
 
 def _name_clusters(mentions, indices, signature):
@@ -342,17 +347,22 @@ def _name_clusters(mentions, indices, signature):
     with exactly one candidate it joins it, with none it becomes a cluster of its
     own, and with two or more the engine abstains rather than pick.
     """
-    clusters, by_signature = [], {}
+    clusters, by_signature, indices_by_prefix = [], {}, {}
     for index in indices:
         value = signature.get(index)
         if value is None:
             continue
-        cluster = by_signature.get(value)
-        if cluster is None:
-            cluster = {'indices': [], 'basis': 'anchor', 'signature': value}
-            by_signature[value] = cluster
-            clusters.append(cluster)
-        cluster['indices'].append(index)
+        cluster_index = by_signature.get(value)
+        if cluster_index is None:
+            cluster_index = len(clusters)
+            by_signature[value] = cluster_index
+            clusters.append({'indices': [], 'basis': 'anchor'})
+        clusters[cluster_index]['indices'].append(index)
+        prefix = _name_prefix(mentions[index]['normalized'])
+        if prefix is not None:
+            indices_by_prefix.setdefault(prefix, set()).add(cluster_index)
+    by_prefix = {prefix: [clusters[index] for index in sorted(cluster_indices)]
+                 for prefix, cluster_indices in indices_by_prefix.items()}
     buckets, order = {}, []
     for index in indices:
         if signature.get(index) is not None:
@@ -365,15 +375,16 @@ def _name_clusters(mentions, indices, signature):
             order.append(bucket)
         bucket['indices'].append(index)
     for bucket in order:
-        candidates = [cluster for cluster in clusters
-                      if any(_compatible(bucket['normalized'], mentions[index]['normalized'])
-                             for index in cluster['indices'])]
+        prefix = _name_prefix(bucket['normalized'])
+        candidates = by_prefix.get(prefix, [])
         bucket['candidates'] = candidates
         if not candidates:
             # Nothing else in the case uses this spelling, so the spelling is all
             # the evidence there is and it makes one entity.
-            cluster = {'indices': list(bucket['indices']), 'basis': 'surface', 'signature': None}
+            cluster = {'indices': list(bucket['indices']), 'basis': 'surface'}
             clusters.append(cluster)
+            if prefix is not None:
+                by_prefix[prefix] = [cluster]
             bucket['outcome'] = 'own'
         elif len(candidates) == 1:
             candidates[0]['indices'].extend(bucket['indices'])
@@ -412,12 +423,10 @@ def _groups(mentions, signature):
             counters[mention['categoryId']] = ordinal
             group = {'key': key, 'categoryId': mention['categoryId'], 'ordinal': ordinal,
                      'groupId': '%s#%d' % (mention['categoryId'], ordinal),
-                     'mentionIndices': [], 'surfaceForms': []}
+                     'mentionIndices': []}
             by_key[key] = group
             order.append(group)
         group['mentionIndices'].append(mention['index'])
-        if mention['text'] not in group['surfaceForms']:
-            group['surfaceForms'].append(mention['text'])
     return order
 
 
@@ -511,13 +520,16 @@ def _assemble(mentions, clusters, abstained, overrides):
             keep = [index for index in cluster['indices'] if index not in listed]
             if keep:
                 _place(assignment, keep, cluster['basis'])
-    conflicts = []
+    conflicts, references = [], 0
     for bucket in abstained:
         # An abstention is only lifted for the mentions the lawyer actually placed.
         # Anything left over is still undecided and is reported as such rather than
         # collected into an entity by default.
         residual = [index for index in bucket['indices'] if assignment[index] is None]
         if residual:
+            references += sum(len(cluster['indices']) for cluster in bucket['candidates'])
+            if references > MAX_CONFLICT_REFERENCES:
+                raise ResolutionError('SENSITIVE_RESOLUTION_LIMIT_EXCEEDED')
             conflicts.append(_conflict(bucket, mentions, residual, len(conflicts) + 1))
     return assignment, conflicts
 
@@ -554,11 +566,16 @@ def resolve(documents, policy, decisions=(), scan_receipt=None):
     """
     resolved_policy = categories.resolve_policy(policy)
     prepared = _documents(documents)
-    receipts, mentions, anchors = _collect(prepared, policy, scan_receipt)
+    try:
+        for document in prepared:
+            validate_text(document['text'])
+        receipts, mentions, anchors = _collect(prepared, policy, scan_receipt)
+    except ScanError as error:
+        if error.code == 'SENSITIVE_SCAN_LIMIT_EXCEEDED':
+            raise ResolutionError('SENSITIVE_RESOLUTION_LIMIT_EXCEEDED') from None
+        raise
     if scan_receipt is not None:
         resolved_policy = dict(resolved_policy, ruleSetVersion=scan_receipt['ruleSetVersion'])
-    if len(mentions) > MAX_MENTIONS:
-        raise ResolutionError('SENSITIVE_RESOLUTION_LIMIT_EXCEEDED')
     signature = _signatures(mentions, anchors)
     groups = _groups(mentions, signature)
     clusters, abstained = _clusters(mentions, groups, signature)
@@ -584,10 +601,12 @@ def resolve(documents, policy, decisions=(), scan_receipt=None):
             entities.append(entity)
         entity_of_mention[mention['index']] = entity
         entity['mentionIds'].append(mention['mentionId'])
-        if mention['text'] not in entity['surfaceForms']:
-            entity['surfaceForms'].append(mention['text'])
+        entity['surfaceForms'].append(mention['text'])
         if mention['documentId'] not in entity['documentIds']:
             entity['documentIds'].append(mention['documentId'])
+
+    for entity in entities:
+        entity['surfaceForms'] = list(dict.fromkeys(entity['surfaceForms']))
 
     documents_out, position = [], 0
     for receipt, document in zip(receipts, prepared):
@@ -614,8 +633,9 @@ def resolve(documents, policy, decisions=(), scan_receipt=None):
             entity = entity_of_mention.get(index)
             if entity is None:
                 unresolved.append(mentions[index]['mentionId'])
-            elif entity['entityId'] not in entity_ids:
+            else:
                 entity_ids.append(entity['entityId'])
+        entity_ids = list(dict.fromkeys(entity_ids))
         if unresolved:
             outcome = 'conflict'
         elif group['categoryId'] in IDENTITY_CATEGORIES:

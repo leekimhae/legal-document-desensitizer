@@ -21,7 +21,10 @@
 import { randomUUID } from 'node:crypto';
 import { mkdir } from 'node:fs/promises';
 import { join } from 'node:path';
-import { sidecarRequestSchema } from '../../shared/sidecar-contract.ts';
+import { MAX_CASE_FRAME_BYTES, sidecarRequestLimitCode, sidecarRequestSchema } from '../../shared/sidecar-contract.ts';
+import { SENSITIVE_MAX_CASE_DOCUMENTS, SENSITIVE_MAX_TEXT_CHARS, SENSITIVE_VAULT_MAX_PLAINTEXT_BYTES } from '../../shared/sensitive-contract.ts';
+import { unicodeCodePointLength } from '../../shared/unicode-text.ts';
+import { assertSidecarRequestFrameSize } from '../ipc/sidecar-codec.ts';
 import { importedInputs } from '../import/import-store.ts';
 import { RouteRecordStore } from '../sidecar/route-record-store.ts';
 import { NativePathBroker, PathError } from '../paths/native-broker.ts';
@@ -148,13 +151,9 @@ export interface SecretSender { sendSecret(secret: Buffer): void }
  *  constant names the one reading point WB-02 adds. */
 export const ENVELOPE_PRODUCT_NAME = 'mapping.envelope.json';
 
-/** The transport answers a `read` inside a 1 MiB reply budget, and this is that
- *  budget rather than a second one invented here.  It is orders of magnitude
- *  above a case's mapping and far below the engine's own 4 MiB plaintext ceiling,
- *  so an envelope that exceeds it is refused below rather than truncated: a short
- *  read would produce a container whose payload no longer hashes to the
- *  `envelopeSha256` carried by the same answer. */
-const MAX_PRODUCT_BYTES = 1024 * 1024;
+// Each ciphertext byte is encoded as two hex digits. Allow up to 4 KiB for
+// the fixed envelope fields, including identifiers and encoding overhead.
+const MAX_ENVELOPE_BYTES = 2 * SENSITIVE_VAULT_MAX_PLAINTEXT_BYTES + 4096;
 
 /** Read the product body the engine left for Main, or `null` when the action has
  *  none - for `scan.run` and `resolve.run` the answer *is* the product, and only
@@ -170,9 +169,14 @@ async function readProductBody(broker: NativePathBroker, outputDirectory: string
   const fence = { anchor: outputDirectory, anchorIdentity: outputIdentity };
   const path = join(outputDirectory, ENVELOPE_PRODUCT_NAME);
   const info = await broker.inspect(path, fence);
-  if (info.directory || info.bytes === 0 || info.bytes > MAX_PRODUCT_BYTES)
-    throw new EngineRefusal('INVALID_RESPONSE');
-  return await broker.read(path, { ...fence, identity: info.identity, maxBytes: MAX_PRODUCT_BYTES });
+  if (info.directory || info.bytes === 0) throw new EngineRefusal('INVALID_RESPONSE');
+  if (info.bytes > MAX_ENVELOPE_BYTES) throw new EngineRefusal('SENSITIVE_VAULT_LIMIT_EXCEEDED');
+  const held = await broker.tryReadHeldFile(path, { ...fence, identity: info.identity, maxBytes: MAX_ENVELOPE_BYTES });
+  if (!held.present) throw new EngineRefusal('INVALID_RESPONSE');
+  try {
+    if (held.data.length !== info.bytes) throw new EngineRefusal('INVALID_RESPONSE');
+    return held.data;
+  } finally { await broker.releaseHeld(held.file.leaseId); }
 }
 
 export interface CaseEngineResult {
@@ -288,6 +292,14 @@ async function runCaseJobOnce(deps: CaseEngineDeps, request: {
           input: frameInput },
         timeoutMs: deps.timeoutMs,
       });
+      const limitCode = sidecarRequestLimitCode(frame.method);
+      if (limitCode) {
+        try { assertSidecarRequestFrameSize(frame); }
+        catch (error) {
+          if (error instanceof Error && error.message === limitCode) throw new EngineRefusal(limitCode);
+          throw error;
+        }
+      }
 
       // Fresh profiles have no engine recovery directory until their first job.
       await mkdir(deps.recoveryRoot, { recursive: true })
@@ -388,23 +400,38 @@ export async function runCaseJob(deps: CaseEngineDeps, request: Parameters<typeo
  *  same `inputDigest` - an unordered read would make a replay look like a
  *  different intent. */
 export async function caseDocuments(store: WorkspaceStore, workspaceId: string,
-  materialIds?: readonly string[]): Promise<Array<{ documentId: string; text: string }>> {
+  materialIds?: readonly string[],
+  limitCode?: 'SENSITIVE_SCAN_LIMIT_EXCEEDED' | 'SENSITIVE_RESOLUTION_LIMIT_EXCEEDED'
+): Promise<Array<{ documentId: string; text: string }>> {
   const records = await importedInputs(store, workspaceId);
   const wanted = materialIds ? new Set(materialIds) : null;
   const selected = records
     .filter((record) => !wanted || wanted.has(record.materialId))
     .sort((left, right) => (left.materialId < right.materialId ? -1 : left.materialId > right.materialId ? 1 : 0));
   const routes = new RouteRecordStore(store);
+  if (limitCode && selected.length > SENSITIVE_MAX_CASE_DOCUMENTS) throw new EngineRefusal(limitCode);
   try {
     const documents: Array<{ documentId: string; text: string }> = [];
+    let textBytes = 0;
     for (const record of selected) {
       const parsed = await routes.parsedTextSource(workspaceId, record.materialId);
       if (parsed) {
-        documents.push({ documentId: record.materialId, text: parsed.material.text });
+        const text = parsed.material.text;
+        if (limitCode) {
+          textBytes += Buffer.byteLength(text);
+          if (textBytes > MAX_CASE_FRAME_BYTES ||
+            (text.length > SENSITIVE_MAX_TEXT_CHARS && unicodeCodePointLength(text) > SENSITIVE_MAX_TEXT_CHARS))
+            throw new EngineRefusal(limitCode);
+        }
+        documents.push({ documentId: record.materialId, text });
         continue;
       }
       throw new EngineRefusal('SENSITIVE_TEXT_INVALID');
     }
     return documents;
-  } catch (error) { throw classifyEngineError(error) ?? error; }
+  } catch (error) {
+    const classified = classifyEngineError(error);
+    if (limitCode && classified?.code === 'SENSITIVE_SCAN_LIMIT_EXCEEDED') throw new EngineRefusal(limitCode);
+    throw classified ?? error;
+  }
 }

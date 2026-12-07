@@ -12,9 +12,18 @@ public static partial class Broker {
         internal string Digest;
         internal long Bytes;
         internal bool MayDelete;
+        internal bool ChunkReadable;
+    }
+    sealed class HeldUpload {
+        internal string Id, Path, Anchor, AnchorIdentity, Digest;
+        internal byte[] Bytes;
+        internal int Written;
     }
     static readonly Dictionary<string,HeldFile> HeldFiles = new Dictionary<string,HeldFile>();
     const int HeldLimit = 6144;
+    const int HeldChunkBytes = 1024 * 1024;
+    const int CaseContainerMaxBytes = 132 * HeldChunkBytes;
+    static HeldUpload CurrentUpload;
     static Dictionary<string,object> HeldStatistics() {
         using(var process=System.Diagnostics.Process.GetCurrentProcess())return new Dictionary<string,object>{
             {"leases",HeldFiles.Count},{"handles",process.HandleCount},{"privateBytes",process.PrivateMemorySize64},
@@ -35,10 +44,13 @@ public static partial class Broker {
             hash.TransformFinalBlock(new byte[0],0,0); return Hex(hash.Hash);
         }
     }
-    static void VerifyHeld(HeldFile held) {
+    static void VerifyHeldIdentity(HeldFile held) {
         FileInfo actual = Check(held.Lease.Handle,held.Lease.Path);
-        if (Identity(actual) != Identity(held.Lease.Info) || Size(actual) != held.Bytes ||
-            HeldDigest(held.Lease,held.Bytes) != held.Digest) Fail("PATH_CHANGED");
+        if (Identity(actual) != Identity(held.Lease.Info) || Size(actual) != held.Bytes) Fail("PATH_CHANGED");
+    }
+    static void VerifyHeld(HeldFile held) {
+        VerifyHeldIdentity(held);
+        if (HeldDigest(held.Lease,held.Bytes) != held.Digest) Fail("PATH_CHANGED");
     }
     static Dictionary<string,object> HeldInfo(string id, HeldFile held) {
         return new Dictionary<string,object> {{"leaseId",id},{"identity",Identity(held.Lease.Info)},
@@ -57,9 +69,9 @@ public static partial class Broker {
         if (written != bytes.Length) Fail("PATH_IO");
         if (!FlushFileBuffers(lease.Handle)) NativeFailure();
     }
-    static byte[] ReadHeldBytes(PathLease lease, int length) {
-        if (length < 0 || length > 1048576) Fail("PATH_LIMIT");
-        if (!SetFilePointerEx(lease.Handle,0,IntPtr.Zero,0)) NativeFailure();
+    static byte[] ReadHeldBytes(PathLease lease, int length, long position = 0) {
+        if (length < 0 || length > HeldChunkBytes) Fail("PATH_LIMIT");
+        if (!SetFilePointerEx(lease.Handle,position,IntPtr.Zero,0)) NativeFailure();
         byte[] bytes = new byte[length]; int offset = 0;
         while (offset < length) {
             uint read; byte[] chunk = new byte[Math.Min(length-offset,65536)];
@@ -72,8 +84,54 @@ public static partial class Broker {
     static void DeleteOwnedTemporary(PathLease lease) {
         if (!SetFileInformationByHandle(lease.Handle,4,new byte[]{1},1)) NativeFailure();
     }
+    static object UploadOperation(Dictionary<string,object> input, string op, string path, string anchor, string anchorIdentity) {
+        if (op == "begin-held-upload") {
+            if (CurrentUpload != null) Fail("PATH_BUSY");
+            if (anchor == null || anchorIdentity == null) Fail("PATH_PROTOCOL");
+            path = Validate(path);
+            if (String.Equals(path,Validate(anchor),StringComparison.OrdinalIgnoreCase)) Fail("PATH_DENIED");
+            int length = Number(input,"expectedBytes",CaseContainerMaxBytes);
+            if (length <= HeldChunkBytes) Fail("PATH_LIMIT");
+            string digest = Str(input,"expectedSha256");
+            if (!Regex.IsMatch(digest,"^[a-f0-9]{64}$")) Fail("PATH_PROTOCOL");
+            using (PathLease parent = Open(Parent(path),0x80u,3u,anchor,anchorIdentity)) {
+                if ((parent.Info.Attributes & 0x10) == 0) Fail("PATH_DENIED");
+                CurrentUpload = new HeldUpload { Id=Guid.NewGuid().ToString("D"),Path=path,Anchor=parent.Path,
+                    AnchorIdentity=Identity(parent.Info),Digest=digest,Bytes=new byte[length] };
+            }
+            return new Dictionary<string,object>{{"leaseId",CurrentUpload.Id}};
+        }
+        string key = LeaseId(input);
+        HeldUpload upload = CurrentUpload;
+        if (upload == null || upload.Id != key) Fail("PATH_EXPIRED");
+        if (op == "cancel-held-upload") {
+            CurrentUpload = null;
+            return new Dictionary<string,object>{{"applied",true}};
+        }
+        if (op == "write-held-upload") {
+            if (Long(input,"offset") != upload.Written) Fail("PATH_CHANGED");
+            byte[] chunk = Convert.FromBase64String(Str(input,"data"));
+            if (chunk.Length < 1 || chunk.Length > HeldChunkBytes || chunk.Length > upload.Bytes.Length-upload.Written)
+                Fail("PATH_LIMIT");
+            Array.Copy(chunk,0,upload.Bytes,upload.Written,chunk.Length);
+            upload.Written += chunk.Length;
+            return new Dictionary<string,object>{{"bytes",upload.Written}};
+        }
+        CurrentUpload = null;
+        if (upload.Written != upload.Bytes.Length) Fail("PATH_CHANGED");
+        using (SHA256 hash = SHA256.Create()) if (Hex(hash.ComputeHash(upload.Bytes)) != upload.Digest) Fail("PATH_CHANGED");
+        return GenerationOperation(input,"create-held-file",upload.Path,upload.Anchor,upload.AnchorIdentity,null,upload.Bytes);
+    }
     static object GenerationOperation(Dictionary<string,object> input, string op, string path,
-        string anchor, string anchorIdentity, string identity) {
+        string anchor, string anchorIdentity, string identity, byte[] uploadedBytes = null) {
+        if (op == "read-held-chunk") {
+            string key=LeaseId(input);HeldFile held;if(!HeldFiles.TryGetValue(key,out held))Fail("PATH_EXPIRED");
+            if (!held.ChunkReadable) Fail("PATH_DENIED");
+            long offset = Long(input,"offset"); int count = Number(input,"chunkBytes",HeldChunkBytes);
+            if (offset + count > held.Bytes) Fail("PATH_LIMIT");
+            VerifyHeldIdentity(held);
+            return new Dictionary<string,object>{{"data",Convert.ToBase64String(ReadHeldBytes(held.Lease,count,offset))}};
+        }
         if (op == "read-held-bytes") {
             string key=LeaseId(input);HeldFile held;if(!HeldFiles.TryGetValue(key,out held))Fail("PATH_EXPIRED");
             if (held.Bytes > 1048576) Fail("PATH_LIMIT");
@@ -98,12 +156,13 @@ public static partial class Broker {
         if (op == "activate-held") return ActivateHeld(input,path,anchor,anchorIdentity);
         if (HeldFiles.Count >= HeldLimit) Fail("PATH_LIMIT");
         PathLease lease = null, parent = null;
-        bool retained = false, created = op == "create-held-file", observed = op == "read-held-file";
+        bool retained = false, created = op == "create-held-file", chunked = op == "open-held-file";
+        bool observed = chunked || op == "read-held-file";
         try {
             byte[] bytes = null;
             if (created) {
-                bytes = Convert.FromBase64String(Str(input,"data"));
-                if (bytes.Length > 1048576) Fail("PATH_LIMIT");
+                bytes = uploadedBytes ?? Convert.FromBase64String(Str(input,"data"));
+                if (bytes.Length > (uploadedBytes == null ? HeldChunkBytes : CaseContainerMaxBytes)) Fail("PATH_LIMIT");
             } else if (!observed && identity == null) Fail("PATH_PROTOCOL");
             if (observed) {
                 parent = Open(Parent(path),0x80u,3u,anchor,anchorIdentity);
@@ -119,7 +178,9 @@ public static partial class Broker {
             long length;
             if (created) { WriteHeld(lease,bytes); length = bytes.Length; }
             else if (observed) {
-                length = Size(lease.Info); if (length > 1048576) Fail("PATH_LIMIT");
+                length = Size(lease.Info);
+                int maximum = chunked ? Number(input,"maxBytes",CaseContainerMaxBytes) : HeldChunkBytes;
+                if (length > maximum) Fail("PATH_LIMIT");
             } else {
                 length = Long(input,"expectedBytes");
                 long maximum = op == "hold-source-file" ? MaxSourceFileBytes : 1048576;
@@ -136,10 +197,11 @@ public static partial class Broker {
             lease.Info = Check(lease.Handle,path);
             if (Size(lease.Info) != length) Fail("PATH_CHANGED");
             string id = Guid.NewGuid().ToString("D");
-            var held = new HeldFile {Lease=lease,Bytes=length,Digest=digest,MayDelete=created || op == "hold-owned-file"};
+            var held = new HeldFile {Lease=lease,Bytes=length,Digest=digest,MayDelete=created || op == "hold-owned-file",ChunkReadable=chunked};
             var result = HeldInfo(id,held);
             if (observed) {
-                result.Add("present",true); result.Add("data",Convert.ToBase64String(ReadHeldBytes(lease,(int)length)));
+                result.Add("present",true);
+                if (!chunked) result.Add("data",Convert.ToBase64String(ReadHeldBytes(lease,(int)length)));
             }
             // A failed second read must not leave an undisclosed lease behind.
             HeldFiles.Add(id,held); retained = true;

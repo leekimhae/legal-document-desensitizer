@@ -4,6 +4,7 @@ import Darwin
 
 private typealias Object = [String: Any]
 private let limit = 1_048_576
+private let caseFrameLimit = 64 * 1024 * 1024
 private let fm = FileManager.default
 private let registry = "/private/tmp/com.caseredactor.grants.\(getuid())"
 private let engine = URL(fileURLWithPath: CommandLine.arguments[0]).lastPathComponent == "MineruHost" ? "mineru" : "stdio"
@@ -72,7 +73,8 @@ private func writeAll(_ data: Data, to fd: Int32) throws {
     }
 }
 
-private func emit(_ body: Data) throws {
+private func emit(_ body: Data, maximum: Int = limit) throws {
+    guard (1...maximum).contains(body.count) else { throw Fault.wire }
     try writeAll(header(body.count), to: STDOUT_FILENO)
     try writeAll(body, to: STDOUT_FILENO)
 }
@@ -93,7 +95,7 @@ private final class Frames {
     private var readingBody = false
     private(set) var eof = false
 
-    func next(_ fd: Int32) throws -> Data? {
+    func next(_ fd: Int32, maximum: Int = limit) throws -> Data? {
         while true {
             let n = buffer.withUnsafeMutableBytes { raw in
                 Darwin.read(fd, raw.baseAddress! + filled, raw.count - filled)
@@ -116,7 +118,7 @@ private final class Frames {
                 return body
             }
             let count = unsignedBE(buffer)
-            guard (1...limit).contains(count) else { throw Fault.wire }
+            guard (1...maximum).contains(count) else { throw Fault.wire }
             buffer = Data(count: count)
             readingBody = true
         }
@@ -538,6 +540,7 @@ private let stdioMethods: Set<String> = [
     "publish.publish","publish.plan","publish.prepare"
 ]
 private let mineruMethods: Set<String> = ["mineru.initialize","mineru.ocr"]
+private let largeCaseMethods: Set<String> = ["sensitive.scan","sensitive.resolve","sensitive.vault-seal"]
 
 private func validateResult(_ reply: Object, _ method: String, pdfOCR: Bool) throws {
     func hasDigest(_ key: String) -> Bool {
@@ -617,6 +620,10 @@ private final class Session {
         }
         let control = try object(body)
         guard integer(control["protocolVersion"]) == 1, let type = control["type"] as? String else { throw Fault.wire }
+        if body.count > limit {
+            guard type == "request", let name = control["method"] as? String,
+                  largeCaseMethods.contains(name) else { throw Fault.wire }
+        }
         if job == nil {
             switch type {
             case "host.prepare":
@@ -685,6 +692,8 @@ private final class Session {
               value["requestId"] as? String == request, value["caseId"] as? String == caseID,
               value["jobId"] as? String == id, integer(value["sequence"]) == sequence + 1,
               sequence < 1_000_000, let kind = value["type"] as? String else { throw Fault.wire }
+        let maximum = kind == "result" && largeCaseMethods.contains(method ?? "") ? caseFrameLimit : limit
+        guard body.count <= maximum else { throw Fault.wire }
         let keys = ["protocolVersion","requestId","caseId","jobId","type","sequence"]
         switch kind {
         case "progress":
@@ -712,7 +721,7 @@ private final class Session {
         // Main applies sidecarMessageSchema and SidecarConversation to the
         // original bytes (including duplicate-key checks). Never forward an
         // unframed stream, stderr, or a worker-supplied host lifecycle event.
-        try emit(body)
+        try emit(body, maximum: maximum)
     }
 
     func run() throws {
@@ -730,10 +739,12 @@ private final class Session {
             let rc = fds.withUnsafeMutableBufferPointer { poll($0.baseAddress, nfds_t($0.count), 50) }
             if rc < 0 && errno == EINTR { continue }
             guard rc >= 0 else { throw Fault.pipe }
-            if fds[0].revents != 0, var body = try upstream.next(STDIN_FILENO) { try process(&body) }
+            let requestMaximum = engine == "stdio" && w != nil && requestID == nil && !exited ? caseFrameLimit : limit
+            if fds[0].revents != 0, var body = try upstream.next(STDIN_FILENO, maximum: requestMaximum) { try process(&body) }
             if let w {
                 if fds[1].revents != 0 {
-                    if let body = try w.frames.next(w.output) { try workerMessage(body) }
+                    let resultMaximum = !terminal && largeCaseMethods.contains(method ?? "") ? caseFrameLimit : limit
+                    if let body = try w.frames.next(w.output, maximum: resultMaximum) { try workerMessage(body) }
                     if w.frames.eof { close(w.output); w.output = -1 }
                 }
                 if fds[2].revents != 0 { try w.drainErrors() }

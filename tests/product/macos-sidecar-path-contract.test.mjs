@@ -78,6 +78,18 @@ test('Swift host supplies its prepared job SID in the POSIX spawn environment', 
   assert.match(source, /withCStrings\(spec\.env\)\s*\{\s*env in\s*try spawnCheck\(posix_spawn\([^\n]*,\s*env\)\)/u);
 });
 
+test('Swift host reserves 64 MiB frames for named case requests and their terminal results', () => {
+  const source = readFileSync(new URL('../../desktop/native/macos/SidecarHost.swift', import.meta.url), 'utf8');
+  assert.match(source, /private let limit = 1_048_576/u);
+  assert.match(source, /private let caseFrameLimit = 64 \* 1024 \* 1024/u);
+  assert.match(source, /private let largeCaseMethods: Set<String> = \["sensitive.scan","sensitive.resolve","sensitive.vault-seal"\]/u);
+  assert.match(source, /requestID == nil && !exited \? caseFrameLimit : limit/u);
+  assert.match(source, /if body.count > limit \{\s*guard type == "request", let name = control\["method"\] as\? String,\s*largeCaseMethods.contains\(name\)/u);
+  assert.match(source, /kind == "result" && largeCaseMethods.contains\(method \?\? ""\) \? caseFrameLimit : limit/u);
+  assert.match(source, /try emit\(body, maximum: maximum\)/u);
+  assert.match(source, /try emit\(JSONSerialization\.data\(withJSONObject: message\)\)/u);
+});
+
 test('packaged MineruHost loads the locked CPU models from the Chinese app bundle', {
   skip: process.platform !== 'darwin' || !process.env.MACOS_TEST_INSTALL_ROOT,
   timeout: 240_000,

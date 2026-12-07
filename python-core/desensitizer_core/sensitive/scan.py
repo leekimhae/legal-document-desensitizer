@@ -71,12 +71,13 @@ does not record.
 import sys
 sys.dont_write_bytecode = True
 
-from bisect import bisect_left
+from bisect import bisect_left, bisect_right
 
 from . import categories, context, folding, rules, organization_aliases
 
-MAX_TEXT_CHARS = 1_000_000
-MAX_FINDINGS = 5000
+MAX_TEXT_CHARS = 10_000_000
+MAX_FINDINGS = 50_000
+MAX_CASE_FINDINGS = 100_000
 CONTEXT_CHARS = 24
 # The folds that delete a separator, and therefore change the layout of the span
 # they are applied to.  `ocr` and `traditional` replace a character in place, so
@@ -90,6 +91,13 @@ class ScanError(Exception):
     def __init__(self, code='SENSITIVE_TEXT_INVALID'):
         self.code = code if code in self.CODES else 'SENSITIVE_TEXT_INVALID'
         super().__init__(self.code)
+
+
+def validate_text(text):
+    if type(text) is not str:
+        raise ScanError()
+    if len(text) > MAX_TEXT_CHARS:
+        raise ScanError('SENSITIVE_SCAN_LIMIT_EXCEEDED')
 
 
 def _window(text, start, end):
@@ -170,6 +178,13 @@ def _unmade_runs(projection, category_id, text, answered):
       claim ordering, the same route back to the document and the same nested
       accounting as every other finding.
     """
+    starts, furthest_ends = [], []
+    furthest = 0
+    for low, high in sorted(answered):
+        furthest = max(furthest, high)
+        starts.append(low)
+        furthest_ends.append(furthest)
+
     for start, end, variant, evidence in rules.find(category_id, text):
         # The original bytes of this run as they appear in the projection.  A hit
         # begins and ends on a character the fold kept, so both ends have an
@@ -181,7 +196,8 @@ def _unmade_runs(projection, category_id, text, answered):
         _, _, fold_kind = projection.span(folded_start, folded_end)
         if fold_kind == 'none':
             continue
-        if any(low <= folded_start and folded_end <= high for low, high in answered):
+        answer = bisect_right(starts, folded_start) - 1
+        if answer >= 0 and furthest_ends[answer] >= folded_end:
             continue
         yield folded_start, folded_end, start, variant, evidence
 
@@ -217,6 +233,8 @@ def _claim(hits):
                 overlaps += 1
             continue
         claimed.append((start, end, variant, category_id, evidence))
+        if len(claimed) > MAX_FINDINGS:
+            raise ScanError('SENSITIVE_SCAN_LIMIT_EXCEEDED')
         cursor, owner = end, (start, end, variant, category_id)
     return claimed, counts, nested, overlaps, truncated
 
@@ -231,8 +249,7 @@ def scan(text, policy, folds=None, aliases=None):
     findings to disappear, which is how "this fold decided this finding" is
     measured rather than asserted.
     """
-    if type(text) is not str or len(text) > MAX_TEXT_CHARS:
-        raise ScanError()
+    validate_text(text)
     projection = folding.project(text, folds)
     folded = projection.text
     resolved = categories.resolve_policy(policy)
@@ -273,8 +290,6 @@ def scan(text, policy, folds=None, aliases=None):
                       'lexicon': 'valid', 'structure': 'valid', 'context': 'none'}
             hits.append((start, end, 'org-declared-alias', 'organization', record))
     claimed, superseded, nested, overlaps, truncated = _claim(hits)
-    if len(claimed) > MAX_FINDINGS:
-        raise ScanError('SENSITIVE_SCAN_LIMIT_EXCEEDED')
     ordinals, findings = {}, []
     for start, end, variant, category_id, record in claimed:
         # Back to the document: the span covers the separators the fold removed,

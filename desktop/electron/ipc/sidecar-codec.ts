@@ -1,5 +1,6 @@
 import {
-  CANCEL_GRACE_MS, MAX_FRAME_BYTES, sidecarCancelSchema, sidecarMessageSchema, sidecarRequestSchema,
+  CANCEL_GRACE_MS, MAX_CASE_FRAME_BYTES, MAX_FRAME_BYTES, sidecarCancelSchema, sidecarRequestLimitCode,
+  sidecarMessageSchema, sidecarRequestSchema,
   type SidecarCancel, type SidecarMessage, type SidecarRequest,
 } from '../../shared/sidecar-contract.ts';
 import { ERROR_MESSAGES } from '../../shared/ipc-contract.ts';
@@ -8,14 +9,35 @@ import { strictJson } from './strict-json.ts';
 
 const documentErrorCodes = new Set(['PDF_ENCRYPTED', 'INVALID_PDF', 'DOCUMENT_LIMIT_EXCEEDED', 'DOCUMENT_CONVERSION_FAILED', 'UNSUPPORTED_TEXT_ENCODING']);
 
+export function isCaseEngineResult(message: SidecarMessage): boolean {
+  return message.type === 'result' && 'engine' in message.result && message.result.engine === 'sensitive'
+    && !('operation' in message.result);
+}
+
+function assertRequestSize(method: unknown, bytes: number): void {
+  const code = sidecarRequestLimitCode(method);
+  if (bytes > (code ? MAX_CASE_FRAME_BYTES : MAX_FRAME_BYTES)) throw new Error(code ?? 'PROTOCOL_ERROR');
+}
+
+export function assertSidecarRequestFrameSize(request: SidecarRequest): void {
+  assertRequestSize(request.method, Buffer.byteLength(JSON.stringify(request), 'utf8'));
+}
+
+function checkMessageSize(message: SidecarMessage, bytes: number): void {
+  if (message.type === 'request') assertRequestSize(message.method, bytes);
+  else if (bytes > (isCaseEngineResult(message) ? MAX_CASE_FRAME_BYTES : MAX_FRAME_BYTES))
+    throw new Error('PROTOCOL_ERROR');
+}
+
 export function encodeFrame(raw: unknown): Buffer {
   const parsed = sidecarMessageSchema.safeParse(raw);
   if (!parsed.success) throw new Error('PROTOCOL_ERROR');
-  const body = Buffer.from(JSON.stringify(parsed.data), 'utf8');
-  if (body.length < 1 || body.length > MAX_FRAME_BYTES) throw new Error('PROTOCOL_ERROR');
-  const frame = Buffer.allocUnsafe(4 + body.length);
-  frame.writeUInt32BE(body.length, 0);
-  body.copy(frame, 4);
+  const text = JSON.stringify(parsed.data);
+  const bytes = Buffer.byteLength(text, 'utf8');
+  checkMessageSize(parsed.data, bytes);
+  const frame = Buffer.allocUnsafe(4 + bytes);
+  frame.writeUInt32BE(bytes, 0);
+  frame.write(text, 4, bytes, 'utf8');
   return frame;
 }
 
@@ -45,7 +67,7 @@ export class FrameDecoder {
           offset += count;
           if (this.headerLength < 4) continue;
           const length = this.header.readUInt32BE(0);
-          if (length < 1 || length > MAX_FRAME_BYTES) return this.fail();
+          if (length < 1 || length > MAX_CASE_FRAME_BYTES) return this.fail();
           this.body = Buffer.allocUnsafe(length);
           this.bodyLength = 0;
         }
@@ -57,6 +79,7 @@ export class FrameDecoder {
         const text = new TextDecoder('utf-8', { fatal: true, ignoreBOM: true }).decode(this.body);
         const parsed = sidecarMessageSchema.safeParse(strictJson(text));
         if (!parsed.success) return this.fail();
+        checkMessageSize(parsed.data, this.bodyLength);
         messages.push(parsed.data);
         this.body = null;
         this.headerLength = 0;

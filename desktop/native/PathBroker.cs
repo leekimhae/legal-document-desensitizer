@@ -509,7 +509,9 @@ public static partial class Broker {
         if (op == "commit-publication-held") return CommitPublicationHeld(input,path,anchor,anchorIdentity);
         foreach (string key in new string[]{"sourceAnchor","sourceAnchorIdentity","files","manifestData","activationData","activationPath","operationPath"})
             if (input.ContainsKey(key)) Fail("PATH_PROTOCOL");
-        if (op == "hold-file" || op == "hold-owned-file" || op == "delete-held" || op == "hold-source-file" || op == "read-held-file" || op == "create-held-file" || op == "activate-held" || op == "release-held" || op == "read-held-bytes")
+        if (op == "begin-held-upload" || op == "write-held-upload" || op == "finish-held-upload" || op == "cancel-held-upload")
+            return UploadOperation(input,op,path,anchor,anchorIdentity);
+        if (op == "hold-file" || op == "hold-owned-file" || op == "delete-held" || op == "hold-source-file" || op == "read-held-file" || op == "open-held-file" || op == "create-held-file" || op == "activate-held" || op == "release-held" || op == "read-held-bytes" || op == "read-held-chunk")
             return GenerationOperation(input,op,path,anchor,anchorIdentity,identity);
         if (input.ContainsKey("leaseId") || input.ContainsKey("leases")) Fail("PATH_PROTOCOL");
         if (op == "remove" || op == "remove-empty") return Remove(path,identity,anchor,anchorIdentity,op == "remove-empty");
@@ -558,8 +560,8 @@ public static partial class Broker {
                 using (FileStream stream = new FileStream(lease.Handle, FileAccess.Write)) { stream.Write(writeBytes,0,writeBytes.Length); stream.Flush(true); }
                 return new Dictionary<string, object> {{"bytes", writeBytes.Length}};
             }
-            bool manifestRead=(op=="read-chunk"||op=="hash")&&Path.GetFileName(path)=="ocr.json";
-            int readLimit = manifestRead ? 67108864 : op == "hash" ? MaxSourceFileBytes : 32 * 1024 * 1024;
+            bool largeChunkRead=(op=="read-chunk"||op=="hash")&&(Path.GetFileName(path)=="ocr.json"||op=="read-chunk");
+            int readLimit = largeChunkRead ? 67108864 : op == "hash" ? MaxSourceFileBytes : 32 * 1024 * 1024;
             long maximum = Number(input,"maxBytes",readLimit); if (Size(lease.Info) > maximum) Fail("PATH_LIMIT");
             using (FileStream stream = new FileStream(lease.Handle, FileAccess.Read)) {
                 if (op == "hash") { using (SHA256 hash = SHA256.Create()) return new Dictionary<string, object> {{"sha256", BitConverter.ToString(hash.ComputeHash(stream)).Replace("-","").ToLowerInvariant()}}; }

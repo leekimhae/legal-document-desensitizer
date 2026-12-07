@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import { randomUUID } from 'node:crypto';
 import test from 'node:test';
+import { hostFrame, HostFrameDecoder } from '../../desktop/electron/sidecar/host-transport.ts';
 const module = await import('../../desktop/electron/ipc/sidecar-codec.ts').catch((error) => {
   if (error.code === 'ERR_MODULE_NOT_FOUND') return {};
   throw error;
@@ -29,6 +30,46 @@ function rawFrame(content) {
   head.writeUInt32BE(body.length);
   return Buffer.concat([head, body]);
 }
+
+test('large scan, resolution and vault frames retain their method and fragmented byte framing', () => {
+  const payload = '样'.repeat(520_000);
+  for (const method of ['sensitive.scan', 'sensitive.resolve', 'sensitive.vault-seal']) {
+    const input = { ...request(), method, params: {
+      inputPath: 'C:\\case', outputPath: 'C:\\case\\job', input: { payload }, format: 'txt',
+      inputIdentity: '00000001:0000000000000001', outputDirectoryIdentity: '00000001:0000000000000002',
+      sourceSha256: 'a'.repeat(64),
+    } };
+    const encoded = module.encodeFrame(input);
+    assert.ok(encoded.readUInt32BE(0) > contracts.MAX_FRAME_BYTES);
+    assert.deepEqual(decoder().push(hostFrame(input)), [input]);
+    const stream = decoder();
+    assert.deepEqual(stream.push(encoded.subarray(0, 4)), []);
+    assert.deepEqual(stream.push(encoded.subarray(4)), [input]);
+    stream.end();
+
+    const reply = { ...result(input), result: { engine: 'sensitive', state: 'complete',
+      receipt: { payload }, productionReady: false } };
+    const chunks = module.encodeFrame(reply);
+    const native = new HostFrameDecoder(() => method);
+    for (let at = 0; at < chunks.length; at += 16_384)
+      assert.deepEqual(native.push(chunks.subarray(at, at + 16_384)),
+        at + 16_384 >= chunks.length ? [reply] : []);
+    native.end();
+    assert.throws(() => new HostFrameDecoder(() => 'core.status').push(chunks.subarray(0, 4)),
+      { message: 'PROTOCOL_ERROR' });
+  }
+});
+
+test('a large frame stays restricted to case engine requests and terminal results', () => {
+  const oversizedControl = Buffer.from(JSON.stringify(request()) + ' '.repeat(1_048_576));
+  const oversizedProgress = Buffer.from(JSON.stringify(progress(request())) + ' '.repeat(1_048_576));
+  assert.throws(() => decoder().push(rawFrame(oversizedControl)), { message: 'PROTOCOL_ERROR' });
+  assert.throws(() => new HostFrameDecoder(() => 'sensitive.scan').push(rawFrame(oversizedProgress)),
+    { message: 'PROTOCOL_ERROR' });
+  assert.throws(() => module.assertSidecarRequestFrameSize({ ...request(), method: 'sensitive.scan',
+    params: { input: { text: 'x'.repeat(contracts.MAX_CASE_FRAME_BYTES) } } }),
+  { message: 'SENSITIVE_SCAN_LIMIT_EXCEEDED' });
+});
 
 test('sidecar frames use a four-byte big-endian UTF-8 byte length and survive fragmentation', () => {
   const stream = decoder();
@@ -78,7 +119,7 @@ test('a named sensitive-engine refusal crosses the worker frame unchanged', () =
 test('invalid lengths, UTF-8, JSON, schemas and truncation permanently poison a decoder', () => {
   const input = request();
   const oversized = Buffer.alloc(4);
-  oversized.writeUInt32BE(1_048_577);
+  oversized.writeUInt32BE(64 * 1024 * 1024 + 1);
   for (const bytes of [
     Buffer.alloc(4), oversized, rawFrame(Buffer.from([0xc0, 0xaf])),
     rawFrame(Buffer.from('not json')), rawFrame({ ...input, secret: 'private' }),

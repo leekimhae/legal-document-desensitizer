@@ -97,7 +97,7 @@ BATCH_RECORD_KEYS = ('seq', 'batchId', 'kind', 'method', 'axis', 'values', 'acto
 BATCH_JOURNAL_KEYS = ('batchVersion', 'decisionsVersion', 'resolutionVersion',
                       'saltFingerprint', 'records')
 
-MAX_BATCHES = review.MAX_ROWS
+MAX_BATCHES = 20_000
 MAX_VALUES = 64
 MAX_VALUE_LENGTH = 128
 MAX_ACTOR = decisions.MAX_ACTOR

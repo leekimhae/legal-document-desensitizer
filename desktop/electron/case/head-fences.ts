@@ -8,6 +8,7 @@ import {strictJson} from '../ipc/strict-json.ts';
 import {CaseGenerationStore} from './generation-store.ts';
 import {bytesDigest,canonicalJson} from './commit-container.ts';
 import {CASE_RESOURCE_KEYS,ActivationError,type CaseResourceKey} from '../../shared/activation-contract.ts';
+import {CASE_LEDGER_MAX_BYTES} from '../../shared/case-storage-limits.ts';
 
 export interface CaseFenceSnapshot{heads:Record<CaseResourceKey,string>;ledgerSha256:string;appendSha256:string}
 const hash=z.string().regex(/^[a-f0-9]{64}$/u),identity=z.string().regex(/^[a-f0-9]{8}:[a-f0-9]{16}$/u);
@@ -73,7 +74,8 @@ export async function beginCaseHeadFences(broker:NativePathBroker,c:V2StorageCon
     generations=await CaseGenerationStore.open(broker,c.caseRoot,c.workspaceId,c.case.rootIdentity,c.case.formatSha256);
     for(const [name,digest,expectedIdentity]of [['.idempotency.v2.jsonl',expected.ledgerSha256,undefined],
       ['.idempotency.append.v2.jsonl',expected.appendSha256,c.case.appendLedgerIdentity]] as const){
-      const read=await broker.tryReadHeldFile(join(c.caseRoot,'04_审计与恢复/state-v2',name),{...check,...(expectedIdentity?{identity:expectedIdentity}:{})});
+      const read=await broker.tryOpenHeldFile(join(c.caseRoot,'04_审计与恢复/state-v2',name),
+        {...check,maxBytes:CASE_LEDGER_MAX_BYTES,...(expectedIdentity?{identity:expectedIdentity}:{})});
       if(!read.present||read.file.sha256!==digest)fail();retained.push(read.file.leaseId);
     }
     for(const head of heads){const elected=await generations.resolveHead(head.resourceKey);headIds.push(elected.leaseId);

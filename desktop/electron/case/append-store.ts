@@ -58,10 +58,10 @@ import { canonicalDecision as canonical } from '../review/decision-journal.ts';
 import { SidecarError } from '../sidecar/supervisor.ts';
 import type { CaseErrorCode } from '../../shared/case-contract.ts';
 import {
-  admit, adjudicate, buildRow, foldLedger, nextSeq, serializeRow, settleRow,
+  IDEMPOTENCY_MAX_ROWS, admit, adjudicate, buildRow, foldLedger, nextSeq, serializeRow, settleRow,
   type ArtifactObservation, type LedgerRow,
 } from './idempotency-ledger.ts';
-import { ADMISSION_CODES, appendLine, readLedger, withCaseLock } from './commit-store.ts';
+import { ADMISSION_CODES, appendLine, ledgerWriteFits, readLedger, withCaseLock } from './commit-store.ts';
 import type { NativePathBroker } from '../paths/native-broker.ts';
 import { appendStorageAdmission, registeredCaseStorage } from './case-storage.ts';
 import type { V2StorageContext } from '../workspace/v2-workspace.ts';
@@ -236,7 +236,7 @@ async function provesOriginalIntent(broker: NativePathBroker, request: AppendReq
  *  applied act is not something a later reader may be told did not happen, and it is
  *  not something a guess may complete. */
 async function reconcile(broker: NativePathBroker, request: AppendRequest,
-  row: LedgerRow, fold: ReturnType<typeof foldLedger>): Promise<{ rows: LedgerRow[] } | null> {
+  row: LedgerRow, fold: ReturnType<typeof foldLedger>): Promise<{ rows: LedgerRow[]; byteLength: number } | null> {
   const observed = await readTree(broker, request.caseRoot, request.trail);
   if (observed.kind === 'unreadable') return null;
   const verdict = adjudicate(row, fold, observed as ArtifactObservation);
@@ -264,7 +264,7 @@ async function reconcile(broker: NativePathBroker, request: AppendRequest,
   await appendLine(broker, request.caseRoot,
     serializeRow(settleRow(row, settle, nextSeq(parsed.rows), finished as ArtifactObservation)));
   const next = await readLedger(broker, request.caseRoot);
-  return next.ok ? { rows: next.rows } : null;
+  return next.ok ? { rows: next.rows, byteLength: next.byteLength } : null;
 }
 
 export async function commitAppendFiles(request: AppendRequest): Promise<AppendOutcome> {
@@ -273,6 +273,7 @@ export async function commitAppendFiles(request: AppendRequest): Promise<AppendO
     const ledger = await readLedger(broker, request.caseRoot);
     if (!ledger.ok) return refuse('IDEMPOTENCY_LEDGER_INVALID');
     let rows = ledger.rows;
+    let ledgerBytes = ledger.byteLength;
     let fold = foldLedger(rows);
     const arrival = { workspaceId: request.workspaceId, action: request.action,
       token: request.token, requestDigest: request.requestDigest };
@@ -281,6 +282,7 @@ export async function commitAppendFiles(request: AppendRequest): Promise<AppendO
       const released = await reconcile(broker, request, admission.row, fold);
       if (released) {
         rows = released.rows;
+        ledgerBytes = released.byteLength;
         fold = foldLedger(rows);
         admission = admit(fold, arrival);
       }
@@ -294,6 +296,7 @@ export async function commitAppendFiles(request: AppendRequest): Promise<AppendO
       return { kind: 'committed', payload: verdict.resultPayload, replay: true };
     }
     if (admission.kind !== 'proceed') return refuse(ADMISSION_CODES[admission.kind]);
+    if (rows.length > IDEMPOTENCY_MAX_ROWS - 2) return refuse('IDEMPOTENCY_LIMIT');
 
     // The first-run work: the intent is computed, and refused, before anything is
     // written.  A body that refuses therefore leaves the ledger exactly as it found
@@ -311,7 +314,7 @@ export async function commitAppendFiles(request: AppendRequest): Promise<AppendO
     if (before.kind === 'unreadable') return refuse('IDEMPOTENCY_LEDGER_INVALID');
     const intended = treeOf(body.files);
     const operationId = randomUUID();
-    await appendLine(broker, request.caseRoot, serializeRow(buildRow({
+    const pending = buildRow({
       schemaVersion: 2, seq: nextSeq(rows), token: request.token, workspaceId: request.workspaceId,
       action: request.action, operationId, requestDigest: request.requestDigest,
       inputDigest: body.inputDigest, preStateDigest: before.digest, preStateBytes: before.bytes,
@@ -324,7 +327,13 @@ export async function commitAppendFiles(request: AppendRequest): Promise<AppendO
       acceptedResult: body.resultPayload, state: 'pending', artifactBytes: null, artifactDigest: null,
       resultPayload: {}, stableDigest: null, requestId: request.requestId,
       startedAt: act.startedAt, settledAt: null,
-    })));
+    });
+    const line = serializeRow(pending);
+    const committed = settleRow(pending, 'committed', pending.seq + 1, { kind: 'tree', ...intended });
+    const abandoned = settleRow(pending, 'abandoned', pending.seq + 1, before);
+    if (!ledgerWriteFits(ledgerBytes, line, serializeRow(committed)) ||
+        !ledgerWriteFits(ledgerBytes, line, serializeRow(abandoned))) return refuse('IDEMPOTENCY_LIMIT');
+    await appendLine(broker, request.caseRoot, line);
 
     try {
       await request.writeTrail();

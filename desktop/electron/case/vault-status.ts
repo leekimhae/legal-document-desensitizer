@@ -43,7 +43,7 @@ export async function readVaultStatusInLock(broker: NativePathBroker, caseRoot: 
       const value = envelope[field];
       if (typeof value !== 'string' || !new RegExp(`^[0-9a-f]{${bytes * 2}}$`).test(value)) return invalid();
     }
-    if (typeof envelope.ciphertext !== 'string' || !/^(?:[0-9a-f]{2})+$/.test(envelope.ciphertext)
+    if (typeof envelope.ciphertext !== 'string' || envelope.ciphertext.length < 2 || /[^0-9a-f]/u.test(envelope.ciphertext)
       || envelope.ciphertext.length / 2 !== receipt.data.ciphertextBytes
       || envelope.recordCount !== receipt.data.recordCount || envelope.valueCount !== receipt.data.valueCount
       || envelope.plaintextBytes !== receipt.data.plaintextBytes

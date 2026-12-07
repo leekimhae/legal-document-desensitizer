@@ -65,6 +65,24 @@ test('native checked chunks read a safe page above the one MiB pipe frame', asyn
   await assert.rejects(broker.readChunk(path, original.length - 1, 2, check), { code: 'PATH_LIMIT' });
 });
 
+test('native held large files use bounded chunks and keep the checked identity', async t => {
+  const {NativePathBroker}=await import('../../desktop/electron/paths/native-broker.ts');
+  const root=await mkdtemp(join(tmpdir(),'case-held-chunks-')),broker=new NativePathBroker();
+  t.after(async()=>{await broker.close();await rm(root,{recursive:true,force:true});});
+  const target=join(root,'container.json'),payload=Buffer.alloc(3*1024*1024+17,85);
+  const check={anchor:root,anchorIdentity:(await broker.inspect(root)).identity};
+  await assert.rejects(broker.createHeldFile(target,payload,check),{code:'PATH_LIMIT'});
+  const created=await broker.createHeldFile(target,payload,{...check,maxBytes:4*1024*1024});
+  assert.equal(created.sha256,createHash('sha256').update(payload).digest('hex'));
+  await broker.releaseHeld(created.leaseId);
+  await assert.rejects(broker.tryReadHeldFile(target,check),{code:'PATH_LIMIT'});
+  await assert.rejects(broker.tryReadHeldFile(target,{...check,maxBytes:2*1024*1024}),{code:'PATH_LIMIT'});
+  const read=await broker.tryReadHeldFile(target,{...check,identity:created.identity,maxBytes:4*1024*1024});
+  assert.ok(read.present);
+  assert.deepEqual(read.data,payload);
+  await broker.releaseHeld(read.file.leaseId);
+});
+
 test('failed ACL grants cannot revoke a pre-existing lease owned by another broker', async (t) => {
   const { NativePathBroker } = await import('../../desktop/electron/paths/native-broker.ts');
   const root=await mkdtemp(join(tmpdir(),'t023-acl-owner-'));const owner=new NativePathBroker(),other=new NativePathBroker();

@@ -61,10 +61,10 @@
           "textLength": {
             "type": "integer",
             "minimum": 0,
-            "maximum": 1000000
+            "maximum": 10000000
           },
           "findings": {
-            "maxItems": 5000,
+            "maxItems": 50000,
             "type": "array",
             "items": {
               "type": "object",
@@ -100,22 +100,22 @@
                 "start": {
                   "type": "integer",
                   "minimum": 0,
-                  "maximum": 1000000
+                  "maximum": 10000000
                 },
                 "end": {
                   "type": "integer",
                   "minimum": 1,
-                  "maximum": 1000000
+                  "maximum": 10000000
                 },
                 "length": {
                   "type": "integer",
                   "minimum": 1,
-                  "maximum": 1000000
+                  "maximum": 10000000
                 },
                 "text": {
                   "type": "string",
                   "minLength": 1,
-                  "maxLength": 1000000
+                  "maxLength": 10000000
                 },
                 "contextBefore": {
                   "type": "string",
@@ -272,8 +272,7 @@
       }
     },
     "groups": {
-      "minItems": 1,
-      "maxItems": 20000,
+      "maxItems": 100000,
       "type": "array",
       "items": {
         "type": "object",
@@ -312,7 +311,7 @@
           },
           "mentionIds": {
             "minItems": 1,
-            "maxItems": 20000,
+            "maxItems": 100000,
             "type": "array",
             "items": {
               "type": "string",
@@ -322,7 +321,7 @@
             }
           },
           "entityIds": {
-            "maxItems": 20000,
+            "maxItems": 100000,
             "type": "array",
             "items": {
               "type": "string",
@@ -332,7 +331,7 @@
             }
           },
           "unresolvedMentionIds": {
-            "maxItems": 20000,
+            "maxItems": 100000,
             "type": "array",
             "items": {
               "type": "string",
@@ -354,7 +353,7 @@
       }
     },
     "entities": {
-      "maxItems": 20000,
+      "maxItems": 100000,
       "type": "array",
       "items": {
         "type": "object",
@@ -385,7 +384,7 @@
           "ordinal": {
             "type": "integer",
             "minimum": 1,
-            "maximum": 10000
+            "maximum": 100000
           },
           "token": {
             "type": "string",
@@ -404,17 +403,17 @@
           },
           "surfaceForms": {
             "minItems": 1,
-            "maxItems": 64,
+            "maxItems": 100000,
             "type": "array",
             "items": {
               "type": "string",
               "minLength": 1,
-              "maxLength": 1000
+              "maxLength": 10000000
             }
           },
           "mentionIds": {
             "minItems": 1,
-            "maxItems": 20000,
+            "maxItems": 100000,
             "type": "array",
             "items": {
               "type": "string",
@@ -448,7 +447,7 @@
       }
     },
     "conflicts": {
-      "maxItems": 20000,
+      "maxItems": 100000,
       "type": "array",
       "items": {
         "type": "object",
@@ -484,7 +483,7 @@
           },
           "mentionIds": {
             "minItems": 1,
-            "maxItems": 20000,
+            "maxItems": 100000,
             "type": "array",
             "items": {
               "type": "string",
@@ -495,11 +494,11 @@
           },
           "candidateGroups": {
             "minItems": 2,
-            "maxItems": 20000,
+            "maxItems": 100000,
             "type": "array",
             "items": {
               "minItems": 1,
-              "maxItems": 20000,
+              "maxItems": 100000,
               "type": "array",
               "items": {
                 "type": "string",
@@ -557,7 +556,7 @@
           },
           "mentionIds": {
             "minItems": 1,
-            "maxItems": 20000,
+            "maxItems": 100000,
             "type": "array",
             "items": {
               "type": "string",
@@ -589,27 +588,27 @@
         "mentionCount": {
           "type": "integer",
           "minimum": 0,
-          "maximum": 20000
+          "maximum": 100000
         },
         "entityCount": {
           "type": "integer",
           "minimum": 0,
-          "maximum": 20000
+          "maximum": 100000
         },
         "conflictCount": {
           "type": "integer",
           "minimum": 0,
-          "maximum": 20000
+          "maximum": 100000
         },
         "unresolvedMentionCount": {
           "type": "integer",
           "minimum": 0,
-          "maximum": 20000
+          "maximum": 100000
         },
         "unifiedEntityCount": {
           "type": "integer",
           "minimum": 0,
-          "maximum": 20000
+          "maximum": 100000
         },
         "decisionCount": {
           "type": "integer",
@@ -638,7 +637,7 @@
           "additionalProperties": {
             "type": "integer",
             "minimum": 1,
-            "maximum": 20000
+            "maximum": 100000
           }
         },
         "mentionsByCategory": {
@@ -663,7 +662,7 @@
           "additionalProperties": {
             "type": "integer",
             "minimum": 1,
-            "maximum": 20000
+            "maximum": 100000
           }
         },
         "basisCounts": {
@@ -680,7 +679,7 @@
           "additionalProperties": {
             "type": "integer",
             "minimum": 1,
-            "maximum": 20000
+            "maximum": 100000
           }
         }
       },

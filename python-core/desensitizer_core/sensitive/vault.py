@@ -77,9 +77,9 @@ RECORD_KINDS = ('mapping',)
 BASES = ('findings', 'records')
 # A case mapping is a few hundred values; the cap is a guard against a caller
 # handing the vault an entire document rather than against legitimate use.
-MAX_RECORDS = 2_000
-MAX_VALUES = 20_000
-MAX_PLAINTEXT_BYTES = 4 * 1024 * 1024
+MAX_RECORDS = 100_000
+MAX_VALUES = MAX_RECORDS
+MAX_PLAINTEXT_BYTES = 30 * 1024 * 1024
 
 LINKED_CATEGORIES = tuple(categories.IMPLEMENTED_IDS)
 # A record names the category of the value it restores, so a category the
@@ -595,11 +595,18 @@ def _checked_envelope(envelope):
         if not isinstance(value, str) or len(value) != size * 2 or not _HEX.match(value):
             raise VaultError('SENSITIVE_VAULT_INPUT_INVALID')
     ciphertext = envelope['ciphertext']
-    if not isinstance(ciphertext, str) or len(ciphertext) % 2 or not _HEX.match(ciphertext or ''):
+    if not isinstance(ciphertext, str) or len(ciphertext) % 2:
+        raise VaultError('SENSITIVE_VAULT_INPUT_INVALID')
+    if len(ciphertext) > 2 * MAX_PLAINTEXT_BYTES:
+        raise VaultError('SENSITIVE_VAULT_LIMIT_EXCEEDED')
+    if not _HEX.match(ciphertext or ''):
         raise VaultError('SENSITIVE_VAULT_INPUT_INVALID')
     for field in ('recordCount', 'valueCount', 'plaintextBytes'):
         if not isinstance(envelope[field], int) or envelope[field] < 0:
             raise VaultError('SENSITIVE_VAULT_INPUT_INVALID')
+    if (envelope['recordCount'] > MAX_RECORDS or envelope['valueCount'] > MAX_VALUES
+            or envelope['plaintextBytes'] > MAX_PLAINTEXT_BYTES):
+        raise VaultError('SENSITIVE_VAULT_LIMIT_EXCEEDED')
     return envelope
 
 

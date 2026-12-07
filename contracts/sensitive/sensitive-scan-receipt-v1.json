@@ -20,7 +20,7 @@
     "textLength": {
       "type": "integer",
       "minimum": 0,
-      "maximum": 1000000
+      "maximum": 10000000
     },
     "enabled": {
       "minItems": 1,
@@ -64,7 +64,7 @@
       }
     },
     "findings": {
-      "maxItems": 5000,
+      "maxItems": 50000,
       "type": "array",
       "items": {
         "type": "object",
@@ -100,22 +100,22 @@
           "start": {
             "type": "integer",
             "minimum": 0,
-            "maximum": 1000000
+            "maximum": 10000000
           },
           "end": {
             "type": "integer",
             "minimum": 1,
-            "maximum": 1000000
+            "maximum": 10000000
           },
           "length": {
             "type": "integer",
             "minimum": 1,
-            "maximum": 1000000
+            "maximum": 10000000
           },
           "text": {
             "type": "string",
             "minLength": 1,
-            "maxLength": 1000000
+            "maxLength": 10000000
           },
           "contextBefore": {
             "type": "string",
@@ -239,22 +239,22 @@
         "findingCount": {
           "type": "integer",
           "minimum": 0,
-          "maximum": 5000
+          "maximum": 50000
         },
         "verifiedCount": {
           "type": "integer",
           "minimum": 0,
-          "maximum": 5000
+          "maximum": 50000
         },
         "unverifiedCount": {
           "type": "integer",
           "minimum": 0,
-          "maximum": 5000
+          "maximum": 50000
         },
         "supersededCount": {
           "type": "integer",
           "minimum": 0,
-          "maximum": 100000
+          "maximum": 9007199254740991
         },
         "supersededByCategory": {
           "type": "object",
@@ -278,13 +278,13 @@
           "additionalProperties": {
             "type": "integer",
             "minimum": 1,
-            "maximum": 100000
+            "maximum": 9007199254740991
           }
         },
         "vetoedCount": {
           "type": "integer",
           "minimum": 0,
-          "maximum": 100000
+          "maximum": 9007199254740991
         },
         "vetoedByCategory": {
           "type": "object",
@@ -308,13 +308,13 @@
           "additionalProperties": {
             "type": "integer",
             "minimum": 1,
-            "maximum": 100000
+            "maximum": 9007199254740991
           }
         },
         "nestedCount": {
           "type": "integer",
           "minimum": 0,
-          "maximum": 5000
+          "maximum": 50000
         },
         "nestedTruncated": {
           "type": "boolean"
@@ -322,10 +322,10 @@
         "overlapCount": {
           "type": "integer",
           "minimum": 0,
-          "maximum": 100000
+          "maximum": 9007199254740991
         },
         "nestedCandidates": {
-          "maxItems": 5000,
+          "maxItems": 50000,
           "type": "array",
           "items": {
             "type": "object",
@@ -350,12 +350,12 @@
               "start": {
                 "type": "integer",
                 "minimum": 0,
-                "maximum": 1000000
+                "maximum": 10000000
               },
               "end": {
                 "type": "integer",
                 "minimum": 1,
-                "maximum": 1000000
+                "maximum": 10000000
               },
               "claimedByCategoryId": {
                 "type": "string",
@@ -406,7 +406,7 @@
           "additionalProperties": {
             "type": "integer",
             "minimum": 1,
-            "maximum": 5000
+            "maximum": 50000
           }
         }
       },

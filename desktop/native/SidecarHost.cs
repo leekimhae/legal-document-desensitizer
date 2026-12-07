@@ -19,6 +19,7 @@ namespace CaseRedactor {
 sealed class HostFailure : Exception { internal HostFailure(string code) : base(code) {} }
 public static class SidecarHost {
     const int Maximum = 1048576;
+    const int MaximumCaseFrame = 64 * 1024 * 1024;
     const int MaxPdfPages = 1000;
     const int MaxBlocksPerPage = 2000;
     const int MaxOcrJsonBytes = 64 * 1024 * 1024;
@@ -51,7 +52,8 @@ public static class SidecarHost {
     static volatile bool SecretDelivered;
     static long StderrBytes;
     static int FailureSent;
-    static string RequestId, CaseId, Method, PublishRollbackTarget, PublishTarget, SafeTextTarget, SafeTextContext;
+    static string RequestId, CaseId, PublishRollbackTarget, PublishTarget, SafeTextTarget, SafeTextContext;
+    static volatile string Method;
     static int PublishMaterialCount;
     static int Sequence, ProgressIndex = -1;
     static volatile int RecoveryPhase, RecoveryCommandPhase;
@@ -105,9 +107,8 @@ public static class SidecarHost {
     [DllImport("kernel32.dll")] static extern bool CloseHandle(IntPtr handle);
     static void Fail(string code) { throw new HostFailure(code); }
     static void Check(bool ok) { if (!ok) Fail("HOST_NATIVE"); }
-    static JavaScriptSerializer Json() { return new JavaScriptSerializer { MaxJsonLength=4194304, RecursionLimit=24 }; }
-    // Only the pinned, build-authenticated runtime lock gets the larger budget.
-    // Pipe frames and recovery journals retain their existing small bounds.
+    static JavaScriptSerializer Json(int maximum=4194304) { return new JavaScriptSerializer { MaxJsonLength=maximum, RecursionLimit=24 }; }
+    // The pinned, build-authenticated runtime lock has a separate file budget.
     static Dictionary<string,object> RuntimeLock(string path) {
         if(new System.IO.FileInfo(path).Length>16777216)Fail("HOST_INTEGRITY");
         return new JavaScriptSerializer { MaxJsonLength=16777216, RecursionLimit=24 }.Deserialize<Dictionary<string,object>>(File.ReadAllText(path,Utf8));
@@ -118,21 +119,34 @@ public static class SidecarHost {
     static string Uuid(string text) { Guid id; if(!Guid.TryParseExact(text,"D",out id) || text!=id.ToString("D")) Fail("HOST_PROTOCOL"); return text; }
     static void Send(object value) { byte[] bytes=Utf8.GetBytes(Json().Serialize(value)); Write(Output,bytes,true); }
     static void Event(string name,params object[] fields) { var d=new Dictionary<string,object>{{"protocolVersion",1},{"type","host"},{"event",name}}; for(int i=0;i<fields.Length;i+=2)d.Add((string)fields[i],fields[i+1]); Send(d); }
-    static void Write(Stream stream,byte[] bytes,bool locked) { if(bytes.Length<1||bytes.Length>Maximum)Fail("HOST_PROTOCOL"); if(locked) {lock(OutputLock){Write(stream,bytes,false);} return;} byte[] h={(byte)(bytes.Length>>24),(byte)(bytes.Length>>16),(byte)(bytes.Length>>8),(byte)bytes.Length}; stream.Write(h,0,4);stream.Write(bytes,0,bytes.Length);stream.Flush(); }
-    static byte[] Read(Stream stream) { byte[] h=new byte[4]; int first=stream.ReadByte(); if(first<0)return null;h[0]=(byte)first;Exact(stream,h,1,3);long n=((long)h[0]<<24)|(h[1]<<16)|(h[2]<<8)|h[3];if(n<1||n>Maximum)Fail("HOST_PROTOCOL");byte[] bytes=new byte[(int)n];Exact(stream,bytes,0,(int)n);return bytes; }
+    static void Write(Stream stream,byte[] bytes,bool locked,int maximum=Maximum) { if(bytes.Length<1||bytes.Length>maximum)Fail("HOST_PROTOCOL"); if(locked) {lock(OutputLock){Write(stream,bytes,false,maximum);} return;} byte[] h={(byte)(bytes.Length>>24),(byte)(bytes.Length>>16),(byte)(bytes.Length>>8),(byte)bytes.Length}; stream.Write(h,0,4);stream.Write(bytes,0,bytes.Length);stream.Flush(); }
+    static byte[] Read(Stream stream,Func<int> maximum) { byte[] h=new byte[4]; int first=stream.ReadByte(); if(first<0)return null;h[0]=(byte)first;Exact(stream,h,1,3);long n=((long)h[0]<<24)|(h[1]<<16)|(h[2]<<8)|h[3];if(n<1||n>maximum())Fail("HOST_PROTOCOL");byte[] bytes=new byte[(int)n];Exact(stream,bytes,0,(int)n);return bytes; }
     static void Exact(Stream s,byte[] b,int offset,int count) { while(count>0){int n=s.Read(b,offset,count);if(n==0)Fail("HOST_PROTOCOL");offset+=n;count-=n;} }
     // JavaScriptSerializer silently overwrites duplicate keys. Reject those before
     // deserializing either a pipe frame or an untrusted recovery record.
     sealed class JsonKeys {
-        readonly string text; int pos; internal JsonKeys(string value){text=value;}
+        readonly string text; readonly JavaScriptSerializer keyDecoder=Json(); int pos; internal JsonKeys(string value){text=value;}
         void White(){while(pos<text.Length&&" \r\n\t".IndexOf(text[pos])>=0)pos++;}
         char Peek(){White();if(pos>=text.Length)Fail("HOST_PROTOCOL");return text[pos];}
-        string String(){int start=pos;if(text[pos++]!='"')Fail("HOST_PROTOCOL");bool closed=false;while(pos<text.Length){char c=text[pos++];if(c=='\\'){if(pos>=text.Length)Fail("HOST_PROTOCOL");pos++;}else if(c=='"'){closed=true;break;}}if(!closed)Fail("HOST_PROTOCOL");return Json().Deserialize<string>(text.Substring(start,pos-start));}
-        void Value(int depth){if(depth>24)Fail("HOST_PROTOCOL");char c=Peek();if(c=='{'){pos++;var keys=new HashSet<string>(StringComparer.Ordinal);if(Peek()=='}'){pos++;return;}while(true){if(Peek()!='"')Fail("HOST_PROTOCOL");if(!keys.Add(String()))Fail("HOST_PROTOCOL");if(Peek()!=':')Fail("HOST_PROTOCOL");pos++;Value(depth+1);c=Peek();pos++;if(c=='}')return;if(c!=',')Fail("HOST_PROTOCOL");}}else if(c=='['){pos++;if(Peek()==']'){pos++;return;}while(true){Value(depth+1);c=Peek();pos++;if(c==']')return;if(c!=',')Fail("HOST_PROTOCOL");}}else if(c=='"')String();else{int start=pos;while(pos<text.Length&&",]} \r\n\t".IndexOf(text[pos])<0)pos++;if(start==pos)Fail("HOST_PROTOCOL");}}
+        string String(bool key){int start=pos;if(text[pos++]!='"')Fail("HOST_PROTOCOL");bool escaped=false;while(pos<text.Length){char c=text[pos++];if(c=='\\'){if(pos>=text.Length)Fail("HOST_PROTOCOL");pos++;escaped=true;}else if(c=='"'){if(!key)return null;return escaped?keyDecoder.Deserialize<string>(text.Substring(start,pos-start)):text.Substring(start+1,pos-start-2);}}Fail("HOST_PROTOCOL");return null;}
+        void Value(int depth){if(depth>24)Fail("HOST_PROTOCOL");char c=Peek();if(c=='{'){pos++;var keys=new HashSet<string>(StringComparer.Ordinal);if(Peek()=='}'){pos++;return;}while(true){if(Peek()!='"')Fail("HOST_PROTOCOL");if(!keys.Add(String(true)))Fail("HOST_PROTOCOL");if(Peek()!=':')Fail("HOST_PROTOCOL");pos++;Value(depth+1);c=Peek();pos++;if(c=='}')return;if(c!=',')Fail("HOST_PROTOCOL");}}else if(c=='['){pos++;if(Peek()==']'){pos++;return;}while(true){Value(depth+1);c=Peek();pos++;if(c==']')return;if(c!=',')Fail("HOST_PROTOCOL");}}else if(c=='"')String(false);else{int start=pos;while(pos<text.Length&&",]} \r\n\t".IndexOf(text[pos])<0)pos++;if(start==pos)Fail("HOST_PROTOCOL");}}
         internal void Validate(){Value(0);White();if(pos!=text.Length)Fail("HOST_PROTOCOL");}
     }
-    static Dictionary<string,object> StrictJson(byte[] bytes){string text=Utf8.GetString(bytes);new JsonKeys(text).Validate();var d=Json().Deserialize<Dictionary<string,object>>(text);if(d==null)Fail("HOST_PROTOCOL");return d;}
-    static Dictionary<string,object> Decode(byte[] bytes) { try {var result=StrictJson(bytes);Version(result);return result;} catch(HostFailure){throw;}catch{Fail("HOST_PROTOCOL");return null;} }
+    static Dictionary<string,object> StrictJson(byte[] bytes,int maximum=4194304){string text=Utf8.GetString(bytes);new JsonKeys(text).Validate();var d=Json(maximum).Deserialize<Dictionary<string,object>>(text);if(d==null)Fail("HOST_PROTOCOL");return d;}
+    static Dictionary<string,object> Decode(byte[] bytes) { try {var result=StrictJson(bytes,bytes.Length>Maximum?MaximumCaseFrame:Maximum);Version(result);return result;} catch(HostFailure){throw;}catch{Fail("HOST_PROTOCOL");return null;} }
+    static bool LargeCaseMethod(string method) {
+        return method=="sensitive.scan"||method=="sensitive.resolve"||method=="sensitive.vault-seal";
+    }
+    static Dictionary<string,object> DecodeUpstream(byte[] bytes) {
+        var message=Decode(bytes);
+        if(bytes.Length>Maximum&&(Text(message,"type")!="request"||!LargeCaseMethod(Text(message,"method"))))Fail("HOST_PROTOCOL");
+        return message;
+    }
+    static Dictionary<string,object> DecodeWorker(byte[] bytes) {
+        var message=Decode(bytes);
+        if(bytes.Length>Maximum&&(Text(message,"type")!="result"||!LargeCaseMethod(Method)))Fail("HOST_PROTOCOL");
+        return message;
+    }
     static string Canonical(string path) {
         if(path==null||path.Length>1024||!Regex.IsMatch(path,@"^[A-Za-z]:[\\/]"))Fail("HOST_PATH");path=path.Replace('/','\\');
         foreach(string part in path.Substring(3).Split('\\'))if(part.Length==0||part=="."||part==".."||Regex.IsMatch(part,"[\\x00-\\x1f\\x7f<>:\"|?*]|[. ]$")||Regex.IsMatch(part,@"^(con|prn|aux|nul|com[1-9]|lpt[1-9])(?:\.|$)",RegexOptions.IgnoreCase))Fail("HOST_PATH");
@@ -881,7 +895,7 @@ public static class SidecarHost {
         if(SecretDelivered)Fail("HOST_PROTOCOL");       // one secret per job, and only one
         if(Method=="sensitive.recovery-session"&&RecoveryPhase!=3)Fail("HOST_PROTOCOL");
         int length=((int)bytes[12]<<24)|((int)bytes[13]<<16)|((int)bytes[14]<<8)|bytes[15];
-        if(length<1||length>Maximum-16||bytes.Length!=16+length)Fail("HOST_PROTOCOL");
+        if(length<1||length>4096||bytes.Length!=16+length)Fail("HOST_PROTOCOL");
         // The frame is forwarded whole, label and salt included.  The worker's
         // reader tells the two shapes apart by that label *before* either is
         // parsed - a `SEN1` frame must not be offered to a JSON deserialiser,
@@ -915,10 +929,21 @@ public static class SidecarHost {
     // stand-in is the one the worker is required to send, and does not try to
     // write a message per code it does not own.
     const string _ENGINE_MESSAGE = "操作未能完成。";
-    static void ReadWorker() {try{byte[] bytes;while((bytes=Read(WorkerOutput))!=null){WorkerFrames++;var d=Decode(bytes);WorkerFrame(d);Write(Output,bytes,true);}}catch{if(WorkerFrames==0&&Exited)Failure(WorkerDead());else Failure("HOST_PROTOCOL");} }
+    static void ReadWorker() {
+        bool terminal=false;
+        Func<int> maximum=()=>!terminal&&LargeCaseMethod(Method)?MaximumCaseFrame:Maximum;
+        try {
+            byte[] bytes;
+            while((bytes=Read(WorkerOutput,maximum))!=null){
+                WorkerFrames++;var d=DecodeWorker(bytes);WorkerFrame(d);
+                string type=Text(d,"type");terminal=terminal||type=="result"||type=="error";
+                Write(Output,bytes,true,bytes.Length>Maximum?MaximumCaseFrame:Maximum);
+            }
+        } catch {if(WorkerFrames==0&&Exited)Failure(WorkerDead());else Failure("HOST_PROTOCOL");}
+    }
     static string WorkerDead(){uint code;try{Check(GetExitCodeProcess(Process,out code));}catch{return WorkerExit;}return unchecked((int)code)==0||unchecked((int)code)==2?WorkerExit:"HOST_REAP";}
     static void DiscardErrors() {try{byte[] b=new byte[8192];int n;while((n=WorkerError.Read(b,0,b.Length))>0)Interlocked.Add(ref StderrBytes,n);}catch{} }
-    static void WriteWorker() {try{foreach(byte[] b in Requests.GetConsumingEnumerable()){Write(WorkerInput,b,false);
+    static void WriteWorker() {try{foreach(byte[] b in Requests.GetConsumingEnumerable()){Write(WorkerInput,b,false,b.Length>Maximum?MaximumCaseFrame:Maximum);
         // The zeroing belongs here and not at the enqueue site.  `TryAdd` stores
         // the *reference*, so a sender that cleared its own array right after
         // queueing it would be clearing the very bytes this thread has not
@@ -1023,13 +1048,14 @@ public static class SidecarHost {
         Event("recovered","jobs",jobs);
     }
     public static int Main() {
-        try {Stream input=Console.OpenStandardInput();byte[] bytes;while((bytes=Read(input))!=null){
+        Func<int> maximum=()=>!IsMineru&&Started&&!Exited&&!Failed&&RequestId==null?MaximumCaseFrame:Maximum;
+        try {Stream input=Console.OpenStandardInput();byte[] bytes;while((bytes=Read(input,maximum))!=null){
             // The secret channel is tested before anything is parsed: a secret
             // frame is not JSON, and running it through `Decode` first would mean
             // the bytes went through a deserialiser - and possibly into an error
             // - before anyone decided they were a secret.
             if(IsSecret(bytes)){DeliverSecret(bytes);Array.Clear(bytes,0,bytes.Length);continue;}
-            var d=Decode(bytes);string type=Text(d,"type");
+            var d=DecodeUpstream(bytes);string type=Text(d,"type");
             if(type=="host.prepare")Prepare(d);else if(type=="host.recover"){Recover(d);return 0;}else if(type=="host.run")Run(d);
             else if(type=="host.terminate"){Keys(d,"protocolVersion","type","jobId");if(JobId==null)Fail("HOST_STATE");if(!Reap())Fail("HOST_REAP");}
             else if(type=="host.cleanup"){Keys(d,"protocolVersion","type","jobId");Cleanup();return 0;}

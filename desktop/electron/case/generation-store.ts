@@ -1,8 +1,9 @@
 import { createHash, randomUUID } from 'node:crypto';
 import { readdir } from 'node:fs/promises';
 import { join } from 'node:path';
+import { CASE_CONTAINER_MAX_BYTES } from '../../shared/case-storage-limits.ts';
 import { NativePathBroker, PathError } from '../paths/native-broker.ts';
-import { verifyContainer } from './commit-container.ts';
+import { verifyContainer, type CommitContainer } from './commit-container.ts';
 import { generationIdSchema, recordGenerationOwnership } from './generation-recovery.ts';
 import {
   ACTIVATION_MAX_CHAIN, ACTIVATION_PROTOCOL, ActivationError, CASE_RESOURCE_KEYS, actionResource,
@@ -111,7 +112,7 @@ export class CaseGenerationStore {
       if (current) {
         if (current.object.kind !== 'container') throw new ActivationError('ACTIVATION_INVALID');
         const path = join(statePath(this.root), resource, 'objects', current.object.generationId, 'container.json');
-        const object = await this.broker.tryReadHeldFile(path, this.check());
+        const object = await this.broker.tryReadHeldFile(path, { ...this.check(), maxBytes: CASE_CONTAINER_MAX_BYTES });
         if (!object.present) throw new ActivationError('OBJECT_INCOMPLETE');
         heldIds.push(object.file.leaseId);
         if (object.file.sha256 !== current.object.sha256 || sha(object.data) !== object.file.sha256 || object.file.bytes !== current.object.bytes)
@@ -139,22 +140,25 @@ export class CaseGenerationStore {
   retainedLeaseIds(leaseId:string):string[]{
     const state=this.heads.get(leaseId);if(!state)throw new ActivationError('STATE_CONFLICT');return [...state.heldIds];
   }
-  async readActivatedSuccessor(leaseId:string,predecessorDigest:string):Promise<{record:ActivationRecord;headDigest:string;bytes:Buffer}|null> {
+  async readActivatedSuccessor(leaseId:string,predecessorDigest:string):Promise<
+    {record:ActivationRecord;headDigest:string;bytes:Buffer;container:CommitContainer;predecessorBytes:number|null}|null> {
     const state=this.heads.get(leaseId);if(!state)throw new ActivationError('STATE_CONFLICT');
     const index=state.history.findIndex(entry=>entry.record.predecessorDigest===predecessorDigest);
     if(index<0){if(state.headDigest===predecessorDigest)return null;throw new ActivationError('ACTIVATION_INVALID');}
     const entry=state.history[index],object=entry.record.object;
     if(object.kind!=='container')throw new ActivationError('ACTIVATION_INVALID');
     const path=join(statePath(this.root),state.resource,'objects',object.generationId,'container.json');
-    const read=await this.broker.tryReadHeldFile(path,this.check());
+    const read=await this.broker.tryReadHeldFile(path,{...this.check(),maxBytes:CASE_CONTAINER_MAX_BYTES});
     if(!read.present)throw new ActivationError('OBJECT_INCOMPLETE');state.heldIds.push(read.file.leaseId);
+    if(read.file.sha256!==object.sha256)throw new ActivationError('OBJECT_INCOMPLETE');
+    const bytes=read.data;
     const prior=index?state.history[index-1].record.object:null;
-    const verified=verifyContainer(read.data);
-    if(read.file.bytes!==object.bytes||read.file.sha256!==object.sha256||sha(read.data)!==object.sha256||!verified.ok||
+    const verified=verifyContainer(bytes);
+    if(bytes.length!==object.bytes||!verified.ok||verified.artifactDigest!==object.sha256||
       verified.container.action!==object.containerAction||verified.container.operationId!==entry.record.operationId||
       verified.container.requestDigest!==entry.record.requestDigest||verified.container.preStateDigest!==(prior?.kind==='container'?prior.sha256:null))
       throw new ActivationError('OBJECT_INCOMPLETE');
-    return {...structuredClone(entry),bytes:read.data};
+    return {...structuredClone(entry),bytes,container:verified.container,predecessorBytes:prior?.kind==='container'?prior.bytes:null};
   }
   async commitContainerGeneration(leaseId: string, supplied: Buffer, metadata: { tokenDigest: string;generationId?:string;
     checkpoint?:(phase:string)=>Promise<void> }): Promise<CommittedGeneration> {
@@ -179,7 +183,7 @@ export class CaseGenerationStore {
       const objectPath = join(objectDirectory, 'container.json');
       candidate = { directory: objectDirectory, directoryIdentity: directory.identity, path: objectPath };
       const object = await this.broker.createHeldFile(objectPath, bytes, {
-        anchor: objectDirectory, anchorIdentity: directory.identity,
+        anchor: objectDirectory, anchorIdentity: directory.identity, maxBytes: CASE_CONTAINER_MAX_BYTES,
       });
       state.heldIds.push(object.leaseId);
       candidate.identity = object.identity; candidate.leaseId = object.leaseId;

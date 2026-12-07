@@ -27,6 +27,10 @@ import { z } from 'zod';
 // the pins, so the workbench can never offer a category the engine would
 // silently ignore or display a variant the engine never emits.
 export const SENSITIVE_POLICY_VERSION = 'sensitive-policy-v2';
+export const SENSITIVE_MAX_TEXT_CHARS = 10_000_000;
+export const SENSITIVE_MAX_DOCUMENT_FINDINGS = 50_000;
+export const SENSITIVE_MAX_CASE_FINDINGS = 100_000;
+export const SENSITIVE_MAX_CASE_DOCUMENTS = 64;
 // v5: case-local declared aliases, rare role names, address tails, and OCR ID
 // guesses demoted to candidates. Old decisions must not silently bind new spans.
 export const SENSITIVE_RULE_SET_VERSION = 'sensitive-rules-v5';
@@ -96,7 +100,12 @@ export const sensitivePolicyMessages = Object.freeze({
   SENSITIVE_CATEGORY_NOT_IMPLEMENTED: '该脱敏类别尚未实现，启用它会得到一份未扫描过该类别的结果，因此不允许启用。',
 });export type SensitivePolicyCode = keyof typeof sensitivePolicyMessages;
 export const sensitivePolicyCodeSchema = z.enum(Object.keys(sensitivePolicyMessages) as [SensitivePolicyCode, ...SensitivePolicyCode[]]);
-export const sensitiveScanCodeSchema = z.enum(['SENSITIVE_TEXT_INVALID', 'SENSITIVE_SCAN_LIMIT_EXCEEDED']);
+export const sensitiveScanMessages = Object.freeze({
+  SENSITIVE_TEXT_INVALID: '材料正文不可用，请重新解析相关材料后再运行识别。',
+  SENSITIVE_SCAN_LIMIT_EXCEEDED: '识别数据超出处理上限。每份材料最多 1000 万字、5 万条命中，全案最多 64 份材料、10 万条命中。请拆分材料或分案后重试。',
+});
+export const sensitiveScanCodeSchema = z.enum(Object.keys(sensitiveScanMessages) as
+  [keyof typeof sensitiveScanMessages, ...(keyof typeof sensitiveScanMessages)[]]);
 export type SensitiveScanCode = z.infer<typeof sensitiveScanCodeSchema>;
 
 // T05.2 evidence, extended by T05.3.  Checked properties, each tri-state:
@@ -255,8 +264,8 @@ export const sensitiveFindingSchema = z.strictObject({
   // Code-point offsets, not UTF-16 units.  The Python engine owns the
   // numbering; a renderer that indexes a JavaScript string directly must
   // convert, and the conversion is asserted by the engine's own test.
-  start: z.number().int().min(0).max(1_000_000), end: z.number().int().min(1).max(1_000_000), length: z.number().int().min(1).max(1_000_000),
-  text: unicodeScalarTextSchema(1, 1_000_000), contextBefore: unicodeScalarTextSchema(0, 24), contextAfter: unicodeScalarTextSchema(0, 24),
+  start: z.number().int().min(0).max(SENSITIVE_MAX_TEXT_CHARS), end: z.number().int().min(1).max(SENSITIVE_MAX_TEXT_CHARS), length: z.number().int().min(1).max(SENSITIVE_MAX_TEXT_CHARS),
+  text: unicodeScalarTextSchema(1, SENSITIVE_MAX_TEXT_CHARS), contextBefore: unicodeScalarTextSchema(0, 24), contextAfter: unicodeScalarTextSchema(0, 24),
   suggestedToken: z.string().min(3).max(40).regex(/^【[^【】\n]{1,20}\d{1,6}】$/), confidencePermille: z.number().int().min(1).max(1000),
   evidence: sensitiveEvidenceSchema, verified: z.boolean() })
   .superRefine(findingChecks);
@@ -265,22 +274,22 @@ export type SensitiveFinding = z.infer<typeof sensitiveFindingSchema>;
 /** The per-text statistics block.  Extracted rather than restated so that the
  *  case-level receipt below can require the same block for every document it
  *  reports: two copies of a counter are two counters that can drift apart. */
-const sensitiveScanStatsSchema = z.strictObject({ findingCount: z.number().int().min(0).max(5000),
-    verifiedCount: z.number().int().min(0).max(5000), unverifiedCount: z.number().int().min(0).max(5000),
-    supersededCount: z.number().int().min(0).max(100_000),
-    supersededByCategory: z.partialRecord(sensitiveCategoryIdSchema, z.number().int().min(1).max(100_000)),
-    vetoedCount: z.number().int().min(0).max(100_000),
-    vetoedByCategory: z.partialRecord(sensitiveCategoryIdSchema, z.number().int().min(1).max(100_000)),
+const sensitiveScanStatsSchema = z.strictObject({ findingCount: z.number().int().min(0).max(SENSITIVE_MAX_DOCUMENT_FINDINGS),
+    verifiedCount: z.number().int().min(0).max(SENSITIVE_MAX_DOCUMENT_FINDINGS), unverifiedCount: z.number().int().min(0).max(SENSITIVE_MAX_DOCUMENT_FINDINGS),
+    supersededCount: z.number().int().min(0),
+    supersededByCategory: z.partialRecord(sensitiveCategoryIdSchema, z.number().int().min(1)),
+    vetoedCount: z.number().int().min(0),
+    vetoedByCategory: z.partialRecord(sensitiveCategoryIdSchema, z.number().int().min(1)),
     // T05.6.  A candidate that lost a claim is either nested inside the finding
     // that claimed it or merely overlapping its start, and the nested ones are
     // listed so a reader can see what covered what.  `nestedCandidates` is
     // capped, which is what `nestedTruncated` exists to say.
-    nestedCount: z.number().int().min(0).max(5000),
-    nestedTruncated: z.boolean(), overlapCount: z.number().int().min(0).max(100_000),
+    nestedCount: z.number().int().min(0).max(SENSITIVE_MAX_DOCUMENT_FINDINGS),
+    nestedTruncated: z.boolean(), overlapCount: z.number().int().min(0),
     nestedCandidates: z.array(z.strictObject({ categoryId: sensitiveCategoryIdSchema,
-      start: z.number().int().min(0).max(1_000_000), end: z.number().int().min(1).max(1_000_000),
-      claimedByCategoryId: sensitiveCategoryIdSchema })).max(5000),
-    byCategory: z.partialRecord(sensitiveCategoryIdSchema, z.number().int().min(1).max(5000)) });
+      start: z.number().int().min(0).max(SENSITIVE_MAX_TEXT_CHARS), end: z.number().int().min(1).max(SENSITIVE_MAX_TEXT_CHARS),
+      claimedByCategoryId: sensitiveCategoryIdSchema })).max(SENSITIVE_MAX_DOCUMENT_FINDINGS),
+    byCategory: z.partialRecord(sensitiveCategoryIdSchema, z.number().int().min(1).max(SENSITIVE_MAX_DOCUMENT_FINDINGS)) });
 export type SensitiveScanStats = z.infer<typeof sensitiveScanStatsSchema>;
 
 /** The checks that hold for one scanned text, whatever text it is: the counters
@@ -311,20 +320,25 @@ function scanTextChecks(receipt: { findings: SensitiveFinding[]; stats: Sensitiv
   if (!receipt.stats.nestedTruncated
       && receipt.stats.supersededCount !== receipt.stats.nestedCount + receipt.stats.overlapCount)
     invalid('Superseded candidates are neither nested nor overlapping');
-  // A nested candidate is reported *because* something covered it: it has to lie
-  // inside a finding the receipt also lists.
-  for (const nested of receipt.stats.nestedCandidates) {
-    if (nested.end > receipt.textLength) { invalid('A nested candidate lies outside the scanned text'); break; }
-    if (!receipt.findings.some((finding) => finding.start <= nested.start && nested.end <= finding.end)) {
-      invalid('A nested candidate is not inside any reported finding');
-      break;
-    }
-  }
   let cursor = -1;
   for (const finding of receipt.findings) {
-    if (finding.start <= cursor) { invalid('Findings overlap or are out of order'); break; }
-    if (finding.end > receipt.textLength) { invalid('Finding lies outside the scanned text'); break; }
+    if (finding.start <= cursor) return invalid('Findings overlap or are out of order');
+    if (finding.end > receipt.textLength) return invalid('Finding lies outside the scanned text');
     cursor = finding.end;
+  }
+  // Validated findings are ordered and disjoint. Locate the last finding
+  // starting at or before each nested span, even if the nested list is unordered.
+  for (const nested of receipt.stats.nestedCandidates) {
+    if (nested.end > receipt.textLength) return invalid('A nested candidate lies outside the scanned text');
+    let low = 0;
+    let high = receipt.findings.length;
+    while (low < high) {
+      const mid = low + Math.floor((high - low) / 2);
+      if (receipt.findings[mid].start <= nested.start) low = mid + 1;
+      else high = mid;
+    }
+    if (low === 0 || receipt.findings[low - 1].end < nested.end)
+      return invalid('A nested candidate is not inside any reported finding');
   }
   // Key order is not part of the contract: the Python side serialises sorted,
   // so the comparison is by key set and value.
@@ -349,9 +363,9 @@ function scanCategorySplitChecks(receipt: { enabled: SensitiveCategoryId[]; disa
 
 export const sensitiveScanReceiptSchema = z.strictObject({ ruleSetVersion: supportedRecognitionVersionSchema,
   policyVersion: z.literal(SENSITIVE_POLICY_VERSION), foldingVersion: z.literal(SENSITIVE_FOLDING_VERSION),
-  textLength: z.number().int().min(0).max(1_000_000),
+  textLength: z.number().int().min(0).max(SENSITIVE_MAX_TEXT_CHARS),
   enabled: z.array(sensitiveCategoryIdSchema).min(1), disabled: z.array(sensitiveCategoryIdSchema),
-  findings: z.array(sensitiveFindingSchema).max(5000),
+  findings: z.array(sensitiveFindingSchema).max(SENSITIVE_MAX_DOCUMENT_FINDINGS),
   stats: sensitiveScanStatsSchema }).superRefine((receipt, ctx) => {
   scanTextChecks(receipt, ctx);
   scanCategorySplitChecks(receipt, ctx);
@@ -371,8 +385,8 @@ export type SensitiveScanReceipt = z.infer<typeof sensitiveScanReceiptSchema>;
  *  `resultPayload.policyDigest` (§4.7.2), so repeating them once per document
  *  would be a second copy that can disagree with the first. */
 export const caseScanDocumentReceiptSchema = z.strictObject({ documentId: z.string().min(1).max(64),
-  textLength: z.number().int().min(0).max(1_000_000), textSha256: z.string().regex(/^[0-9a-f]{64}$/),
-  findings: z.array(sensitiveFindingSchema).max(5000), stats: sensitiveScanStatsSchema })
+  textLength: z.number().int().min(0).max(SENSITIVE_MAX_TEXT_CHARS), textSha256: z.string().regex(/^[0-9a-f]{64}$/),
+  findings: z.array(sensitiveFindingSchema).max(SENSITIVE_MAX_DOCUMENT_FINDINGS), stats: sensitiveScanStatsSchema })
   .superRefine(scanTextChecks);
 export type CaseScanDocumentReceipt = z.infer<typeof caseScanDocumentReceiptSchema>;
 
@@ -392,20 +406,18 @@ export type CaseScanDocumentReceipt = z.infer<typeof caseScanDocumentReceiptSche
  *
  *  `min(1)` because a scan without a document is not a scan: the engine refuses
  *  an empty document list (`_case_documents`), so an empty `documents` array is
- *  a receipt no run can produce and is refused here rather than stored.
- *
- *  Exported as fields rather than only as a schema so the action's response -
- *  the same object plus the binding readings (§4.7.4.2: `resultPayload`) - can be
- *  built without restating a single one of them. */
-export const caseScanReceiptFields = {
+ *  a receipt no run can produce and is refused here rather than stored. */
+const caseScanReceiptFields = {
   ruleSetVersion: supportedRecognitionVersionSchema,
   policyVersion: z.literal(SENSITIVE_POLICY_VERSION),
   foldingVersion: z.literal(SENSITIVE_FOLDING_VERSION),
   enabled: z.array(sensitiveCategoryIdSchema).min(1), disabled: z.array(sensitiveCategoryIdSchema),
-  documents: z.array(caseScanDocumentReceiptSchema).min(1),
+  documents: z.array(caseScanDocumentReceiptSchema).min(1).max(SENSITIVE_MAX_CASE_DOCUMENTS),
 };
 export const caseScanReceiptSchema = z.strictObject(caseScanReceiptFields).superRefine((receipt, ctx) => {
   scanCategorySplitChecks(receipt, ctx);
+  if (receipt.documents.reduce((total, doc) => total + doc.findings.length, 0) > SENSITIVE_MAX_CASE_FINDINGS)
+    ctx.addIssue({ code: 'custom', message: 'The case exceeds the scan finding limit' });
   if (receipt.ruleSetVersion === 'sensitive-rules-v4' && receipt.documents.some(d => d.findings.some(f => f.variant === 'org-declared-alias')))
     ctx.addIssue({ code: 'custom', message: 'The declared-alias variant requires rules v5' });
 });
@@ -525,7 +537,7 @@ export type SensitiveResolutionOutcome = z.infer<typeof sensitiveResolutionOutco
 // reported as unresolved rather than given a token on a guess.
 export const sensitiveResolutionMessages = Object.freeze({
   SENSITIVE_RESOLUTION_INPUT_INVALID: '案件材料无效（文书编号重复、键集合不符或正文不是文本），未开始跨文件解析。',
-  SENSITIVE_RESOLUTION_LIMIT_EXCEEDED: '案件规模超出上限，未开始跨文件解析。',
+  SENSITIVE_RESOLUTION_LIMIT_EXCEEDED: '分组数据超出处理上限。全案最多处理 10 万条命中，数据大小也受处理容量限制。请拆分案件后重新识别和分组。',
   SENSITIVE_RESOLUTION_DECISION_INVALID: '律师决定无效：只接受按类别分组的分组决定，且同一类别只能有一份完整重述。',
   SENSITIVE_RESOLUTION_DECISION_UNKNOWN: '律师决定引用了本次案件里不存在的发现。',
   SENSITIVE_RESOLUTION_DECISION_CONFLICT: '同一类别收到了两份决定，无法确定以哪一份为准。',
@@ -547,9 +559,13 @@ const sensitiveEntityIdSchema = z.string().min(3).max(64).regex(sensitiveEntityI
 // split by listing the parts, names it split can be merged by listing them
 // together, and an abstention is completed by placing what it left open.
 export const sensitiveResolutionDecisionSchema = z.strictObject({ kind: sensitiveDecisionKindSchema,
-  clusters: z.array(z.array(sensitiveMentionIdSchema).min(1).max(5000)).min(1).max(512) })
+  clusters: z.array(z.array(sensitiveMentionIdSchema).min(1).max(SENSITIVE_MAX_CASE_FINDINGS))
+    .min(1).max(SENSITIVE_MAX_CASE_FINDINGS) })
   .superRefine((decision, ctx) => {
     const listed = decision.clusters.flat();
+    if (listed.length > SENSITIVE_MAX_CASE_FINDINGS)
+      ctx.addIssue({ code: 'too_big', origin: 'array', maximum: SENSITIVE_MAX_CASE_FINDINGS, inclusive: true,
+        path: ['clusters'], message: 'The decision exceeds the mention limit' });
     if (new Set(listed).size !== listed.length)
       ctx.addIssue({ code: 'custom', message: 'A mention is placed in two groups' });
   });
@@ -589,10 +605,10 @@ export const sensitiveResolvedFindingSchema = z.strictObject({
 export type SensitiveResolvedFinding = z.infer<typeof sensitiveResolvedFindingSchema>;
 
 export const sensitiveResolutionEntitySchema = z.strictObject({ entityId: sensitiveEntityIdSchema,
-  categoryId: sensitiveCategoryIdSchema, ordinal: z.number().int().min(1).max(10_000),
+  categoryId: sensitiveCategoryIdSchema, ordinal: z.number().int().min(1).max(SENSITIVE_MAX_CASE_FINDINGS),
   token: z.string().min(3).max(40).regex(sensitiveTokenPattern), basis: sensitiveResolutionBasisSchema,
-  surfaceForms: z.array(z.string().min(1).max(1000)).min(1).max(64),
-  mentionIds: z.array(sensitiveMentionIdSchema).min(1).max(20_000),
+  surfaceForms: z.array(unicodeScalarTextSchema(1, SENSITIVE_MAX_TEXT_CHARS)).min(1).max(SENSITIVE_MAX_CASE_FINDINGS),
+  mentionIds: z.array(sensitiveMentionIdSchema).min(1).max(SENSITIVE_MAX_CASE_FINDINGS),
   documentIds: z.array(z.string().min(1).max(64)).min(1).max(64) })
   .superRefine((entity, ctx) => {
     const invalid = (message: string) => ctx.addIssue({ code: 'custom', message });
@@ -608,9 +624,9 @@ export type SensitiveResolutionEntity = z.infer<typeof sensitiveResolutionEntity
 
 export const sensitiveResolutionGroupSchema = z.strictObject({ groupId: z.string().min(3).max(64).regex(/^[a-z_]+#\d+$/),
   categoryId: sensitiveCategoryIdSchema, outcome: sensitiveResolutionOutcomeSchema,
-  mentionIds: z.array(sensitiveMentionIdSchema).min(1).max(20_000),
-  entityIds: z.array(sensitiveEntityIdSchema).max(20_000),
-  unresolvedMentionIds: z.array(sensitiveMentionIdSchema).max(20_000) })
+  mentionIds: z.array(sensitiveMentionIdSchema).min(1).max(SENSITIVE_MAX_CASE_FINDINGS),
+  entityIds: z.array(sensitiveEntityIdSchema).max(SENSITIVE_MAX_CASE_FINDINGS),
+  unresolvedMentionIds: z.array(sensitiveMentionIdSchema).max(SENSITIVE_MAX_CASE_FINDINGS) })
   .superRefine((group, ctx) => {
     const invalid = (message: string) => ctx.addIssue({ code: 'custom', message });
     // A group is one spelling of one category.  It is `conflict` exactly when some
@@ -631,8 +647,8 @@ export type SensitiveResolutionGroup = z.infer<typeof sensitiveResolutionGroupSc
 // so an evidence artifact may quote it.
 export const sensitiveResolutionConflictSchema = z.strictObject({ conflictId: z.string().min(2).max(32).regex(/^c\d+$/),
   kind: sensitiveConflictKindSchema, categoryId: sensitiveCategoryIdSchema,
-  mentionIds: z.array(sensitiveMentionIdSchema).min(1).max(20_000),
-  candidateGroups: z.array(z.array(sensitiveMentionIdSchema).min(1).max(20_000)).min(2).max(20_000),
+  mentionIds: z.array(sensitiveMentionIdSchema).min(1).max(SENSITIVE_MAX_CASE_FINDINGS),
+  candidateGroups: z.array(z.array(sensitiveMentionIdSchema).min(1).max(SENSITIVE_MAX_CASE_FINDINGS)).min(2).max(SENSITIVE_MAX_CASE_FINDINGS),
   reason: z.string().min(1).max(500) })
   .superRefine((conflict, ctx) => {
     if (!ambiguousCategories.has(conflict.categoryId))
@@ -643,8 +659,8 @@ export const sensitiveResolutionConflictSchema = z.strictObject({ conflictId: z.
 export type SensitiveResolutionConflict = z.infer<typeof sensitiveResolutionConflictSchema>;
 
 export const sensitiveResolutionDocumentSchema = z.strictObject({ textSha256: z.string().regex(/^[a-f0-9]{64}$/), documentId: z.string().min(1).max(64),
-  textLength: z.number().int().min(0).max(1_000_000),
-  findings: z.array(sensitiveResolvedFindingSchema).max(5000) })
+  textLength: z.number().int().min(0).max(SENSITIVE_MAX_TEXT_CHARS),
+  findings: z.array(sensitiveResolvedFindingSchema).max(SENSITIVE_MAX_DOCUMENT_FINDINGS) })
   .superRefine((document, ctx) => {
     let cursor = -1;
     for (const finding of document.findings) {
@@ -658,29 +674,30 @@ export const sensitiveResolutionDocumentSchema = z.strictObject({ textSha256: z.
 // recorded even when it agreed with the engine.  Distinct from the request shape
 // because a receipt states one grouping per category, not the cluster list.
 export const sensitiveResolutionDecisionEchoSchema = z.strictObject({ kind: sensitiveDecisionKindSchema,
-  categoryId: sensitiveCategoryIdSchema, mentionIds: z.array(sensitiveMentionIdSchema).min(1).max(20_000) });
+  categoryId: sensitiveCategoryIdSchema, mentionIds: z.array(sensitiveMentionIdSchema).min(1).max(SENSITIVE_MAX_CASE_FINDINGS) });
 
 export const sensitiveResolutionReceiptSchema = z.strictObject({
   resolutionVersion: z.literal(SENSITIVE_RESOLUTION_VERSION),
   normalizationVersion: z.literal(SENSITIVE_NORMALIZATION_VERSION),
   ruleSetVersion: supportedRecognitionVersionSchema, policyVersion: z.literal(SENSITIVE_POLICY_VERSION),
   enabled: z.array(sensitiveCategoryIdSchema).min(1),
-  documents: z.array(sensitiveResolutionDocumentSchema).min(1).max(64),
-  groups: z.array(sensitiveResolutionGroupSchema).min(1).max(20_000),
-  entities: z.array(sensitiveResolutionEntitySchema).max(20_000),
-  conflicts: z.array(sensitiveResolutionConflictSchema).max(20_000),
+  documents: z.array(sensitiveResolutionDocumentSchema).min(1).max(SENSITIVE_MAX_CASE_DOCUMENTS),
+  groups: z.array(sensitiveResolutionGroupSchema).max(SENSITIVE_MAX_CASE_FINDINGS),
+  entities: z.array(sensitiveResolutionEntitySchema).max(SENSITIVE_MAX_CASE_FINDINGS),
+  conflicts: z.array(sensitiveResolutionConflictSchema).max(SENSITIVE_MAX_CASE_FINDINGS),
   decisions: z.array(sensitiveResolutionDecisionEchoSchema).max(12),
   resolved: z.boolean(),
   stats: z.strictObject({ documentCount: z.number().int().min(1).max(64),
-    mentionCount: z.number().int().min(0).max(20_000), entityCount: z.number().int().min(0).max(20_000),
-    conflictCount: z.number().int().min(0).max(20_000), unresolvedMentionCount: z.number().int().min(0).max(20_000),
-    unifiedEntityCount: z.number().int().min(0).max(20_000), decisionCount: z.number().int().min(0).max(12),
-    byCategory: z.partialRecord(sensitiveCategoryIdSchema, z.number().int().min(1).max(20_000)),
-    mentionsByCategory: z.partialRecord(sensitiveCategoryIdSchema, z.number().int().min(1).max(20_000)),
-    basisCounts: z.partialRecord(sensitiveResolutionBasisSchema, z.number().int().min(1).max(20_000)) }),
+    mentionCount: z.number().int().min(0).max(SENSITIVE_MAX_CASE_FINDINGS), entityCount: z.number().int().min(0).max(SENSITIVE_MAX_CASE_FINDINGS),
+    conflictCount: z.number().int().min(0).max(SENSITIVE_MAX_CASE_FINDINGS), unresolvedMentionCount: z.number().int().min(0).max(SENSITIVE_MAX_CASE_FINDINGS),
+    unifiedEntityCount: z.number().int().min(0).max(SENSITIVE_MAX_CASE_FINDINGS), decisionCount: z.number().int().min(0).max(12),
+    byCategory: z.partialRecord(sensitiveCategoryIdSchema, z.number().int().min(1).max(SENSITIVE_MAX_CASE_FINDINGS)),
+    mentionsByCategory: z.partialRecord(sensitiveCategoryIdSchema, z.number().int().min(1).max(SENSITIVE_MAX_CASE_FINDINGS)),
+    basisCounts: z.partialRecord(sensitiveResolutionBasisSchema, z.number().int().min(1).max(SENSITIVE_MAX_CASE_FINDINGS)) }),
 }).superRefine((receipt, ctx) => {
   const invalid = (message: string) => ctx.addIssue({ code: 'custom', message });
   const findings = receipt.documents.flatMap((document) => document.findings);
+  if (findings.length > SENSITIVE_MAX_CASE_FINDINGS) invalid('The case exceeds the mention limit');
   if (receipt.ruleSetVersion === 'sensitive-rules-v4' && findings.some(f => f.variant === 'org-declared-alias'))
     invalid('The declared-alias variant requires rules v5');
   // A case is resolved exactly when nothing was left open, so the headline flag can
@@ -723,9 +740,9 @@ export const sensitiveResolutionReceiptSchema = z.strictObject({
   if (grouped.length !== findings.length) invalid('Groups do not account for every mention');
   const openGroups = receipt.groups.filter((group) => group.outcome === 'conflict');
   if (openGroups.length !== receipt.conflicts.length) invalid('The conflict list and the open groups disagree');
-  const sets = openGroups.map((group) => [...group.unresolvedMentionIds].sort().join());
+  const sets = new Set(openGroups.map((group) => [...group.unresolvedMentionIds].sort().join()));
   for (const conflict of receipt.conflicts)
-    if (!sets.includes([...conflict.mentionIds].sort().join())) invalid('A conflict does not restate an open group');
+    if (!sets.has([...conflict.mentionIds].sort().join())) invalid('A conflict does not restate an open group');
   for (const decision of receipt.decisions)
     if (!ambiguousCategories.has(decision.categoryId)) invalid('A decision was recorded for an identity category');
   if (new Set(receipt.decisions.map((decision) => decision.categoryId)).size !== receipt.decisions.length)
@@ -889,9 +906,9 @@ export const SENSITIVE_VAULT_NONCE_BYTES = 12;
 export const SENSITIVE_VAULT_TAG_BYTES = 16;
 export const SENSITIVE_VAULT_KEY_BYTES = 32;
 export const SENSITIVE_VAULT_MASTER_MIN_BYTES = 32;
-export const SENSITIVE_VAULT_MAX_RECORDS = 2_000;
-export const SENSITIVE_VAULT_MAX_VALUES = 20_000;
-export const SENSITIVE_VAULT_MAX_PLAINTEXT_BYTES = 4 * 1024 * 1024;
+export const SENSITIVE_VAULT_MAX_RECORDS = SENSITIVE_MAX_CASE_FINDINGS;
+export const SENSITIVE_VAULT_MAX_VALUES = SENSITIVE_MAX_CASE_FINDINGS;
+export const SENSITIVE_VAULT_MAX_PLAINTEXT_BYTES = 30 * 1024 * 1024;
 export const SENSITIVE_VAULT_RECORD_KINDS = ['mapping'] as const;
 export const SENSITIVE_VAULT_BASES = ['findings', 'records'] as const;
 // The two workspace directories this layer names.  `03_实体与映射` is the section
@@ -943,7 +960,7 @@ export const sensitiveVaultMessages = Object.freeze({
   SENSITIVE_VAULT_NONCE_REUSED: '同一案件密钥下重复使用了随机数，已拒绝：重复随机数会使 AES-GCM 失去保密性。',
   SENSITIVE_VAULT_AUTH_FAILED: '密文校验失败：密钥不对、案件不对或字节被改动，均不返回任何明文。',
   SENSITIVE_VAULT_REALM_MISMATCH: '信封不属于本案（案件编号、版本或盐不一致），拒绝开封。',
-  SENSITIVE_VAULT_LIMIT_EXCEEDED: '映射规模超出上限，拒绝封存。',
+  SENSITIVE_VAULT_LIMIT_EXCEEDED: '映射数据超出封存上限。最多支持 10 万条映射、10 万个原值和 30 MiB 明文。',
   SENSITIVE_VAULT_PUBLISH_FORBIDDEN: '目标位于 Agent 发布区，拒绝写入：密封映射不得进入 Agent 可读目录。',
   SENSITIVE_VAULT_TARGET_FORBIDDEN: '目标不是内部区的「实体与映射」分节，拒绝写入。',
   SENSITIVE_VAULT_SECRET_IN_LOG: '日志记录携带了密钥材料或还原值，已整条丢弃而不是打码。',

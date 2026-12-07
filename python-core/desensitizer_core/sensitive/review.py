@@ -47,7 +47,7 @@ import sys
 sys.dont_write_bytecode = True
 
 from . import categories
-from .resolution import RESOLUTION_VERSION
+from .resolution import MAX_MENTIONS, RESOLUTION_VERSION
 
 REVIEW_VERSION = 'sensitive-review-v1'
 
@@ -62,7 +62,7 @@ FILTER_AXES = ('risk', 'document', 'category')
 # Selector keys, so a misspelled axis is a refusal rather than a silently
 # ignored constraint - an ignored filter is a filter that lies about the list.
 SELECTOR_KEYS = ('risks', 'documentIds', 'categoryIds')
-MAX_ROWS = 20_000
+MAX_ROWS = MAX_MENTIONS
 MAX_SELECTOR_VALUES = 512
 
 
@@ -70,6 +70,7 @@ class ReviewError(Exception):
     """A findings list that cannot be produced.  Every code is a named refusal."""
 
     CODES = ('SENSITIVE_REVIEW_INPUT_INVALID',
+             'SENSITIVE_REVIEW_LIMIT_EXCEEDED',
              'SENSITIVE_REVIEW_FILTER_INVALID',
              'SENSITIVE_REVIEW_FILTER_TARGET_UNKNOWN')
 
@@ -109,6 +110,9 @@ def _documents_of(resolution):
         findings = document.get('findings')
         if type(findings) is not list:
             raise ReviewError()
+        total += len(findings)
+        if total > MAX_ROWS:
+            raise ReviewError('SENSITIVE_REVIEW_LIMIT_EXCEEDED')
         for finding in findings:
             if (type(finding) is not dict or type(finding.get('mentionId')) is not str
                     or type(finding.get('categoryId')) is not str
@@ -129,9 +133,6 @@ def _documents_of(resolution):
             # half-filled pair is a row the workbench could not render honestly.
             if (finding.get('entityId') is None) != (finding.get('suggestedToken') is None):
                 raise ReviewError()
-        total += len(findings)
-    if total > MAX_ROWS:
-        raise ReviewError()
     return documents, conflicts
 
 

@@ -71,7 +71,8 @@ test('the vocabulary is closed, and it is asymmetric on purpose', () => {
 
 test('every refusal has a name, and a name nobody declared is not a name', () => {
   const codes = Object.keys(sensitiveDecisionMessages);
-  assert.equal(codes.length, 9);
+  assert.equal(codes.length, 10);
+  assert.match(sensitiveDecisionMessages.SENSITIVE_DECISION_LIMIT_EXCEEDED, /10 万条/u);
   for (const code of codes) {
     assert.match(code, /^SENSITIVE_DECISION_[A-Z_]+$/, code);
     assert.ok(sensitiveDecisionMessages[code].trim().length > 0, `${code} must explain itself`);

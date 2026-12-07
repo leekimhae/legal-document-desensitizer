@@ -1,8 +1,9 @@
 import { z } from 'zod';
+import { SENSITIVE_MAX_TEXT_CHARS } from './sensitive-contract.ts';
 
 export const sourceBindingSchema = z.strictObject({
   documentId: z.string().min(1).max(64),
-  textLength: z.number().int().min(0).max(1_000_000),
+  textLength: z.number().int().min(0).max(SENSITIVE_MAX_TEXT_CHARS),
   textSha256: z.string().regex(/^[a-f0-9]{64}$/),
 });
 export const sourceBindingsSchema = z.array(sourceBindingSchema).min(1).max(64)

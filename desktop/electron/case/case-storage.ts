@@ -1,4 +1,5 @@
 import { NativePathBroker, PathError, type HeldFile } from '../paths/native-broker.ts';
+import { CASE_CONTAINER_MAX_BYTES, CASE_LEDGER_MAX_BYTES } from '../../shared/case-storage-limits.ts';
 import type { V2StorageContext } from '../workspace/v2-workspace.ts';
 import { WorkspaceError } from '../workspace/layout.ts';
 import { V2CaseCommitStore } from './generation-commit-store.ts';
@@ -33,13 +34,14 @@ export async function readCaseContainerBytes(broker:NativePathBroker,root:string
   const binding=registeredCaseStorage(broker,root);if(binding)return binding.store.readBytesForScope(action);
   if(await isV2Root(root))throw new WorkspaceError('WORKSPACE_VERSION');
   const anchor=await broker.inspect(root),read=await broker.tryReadHeldFile(join(root,CASE_ARTIFACTS[action]),
-    {anchor:root,anchorIdentity:anchor.identity});
+    {anchor:root,anchorIdentity:anchor.identity,maxBytes:CASE_CONTAINER_MAX_BYTES});
   if(!read.present)return null;if(!verifyContainer(read.data).ok)throw new GenerationLedgerError();return read.data;
 }
 export async function readCaseAppendLedgerBytes(broker:NativePathBroker,root:string,_create=false):Promise<Buffer|null>{
   const binding=registeredCaseStorage(broker,root);if(!binding)throw new GenerationLedgerError();
   if(binding.append)return Buffer.from(binding.append.bytes);
-  const path=caseLedgerPath(broker,root,''),check={anchor:root,anchorIdentity:binding.context.case.rootIdentity,identity:binding.context.case.appendLedgerIdentity};
+  const path=caseLedgerPath(broker,root,''),check={anchor:root,anchorIdentity:binding.context.case.rootIdentity,
+    identity:binding.context.case.appendLedgerIdentity,maxBytes:CASE_LEDGER_MAX_BYTES};
   const read=await broker.tryReadHeldFile(path,check);
   if(!read.present)throw new GenerationLedgerError();binding.append={file:read.file,bytes:Buffer.from(read.data)};return Buffer.from(read.data);
 }

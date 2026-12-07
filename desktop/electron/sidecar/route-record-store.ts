@@ -6,6 +6,7 @@ import { uuidSchema } from '../../shared/ipc-contract.ts';
 import { ocrResultSchema } from '../../shared/ocr-contract.ts';
 import { pdfSampleResultSchema } from '../../shared/pdf-routing-contract.ts';
 import { compareRouteSummaries,routeRecordSchema,routeSummary,type RouteRecord } from '../../shared/routing-contract.ts';
+import { SENSITIVE_MAX_TEXT_CHARS } from '../../shared/sensitive-contract.ts';
 import { importedInputs, importedInputsInTransaction } from '../import/import-store.ts';
 import { recoverRegionInputs } from '../case/region-input-stage.ts';
 import { NativePathBroker } from '../paths/native-broker.ts';
@@ -180,14 +181,16 @@ export class RouteRecordStore {
  private async readVerifiedText(broker:NativePathBroker,path:string,
   anchor:{anchor:string;anchorIdentity:string},expectedBytes:number,expectedSha256:string,legacy=false){
      const file=await broker.inspect(path,anchor),check={...anchor,identity:file.identity};
-     if(file.directory||file.bytes!==expectedBytes||expectedBytes>32*1024*1024)throw new SidecarError('INVALID_RESPONSE');
+     const maxBytes=4*SENSITIVE_MAX_TEXT_CHARS;
+     if(file.directory||file.bytes!==expectedBytes)throw new SidecarError('INVALID_RESPONSE');
+     if(expectedBytes>maxBytes)throw new SidecarError('SENSITIVE_SCAN_LIMIT_EXCEEDED');
      let bytes:Buffer;
      if(file.bytes<=1048576)bytes=await broker.read(path,check);
      else{
       const chunks:Buffer[]=[];
       for(let offset=0;offset<file.bytes;offset+=1048576)
        chunks.push(await broker.readChunk(path,offset,Math.min(1048576,file.bytes-offset),
-        {...check,maxBytes:32*1024*1024}));
+        {...check,maxBytes}));
       bytes=Buffer.concat(chunks);
      }
      // Check the bytes actually handed to the scanner, including a read-time replacement.

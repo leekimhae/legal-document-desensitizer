@@ -43,6 +43,19 @@ test('a busy workspace reaches the client as BUSY', async () => {
   assert.equal(answer.error.message, '工作区正在处理另一项操作，请稍后重试。');
 });
 
+test('too many mentions in a grouping decision produce a Chinese capacity refusal before IPC', async () => {
+  const { SENSITIVE_MAX_CASE_FINDINGS } = await import('../../desktop/shared/sensitive-contract.ts');
+  const bridge = createCaseBridge(() => assert.fail('an oversized grouping should never be sent'));
+  const clusters = [Array.from({ length: SENSITIVE_MAX_CASE_FINDINGS }, (_, index) => `material:${index}`),
+    [`material:${SENSITIVE_MAX_CASE_FINDINGS}`]];
+  const answer = await bridge.request({ protocolVersion: 1, requestId: randomUUID(), workspaceId: randomUUID(),
+    action: 'resolve.decide', clientToken: randomUUID(), expectedResolutionDigest: 'f'.repeat(64),
+    decisions: [{ kind: 'partition', clusters }] });
+  assert.equal(answer.ok, false);
+  assert.equal(answer.error.code, 'SENSITIVE_RESOLUTION_LIMIT_EXCEEDED');
+  assert.match(answer.error.message, /10 万条.*拆分/u);
+});
+
 test('an answer the channel cannot vouch for is still refused, not passed through', async () => {
   const request = scanRequest();
   const bridge = createCaseBridge(async () => ({ protocolVersion: 1, requestId: request.requestId,

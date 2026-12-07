@@ -31,6 +31,7 @@ import hashlib
 import json
 import sys
 import unittest
+from unittest.mock import patch
 
 sys.dont_write_bytecode = True
 REPO = Path(__file__).absolute().parents[2]
@@ -106,6 +107,18 @@ class ContextRebindingTests(unittest.TestCase):
     def entry(self, trail, listing=None):
         view = decisions.replay(trail, listing or self.listing, SALT)
         return next(item for item in view['entries'] if item['rowId'] == self.row['rowId'])
+
+    def test_replay_digests_a_shared_entity_once(self):
+        first = self.row
+        other = row_of(self.listing, 'p2', 'name')
+        self.assertEqual(first['entityId'], other['entityId'])
+        trail = decisions.decide(journal_for(self.listing), self.listing, SALT,
+                                 first['rowId'], 'confirm', ACTOR, AT)
+        trail = decisions.decide(trail, self.listing, SALT, other['rowId'], 'confirm', ACTOR, LATER)
+        with patch.object(decisions, 'group_digest', wraps=decisions.group_digest) as digest:
+            view = decisions.replay(trail, self.listing, SALT)
+        self.assertEqual(view['stats']['settledCount'], 2)
+        self.assertEqual(digest.call_count, 1)
 
     def test_v2_records_bind_group_and_printed_replacement(self):
         for kind, token in [('confirm', None), ('edit', '【姓名9】'), ('keep', None)]:
@@ -680,6 +693,10 @@ class RefusalTests(unittest.TestCase):
         moved['records'][0]['digest'] = decisions._record_digest(moved['records'][0])
         with self.assertRaises(decisions.DecisionError) as caught:
             decisions.replay(moved, self.listing, SALT)
+        reached.add(caught.exception.code)
+        with patch.object(decisions, 'MAX_RECORDS', 0):
+            with self.assertRaises(decisions.DecisionError) as caught:
+                decisions.decide(base, self.listing, SALT, self.row['rowId'], 'confirm', ACTOR, AT)
         reached.add(caught.exception.code)
         self.assertEqual(reached, set(decisions.DecisionError.CODES))
 

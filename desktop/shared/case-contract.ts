@@ -1,12 +1,12 @@
 import { z } from 'zod';
-import { ERROR_MESSAGES, uuidSchema } from './ipc-contract.ts';
+import { correlationId, ERROR_MESSAGES, uuidSchema } from './ipc-contract.ts';
 import { workspaceMessages } from './workspace-contract.ts';
 import {
-  caseScanReceiptFields, caseScanReceiptSchema,
+  caseScanReceiptSchema, SENSITIVE_MAX_CASE_FINDINGS,
   sensitiveCategoryCatalogSchema, sensitivePassphraseMessages, sensitivePolicyCodeSchema, sensitivePolicyMessages, sensitivePolicySchema,
   sensitiveResolutionCodeSchema, sensitiveResolutionDecisionSchema, sensitiveResolutionMessages,
   sensitiveResolutionReceiptSchema,
-  sensitiveScanCodeSchema, sensitiveVaultCodeSchema, sensitiveVaultMessages,
+  sensitiveScanCodeSchema, sensitiveScanMessages, sensitiveVaultCodeSchema, sensitiveVaultMessages,
   sensitiveVaultReceiptSchema,
 } from './sensitive-contract.ts';
 // WB-03.  The review family's three codes travel on this channel now, and they
@@ -105,7 +105,7 @@ export const CASE_NEW_ERROR_MESSAGES = Object.freeze({
   IDEMPOTENCY_ABANDONED: '上一次受理并未施加到案件上，可以用同一次确认重新提交。',
   IDEMPOTENCY_INDETERMINATE: '上一次受理是否已经施加无法判定，已阻止此操作的后续请求，需人工确认后处理。',
   IDEMPOTENCY_RESULT_UNAVAILABLE: '此次确认已判定为已施加，但保存的结果不可用，不能按当前产物重算后顶替。',
-  IDEMPOTENCY_LIMIT: '本案的确认记录已达上限，需人工处理后才能继续提交写操作。',
+  IDEMPOTENCY_LIMIT: '本案的保存结果或确认记录超出容量上限。请拆分案件，或联系维护人员处理后再继续。',
   IDEMPOTENCY_LEDGER_INVALID: '确认台账不可解析或最后一行不完整，已停止此操作的读写，不做自动截断。',
   SENSITIVE_SIGN_LEDGER_TRUNCATED: '签署台账最后一行不完整（崩溃留下的半行），需先按恢复流程处置。',
   WORKSPACE_DRAINING: '正在切换案件，暂不接受新的写请求。',
@@ -135,6 +135,7 @@ export const caseErrorMessages: Readonly<Record<string, string>> = Object.freeze
   // the two entries above were already doing, extended to the rest of its family.
   ...workspaceMessages,
   ...sensitivePolicyMessages,
+  ...sensitiveScanMessages,
   ...sensitiveResolutionMessages,
   ...sensitiveVaultMessages,
   // The passphrase record's six names.  They are here rather than in
@@ -350,10 +351,16 @@ export const caseRequestSchema = z.discriminatedUnion('action', [
   //     rows that no longer hold what the lawyer saw, which is exactly what §4.9.1
   //     forbids.
   z.strictObject({ ...base, action: z.literal('resolve.decide'), workspaceId: caseWorkspaceIdSchema,
-    decisions: z.array(sensitiveResolutionDecisionSchema).max(512),
+    decisions: z.array(sensitiveResolutionDecisionSchema).max(12),
     expectedResolutionDigest: digestSchema, clientToken: clientTokenSchema }),
 ]);
 export type CaseRequest = z.infer<typeof caseRequestSchema>;
+
+export function caseRequestFailure(raw: unknown, error: z.ZodError): CaseResponse {
+  const groupingTooLarge = error.issues.some(issue => issue.code === 'too_big'
+    && issue.path[0] === 'decisions' && issue.maximum === SENSITIVE_MAX_CASE_FINDINGS);
+  return caseFailure(correlationId(raw), groupingTooLarge ? 'SENSITIVE_RESOLUTION_LIMIT_EXCEEDED' : 'INVALID_REQUEST');
+}
 
 // ---- 响应 ------------------------------------------------------------------
 // §4.2.3: no response payload is rewritten.  The `result` member of each wired
@@ -379,7 +386,7 @@ export const casePolicyWriteSchema = z.strictObject({ revision: z.number().int()
 // The last line is why this schema exists: the container's `payload` stays the
 // receipt alone (§4.7.4.4 - that is the product `scan.receipt` hands back), and
 // the digest of the policy the scan was made under travels beside it.
-export const caseScanRunResultSchema = z.strictObject({ ...caseScanReceiptFields, policyDigest: digestSchema });
+export const caseScanRunResultSchema = caseScanReceiptSchema.safeExtend({ policyDigest: digestSchema });
 export const caseScanReceiptViewSchema = z.strictObject({ receipt: caseScanReceiptSchema.nullable(),
   stale: z.boolean() });
 /** A read-only, secret-free Main snapshot. Ready describes structure and binding;

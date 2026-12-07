@@ -19,7 +19,14 @@ if(a.Length>4){t.GetField("PublishRollbackTarget",f).SetValue(null,a[4]);t.GetFi
 if(a.Length>5)t.GetField("SafeTextTarget",f).SetValue(null,a[5]);
 if(a.Length>6)t.GetField("SafeTextContext",f).SetValue(null,a[6]);
 if(a.Length>7)t.GetField("PublishMaterialCount",f).SetValue(null,int.Parse(a[7]));
-var v=new JavaScriptSerializer().Deserialize<Dictionary<string,object>>(a[2]); try{t.GetMethod(a[1],f).Invoke(null,new object[]{v});Console.Write("OK");}catch(TargetInvocationException e){Console.Write(e.InnerException.Message);}return 0;} }`);
+try{if(a[2]=="--stdin"){using(var input=Console.OpenStandardInput())using(var output=new System.IO.MemoryStream()){
+Func<int> limit=()=> (int)t.GetField("MaximumCaseFrame",f).GetRawConstantValue();
+var bytes=(byte[])t.GetMethod("Read",f).Invoke(null,new object[]{input,limit});
+var v=t.GetMethod(a[1],f).Invoke(null,new object[]{bytes});t.GetMethod(a[1]=="DecodeUpstream"?"ValidateRequest":"WorkerFrame",f).Invoke(null,new object[]{v});
+t.GetMethod("Write",f).Invoke(null,new object[]{output,bytes,true,limit()});
+output.Position=0;var copy=(byte[])t.GetMethod("Read",f).Invoke(null,new object[]{output,limit});
+if(!System.Linq.Enumerable.SequenceEqual(bytes,copy))throw new Exception("WIRE_MISMATCH");}}
+else{var v=new JavaScriptSerializer().Deserialize<Dictionary<string,object>>(a[2]);t.GetMethod(a[1],f).Invoke(null,new object[]{v});}Console.Write("OK");}catch(TargetInvocationException e){Console.Write(e.InnerException.Message);}return 0;} }`);
   const compiler=join(process.env.SystemRoot??'C:\\Windows','Microsoft.NET/Framework64/v4.0.30319/csc.exe');
   for(const [name,sources] of [['host.exe',[resolve('desktop/native/SidecarHost.cs'),join(validator,'Integrity.cs')]],['harness.exe',[join(validator,'Harness.cs')]]]){
     const result=spawnSync(compiler,['/nologo','/codepage:65001','/platform:x64','/target:exe','/reference:System.Web.Extensions.dll',`/out:${join(validator,name)}`,...sources],{encoding:'utf8',windowsHide:true});
@@ -28,6 +35,16 @@ var v=new JavaScriptSerializer().Deserialize<Dictionary<string,object>>(a[2]); t
 });
 after(()=>{if(validator)rmSync(validator,{recursive:true,force:true});});
 function validate(method,value,wireMethod,rollbackTarget,safeTextTarget,safeTextContext,materialCount){const args=[join(validator,'host.exe'),method,JSON.stringify(value)];if(wireMethod)args.push(wireMethod);if(rollbackTarget||safeTextTarget)args.push(rollbackTarget??'');if(safeTextTarget)args.push(safeTextTarget);if(safeTextContext)args.push(safeTextContext);if(materialCount!==undefined){while(args.length<7)args.push('');args.push(String(materialCount));}const result=spawnSync(join(validator,'harness.exe'),args,{encoding:'utf8',windowsHide:true});assert.equal(result.status,0,result.stderr);return result.stdout;}
+function decodeNative(direction, wireMethod, input) {
+  const body = Buffer.from(input);
+  const header = Buffer.alloc(4);
+  header.writeUInt32BE(body.length);
+  const result = spawnSync(join(validator, 'harness.exe'), [join(validator, 'host.exe'), direction,
+    '--stdin', wireMethod], { input: Buffer.concat([header, body]), encoding: 'utf8',
+    windowsHide: true, timeout: 15_000 });
+  assert.equal(result.status, 0, result.error?.message ?? result.stderr);
+  return result.stdout;
+}
 function frame(value) { const body = Buffer.from(JSON.stringify(value)); const head = Buffer.alloc(4); head.writeUInt32BE(body.length); return Buffer.concat([head, body]); }
 async function run(bytes) {
   const child = spawn(exe, [], { windowsHide: true, stdio: ['pipe', 'pipe', 'pipe'] });
@@ -57,6 +74,25 @@ test('native host rejects malformed UTF-8 and incomplete frames', { skip: !exist
 test('native host rejects duplicate control keys', { skip: !existsSync(exe) }, async () => {
   const b=Buffer.from('{"protocolVersion":1,"type":"host.run","type":"host.cleanup"}');const h=Buffer.alloc(4);h.writeUInt32BE(b.length);
   assert.deepEqual(await run(Buffer.concat([h,b])), [{protocolVersion:1,type:'host',event:'failed',code:'HOST_PROTOCOL'}]);
+});
+
+test('Windows host decodes case frames beyond the old JSON serializer limit and still checks their envelope', () => {
+  const id = '11111111-1111-4111-8111-111111111111';
+  const method = 'sensitive.resolve';
+  const common = { protocolVersion: 1, jobId: id, requestId: id, caseId: id };
+  const payload = 'x'.repeat(5 * 1024 * 1024);
+  const request = JSON.stringify({ ...common, type: 'request', method, timeoutMs: 30_000,
+    params: { inputPath: 'C:\\case', outputPath: 'C:\\case\\job', format: 'txt', input: { payload },
+      inputIdentity: '00000001:0000000000000001', outputDirectoryIdentity: '00000001:0000000000000002',
+      sourceSha256: 'a'.repeat(64) } });
+  assert.equal(decodeNative('DecodeUpstream', method, request), 'OK');
+  assert.equal(decodeNative('DecodeUpstream', method, request.replace(method, 'core.status')), 'HOST_PROTOCOL');
+  assert.equal(decodeNative('DecodeUpstream', method, request.replace('"payload":', '"payload":"first","pay\\u006coad":')), 'HOST_PROTOCOL');
+  const reply = JSON.stringify({ ...common, type: 'result', sequence: 1, result: { engine: 'sensitive',
+    state: 'complete', receipt: { payload }, productionReady: false } });
+  assert.equal(decodeNative('DecodeWorker', method, reply.replace(payload, 'x'.repeat(33 * 1024 * 1024))), 'OK');
+  assert.equal(decodeNative('DecodeWorker', 'core.status', reply), 'HOST_PROTOCOL');
+  assert.equal(decodeNative('DecodeWorker', method, reply.replace('"result"', '"progress"')), 'HOST_PROTOCOL');
 });
 
 test('non-parser native host rejects retired document requests and result envelopes',()=>{

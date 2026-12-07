@@ -26,14 +26,16 @@ identity nobody established.  `ConflictTests` and `DecisionTests` pin it, includ
 the decisions the layer must refuse by name instead of guessing what was meant.
 """
 from pathlib import Path
+import json
 import sys
 import unittest
+from unittest.mock import patch
 
 sys.dont_write_bytecode = True
 REPO = Path(__file__).absolute().parents[2]
 sys.path.insert(0, str(REPO / 'python-core'))
 from desensitizer_core import sensitive  # noqa: E402
-from desensitizer_core.sensitive import categories, resolution  # noqa: E402
+from desensitizer_core.sensitive import categories, decisions, resolution, review  # noqa: E402
 
 ALL = list(sensitive.IMPLEMENTED_IDS)
 # Synthetic values, checksum-valid: an 18-digit resident ID with a correct
@@ -387,6 +389,38 @@ class DecisionTests(unittest.TestCase):
         self.assertEqual(caught.exception.code, 'SENSITIVE_RESOLUTION_DECISION_INVALID')
 
 
+class LargeCaseTests(unittest.TestCase):
+    def test_all_categories_scan_resolve_review_and_decide_above_old_limits(self):
+        clause = '被告人张三，身份证号 %s。联系电话 138 0013 8000。' % ID_CHEN
+        text = clause * 2_100
+        receipt = sensitive.scan(text, policy())
+        self.assertEqual(len(receipt['enabled']), 12)
+        self.assertEqual(receipt['stats']['findingCount'], 6_300)
+        self.assertGreater(len(json.dumps(receipt, ensure_ascii=False).encode('utf-8')), 1_048_576)
+
+        resolved = resolve((('d1', text), ('d2', clause)))
+        self.assertEqual(resolved['stats']['mentionCount'], 6_303)
+        self.assertEqual(resolved['stats']['unifiedEntityCount'], 3)
+        self.assertEqual(resolved['stats']['basisCounts']['anchor'], 1)
+        listing = review.findings_list(resolved)
+        self.assertEqual(listing['stats']['rowCount'], 6_303)
+        row = listing['rows'][-1]
+        salt = 'synthetic-large-review'
+        journal = decisions.new_journal(resolution.RESOLUTION_VERSION, salt)
+        journal = decisions.decide(journal, listing, salt, row['rowId'], 'confirm',
+                                   'reviewer', '2026-12-07T00:00:00Z')
+        replayed = decisions.replay(journal, listing, salt)
+        self.assertEqual(replayed['entries'][-1]['state'], 'confirm')
+
+    def test_case_budget_exceeds_one_document_budget(self):
+        self.assertEqual(resolution.MAX_MENTIONS, 100_000)
+        self.assertEqual(review.MAX_ROWS, resolution.MAX_MENTIONS)
+        self.assertEqual(decisions.MAX_RECORDS, review.MAX_ROWS)
+        text = '13800138000；' * 10_001
+        result = resolve((('d1', text), ('d2', text)), enabled=['phone'])
+        self.assertEqual(review.findings_list(result)['stats']['rowCount'], 20_002)
+
+
 class InputRefusalTests(unittest.TestCase):
     def test_unusable_case_input_is_refused(self):
         cases = (
@@ -411,14 +445,20 @@ class InputRefusalTests(unittest.TestCase):
         self.assertEqual(caught.exception.code, 'SENSITIVE_RESOLUTION_LIMIT_EXCEEDED')
 
     def test_too_many_mentions_is_refused_not_truncated(self):
-        original = resolution.MAX_MENTIONS
-        resolution.MAX_MENTIONS = 1
-        try:
+        with patch.object(resolution, 'MAX_MENTIONS', 1):
             with self.assertRaises(resolution.ResolutionError) as caught:
-                resolve((('d1', '原告张三，到庭。被告李四，到庭。'),))
+                resolve((('d1', '原告张三，到庭。'), ('d2', '被告李四，到庭。')))
             self.assertEqual(caught.exception.code, 'SENSITIVE_RESOLUTION_LIMIT_EXCEEDED')
-        finally:
-            resolution.MAX_MENTIONS = original
+
+    def test_too_many_conflict_references_are_refused_not_truncated(self):
+        pairs = (('d1', '被告人张三，身份证号 %s。' % ID_CHEN),
+                 ('d2', '被害人张三，身份证号 %s。' % ID_OTHER),
+                 ('d3', '另有证人张三到庭陈述。'))
+        self.assertEqual(len(resolve(pairs)['conflicts'][0]['candidateGroups']), 2)
+        with patch.object(resolution, 'MAX_CONFLICT_REFERENCES', 1):
+            with self.assertRaises(resolution.ResolutionError) as caught:
+                resolve(pairs)
+        self.assertEqual(caught.exception.code, 'SENSITIVE_RESOLUTION_LIMIT_EXCEEDED')
 
     def test_the_policy_is_resolved_by_the_same_rule_as_the_scanner(self):
         with self.assertRaises(categories.CategoryError) as caught:

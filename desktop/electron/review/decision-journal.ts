@@ -122,7 +122,9 @@ export function decisionRows(listing: unknown): DecisionRow[] {
   if (!sourceBindingsSchema.safeParse(entry.documents).success) throw new SensitiveDecisionError();
   const rows = entry.rows as unknown;
   const stats = entry.stats as Record<string, unknown> | undefined;
-  if (!Array.isArray(rows) || rows.length > SENSITIVE_DECISION_MAX_RECORDS) throw new SensitiveDecisionError();
+  if (!Array.isArray(rows)) throw new SensitiveDecisionError();
+  if (rows.length > SENSITIVE_DECISION_MAX_RECORDS)
+    throw new SensitiveDecisionError('SENSITIVE_DECISION_LIMIT_EXCEEDED');
   if (!stats || typeof stats !== 'object' || stats.rowCount !== rows.length) throw new SensitiveDecisionError();
   const seen = new Set<string>();
   for (const raw of rows as Record<string, unknown>[]) {
@@ -290,7 +292,8 @@ export function appendDecision(journal: unknown, listing: unknown, salt: unknown
  * batch plan. Neither caller mutates the journal until the entire act agrees. */
 export function appendValidatedDecisionChanges(current: SensitiveDecisionJournal, listing: unknown, salt: unknown,
   rows: DecisionRow[], changes: DecisionChange[], actor: string, at: string): SensitiveDecisionJournal {
-  if (current.records.length + changes.length > SENSITIVE_DECISION_MAX_RECORDS) throw new SensitiveDecisionError();
+  if (current.records.length + changes.length > SENSITIVE_DECISION_MAX_RECORDS)
+    throw new SensitiveDecisionError('SENSITIVE_DECISION_LIMIT_EXCEEDED');
   const byId = new Map(rows.map(member => [member.rowId, member]));
   const contextDigest = contextDigestsFor(rows);
   const records: Record<string, unknown>[] = [...current.records];

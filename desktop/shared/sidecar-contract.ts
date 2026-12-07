@@ -12,6 +12,15 @@ import { SENSITIVE_VAULT_MAX_RECORDS, SENSITIVE_VAULT_MAX_VALUES } from './sensi
 import { auditEntityProjectionSchema, auditDocumentProjectionSchema } from './release-audit-contract.ts';
 
 export const MAX_FRAME_BYTES = 1_048_576;
+export const MAX_CASE_FRAME_BYTES = 64 * 1024 * 1024;
+export function sidecarRequestLimitCode(method: unknown) {
+  switch (method) {
+    case 'sensitive.scan': return 'SENSITIVE_SCAN_LIMIT_EXCEEDED';
+    case 'sensitive.resolve': return 'SENSITIVE_RESOLUTION_LIMIT_EXCEEDED';
+    case 'sensitive.vault-seal': return 'SENSITIVE_VAULT_LIMIT_EXCEEDED';
+    default: return undefined;
+  }
+}
 export const CANCEL_GRACE_MS = 1_000;
 // A secret frame carries no JSON: its body is a label, a salt and the raw bytes.
 // The label exists so the host can tell "this is a secret" from "this is a

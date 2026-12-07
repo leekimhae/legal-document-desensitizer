@@ -5,13 +5,14 @@ import { z } from 'zod';
 import { NativePathBroker } from '../paths/native-broker.ts';
 import { exists } from '../workspace/recovery-io.ts';
 import { ActivationError, CASE_RESOURCE_KEYS, canonicalBytes } from '../../shared/activation-contract.ts';
+import { CASE_CONTAINER_MAX_BYTES } from '../../shared/case-storage-limits.ts';
 
 export const generationIdSchema = z.uuid().refine(value => value === value.toLowerCase());
 const digest = z.string().regex(/^[0-9a-f]{64}$/);
 const identity = z.string().regex(/^[0-9a-f]{8}:[0-9a-f]{16}$/);
 export const candidateBindingSchema = z.strictObject({ workspaceId:generationIdSchema,epochId:generationIdSchema,
   resourceKey:z.enum(CASE_RESOURCE_KEYS),predecessorDigest:digest,operationId:generationIdSchema,generationId:generationIdSchema,
-  tokenDigest:digest,requestDigest:digest,objectSha256:digest,objectBytes:z.number().int().min(1).max(1048576) });
+  tokenDigest:digest,requestDigest:digest,objectSha256:digest,objectBytes:z.number().int().min(1).max(CASE_CONTAINER_MAX_BYTES) });
 export type CandidateBinding = z.infer<typeof candidateBindingSchema>;
 const ownershipSchema = z.strictObject({ schemaVersion:z.literal(2),binding:candidateBindingSchema,
   rootIdentity:identity,directoryIdentity:identity,fileIdentity:identity,operationDirectoryIdentity:identity });
@@ -56,9 +57,9 @@ export async function inspectOwnedCandidate(broker:NativePathBroker,root:string,
     const directoryPresent=await exists(paths.directory);
     let filePresent=false;
     if(directoryPresent){await broker.inspect(paths.directory,{...check,identity:record.directoryIdentity});
-      const object=await broker.tryReadHeldFile(paths.file,check);
+      const object=await broker.tryOpenHeldFile(paths.file,{...check,maxBytes:CASE_CONTAINER_MAX_BYTES});
       if(object.present){held.push(object.file.leaseId);filePresent=true;
-        if(object.file.identity!==record.fileIdentity||object.file.bytes!==binding.objectBytes||object.file.sha256!==binding.objectSha256||sha(object.data)!==binding.objectSha256)uncertain();}}
+        if(object.file.identity!==record.fileIdentity||object.file.bytes!==binding.objectBytes||object.file.sha256!==binding.objectSha256)uncertain();}}
     return {close,cleanup:async()=>{if(cleaned)return;cleaned=true;await close();
       if(filePresent)await broker.remove(paths.file,{...check,identity:record.fileIdentity});
       if(directoryPresent)await broker.remove(paths.directory,{...check,identity:record.directoryIdentity},true);

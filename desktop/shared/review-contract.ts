@@ -1,7 +1,8 @@
 import { unicodeCodePointLength, unicodeScalarTextSchema } from './unicode-text.ts';
 import { sourceBindingsSchema } from './source-binding.ts';
 import { z } from 'zod';
-import { SENSITIVE_RESOLUTION_VERSION, sensitiveCategoryIdSchema, sensitiveEvidenceSchema,
+import { SENSITIVE_MAX_CASE_FINDINGS, SENSITIVE_MAX_TEXT_CHARS,
+  SENSITIVE_RESOLUTION_VERSION, sensitiveCategoryIdSchema, sensitiveEvidenceSchema,
   SENSITIVE_UNVERIFIED_SUFFIX } from './sensitive-contract.ts';
 
 // ---------------------------------------------------------------------------
@@ -66,13 +67,14 @@ export const SENSITIVE_REVIEW_AXES = ['risk', 'document', 'category'] as const;
 // Selector keys, so a misspelled axis is a refusal rather than a silently
 // ignored constraint - an ignored filter is a filter that lies about the list.
 export const SENSITIVE_REVIEW_SELECTOR_KEYS = ['risks', 'documentIds', 'categoryIds'] as const;
-export const SENSITIVE_REVIEW_MAX_ROWS = 20_000;
+export const SENSITIVE_REVIEW_MAX_ROWS = SENSITIVE_MAX_CASE_FINDINGS;
 export const SENSITIVE_REVIEW_MAX_SELECTOR_VALUES = 512;
 
 export const sensitiveReviewRiskSchema = z.enum(SENSITIVE_REVIEW_RISKS);
 
 export const sensitiveReviewMessages = Object.freeze({
   SENSITIVE_REVIEW_INPUT_INVALID: '发现清单输入无效（回执版本不符或缺少必要字段），未生成清单。',
+  SENSITIVE_REVIEW_LIMIT_EXCEEDED: '复核清单超过 10 万条，请拆分案件后重新识别和分组。',
   SENSITIVE_REVIEW_FILTER_INVALID: '筛选条件无效（轴名未知、取值非法或该轴没有选择任何值），未应用筛选。',
   SENSITIVE_REVIEW_FILTER_TARGET_UNKNOWN: '筛选条件指向本案不存在的材料或未扫描的类别，拒绝按空清单作答。',
 });
@@ -96,10 +98,10 @@ export const sensitiveReviewRowSchema = z.strictObject({
   categoryId: sensitiveCategoryIdSchema,
   ruleId: z.string().min(3).max(64).regex(/^[a-z_]+:[a-z0-9-]+$/),
   variant: z.string().min(1).max(32),
-  start: z.number().int().min(0).max(1_000_000),
-  end: z.number().int().min(1).max(1_000_000),
-  length: z.number().int().min(1).max(1_000_000),
-  text: unicodeScalarTextSchema(1, 1_000_000),
+  start: z.number().int().min(0).max(SENSITIVE_MAX_TEXT_CHARS),
+  end: z.number().int().min(1).max(SENSITIVE_MAX_TEXT_CHARS),
+  length: z.number().int().min(1).max(SENSITIVE_MAX_TEXT_CHARS),
+  text: unicodeScalarTextSchema(1, SENSITIVE_MAX_TEXT_CHARS),
   contextBefore: unicodeScalarTextSchema(0, 24), contextAfter: unicodeScalarTextSchema(0, 24),
   confidencePermille: z.number().int().min(1).max(1000),
   evidence: sensitiveEvidenceSchema,
@@ -302,7 +304,7 @@ function receiptDocuments(receipt: unknown): { documents: ReceiptDocument[]; con
       total += 1;
     }
   }
-  if (total > SENSITIVE_REVIEW_MAX_ROWS) throw new SensitiveReviewError();
+  if (total > SENSITIVE_REVIEW_MAX_ROWS) throw new SensitiveReviewError('SENSITIVE_REVIEW_LIMIT_EXCEEDED');
   const conflictOf = new Map<string, string>();
   for (const conflict of conflicts) {
     if (typeof conflict !== 'object' || conflict === null) throw new SensitiveReviewError();

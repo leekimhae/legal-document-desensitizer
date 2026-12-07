@@ -257,7 +257,7 @@ class ScanTests(unittest.TestCase):
                          self.scan(DOCUMENT, ['phone', 'email'])['findings'])
 
     def test_unusable_input_and_unusable_policies_fail_closed(self):
-        for text in (None, 7, b'', 'x' * (self.s.MAX_TEXT_CHARS + 1)):
+        for text in (None, 7, b''):
             with self.assertRaises(self.s.ScanError) as raised:
                 self.scan(text)
             self.assertEqual(raised.exception.code, 'SENSITIVE_TEXT_INVALID')
@@ -279,7 +279,19 @@ class ScanTests(unittest.TestCase):
             self.scan(DOCUMENT, [])
         self.assertEqual(raised.exception.code, 'SENSITIVE_POLICY_EMPTY')
 
+    def test_document_text_capacity_has_a_named_limit(self):
+        tail = '。138 0013 8000。'
+        at_limit = '文' * (10_000_000 - len(tail)) + tail
+        receipt = self.scan(at_limit, ['phone'])
+        self.assertEqual(receipt['textLength'], len(at_limit))
+        self.assertEqual(receipt['findings'][0]['text'], tail[1:-1])
+        self.assertEqual(receipt['findings'][0]['start'], len(at_limit) - len(tail) + 1)
+        with self.assertRaises(self.s.ScanError) as raised:
+            self.scan(at_limit + '文', ['phone'])
+        self.assertEqual(raised.exception.code, 'SENSITIVE_SCAN_LIMIT_EXCEEDED')
+
     def test_the_finding_limit_refuses_rather_than_truncating(self):
+        self.assertGreaterEqual(self.s.MAX_FINDINGS, 50_000)
         at_limit = '13800138000；' * self.s.MAX_FINDINGS
         self.assertEqual(self.scan(at_limit, ['phone'])['stats']['findingCount'], self.s.MAX_FINDINGS)
         with self.assertRaises(self.s.ScanError) as raised:

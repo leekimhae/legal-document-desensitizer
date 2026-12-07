@@ -1,10 +1,13 @@
 import { spawn, type ChildProcessWithoutNullStreams } from 'node:child_process';
-import { randomUUID } from 'node:crypto';
+import { createHash, randomUUID } from 'node:crypto';
 import { z } from 'zod';
 import { importLimits } from '../../shared/import-contract.ts';
+import { CASE_CONTAINER_MAX_BYTES } from '../../shared/case-storage-limits.ts';
 import { isSupportedPlatform, isWindows, resolveMinimalChildEnv, resolveNativeBinaryFromModule } from '../platform.ts';
 
 const ordinaryReadBytes = 32 * 1024 * 1024;
+const chunkBytes = 1024 * 1024;
+const boundedDataSchema = z.strictObject({ data: z.string().max(1398104).regex(/^[A-Za-z0-9+/]*={0,2}$/u) });
 // Large source jobs can include reads from old and new copies on slow disks.
 function sourceIoTimeout(bytes: number, passes = 1): number {
   if (bytes <= ordinaryReadBytes) return 15000;
@@ -28,6 +31,7 @@ export interface PublicationCopyCheck extends RootCheck {
   manifest: Buffer; activation: Buffer; activationPath: string; operationPath: string; leases: string[];
 }
 type RootCheck = Required<Pick<PathCheck, 'anchor' | 'anchorIdentity'>>;
+type HeldReadCheck = RootCheck & { identity?: string; maxBytes?: number };
 // WB-02.  Appending needs the two readings taken when the file was read, because
 // identity binding answers "is this still the object I opened", never "did its
 // content change while I was deciding" - an in-place append leaves the file index
@@ -138,23 +142,76 @@ export class NativePathBroker {
     this.sourceLeaseBytes.set(held.leaseId, held.bytes);
     return held;
   }
-  async createHeldFile(path: string, bytes: Buffer, check: RootCheck): Promise<HeldFile> {
-    if (bytes.length > 1048576) throw new PathError('PATH_LIMIT');
+  async createHeldFile(path: string, bytes: Buffer, check: RootCheck & { maxBytes?: number }): Promise<HeldFile> {
+    const { maxBytes = chunkBytes, ...root } = check;
+    if (!Number.isSafeInteger(maxBytes) || maxBytes < 1 || maxBytes > CASE_CONTAINER_MAX_BYTES || bytes.length > maxBytes)
+      throw new PathError('PATH_LIMIT');
+    if (bytes.length > chunkBytes) return this.createLargeHeldFile(path, bytes, root);
     return heldFileSchema.extend({ bytes: z.literal(bytes.length) })
-      .parse(await this.request('create-held-file', path, { ...check, data: bytes.toString('base64') }));
+      .parse(await this.request('create-held-file', path, { ...root, data: bytes.toString('base64') }));
   }
-  async tryReadHeldFile(path: string, check: RootCheck): Promise<
+  private async createLargeHeldFile(path: string, bytes: Buffer, check: RootCheck): Promise<HeldFile> {
+    const sha256 = createHash('sha256').update(bytes).digest('hex');
+    const { leaseId } = z.strictObject({ leaseId: z.uuid() }).parse(await this.request('begin-held-upload', path,
+      { ...check, expectedBytes: bytes.length, expectedSha256: sha256 }));
+    try {
+      for (let offset = 0; offset < bytes.length; offset += chunkBytes) {
+        const part = bytes.subarray(offset, offset + chunkBytes);
+        z.strictObject({ bytes: z.literal(offset + part.length) }).parse(await this.request('write-held-upload', '',
+          { leaseId, offset, data: part.toString('base64') }));
+      }
+      return heldFileSchema.extend({ bytes: z.literal(bytes.length), sha256: z.literal(sha256) })
+        .parse(await this.request('finish-held-upload', '', { leaseId }, sourceIoTimeout(bytes.length, 3)));
+    } catch (error) {
+      try { await this.request('cancel-held-upload', '', { leaseId }); } catch { /* Preserve the original failure. */ }
+      throw error;
+    }
+  }
+  async tryReadHeldFile(path: string, check: HeldReadCheck): Promise<
     { present: false } | { present: true; file: HeldFile; data: Buffer }
   > {
+    if (check.maxBytes !== undefined) {
+      const opened = await this.tryOpenHeldFile(path, { ...check, maxBytes: check.maxBytes });
+      if (!opened.present) return opened;
+      const { file } = opened;
+      try {
+        const bytes = Buffer.alloc(file.bytes);
+        const digest = createHash('sha256');
+        for (let offset = 0; offset < file.bytes; offset += chunkBytes) {
+          const count = Math.min(chunkBytes, file.bytes - offset);
+          const { data } = boundedDataSchema.parse(await this.request('read-held-chunk', '',
+            { leaseId: file.leaseId, offset, chunkBytes: count }));
+          const part = Buffer.from(data, 'base64');
+          if (part.length !== count || part.toString('base64') !== data) throw new PathError('PATH_PROTOCOL');
+          part.copy(bytes, offset); digest.update(part);
+        }
+        if (digest.digest('hex') !== file.sha256) throw new PathError('PATH_CHANGED');
+        return { present: true, file, data: bytes };
+      } catch (error) {
+        await this.releaseHeld(file.leaseId);
+        throw error;
+      }
+    }
     const result = z.discriminatedUnion('present', [z.strictObject({ present: z.literal(false) }),
-      heldFileSchema.extend({ present: z.literal(true), data: z.string().max(1398104)
-        .regex(/^(?:[A-Za-z0-9+/]{4})*(?:[A-Za-z0-9+/]{2}==|[A-Za-z0-9+/]{3}=)?$/) })])
+      heldFileSchema.extend({ present: z.literal(true), data: boundedDataSchema.shape.data })])
       .parse(await this.request('read-held-file', path, { ...check }));
     if (!result.present) return result;
     const { present, data, ...file } = result;
     const bytes = Buffer.from(data, 'base64');
-    if (bytes.length !== file.bytes) throw new PathError('PATH_PROTOCOL');
+    if (bytes.length !== file.bytes || bytes.toString('base64') !== data) throw new PathError('PATH_PROTOCOL');
     return { present, file, data: bytes };
+  }
+  async tryOpenHeldFile(path: string, check: HeldReadCheck & { maxBytes: number }): Promise<
+    { present: false } | { present: true; file: HeldFile }
+  > {
+    if (!Number.isSafeInteger(check.maxBytes) || check.maxBytes < 1 || check.maxBytes > CASE_CONTAINER_MAX_BYTES)
+      throw new PathError('PATH_LIMIT');
+    const result = z.discriminatedUnion('present', [z.strictObject({ present: z.literal(false) }),
+      heldFileSchema.extend({ present: z.literal(true), bytes: z.number().int().min(0).max(check.maxBytes) })])
+      .parse(await this.request('open-held-file', path, { ...check }, sourceIoTimeout(check.maxBytes, 2)));
+    if (!result.present) return result;
+    const { present, ...file } = result;
+    return { present, file };
   }
   async activateHeld(path: string, record: Buffer, check: RootCheck & { leases: string[] }): Promise<HeldFile> {
     if (record.length === 0 || record.length > 4096) throw new PathError('PATH_LIMIT');

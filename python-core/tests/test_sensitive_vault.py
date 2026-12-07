@@ -453,11 +453,17 @@ class RecordTests(unittest.TestCase):
         self.assertEqual(refusal(vault_for().seal, many, NONCE),
                          'SENSITIVE_VAULT_LIMIT_EXCEEDED')
 
+    def test_more_than_two_thousand_records_can_be_sealed_and_reopened(self):
+        many = [{'token': '【电话%d】' % index, 'categoryId': 'phone', 'values': ['138%08d' % index]}
+                for index in range(1, 2_102)]
+        envelope = vault_for().seal(many, NONCE)
+        self.assertEqual(envelope['recordCount'], len(many))
+        self.assertEqual(vault.CaseVault.reopen(CASE, MASTER, envelope).open(envelope), many)
+        self.assertEqual(vault.MAX_PLAINTEXT_BYTES, 30 * 1024 * 1024)
+
     def test_a_mapping_larger_than_the_limit_is_refused(self):
-        # One value per record, each at the ceiling, over the byte limit.
-        big = '张' * (vault.MAX_PLAINTEXT_BYTES // 4)
-        many = [{'token': '【姓名%d】' % index, 'categoryId': 'name', 'values': [big]}
-                for index in range(16)]
+        big = '张' * (vault.MAX_PLAINTEXT_BYTES // 3 + 1)
+        many = [{'token': '【姓名1】', 'categoryId': 'name', 'values': [big]}]
         self.assertEqual(refusal(vault_for().seal, many, NONCE),
                          'SENSITIVE_VAULT_LIMIT_EXCEEDED')
 

@@ -1,8 +1,8 @@
 import { createHash, randomBytes, timingSafeEqual } from 'node:crypto';
-import { correlationId, uuidSchema } from '../../shared/ipc-contract.ts';
+import { uuidSchema } from '../../shared/ipc-contract.ts';
 import {
   CASE_TASK_RETENTION, CASE_WRITE_ACTIONS, caseErrorCodeSchema, caseFailure, casePolicyWriteSchema,
-  caseRequestSchema, caseResponseSchema, caseScanRunResultSchema, type CaseErrorCode, type CaseRequest,
+  caseRequestFailure, caseRequestSchema, caseResponseSchema, caseScanRunResultSchema, type CaseErrorCode, type CaseRequest,
   type CaseResponse, type CaseTaskRecord,
 } from '../../shared/case-contract.ts';
 import {
@@ -326,12 +326,7 @@ export function createCaseController(deps: CaseControllerDeps) {
   }
 
   async function handleScanRun(input: Extract<CaseRequest, { action: 'scan.run' }>) {
-    const { caseRoot, documents } = await observeScanStep(deps.onScanDiagnostic, 'main-scan-input', async () => {
-      const caseRoot = await caseRootOf(input.workspaceId);
-      const documents = await caseDocuments(deps.store, input.workspaceId, input.materialIds);
-      if (!documents.length) throw new CaseRefusal('INVALID_REQUEST');
-      return { caseRoot, documents };
-    });
+    const caseRoot = await caseRootOf(input.workspaceId);
     const attempt = async () => await withCaseLock(caseRoot, async (broker) => await commitReplace(broker, {
       caseRoot, action: 'scan.run', workspaceId: input.workspaceId, token: input.clientToken,
       requestId: input.requestId,
@@ -344,6 +339,12 @@ export function createCaseController(deps: CaseControllerDeps) {
         // would either deadlock or, worse, read a policy that a concurrent write
         // replaced between the check and the job.
         const policy = await readPolicyInLock(broker, caseRoot, input.policyDigest);
+        const documents = await observeScanStep(deps.onScanDiagnostic, 'main-scan-input', async () => {
+          const material = await caseDocuments(deps.store, input.workspaceId, input.materialIds,
+            'SENSITIVE_SCAN_LIMIT_EXCEEDED');
+          if (!material.length) throw new CaseRefusal('INVALID_REQUEST');
+          return material;
+        });
         const payload = { policy, documents };
         const inputDigest = intentDigest('scan.run', { payload });
         const sourceSha256 = sha256(canonical({ payload }));
@@ -383,7 +384,6 @@ export function createCaseController(deps: CaseControllerDeps) {
 
   async function handleResolveRun(input: Extract<CaseRequest, { action: 'resolve.run' }>) {
     const caseRoot = await caseRootOf(input.workspaceId);
-    const documents = await caseDocuments(deps.store, input.workspaceId);
     const attempt = async () => await withCaseLock(caseRoot, async (broker) => await commitReplace(broker, {
       caseRoot, action: 'resolve.run', workspaceId: input.workspaceId, token: input.clientToken,
       requestId: input.requestId,
@@ -406,6 +406,8 @@ export function createCaseController(deps: CaseControllerDeps) {
         if (!scan || sha256(canonical(scan)) !== input.scanReceiptDigest) throw new CaseRefusal('SENSITIVE_SCAN_STALE');
         await protectReviewedGrouping(broker, caseRoot, scan);
         const policy = await readPolicyInLock(broker, caseRoot, null);
+        const documents = await caseDocuments(deps.store, input.workspaceId, undefined,
+          'SENSITIVE_RESOLUTION_LIMIT_EXCEEDED');
         const payload = { policy, documents, decisions: [],
           ...(scan.ruleSetVersion === 'sensitive-rules-v4' ? { scanReceipt: scan } : {}) };
         const inputDigest = intentDigest('resolve.run', { payload, scanReceiptDigest: input.scanReceiptDigest });
@@ -521,7 +523,6 @@ export function createCaseController(deps: CaseControllerDeps) {
    */
   async function handleResolveDecide(input: Extract<CaseRequest, { action: 'resolve.decide' }>) {
     const caseRoot = await caseRootOf(input.workspaceId);
-    const documents = await caseDocuments(deps.store, input.workspaceId);
     const attempt = async () => await withCaseLock(caseRoot, async (broker) => await commitReplace(broker, {
       caseRoot, action: 'resolve.decide', workspaceId: input.workspaceId, token: input.clientToken,
       requestId: input.requestId,
@@ -544,6 +545,8 @@ export function createCaseController(deps: CaseControllerDeps) {
         const scanned = await readCommitted(broker, caseRoot, 'scan.run');
         if (scanned.kind !== 'ok') throw new CaseRefusal('SENSITIVE_SCAN_STALE');
         const priorScan = caseScanReceiptSchema.parse(scanned.container.payload);
+        const documents = await caseDocuments(deps.store, input.workspaceId, undefined,
+          'SENSITIVE_RESOLUTION_LIMIT_EXCEEDED');
         const payload = { policy, documents, decisions: input.decisions,
           ...(current.ruleSetVersion === 'sensitive-rules-v4' ? { scanReceipt: priorScan } : {}) };
         const inputDigest = intentDigest('resolve.decide', { payload,
@@ -1956,9 +1959,8 @@ export function createCaseController(deps: CaseControllerDeps) {
       return running.size === 0;
     },
     async handle(raw: unknown, alive: () => boolean): Promise<CaseResponse> {
-      const id = correlationId(raw);
       const parsed = caseRequestSchema.safeParse(raw);
-      if (!parsed.success) return caseFailure(id, 'INVALID_REQUEST');
+      if (!parsed.success) return caseRequestFailure(raw, parsed.error);
       const input = parsed.data;
       if (seen.has(input.requestId)) return caseFailure(input.requestId, 'RESOURCE_LIMIT');
       if (seen.size >= 4096) {

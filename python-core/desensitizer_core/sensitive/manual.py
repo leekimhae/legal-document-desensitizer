@@ -144,6 +144,7 @@ MAX_HITS_PER_RULE = 2000
 # A selection is a word, a phrase, a sentence - not a document.  The bound keeps
 # one rule's enumeration finite and is stated rather than discovered.
 MAX_SELECTION_LENGTH = 200
+MAX_REVIEW_ROWS = 20_000
 MAX_DOCUMENTS = decisions.MAX_DOCUMENTS
 MAX_ACTOR = decisions.MAX_ACTOR
 MAX_SALT = decisions.MAX_SALT
@@ -349,7 +350,7 @@ def _listing(raw):
     if type(raw) is not dict or raw.get('reviewVersion') != review.REVIEW_VERSION:
         raise ManualError()
     rows, stats = raw.get('rows'), raw.get('stats')
-    if type(rows) is not list or len(rows) > review.MAX_ROWS:
+    if type(rows) is not list or len(rows) > MAX_REVIEW_ROWS:
         raise ManualError()
     if type(stats) is not dict or stats.get('rowCount') != len(rows):
         raise ManualError()

@@ -1405,7 +1405,7 @@
           "pattern": "^[A-Za-z0-9_.-]+$"
         },
         "decisions": {
-          "maxItems": 512,
+          "maxItems": 12,
           "type": "array",
           "items": {
             "type": "object",
@@ -1418,11 +1418,11 @@
               },
               "clusters": {
                 "minItems": 1,
-                "maxItems": 512,
+                "maxItems": 100000,
                 "type": "array",
                 "items": {
                   "minItems": 1,
-                  "maxItems": 5000,
+                  "maxItems": 100000,
                   "type": "array",
                   "items": {
                     "type": "string",

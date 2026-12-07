@@ -18,7 +18,7 @@
 // the one an audit trail is read for.
 import { z } from 'zod';
 import { SENSITIVE_RESOLUTION_VERSION } from './sensitive-contract.ts';
-import { SENSITIVE_REVIEW_VERSION } from './review-contract.ts';
+import { SENSITIVE_REVIEW_MAX_ROWS, SENSITIVE_REVIEW_VERSION } from './review-contract.ts';
 
 export const SENSITIVE_DECISIONS_V1 = 'sensitive-decisions-v1';
 export const SENSITIVE_DECISIONS_VERSION = 'sensitive-decisions-v2';
@@ -57,13 +57,14 @@ export const SENSITIVE_DECISION_JOURNAL_KEYS = ['decisionsVersion', 'resolutionV
 export const SENSITIVE_DECISION_V1_JOURNAL_KEYS = SENSITIVE_DECISION_JOURNAL_KEYS
   .filter((key) => key !== 'legacyHeaderPresent' && key !== 'legacyRecordCount');
 
-export const SENSITIVE_DECISION_MAX_RECORDS = 20_000;
+export const SENSITIVE_DECISION_MAX_RECORDS = SENSITIVE_REVIEW_MAX_ROWS;
 export const SENSITIVE_DECISION_MAX_ACTOR = 64;
 export const SENSITIVE_DECISION_MAX_SALT = 256;
 export const SENSITIVE_DECISION_MAX_DOCUMENTS = 64;
 
 export const sensitiveDecisionMessages = Object.freeze({
   SENSITIVE_DECISION_INPUT_INVALID: 'The decision, its actor or its time is not usable',
+  SENSITIVE_DECISION_LIMIT_EXCEEDED: '复核记录超过 10 万条，请拆分案件后继续处理。',
   SENSITIVE_DECISION_KIND_INVALID: 'The act is unknown, or carries a payload that does not belong to it',
   SENSITIVE_DECISION_ROW_UNKNOWN: 'The decision names an occurrence this case does not have',
   SENSITIVE_DECISION_ROW_UNPLACED: 'This occurrence has no suggested token, so there is nothing to confirm',

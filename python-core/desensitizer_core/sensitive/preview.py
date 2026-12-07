@@ -102,7 +102,7 @@ PANE_TITLES = {PANE_FINDINGS: '发现清单（内部）',
                PANE_SOURCE: '原文（内部）',
                PANE_REDACTED: '脱敏稿（Agent）'}
 
-MAX_OCCURRENCES = review.MAX_ROWS
+MAX_OCCURRENCES = 20_000
 
 
 class PreviewError(Exception):

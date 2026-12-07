@@ -66,7 +66,7 @@ def messages(data):
         if len(data) < 4:
             raise AssertionError("partial header")
         length = struct.unpack(">I", data[:4])[0]
-        if not 0 < length <= 1048576 or len(data) < length + 4:
+        if not 0 < length <= 64 * 1024 * 1024 or len(data) < length + 4:
             raise AssertionError("invalid frame")
         result.append(json.loads(data[4:4 + length]))
         data = data[length + 4:]
@@ -202,6 +202,95 @@ class WorkerTests(unittest.TestCase):
             def read(self, count=-1):
                 return super().read(min(count, 1))
         self.assertEqual(worker.read_message(Fragmented(frame(self.request))), self.request)
+
+    def test_large_request_and_result_are_reserved_for_case_engine_methods(self):
+        worker = self.worker()
+        sample = '样' * 520_000
+        for method in ('sensitive.scan', 'sensitive.resolve', 'sensitive.vault-seal'):
+            request = {**self.request, 'method': method,
+                       'params': {**self.request['params'], 'input': {'sample': sample}}}
+            encoded = frame(request)
+            self.assertGreater(len(encoded) - 4, worker.MAX_FRAME_BYTES)
+            self.assertEqual(worker.read_message(io.BytesIO(encoded)), request)
+            with self.assertRaises(worker.ProtocolError):
+                worker.read_frame(io.BytesIO(encoded), allow_case_request=False)
+            output = io.BytesIO()
+
+            def fake_case(_request, _cwd, _control, emit):
+                emit('result', result={'engine': 'sensitive', 'state': 'complete',
+                                       'receipt': {'sample': sample}, 'productionReady': False})
+                return 0
+
+            with patch.object(worker, 'run_case', fake_case):
+                self.assertEqual(worker.run_worker(io.BytesIO(encoded), output, self.work), 0)
+            self.assertEqual(messages(output.getvalue())[-1]['result']['receipt'], {'sample': sample})
+
+        ordinary = {**self.request, 'method': 'core.status', 'params': {}}
+        with self.assertRaises(worker.ProtocolError):
+            worker.read_message(io.BytesIO(frame(json.dumps(ordinary).encode() + b' ' * 1_048_576)))
+
+    def test_oversize_engine_result_emits_a_sequenced_method_refusal(self):
+        worker = self.worker()
+        output = io.BytesIO()
+
+        def fake_case(_request, _cwd, _control, emit):
+            emit('result', result={'sample': 'x' * 5_000})
+
+        with patch.object(worker, 'run_case', fake_case), patch.object(worker, 'MAX_CASE_FRAME_BYTES', 4_096):
+            self.assertEqual(worker.run_worker(io.BytesIO(frame(self.request)), output, self.work), 2)
+        events = messages(output.getvalue())
+        self.assertEqual([value['sequence'] for value in events], [1, 2, 3])
+        self.assertEqual(events[-1]['error']['code'], 'SENSITIVE_SCAN_LIMIT_EXCEEDED')
+
+    def test_scan_enforces_the_case_wide_finding_and_document_limits(self):
+        scan_module = importlib.import_module('desensitizer_core.sensitive.scan')
+        worker = self.worker()
+        documents = [{'documentId': str(uuid.uuid4()), 'text': '电话：13800138000。'} for _ in range(65)]
+        payload = {'policy': {'enabled': ['phone']}, 'documents': documents}
+        request = {'params': {'input': payload}}
+        with patch.object(worker, '_case_inputs'):
+            with self.assertRaises(worker.EngineError) as document_refusal:
+                worker.case_scan(request, self.work)
+            self.assertEqual(document_refusal.exception.code, 'SENSITIVE_SCAN_LIMIT_EXCEEDED')
+            payload['documents'] = documents[:2]
+            with patch.object(scan_module, 'MAX_CASE_FINDINGS', 1):
+                with self.assertRaises(worker.EngineError) as findings_refusal:
+                    worker.case_scan(request, self.work)
+            self.assertEqual(findings_refusal.exception.code, 'SENSITIVE_SCAN_LIMIT_EXCEEDED')
+
+    def test_real_pipe_scans_and_groups_large_all_category_document(self):
+        from desensitizer_core.sensitive.categories import CATEGORIES
+        worker = self.worker()
+        enabled = [entry['id'] for entry in CATEGORIES if entry['implemented']]
+        self.assertEqual(len(enabled), 12)
+        pages, hits_per_page = 89, 68
+        text = '\n\n'.join(f'# 第 {page + 1} 页\n' + '电话：13800138000。\n' * hits_per_page
+                           + '。' * 3_500 for page in range(pages))
+        document_id = str(uuid.uuid4())
+        input_data = {'documents': [{'documentId': document_id, 'text': text}],
+                      'policy': {'enabled': enabled}}
+
+        def run_case(method, payload):
+            request = {**self.request, 'method': method, 'timeoutMs': 120_000,
+                       'params': {**self.request['params'], 'inputPath': str(self.case),
+                                  'inputIdentity': native_identity(self.case), 'outputPath': str(self.work),
+                                  'input': payload}}
+            wire = frame(request)
+            self.assertGreater(len(wire) - 4, worker.MAX_FRAME_BYTES)
+            process = self.start()
+            stdout, stderr = process.communicate(wire, timeout=90)
+            self.assertEqual(stderr, b'')
+            events = messages(stdout)
+            self.assertEqual([value['sequence'] for value in events], list(range(1, len(events) + 1)))
+            self.assertEqual(process.returncode, 0, events[-1].get('error'))
+            self.assertGreater(len(frame(events[-1])) - 4, worker.MAX_FRAME_BYTES)
+            return events[-1]['result']['receipt']
+
+        scan = run_case('sensitive.scan', input_data)
+        self.assertEqual(len(scan['documents'][0]['findings']), pages * hits_per_page)
+        resolved = run_case('sensitive.resolve', {**input_data, 'decisions': []})
+        self.assertEqual(resolved['stats']['mentionCount'], pages * hits_per_page)
+        self.assertEqual(len(resolved['entities'][0]['mentionIds']), pages * hits_per_page)
 
     def probe(self, mode):
         return self.start(command=[sys.executable, "-I", "-B", str(REPO / "python-core/tests/sidecar_synthetic_probe.py"), mode])

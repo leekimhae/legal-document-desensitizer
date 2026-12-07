@@ -74,8 +74,10 @@ repository uses everywhere.  A caller that omits the argument gets every fold.
 import sys
 sys.dont_write_bytecode = True
 
-from bisect import bisect_right
 import re
+from array import array
+from bisect import bisect_right
+from io import StringIO
 
 FOLDING_VERSION = 'sensitive-folding-v1'
 
@@ -169,19 +171,23 @@ FULLWIDTH_MAP = _pairs(FULLWIDTH_PAIRS)
 if set(TRADITIONAL_MAP) & set(OCR_CJK_MAP) or set(TRADITIONAL_MAP) & set(FULLWIDTH_MAP):
     raise RuntimeError('SENSITIVE_FOLD_TABLE_INVALID')
 
+_OCR_CODE, _TRADITIONAL_CODE = 1, 2
+_CHARS_BY_FOLD = {'ocr': {**OCR_CJK_MAP, **FULLWIDTH_MAP}, 'traditional': TRADITIONAL_MAP}
+_FOLD_CHARACTERS = re.compile('[' + re.escape(''.join(TRADITIONAL_MAP) + ''.join(_CHARS_BY_FOLD['ocr'])) + ']')
+_DIGIT_RUN_START = re.compile('[0-9]')
+_OCR_RUN_START = re.compile('[0-9' + re.escape(''.join(OCR_DIGIT_MAP)) + ']')
+
 
 class Projection(object):
     """A folded view of one document, plus the route back to the bytes."""
 
-    __slots__ = ('text', 'origin', 'kinds', '_gap_positions', '_gaps')
+    __slots__ = ('text', 'origin', 'kinds', '_gap_positions')
 
     def __init__(self, text, origin, kinds, gaps):
         self.text = text
         self.origin = origin
         self.kinds = kinds
-        self._gaps = gaps
-        self._gap_positions = {kind: tuple(sorted(gap[0] for gap in gaps if gap[2] == kind))
-                               for kind in FOLD_KINDS}
+        self._gap_positions = gaps
 
     def span(self, start, end):
         """``(originalStart, originalEnd, fold)`` for a match over the projection.
@@ -207,12 +213,14 @@ class Projection(object):
         """
         for kind in FOLD_PRIORITY:
             if kind in ('newline', 'space'):
-                positions = self._gap_positions[kind]
+                positions = self._gap_positions.get(kind, ())
                 index = bisect_right(positions, start)
                 if index < len(positions) and positions[index] < end:
                     return kind
-            elif kind in self.kinds[start:end]:
-                return kind
+            else:
+                code = _OCR_CODE if kind == 'ocr' else _TRADITIONAL_CODE
+                if self.kinds.find(code, start, end) != -1:
+                    return kind
         return 'none'
 
     def has_merged_runs(self):
@@ -224,7 +232,7 @@ class Projection(object):
         same digits without it are not (see `scan._unmade_runs`).  A projection
         that joined nothing needs no second pass, which is why the scanner asks.
         """
-        return bool(self._gaps)
+        return any(self._gap_positions.values())
 
 
 def _is_digit(char):
@@ -234,28 +242,33 @@ def _is_digit(char):
 
 def _char_fold(text, enabled):
     """Length-preserving fold: traditional forms and OCR confusions."""
-    if not (enabled & {'traditional', 'ocr'}) or not text:
-        return text, ('none',) * len(text)
-    traditional = 'traditional' in enabled
-    ocr = 'ocr' in enabled
-    characters, kinds = [], []
-    for char in text:
-        kind = 'none'
-        if traditional and char in TRADITIONAL_MAP:
-            char, kind = TRADITIONAL_MAP[char], 'traditional'
-        elif ocr and (char in OCR_CJK_MAP or char in FULLWIDTH_MAP):
-            char, kind = (OCR_CJK_MAP.get(char) or FULLWIDTH_MAP[char]), 'ocr'
-        characters.append(char)
-        kinds.append(kind)
-    return ''.join(characters), tuple(kinds)
+    kinds = bytearray(len(text))
+    table = {}
+    for kind in enabled & _CHARS_BY_FOLD.keys():
+        table.update(_CHARS_BY_FOLD[kind])
+    if not table:
+        return text, kinds
+    changed = False
+    for match in _FOLD_CHARACTERS.finditer(text):
+        char = match[0]
+        if char in table:
+            kinds[match.start()] = _TRADITIONAL_CODE if char in TRADITIONAL_MAP else _OCR_CODE
+            changed = True
+    return (text.translate(str.maketrans(table)) if changed else text), kinds
 
 
 def _run_fold(text, kinds, enabled):
     """Drop one separator between two digits and fold OCR digit confusions."""
-    if not (enabled & {'space', 'newline', 'ocr'}) or not text:
-        return text, tuple(range(len(text))), kinds, ()
-    run_char = lambda char: _is_digit(char) or ('ocr' in enabled and char in OCR_DIGIT_MAP)
-    characters, origin, out_kinds, gaps = [], [], [], []
+    ocr = 'ocr' in enabled
+    space = 'space' in enabled
+    newline = 'newline' in enabled
+    run_start = _OCR_RUN_START if ocr else _DIGIT_RUN_START
+    if not (space or newline or ocr) or run_start.search(text) is None:
+        return text, range(len(text)), kinds, {}
+    run_char = lambda char: _is_digit(char) or (ocr and char in OCR_DIGIT_MAP)
+    characters = StringIO()
+    origin, out_kinds = array('I'), bytearray()
+    gaps = {kind: array('I') for kind in ('space', 'newline')}
     index, length = 0, len(text)
 
     def continues_after_gap(position):
@@ -268,73 +281,60 @@ def _run_fold(text, kinds, enabled):
         label = _FIELD_LABEL.match(text, position)
         return label is None or all(char in OCR_DIGIT_MAP for char in label[1])
 
-    pending = None
+    def append_original(start, end):
+        characters.write(text[start:end])
+        origin.extend(range(start, end))
+        out_kinds.extend(kinds[start:end])
+
+    def emit(char, position, kind):
+        if char is None:
+            gaps[kind].append(len(origin))
+        else:
+            characters.write(char)
+            origin.append(position)
+            out_kinds.append(kind)
+
     while index < length:
         if not run_char(text[index]):
             # 国家码前缀不属于数字串，但属于这个号码：折叠把它带进来（否则「+86」
-            # 会留在明文里），所以要等看清后面是不是号码再决定怎么处置它。
-            if text[index] in LEAD_CHARS and index + 1 < length and run_char(text[index + 1]):
-                pending = index
-                index += 1
-                continue
-            characters.append(text[index])
-            origin.append(index)
-            out_kinds.append(kinds[index])
-            index += 1
+            # 会留在明文里）。保留前缀及数字串前面的原文。
+            match = run_start.search(text, index)
+            end = match.start() if match else length
+            append_original(index, end)
+            index = end
             continue
+        # Only the prefix before the fourth digit needs buffering. Longer
+        # runs are emitted directly, including when a whole page is numeric.
         entries, cursor, digits = [], index, 0
         while cursor < length:
             char = text[cursor]
-            if _is_digit(char):
-                entries.append((char, cursor, 'none'))
+            width, kind = 1, 0
+            if run_char(char):
+                if ocr and char in OCR_DIGIT_MAP:
+                    char, kind = OCR_DIGIT_MAP[char], _OCR_CODE
                 digits += 1
-                cursor += 1
-                continue
-            if 'ocr' in enabled and char in OCR_DIGIT_MAP:
-                entries.append((OCR_DIGIT_MAP[char], cursor, 'ocr'))
-                digits += 1
-                cursor += 1
-                continue
-            # 至多一个分隔符，且它后面必须紧跟数字串字符：两个空格是列排版，
-            # 空行是另一个区域，`|` 是表格单元格——它们都必须终止这一次折叠。
-            if 'newline' in enabled and cursor + 1 < length and text[cursor:cursor + 2] == '\r\n' \
+            elif newline and char == '\r' and text[cursor:cursor + 2] == '\r\n' \
                     and continues_after_gap(cursor + 2):
-                entries.append((None, cursor, 'newline'))
-                cursor += 2
-                continue
-            single = text[cursor:cursor + 1]
-            if 'newline' in enabled and single in ('\n', '\r') and cursor + 1 < length \
-                    and continues_after_gap(cursor + 1):
-                entries.append((None, cursor, 'newline'))
-                cursor += 1
-                continue
-            if 'space' in enabled and single in SEPARATOR_CHARS and cursor + 1 < length \
-                    and continues_after_gap(cursor + 1):
-                entries.append((None, cursor, 'space'))
-                cursor += 1
-                continue
-            break
-        if pending is not None:
-            # 前缀始终跟着走：号码被接受时它属于这个号码，被拒绝时它属于原文。
-            characters.append(text[pending])
-            origin.append(pending)
-            out_kinds.append(kinds[pending])
-            pending = None
-        if digits >= MIN_RUN_DIGITS:
-            for char, position, kind in entries:
-                if char is None:
-                    gaps.append((len(characters), position, kind))
-                else:
-                    characters.append(char)
-                    origin.append(position)
-                    out_kinds.append(kind)
-        else:
-            for position in range(index, cursor):
-                characters.append(text[position])
-                origin.append(position)
-                out_kinds.append(kinds[position])
+                char, width, kind = None, 2, 'newline'
+            elif newline and char in ('\n', '\r') and continues_after_gap(cursor + 1):
+                char, kind = None, 'newline'
+            elif space and char in SEPARATOR_CHARS and continues_after_gap(cursor + 1):
+                char, kind = None, 'space'
+            else:
+                break
+            if digits < MIN_RUN_DIGITS:
+                entries.append((char, cursor, kind))
+            else:
+                if entries:
+                    for entry in entries:
+                        emit(*entry)
+                    entries.clear()
+                emit(char, cursor, kind)
+            cursor += width
+        if digits < MIN_RUN_DIGITS:
+            append_original(index, cursor)
         index = cursor
-    return ''.join(characters), tuple(origin), tuple(out_kinds), tuple(gaps)
+    return characters.getvalue(), origin, out_kinds, gaps
 
 
 def project(text, folds=DEFAULT_FOLDS):

@@ -23,6 +23,7 @@ from pathlib import Path
 import itertools
 import sys
 import unittest
+from unittest.mock import patch
 
 sys.dont_write_bytecode = True
 REPO = Path(__file__).absolute().parents[2]
@@ -257,6 +258,13 @@ class SelectionTests(unittest.TestCase):
 
 
 class RefusalTests(unittest.TestCase):
+    def test_row_overflow_has_a_named_limit(self):
+        resolved = sensitive.resolve(documents(('d1', '13800138000；13900139000。')), policy(['phone']))
+        with patch.object(review, 'MAX_ROWS', 1):
+            with self.assertRaises(review.ReviewError) as raised:
+                review.findings_list(resolved)
+        self.assertEqual(raised.exception.code, 'SENSITIVE_REVIEW_LIMIT_EXCEEDED')
+
     def setUp(self):
         self.listing = listing_for(*UNPLACED)
 

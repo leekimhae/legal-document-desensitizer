@@ -24,7 +24,7 @@ async function fixture(t){const root=await mkdtemp(join(tmpdir(),'wb05-generatio
   return {root,context,workspaces,cleanups,ledger:join(context.caseRoot,'04_审计与恢复/state-v2/.idempotency.v2.jsonl')};}
 const readings={inputDigest:sha('input'),stableDigest:sha('stable'),resultPayload:{revision:1},payload:{text:'synthetic-only'}};
 const request=(body=async()=>readings)=>({action:'policy.set',token:randomUUID(),requestId:randomUUID(),requestDigest:sha('request'),body});
-async function session(_t,f){const {V2CaseCommitStore}=await api(),store=await V2CaseCommitStore.open(f.context);f.cleanups.push(()=>store.close());return store;}
+async function session(_t,f,limits){const {V2CaseCommitStore}=await api(),store=await V2CaseCommitStore.open(f.context,limits);f.cleanups.push(()=>store.close());return store;}
 
 test('WB05 v2 business commit replays the original result after restart and later advancement without repeating body',async t=>{
   const f=await fixture(t),store=await session(t,f);let runs=0;
@@ -37,6 +37,32 @@ test('WB05 v2 business commit replays the original result after restart and late
   assert.deepEqual(await fresh.commit(a),{kind:'committed',payload:{revision:1},replay:true});assert.equal(runs,1);
   assert.equal((await fresh.read('policy.set')).resultPayload.revision,2);
   const {parseGenerationLedger}=await ledgerApi();assert.equal(parseGenerationLedger(await readFile(f.ledger)).length,4);
+});
+
+test('v2 large scan receipts survive native persistence, recovery and historical replay',async t=>{
+  const f=await fixture(t),store=await session(t,f);
+  const largeText='合成案卷'.repeat(140_000);
+  const resultPayload={largeText},large={...readings,resultPayload,payload:resultPayload};
+  let runs=0;
+  const first={...request(async()=>{runs++;return large;}),action:'scan.run'};
+  await store.commit(request());
+  const uncertain=await store.commit({...first,checkpoint:async name=>{
+    if(name==='generation:activated')throw Error('stop after activation');
+  }});
+  assert.equal(uncertain.kind,'uncertain');
+  await store.close();
+  const fresh=await session(t,f);
+  assert.deepEqual(await fresh.commit(first),{kind:'committed',payload:resultPayload,replay:true});
+  assert.equal(runs,1);
+  assert.equal((await fresh.read('scan.run')).payload.largeText,largeText);
+  const another={...request(async()=>({...large,resultPayload:{largeText,revision:2}})),action:'scan.run'};
+  assert.equal((await fresh.commit(another)).kind,'committed');
+  assert.deepEqual(await fresh.commit(first),{kind:'committed',payload:resultPayload,replay:true});
+  const {parseGenerationLedger}=await ledgerApi(),bytes=await readFile(f.ledger);
+  const rows=parseGenerationLedger(bytes);
+  assert.deepEqual(rows[1].resultPayload,{revision:1});
+  assert.ok(rows[3].artifactBytes>3*1024*1024);
+  assert.ok(bytes.length<64*1024);
 });
 
 test('WB05 v2 token reuse and concurrent same-session requests cannot rerun business work',async t=>{
@@ -117,7 +143,7 @@ for(const terminalFailure of [false,true])test(`WB05 release failure preserves o
 });
 
 test('WB05 reserves terminal ledger bytes before activation and still replays when capacity is exhausted',async t=>{
-  const f=await fixture(t),store=await session(t,f),large=request(async()=>({...readings,resultPayload:{text:'x'.repeat(600000)}}));
+  const f=await fixture(t),store=await session(t,f,{ledgerBytes:1048576,ledgerLineBytes:1048576}),large=request(async()=>({...readings,resultPayload:{text:'x'.repeat(600000)}}));
   assert.equal((await store.commit(large)).kind,'committed');const original=await readFile(f.ledger),first=await store.read('policy.set');
   assert.deepEqual(await store.commit(request(async()=>({...readings,resultPayload:{text:'y'.repeat(600000)}}))),{kind:'refused',code:'IDEMPOTENCY_LIMIT'});
   assert.deepEqual(await readFile(f.ledger),original);assert.equal((await store.read('policy.set')).operationId,first.operationId);
@@ -132,7 +158,7 @@ test('WB05 reserves terminal ledger bytes before activation and still replays wh
 });
 
 test('WB05 oversized container refuses before any pending row or generation is created',async t=>{
-  const f=await fixture(t),store=await session(t,f);
+  const f=await fixture(t),store=await session(t,f,{containerBytes:1048576});
   const stateRoot=join(f.context.caseRoot,'04_审计与恢复/state-v2');
   const beforeLedger=await readFile(f.ledger),beforeEntries=(await readdir(stateRoot,{recursive:true})).sort();
   assert.equal((await ledgerApi()).parseGenerationLedger(beforeLedger).length,0);

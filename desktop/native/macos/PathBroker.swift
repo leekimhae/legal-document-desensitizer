@@ -5,6 +5,7 @@ import Darwin
 
 typealias Object = [String: Any]
 private let mib = 1 << 20
+private let caseContainerMaxBytes = 132 * mib
 private let maxSourceFileBytes = 1024 * mib
 private let leaseLimit = 6144
 private let applied = ["applied": true]
@@ -324,22 +325,38 @@ private func publishBytes(_ leaf: Leaf, _ bytes: Data, replacing old: FD? = nil)
 }
 
 private final class Held {
-    let fd: FD, path: String, anchor: Anchor, id: String, mayDelete: Bool
+    let fd: FD, path: String, anchor: Anchor, id: String, mayDelete: Bool, chunkReadable: Bool
     var count: Int, hash: String
-    init(_ fd: FD, _ path: String, _ anchor: Anchor, _ count: Int, _ hash: String, mayDelete: Bool) throws {
+    init(_ fd: FD, _ path: String, _ anchor: Anchor, _ count: Int, _ hash: String, mayDelete: Bool, chunkReadable: Bool) throws {
         self.fd = fd; self.path = path; self.anchor = anchor; self.id = try identity(fd.status())
         self.count = count; self.hash = hash; self.mayDelete = mayDelete
+        self.chunkReadable = chunkReadable
         try fd.lock(LOCK_SH); try verify()
     }
-    func verify() throws {
+    func verifyIdentityAndSize() throws {
         try Leaf(path, anchor).matches(fd)
-        guard try fd.status().st_size == count, try fileDigest(fd, count: count) == hash else { throw Failure.changed }
+        guard try fd.status().st_size == count else { throw Failure.changed }
+    }
+    func verify() throws {
+        try verifyIdentityAndSize()
+        guard try fileDigest(fd, count: count) == hash else { throw Failure.changed }
     }
     func result(_ leaseId: String) -> Object { ["leaseId": leaseId, "identity": id, "bytes": count, "sha256": hash] }
 }
 
+private final class HeldUpload {
+    let id = uuid()
+    let path: String, anchor: Anchor, parent: FD, count: Int, hash: String
+    var bytes = Data()
+    init(_ path: String, _ anchor: Anchor, _ parent: FD, _ count: Int, _ hash: String) {
+        self.path = path; self.anchor = anchor; self.parent = parent; self.count = count; self.hash = hash
+        bytes.reserveCapacity(count)
+    }
+}
+
 private final class Broker {
     private var held = [String: Held]()
+    private var upload: HeldUpload?
     private var locks = [String: FD]()
     private var ownedGrants = Set<String>()
     private let allowedKeys: Set<String> = [
@@ -355,7 +372,7 @@ private final class Broker {
         let expected = try q.optional("identity")
         switch op {
         case "held-stats": return try statistics()
-        case "release-lease", "release-held", "read-held-bytes", "delete-held":
+        case "release-lease", "release-held", "read-held-bytes", "read-held-chunk", "delete-held":
             let id = try q.string("leaseId")
             guard UUID(uuidString: id) != nil else { throw Failure.proto }
             if op == "release-held" || op == "release-lease" { held.removeValue(forKey: id); return applied }
@@ -367,10 +384,19 @@ private final class Broker {
                 try Leaf(item.path, item.anchor).erase(item.fd); held.removeValue(forKey: id)
                 return applied
             }
+            if op == "read-held-chunk" {
+                guard item.chunkReadable else { throw Failure.denied }
+                let offset = try q.number("offset", 0...caseContainerMaxBytes), count = try q.number("chunkBytes", 1...mib)
+                guard offset + count <= item.count else { throw Failure.limit }
+                try item.verifyIdentityAndSize()
+                return ["data": try readPart(item.fd, Int64(offset), count).base64EncodedString()]
+            }
             guard item.count <= mib else { throw Failure.limit }
             try item.verify()
             return ["data": try readPart(item.fd, 0, item.count).base64EncodedString()]
-        case "hold-file", "hold-source-file", "hold-owned-file", "read-held-file", "create-held-file", "activate-held":
+        case "begin-held-upload", "write-held-upload", "finish-held-upload", "cancel-held-upload":
+            return try uploadOperation(op, path, anchor, q)
+        case "hold-file", "hold-source-file", "hold-owned-file", "read-held-file", "open-held-file", "create-held-file", "activate-held":
             guard let anchor, path != anchor.path else { throw Failure.denied }
             return try generation(op, path, anchor, q)
         case "copy-publication", "commit-publication-held":
@@ -424,8 +450,8 @@ private final class Broker {
         case "list-names": return ["names": try children(fd)]
         case "read", "read-file", "hash", "read-chunk":
             try fd.lock(LOCK_SH)
-            let ocr = path.hasSuffix("/ocr.json") && (op == "read-chunk" || op == "hash")
-            let readLimit = ocr ? 64 * mib : (op == "hash" ? maxSourceFileBytes : 32 * mib)
+            let largeChunkRead = (op == "read-chunk" || op == "hash") && (path.hasSuffix("/ocr.json") || op == "read-chunk")
+            let readLimit = largeChunkRead ? 64 * mib : (op == "hash" ? maxSourceFileBytes : 32 * mib)
             let max = try q["maxBytes"] != nil ? q.number("maxBytes", 1...readLimit) : mib
             let count = try size(fd, limit: max)
             if op == "hash" { return ["sha256": try fileDigest(fd, count: count)] }
@@ -580,10 +606,11 @@ private final class Broker {
                 "privateBytes": vm.phys_footprint, "workingSet": vm.resident_size, "peakWorkingSet": vm.resident_size_peak]
     }
 
-    private func addHeld(_ fd: FD, _ path: String, _ anchor: Anchor, _ count: Int, _ hash: String, mayDelete: Bool = false) throws -> String {
+    private func addHeld(_ fd: FD, _ path: String, _ anchor: Anchor, _ count: Int, _ hash: String,
+                         mayDelete: Bool = false, chunkReadable: Bool = false) throws -> String {
         guard held.count < leaseLimit else { throw Failure.limit }
         let id = uuid()
-        held[id] = try Held(fd, path, anchor, count, hash, mayDelete: mayDelete)
+        held[id] = try Held(fd, path, anchor, count, hash, mayDelete: mayDelete, chunkReadable: chunkReadable)
         return id
     }
 
@@ -595,14 +622,45 @@ private final class Broker {
         }
     }
 
-    private func generation(_ op: String, _ path: String, _ anchor: Anchor, _ q: Object) throws -> Object {
+    private func uploadOperation(_ op: String, _ path: String, _ anchor: Anchor?, _ q: Object) throws -> Object {
+        if op == "begin-held-upload" {
+            guard upload == nil else { throw Failure.busy }
+            guard let anchor, path != anchor.path else { throw Failure.denied }
+            let leaf = try Leaf(path, anchor)
+            let count = try q.number("expectedBytes", (mib + 1)...caseContainerMaxBytes)
+            let transfer = HeldUpload(path, anchor, leaf.parent, count, try q.hash("expectedSha256"))
+            upload = transfer
+            return ["leaseId": transfer.id]
+        }
+        let id = try q.string("leaseId")
+        guard UUID(uuidString: id) != nil else { throw Failure.proto }
+        guard let transfer = upload, transfer.id == id else { throw Failure.expired }
+        if op == "cancel-held-upload" { upload = nil; return applied }
+        if op == "write-held-upload" {
+            guard try q.number("offset", 0...caseContainerMaxBytes) == transfer.bytes.count else { throw Failure.changed }
+            let part = try q.data()
+            guard !part.isEmpty, part.count <= transfer.count - transfer.bytes.count else { throw Failure.limit }
+            transfer.bytes.append(part)
+            return ["bytes": transfer.bytes.count]
+        }
+        upload = nil
+        guard transfer.bytes.count == transfer.count, digest(transfer.bytes) == transfer.hash else { throw Failure.changed }
+        let leaf = try Leaf(transfer.path, transfer.anchor)
+        guard try identity(leaf.parent.status()) == identity(transfer.parent.status()) else { throw Failure.changed }
+        return try generation("create-held-file", transfer.path, transfer.anchor, q, uploaded: transfer.bytes, pinnedLeaf: leaf)
+    }
+
+    private func generation(_ op: String, _ path: String, _ anchor: Anchor, _ q: Object,
+                            uploaded: Data? = nil, pinnedLeaf: Leaf? = nil) throws -> Object {
         guard held.count < leaseLimit else { throw Failure.limit }
-        let leaf = try Leaf(path, anchor)
-        if op == "read-held-file", try leaf.missing() { return ["present": false] }
+        let leaf = try pinnedLeaf ?? Leaf(path, anchor)
+        let chunked = op == "open-held-file"
+        let observed = chunked || op == "read-held-file"
+        if observed, try leaf.missing() { return ["present": false] }
         let creating = op == "create-held-file" || op == "activate-held"
         let fd: FD, hash: String, count: Int
         if creating {
-            let bytes = try q.data(limit: op == "activate-held" ? 4096 : mib)
+            let bytes = try uploaded ?? q.data(limit: op == "activate-held" ? 4096 : mib)
             if op == "activate-held" {
                 guard !bytes.isEmpty, let ids = q["leases"] as? [String] else { throw Failure.proto }
                 try verifyLeases(ids)
@@ -610,9 +668,12 @@ private final class Broker {
             fd = try publishBytes(leaf, bytes); hash = digest(bytes); count = bytes.count
         } else {
             fd = try leaf.open()
-            let maximum = op == "hold-source-file" ? maxSourceFileBytes : mib
+            let maximum = chunked ? try q.number("maxBytes", 1...caseContainerMaxBytes) : (op == "hold-source-file" ? maxSourceFileBytes : mib)
             count = try size(fd, limit: maximum)
-            if op == "read-held-file" { hash = try fileDigest(fd, count: count) }
+            if observed {
+                _ = try verifyIdentity(fd, q.optional("identity"))
+                hash = try fileDigest(fd, count: count)
+            }
             else {
                 _ = try verifyIdentity(fd, q.string("identity"))
                 guard try count == q.number("expectedBytes", 0...maximum) else { throw Failure.changed }
@@ -620,13 +681,15 @@ private final class Broker {
             }
         }
         do {
-            let key = try addHeld(fd, path, anchor, count, hash, mayDelete: op == "create-held-file" || op == "hold-owned-file")
+            let key = try addHeld(fd, path, anchor, count, hash,
+                                  mayDelete: op == "create-held-file" || op == "hold-owned-file", chunkReadable: chunked)
             var result = held[key]!.result(key)
-            if op == "read-held-file" {
+            if observed { result["present"] = true }
+            if observed && !chunked {
                 do {
                     let bytes = try readPart(fd, 0, count)
                     guard digest(bytes) == hash else { throw Failure.changed }
-                    result["present"] = true; result["data"] = bytes.base64EncodedString()
+                    result["data"] = bytes.base64EncodedString()
                 } catch { held.removeValue(forKey: key); throw error }
             }
             return result

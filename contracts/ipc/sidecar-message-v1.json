@@ -217,7 +217,7 @@
                 "entities": {
                   "anyOf": [
                     {
-                      "maxItems": 2000,
+                      "maxItems": 100000,
                       "type": "array",
                       "items": {
                         "type": "object",
@@ -2917,12 +2917,12 @@
                 "recordCount": {
                   "type": "integer",
                   "minimum": 1,
-                  "maximum": 2000
+                  "maximum": 100000
                 },
                 "valueCount": {
                   "type": "integer",
                   "minimum": 1,
-                  "maximum": 20000
+                  "maximum": 100000
                 }
               },
               "required": [
@@ -3115,12 +3115,12 @@
                 "recordCount": {
                   "type": "integer",
                   "minimum": 1,
-                  "maximum": 2000
+                  "maximum": 100000
                 },
                 "valueCount": {
                   "type": "integer",
                   "minimum": 1,
-                  "maximum": 20000
+                  "maximum": 100000
                 }
               },
               "required": [

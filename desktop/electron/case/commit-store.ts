@@ -1,4 +1,5 @@
 import { createHash, randomUUID } from 'node:crypto';
+import { CASE_CONTAINER_MAX_BYTES, CASE_LEDGER_MAX_BYTES, CASE_LEDGER_MAX_LINE_BYTES } from '../../shared/case-storage-limits.ts';
 import { basename, dirname, join } from 'node:path';
 import { exists } from '../workspace/recovery-io.ts';
 import { plainDirectory, WorkspaceError } from '../workspace/layout.ts';
@@ -6,7 +7,7 @@ import { NativePathBroker, PathError } from '../paths/native-broker.ts';
 import type { CaseErrorCode } from '../../shared/case-contract.ts';
 import { bytesDigest, buildContainer, containerBytes, verifyContainer, type CommitContainer } from './commit-container.ts';
 import {
-  IDEMPOTENCY_NAME, IDEMPOTENCY_SCHEMA_VERSION, IDEMPOTENCY_SECTION, admit, adjudicate, buildRow,
+  IDEMPOTENCY_MAX_ROWS, IDEMPOTENCY_NAME, IDEMPOTENCY_SCHEMA_VERSION, IDEMPOTENCY_SECTION, admit, adjudicate, buildRow,
   foldLedger, nextSeq, parseLedger, serializeRow, settleRow, type LedgerRow,
 } from './idempotency-ledger.ts';
 import { SENSITIVE_MAPPING_SECTION } from '../../shared/sensitive-contract.ts';
@@ -165,7 +166,8 @@ export const ADMISSION_CODES: Record<string, CaseErrorCode> = {
  *  where it expects bytes. */
 type FileObservation = { kind: 'absent' } | { kind: 'unreadable'; reason: string } | { kind: 'bytes'; bytes: Buffer; identity: string };
 
-async function readArtifact(broker: Readonly<NativePathBroker>, path: string, caseRoot: string): Promise<FileObservation> {
+async function readArtifact(broker: Readonly<NativePathBroker>, path: string, caseRoot: string,
+  maxBytes = CASE_CONTAINER_MAX_BYTES): Promise<FileObservation> {
   // Existence is probed with the filesystem for the same reason
   // `workspace-store.ts` does it: the broker's failure vocabulary has no "missing"
   // code, so catching its `PATH_IO` here would read "unreadable" as "absent" and
@@ -177,7 +179,10 @@ async function readArtifact(broker: Readonly<NativePathBroker>, path: string, ca
     const root = await broker.inspect(caseRoot);
     const fence = { anchor: caseRoot, anchorIdentity: root.identity };
     const file = await broker.inspect(path, fence);
-    return { kind: 'bytes', identity: file.identity, bytes: await broker.read(path, { ...fence, identity: file.identity, maxBytes: 1048576 }) };
+    const read = await broker.tryReadHeldFile(path, { ...fence, identity: file.identity, maxBytes });
+    if (!read.present) return { kind: 'unreadable', reason: 'PATH_CHANGED' };
+    try { return { kind: 'bytes', identity: read.file.identity, bytes: read.data }; }
+    finally { await broker.releaseHeld(read.file.leaseId); }
   } catch (error) {
     return { kind: 'unreadable', reason: error instanceof PathError ? error.code : 'PATH_IO' };
   }
@@ -187,22 +192,36 @@ async function readArtifact(broker: Readonly<NativePathBroker>, path: string, ca
  *  first write, not a damaged one; a half-written line is a crash and is named
  *  rather than skipped - skipping it would drop the record of an attempt. */
 export async function readLedger(broker: NativePathBroker, caseRoot: string): Promise<
-  { ok: true; rows: LedgerRow[] } | { ok: false; code: CaseErrorCode; detail: string }> {
+  { ok: true; rows: LedgerRow[]; byteLength: number } | { ok: false; code: CaseErrorCode; detail: string }> {
   let binding;try{binding=registeredCaseStorage(broker,caseRoot);}catch{return {ok:false,code:'IDEMPOTENCY_LEDGER_INVALID',detail:'FORMAT_UNSUPPORTED'};}
   if(!binding&&await isV2Root(caseRoot))return {ok:false,code:'IDEMPOTENCY_LEDGER_INVALID',detail:'FORMAT_UNSUPPORTED'};
   const path = caseLedgerPath(broker,caseRoot,ledgerPath(caseRoot));
   if(binding)try{await binding.store.inspectLedger();}catch{return {ok:false,code:'IDEMPOTENCY_LEDGER_INVALID',detail:'ACTIVATION_INVALID'};}
-  if (!binding&&!(await exists(path))) return { ok: true, rows: [] };
-  let text: string;
+  if (!binding&&!(await exists(path))) return { ok: true, rows: [], byteLength: 0 };
+  let bytes: Buffer;
   try {
-    const root = await broker.inspect(caseRoot,binding?{identity:binding.context.case.rootIdentity}:undefined);
-    const bytes=binding ? await readCaseAppendLedgerBytes(broker,caseRoot) : await broker.read(path, { anchor: caseRoot, anchorIdentity: root.identity, maxBytes: 1048576 });
-    if(bytes===null)return {ok:true,rows:[]};text=bytes.toString('utf8');
+    if(binding){
+      const read=await readCaseAppendLedgerBytes(broker,caseRoot);
+      if(read===null)return {ok:true,rows:[],byteLength:0};
+      bytes=read;
+    } else {
+      const observed=await readArtifact(broker,path,caseRoot,CASE_LEDGER_MAX_BYTES);
+      if(observed.kind==='absent')return {ok:true,rows:[],byteLength:0};
+      if(observed.kind==='unreadable')return {ok:false,code:'IDEMPOTENCY_LEDGER_INVALID',detail:observed.reason};
+      bytes=observed.bytes;
+    }
   } catch (error) {
     return { ok: false, code: 'IDEMPOTENCY_LEDGER_INVALID', detail: error instanceof PathError ? error.code : 'PATH_IO' };
   }
-  const parsed = parseLedger(text);
-  return parsed.ok ? { ok: true, rows: parsed.rows } : { ok: false, code: 'IDEMPOTENCY_LEDGER_INVALID', detail: parsed.reason };
+  const parsed = parseLedger(bytes.toString('utf8'));
+  return parsed.ok ? { ok: true, rows: parsed.rows, byteLength: bytes.length }
+    : { ok: false, code: 'IDEMPOTENCY_LEDGER_INVALID', detail: parsed.reason };
+}
+
+export function ledgerWriteFits(byteLength: number, ...lines: string[]): boolean {
+  const lengths=lines.map(line=>Buffer.byteLength(line));
+  return lengths.every(length=>length<=CASE_LEDGER_MAX_LINE_BYTES)
+    && lengths.reduce((total,length)=>total+length,byteLength)<=CASE_LEDGER_MAX_BYTES;
 }
 
 /** Append one ledger line, creating the file when it is the first.  Exported for
@@ -214,6 +233,7 @@ export async function appendLine(broker: NativePathBroker, caseRoot: string, lin
   if(!binding&&await isV2Root(caseRoot))throw new WorkspaceError('WORKSPACE_VERSION');
   const path = caseLedgerPath(broker,caseRoot,ledgerPath(caseRoot));
   const bytes = Buffer.from(line, 'utf8');
+  if(!ledgerWriteFits(0,line))throw new PathError('PATH_LIMIT');
   if(binding)await releaseCaseAppendLedger(broker,caseRoot);
   const root = await broker.inspect(caseRoot,binding?{identity:binding.context.case.rootIdentity}:undefined);
   if (!(await exists(path))) {
@@ -225,13 +245,14 @@ export async function appendLine(broker: NativePathBroker, caseRoot: string, lin
     return;
   }
   const fence = { anchor: caseRoot, anchorIdentity: root.identity };
-  const before = await readArtifact(broker, path, caseRoot);
+  const before = await readArtifact(broker, path, caseRoot, CASE_LEDGER_MAX_BYTES);
   if (before.kind !== 'bytes') throw new WorkspaceError('WORKSPACE_IO');
+  if(!ledgerWriteFits(before.bytes.length,line))throw new PathError('PATH_LIMIT');
   // CAS: `identity` answers "is this still the object I opened"; it cannot answer
   // "did the content change while I was deciding", because an in-place append
   // leaves the file index alone.  Both readings therefore travel with the write,
   // and the identity sent is one the broker itself just reported.
-  await broker.append(path, bytes, { ...fence, identity: binding?.context.case.appendLedgerIdentity??(await broker.inspect(path, fence)).identity,
+  await broker.append(path, bytes, { ...fence, identity: binding?.context.case.appendLedgerIdentity??before.identity,
     expectedBytes: before.bytes.length, expectedDigest: normalizedDigest(before.bytes) });
   if(binding&&!(await readCaseAppendLedgerBytes(broker,caseRoot))?.equals(Buffer.concat([before.bytes,bytes])))throw new WorkspaceError('WORKSPACE_IO');
 }
@@ -245,7 +266,7 @@ export async function appendArtifactLine(broker: NativePathBroker, caseRoot: str
   if (relativeArtifact !== '04_审计与恢复/release-signatures.jsonl')
     throw new PathError('PATH_DENIED');
   if (!line.endsWith('\n') || line.split('\n').length !== 2 ||
-      Buffer.byteLength(line) > 1_048_576 ||
+      Buffer.byteLength(line) > CASE_LEDGER_MAX_LINE_BYTES ||
       (expectedBytes === null) !== (expectedDigest === null))
     throw new PathError('PATH_INVALID');
   const path = join(caseRoot, ...relativeArtifact.split('/'));
@@ -283,6 +304,7 @@ export async function commitReplace(broker: NativePathBroker, request: CommitReq
   const ledger = await readLedger(broker, request.caseRoot);
   if (!ledger.ok) return refuse(ledger.code);
   let rows = ledger.rows;
+  let ledgerBytes = ledger.byteLength;
   let fold = foldLedger(rows);
 
   let admission = admit(fold, { workspaceId: request.workspaceId, action: request.action, token: request.token, requestDigest: request.requestDigest });
@@ -307,6 +329,7 @@ export async function commitReplace(broker: NativePathBroker, request: CommitReq
     const released = await reconcile(broker, request.caseRoot, admission.row, fold);
     if (released) {
       rows = released.rows;
+      ledgerBytes = released.byteLength;
       fold = foldLedger(rows);
       admission = admit(fold, { workspaceId: request.workspaceId, action: request.action, token: request.token, requestDigest: request.requestDigest });
     }
@@ -320,6 +343,7 @@ export async function commitReplace(broker: NativePathBroker, request: CommitReq
     }
     return refuse(ADMISSION_CODES[admission.kind]);
   }
+  if (rows.length > IDEMPOTENCY_MAX_ROWS - 2) return refuse('IDEMPOTENCY_LIMIT');
 
   // Resolved here rather than at the call site, because this is the first point
   // at which "this really is a first run" is known and the last point at which
@@ -344,8 +368,10 @@ export async function commitReplace(broker: NativePathBroker, request: CommitReq
   // The bytes are assembled once.  What the `pending` line promises and what the
   // rename publishes are the same Buffer, which is what makes V3 checkable.
   const intended = containerBytes(container);
+  // Legacy replacements use the original atomic single-write broker operation.
+  if(intended.length>CASE_LEDGER_MAX_LINE_BYTES)return refuse('IDEMPOTENCY_LIMIT');
 
-  await appendLine(broker, request.caseRoot, serializeRow(buildRow({
+  const pending=buildRow({
     schemaVersion: IDEMPOTENCY_SCHEMA_VERSION,
     seq: nextSeq(rows), token: request.token, workspaceId: request.workspaceId, action: request.action,
     operationId, requestDigest: request.requestDigest, inputDigest: readings.inputDigest, preStateDigest,
@@ -353,7 +379,11 @@ export async function commitReplace(broker: NativePathBroker, request: CommitReq
     intendedWriteDigest: bytesDigest(intended), acceptedResult: {}, state: 'pending',
     artifactBytes: null, artifactDigest: null, resultPayload: {}, stableDigest: null,
     requestId: request.requestId, startedAt: new Date().toISOString(), settledAt: null,
-  })));
+  });
+  const projected=settleRow(pending,'committed',pending.seq+1,{kind:'bytes',bytes:intended});
+  const line=serializeRow(pending);
+  if(!ledgerWriteFits(ledgerBytes,line,serializeRow(projected)))return refuse('IDEMPOTENCY_LIMIT');
+  await appendLine(broker, request.caseRoot, line);
 
   // §4.9.4 puts the two receipts in `<04_审计与恢复>/scan/` and `/resolve/`, one
   // level below a pinned section - and the layout only creates the six sections,
@@ -395,7 +425,7 @@ export async function commitReplace(broker: NativePathBroker, request: CommitReq
  *  attempt was applied, and write back the terminal line it is missing.  Returns
  *  the new row list when the gate opened, or `null` when it stays closed. */
 async function reconcile(broker: NativePathBroker, caseRoot: string, row: LedgerRow,
-  fold: ReturnType<typeof foldLedger>): Promise<{ rows: LedgerRow[] } | null> {
+  fold: ReturnType<typeof foldLedger>): Promise<{ rows: LedgerRow[]; byteLength: number } | null> {
   const relative = CASE_ARTIFACTS[row.action as keyof typeof CASE_ARTIFACTS];
   if (!relative) return null;
   const target = join(caseRoot, ...relative.split('/'));
@@ -418,7 +448,7 @@ async function reconcile(broker: NativePathBroker, caseRoot: string, row: Ledger
   await appendLine(broker, caseRoot, serializeRow(settleRow(row, verdict.settle, nextSeq(parsed.rows),
     await readArtifact(broker, target, caseRoot))));
   const next = await readLedger(broker, caseRoot);
-  return next.ok ? { rows: next.rows } : null;
+  return next.ok ? { rows: next.rows, byteLength: next.byteLength } : null;
 }
 
 /** Reads a committed product back.  `verifyContainer` runs first and on its own,

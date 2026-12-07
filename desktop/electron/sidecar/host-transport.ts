@@ -3,8 +3,10 @@ import { spawn, type ChildProcessWithoutNullStreams } from 'node:child_process';
 import { randomBytes } from 'node:crypto';
 import { z } from 'zod';
 import { uuidSchema } from '../../shared/ipc-contract.ts';
-import { MAX_FRAME_BYTES, SECRET_LABEL, sidecarMessageSchema } from '../../shared/sidecar-contract.ts';
+import { MAX_CASE_FRAME_BYTES, MAX_FRAME_BYTES, SECRET_LABEL, sidecarRequestLimitCode,
+  sidecarMessageSchema, sidecarRequestSchema } from '../../shared/sidecar-contract.ts';
 import { mineruDiagnosticPayloadSchema } from './mineru-diagnostics.ts';
+import { isCaseEngineResult } from '../ipc/sidecar-codec.ts';
 import { strictJson } from '../ipc/strict-json.ts';
 import { isWindows, resolveMinimalChildEnv, resolveNativeBinary } from '../platform.ts';
 
@@ -18,23 +20,39 @@ export const hostEventSchema=z.discriminatedUnion('event',[
   z.strictObject({protocolVersion:z.literal(1),type:z.literal('host'),event:z.literal('recovered'),jobs:z.number().int().nonnegative()}),
   z.strictObject({protocolVersion:z.literal(1),type:z.literal('host'),event:z.literal('failed'),code:z.string().regex(/^[A-Z_]{1,64}$/)}),
 ]);
+function requestMethod(message: unknown): unknown {
+  return typeof message === 'object' && message !== null && 'type' in message && message.type === 'request'
+    && 'method' in message ? message.method : undefined;
+}
 export function hostFrame(message:unknown):Buffer {
-  const body=Buffer.from(JSON.stringify(message),'utf8');if(!body.length||body.length>MAX_FRAME_BYTES)throw Error('PROTOCOL_ERROR');
-  const header=Buffer.alloc(4);header.writeUInt32BE(body.length);return Buffer.concat([header,body]);
+  const text=JSON.stringify(message);const bytes=Buffer.byteLength(text,'utf8');
+  const code=sidecarRequestLimitCode(requestMethod(message));
+  if(!bytes||bytes>(code?MAX_CASE_FRAME_BYTES:MAX_FRAME_BYTES))throw Error(code??'PROTOCOL_ERROR');
+  if(bytes>MAX_FRAME_BYTES&&!sidecarRequestSchema.safeParse(message).success)throw Error('PROTOCOL_ERROR');
+  const frame=Buffer.allocUnsafe(4+bytes);frame.writeUInt32BE(bytes);frame.write(text,4,bytes,'utf8');return frame;
 }
 export class HostFrameDecoder {
   private header=Buffer.alloc(4);private headerLength=0;private body:Buffer|null=null;private used=0;private closed=false;
+  private terminal=false;
+  private readonly method:()=>unknown;
+  constructor(method:()=>unknown=()=>undefined) {this.method=method;}
   push(chunk:Buffer):unknown[] {
     if(this.closed)throw Error('PROTOCOL_ERROR');const messages:unknown[]=[];let offset=0;
     try {while(offset<chunk.length) {
       if(!this.body) {const count=Math.min(4-this.headerLength,chunk.length-offset);chunk.copy(this.header,this.headerLength,offset,offset+count);this.headerLength+=count;offset+=count;
-        if(this.headerLength<4)continue;const bytes=this.header.readUInt32BE();if(bytes<1||bytes>MAX_FRAME_BYTES)throw Error();this.body=Buffer.allocUnsafe(bytes);this.used=0;}
+        if(this.headerLength<4)continue;const bytes=this.header.readUInt32BE();
+        const limit=!this.terminal&&sidecarRequestLimitCode(this.method())?MAX_CASE_FRAME_BYTES:MAX_FRAME_BYTES;
+        if(bytes<1||bytes>limit)throw Error();this.body=Buffer.allocUnsafe(bytes);this.used=0;}
       const count=Math.min(this.body.length-this.used,chunk.length-offset);chunk.copy(this.body,this.used,offset,offset+count);offset+=count;this.used+=count;
       if(this.used!==this.body.length)continue;
       const raw=strictJson(new TextDecoder('utf-8',{fatal:true,ignoreBOM:true}).decode(this.body));
       const host=hostEventSchema.safeParse(raw);const worker=sidecarMessageSchema.safeParse(raw);
+      if(this.used>MAX_FRAME_BYTES&&(!worker.success||!isCaseEngineResult(worker.data)))throw Error();
       if(host.success)messages.push(host.data);
-      else if(worker.success && ['progress','result','error','recovery.state'].includes(worker.data.type))messages.push(worker.data);
+      else if(worker.success && ['progress','result','error','recovery.state'].includes(worker.data.type)){
+        messages.push(worker.data);
+        if(worker.data.type==='result'||worker.data.type==='error')this.terminal=true;
+      }
       else throw Error();
       this.body=null;this.headerLength=0;
     }}catch {this.closed=true;this.body=null;throw Error('PROTOCOL_ERROR');}return messages;
@@ -43,7 +61,10 @@ export class HostFrameDecoder {
 }
 export interface HostTransport extends EventEmitter {send(message:unknown):void;sendSecret(secret:Buffer):void;close():void;terminate(detach?:boolean):void;}
 export class NativeHostTransport extends EventEmitter implements HostTransport {
-  private readonly child:ChildProcessWithoutNullStreams;private readonly decoder=new HostFrameDecoder();private failed=false;
+  private readonly child:ChildProcessWithoutNullStreams;
+  private method:unknown;
+  private readonly decoder=new HostFrameDecoder(()=>this.method);private failed=false;
+  private pendingLargeFrameBytes=0;
   private readonly secretSalt=randomBytes(8);private secretSequence=0;
   constructor(installRoot:string,engine:'stdio'|'mineru'='stdio') {
     super();
@@ -57,9 +78,19 @@ export class NativeHostTransport extends EventEmitter implements HostTransport {
     this.child.stdin.on('error',()=>this.fault());
   }
   private fault():void {if(this.failed)return;this.failed=true;this.emit('fault');}
+  private checkWriteQueue():void {
+    if(this.child.stdin.destroyed||this.child.stdin.writableLength>this.pendingLargeFrameBytes+2*MAX_FRAME_BYTES)
+      throw Error('TRANSPORT_ERROR');
+  }
   send(message:unknown):void {
-    if(this.child.stdin.destroyed||this.child.stdin.writableLength>2*MAX_FRAME_BYTES)throw Error('TRANSPORT_ERROR');
-    this.child.stdin.write(hostFrame(message));
+    this.checkWriteQueue();
+    const frame=hostFrame(message);const method=requestMethod(message);
+    if(method!==undefined)this.method=method;
+    if(frame.length<=4+MAX_FRAME_BYTES){this.child.stdin.write(frame);return;}
+    if(this.pendingLargeFrameBytes)throw Error('TRANSPORT_ERROR');
+    this.pendingLargeFrameBytes=frame.length;
+    try {this.child.stdin.write(frame,()=>{this.pendingLargeFrameBytes=0;});}
+    catch(error){this.pendingLargeFrameBytes=0;throw error;}
   }
   // A secret frame is the same 4-byte-length framing as every other frame, and it
   // travels on the same stdin pipe.  It deliberately does not go through
@@ -74,7 +105,7 @@ export class NativeHostTransport extends EventEmitter implements HostTransport {
   // error rather than a guess.
   sendSecret(secret:Buffer):void {
     if(!Buffer.isBuffer(secret)||secret.length<1||secret.length>4096)throw Error('TRANSPORT_ERROR');
-    if(this.child.stdin.destroyed||this.child.stdin.writableLength>2*MAX_FRAME_BYTES)throw Error('TRANSPORT_ERROR');
+    this.checkWriteQueue();
     const salt=Buffer.alloc(8);this.secretSalt.copy(salt);salt.writeUInt32BE(this.secretSequence++>>>0,4);
     const length=Buffer.alloc(4);length.writeUInt32BE(secret.length);
     const body=Buffer.concat([SECRET_LABEL,salt,length,secret]);

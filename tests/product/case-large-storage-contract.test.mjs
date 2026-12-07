@@ -4,7 +4,7 @@ import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import test from 'node:test';
 import { NativePathBroker } from '../../desktop/electron/paths/native-broker.ts';
-import { CASE_CONTAINER_MAX_BYTES, CASE_LEDGER_MAX_BYTES } from '../../desktop/shared/case-storage-limits.ts';
+import { CASE_CONTAINER_MAX_BYTES, CASE_LEDGER_MAX_BYTES, CASE_LEDGER_MAX_LINE_BYTES } from '../../desktop/shared/case-storage-limits.ts';
 import { ledgerWriteFits } from '../../desktop/electron/case/commit-store.ts';
 import { V2CaseCommitStore } from '../../desktop/electron/case/generation-commit-store.ts';
 import { buildContainer, canonicalJson, containerBytes } from '../../desktop/electron/case/commit-container.ts';
@@ -119,7 +119,8 @@ test('append admission reserves both rows within the per-line and cumulative bud
   const bytes = Buffer.byteLength(line);
   assert.equal(ledgerWriteFits(CASE_LEDGER_MAX_BYTES - 2 * bytes, line, line), true);
   assert.equal(ledgerWriteFits(CASE_LEDGER_MAX_BYTES - 2 * bytes + 1, line, line), false);
-  assert.equal(ledgerWriteFits(0, 'x'.repeat(chunkBytes + 1)), false);
+  assert.equal(ledgerWriteFits(0, 'x'.repeat(chunkBytes + 1)), true);
+  assert.equal(ledgerWriteFits(0, 'x'.repeat(CASE_LEDGER_MAX_LINE_BYTES + 1)), false);
 });
 
 test('v2 persisted large scan, grouping and decision replay after reopening and settling an activation', async () => {

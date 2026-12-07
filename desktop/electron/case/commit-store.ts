@@ -228,6 +228,29 @@ export function ledgerWriteFits(byteLength: number, ...lines: string[]): boolean
  *  the same reason `ADMISSION_CODES` is: the `append-files` commit writes ledger
  *  lines too, and it must write them the same way - one CAS-guarded append with
  *  the readings the broker itself just reported. */
+const APPEND_CHUNK_BYTES = 1024 * 1024;
+
+async function appendChunked(
+  broker: NativePathBroker,
+  path: string,
+  bytes: Buffer,
+  fence: { anchor: string; anchorIdentity: string },
+  identity: string,
+  initial: Buffer,
+): Promise<void> {
+  let current = initial;
+  for (let offset = 0; offset < bytes.length; offset += APPEND_CHUNK_BYTES) {
+    const part = bytes.subarray(offset, offset + APPEND_CHUNK_BYTES);
+    await broker.append(path, part, {
+      ...fence,
+      identity,
+      expectedBytes: current.length,
+      expectedDigest: normalizedDigest(current),
+    });
+    current = Buffer.concat([current, part]);
+  }
+}
+
 export async function appendLine(broker: NativePathBroker, caseRoot: string, line: string): Promise<void> {
   const binding=registeredCaseStorage(broker,caseRoot);
   if(!binding&&await isV2Root(caseRoot))throw new WorkspaceError('WORKSPACE_VERSION');
@@ -236,15 +259,20 @@ export async function appendLine(broker: NativePathBroker, caseRoot: string, lin
   if(!ledgerWriteFits(0,line))throw new PathError('PATH_LIMIT');
   if(binding)await releaseCaseAppendLedger(broker,caseRoot);
   const root = await broker.inspect(caseRoot,binding?{identity:binding.context.case.rootIdentity}:undefined);
+  const fence = { anchor: caseRoot, anchorIdentity: root.identity };
   if (!(await exists(path))) {
     if(binding)throw new WorkspaceError('WORKSPACE_RECOVERY');
     // The first line creates the file; `append` deliberately cannot, so the two
     // paths stay separate and each one is atomic on its own.
-    await broker.writeNew(path, bytes, { anchor: caseRoot, anchorIdentity: root.identity });
+    const first = bytes.subarray(0, APPEND_CHUNK_BYTES);
+    await broker.writeNew(path, first, fence);
+    if (bytes.length > first.length) {
+      const created = await broker.inspect(path, fence);
+      await appendChunked(broker, path, bytes.subarray(first.length), fence, created.identity, first);
+    }
     if(binding&&!(await readCaseAppendLedgerBytes(broker,caseRoot))?.equals(bytes))throw new WorkspaceError('WORKSPACE_IO');
     return;
   }
-  const fence = { anchor: caseRoot, anchorIdentity: root.identity };
   const before = await readArtifact(broker, path, caseRoot, CASE_LEDGER_MAX_BYTES);
   if (before.kind !== 'bytes') throw new WorkspaceError('WORKSPACE_IO');
   if(!ledgerWriteFits(before.bytes.length,line))throw new PathError('PATH_LIMIT');
@@ -252,8 +280,7 @@ export async function appendLine(broker: NativePathBroker, caseRoot: string, lin
   // "did the content change while I was deciding", because an in-place append
   // leaves the file index alone.  Both readings therefore travel with the write,
   // and the identity sent is one the broker itself just reported.
-  await broker.append(path, bytes, { ...fence, identity: binding?.context.case.appendLedgerIdentity??before.identity,
-    expectedBytes: before.bytes.length, expectedDigest: normalizedDigest(before.bytes) });
+  await appendChunked(broker, path, bytes, fence, binding?.context.case.appendLedgerIdentity??before.identity, before.bytes);
   if(binding&&!(await readCaseAppendLedgerBytes(broker,caseRoot))?.equals(Buffer.concat([before.bytes,bytes])))throw new WorkspaceError('WORKSPACE_IO');
 }
 

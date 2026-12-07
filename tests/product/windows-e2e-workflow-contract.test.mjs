@@ -49,11 +49,11 @@ test('工作流仅监听验收推送分支，手工运行默认锁定指定 Rele
   assert.deepEqual(names, ['verify/windows-e2e']);
 });
 
-test('Windows 作业受私有仓库守卫保护，下载 EXE 后即使验收失败也保留证据', () => {
+test('Windows 作业仅在指定仓库运行，下载 EXE 后即使验收失败也保留证据', () => {
   const source = workflowSource();
   const job = source.split(/^  verify-windows-e2e: *$/mu)[1];
   assert.ok(job);
-  assert.match(job, /if: [^\n]*github\.repository == 'leekimhae\/mac-legal-document-desensitizer'\s*&&\s*github\.event\.repository\.private == true/u);
+  assert.match(job, /^    if: github\.repository == 'leekimhae\/legal-document-desensitizer' *$/mu);
   assert.match(job, /^ +runs-on: *['"]?windows-latest['"]? *$/mu);
   assert.match(source, /^ +shell: *pwsh *$/mu);
   assert.match(source, /permissions:\s*(?:\{\s*)?contents: write/u);

@@ -68,11 +68,12 @@ test('Release publication requires an explicit manual dispatch, successful accep
   assert.ok(condition, 'missing publication condition');
   for (const predicate of [
     "github.event_name == 'workflow_dispatch'", 'inputs.publish_release == true', 'success()',
-    "github.repository == 'leekimhae/mac-legal-document-desensitizer'", 'github.event.repository.private == true',
+    "github.repository == 'leekimhae/legal-document-desensitizer'",
     "(inputs.arch || 'arm64') == 'arm64'",
   ]) {
     assert.ok(condition.split(/\s+&&\s+/u).includes(predicate), 'missing required predicate: ' + predicate);
   }
+  assert.doesNotMatch(condition, /github\.event\.repository\.private/u);
   assert.match(job, /^    runs-on: ubuntu-latest$/mu);
   const permissions = job.match(/^    permissions:\n((?:^      [\w-]+: [\w-]+\n?)+)/mu);
   assert.ok(permissions, 'missing job permissions');

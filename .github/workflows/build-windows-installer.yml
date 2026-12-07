@@ -25,7 +25,7 @@ concurrency:
 
 jobs:
   build-windows:
-    if: github.repository == 'leekimhae/mac-legal-document-desensitizer' && github.event.repository.private == true
+    if: github.repository == 'leekimhae/legal-document-desensitizer'
     runs-on: windows-latest
     timeout-minutes: 45
     defaults:

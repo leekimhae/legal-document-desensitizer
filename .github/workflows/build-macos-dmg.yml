@@ -354,7 +354,7 @@ jobs:
 
   publish-macos-release:
     needs: [build-macos, verify-macos-dmg]
-    if: ${{ success() && github.event_name == 'workflow_dispatch' && inputs.publish_release == true && github.repository == 'leekimhae/mac-legal-document-desensitizer' && github.event.repository.private == true && (inputs.arch || 'arm64') == 'arm64' }}
+    if: ${{ success() && github.event_name == 'workflow_dispatch' && inputs.publish_release == true && github.repository == 'leekimhae/legal-document-desensitizer' && (inputs.arch || 'arm64') == 'arm64' }}
     runs-on: ubuntu-latest
     permissions:
       contents: write

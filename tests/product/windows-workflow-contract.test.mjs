@@ -34,8 +34,7 @@ test('Windows installer supports manual and branch-triggered builds on Windows',
     .map(name => name.trim().replace(/^['"]|['"]$/gu, ''))
     .filter(Boolean);
   assert.deepEqual(names.sort(), ['codex/candidate-11-paddle-default-and-remove-failed', 'main']);
-  assert.match(source, /^ +build-windows: *$/mu);
-  assert.match(source, /^ +if:.*github\.repository == 'leekimhae\/mac-legal-document-desensitizer'.*github\.event\.repository\.private == true/mu);
+  assert.match(source, /^  build-windows: *\n    if: github\.repository == 'leekimhae\/legal-document-desensitizer' *$/mu);
   assert.match(source, /^ +runs-on: *['"]?windows-latest['"]?\s*$/mu);
   assert.match(source, /^ +timeout-minutes: *45\s*$/mu);
 });

@@ -21,7 +21,7 @@ permissions: { contents: write }
 
 jobs:
   verify-windows-e2e:
-    if: github.repository == 'leekimhae/mac-legal-document-desensitizer' && github.event.repository.private == true
+    if: github.repository == 'leekimhae/legal-document-desensitizer'
     runs-on: windows-latest
     # Item 3 has bounded steps totalling about 126 minutes. Reserve time for installation,
     # the other acceptance items, cleanup and uploading the report on a slow runner.

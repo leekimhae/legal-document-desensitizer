@@ -7,7 +7,7 @@ from zipfile import BadZipFile
 from .docx_ooxml import docx_to_html
 from .document_sources import DocumentSourceError, decode_text
 from .mineru_ocr import OcrError, MAX_ARTIFACT_BYTES
-from .ocr_quality import MAX_BLOCKS_PER_PAGE, MAX_LOGICAL_PAGE_CHARS, MAX_PAGES, MAX_TEXT_CHARS
+from .ocr_quality import MAX_BLOCKS_PER_PAGE, MAX_LOGICAL_PAGE_CHARS, MAX_LOGICAL_PAGES, MAX_TEXT_CHARS
 
 MAX_TEXT_MANIFEST = 64 * 1024**2
 _SPACE = re.compile(r'[ \r\n\t\f]+')
@@ -193,7 +193,7 @@ def structured_text(data, fmt):
             chunk = text[offset:offset + MAX_TEXT_CHARS]
             if count >= MAX_BLOCKS_PER_PAGE or size + len(chunk) > MAX_LOGICAL_PAGE_CHARS:
                 page, count, size = page + 1, 0, 0
-            if page > MAX_PAGES:
+            if page > MAX_LOGICAL_PAGES:
                 raise OcrError('DOCUMENT_LIMIT_EXCEEDED')
             blocks.append({'page': page, 'kind': kind, 'text': chunk})
             count += 1

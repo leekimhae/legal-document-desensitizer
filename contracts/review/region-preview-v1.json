@@ -78,7 +78,7 @@
           },
           "pages": {
             "minItems": 1,
-            "maxItems": 20,
+            "maxItems": 1000,
             "type": "array",
             "items": {
               "type": "object",
@@ -86,7 +86,7 @@
                 "page": {
                   "type": "integer",
                   "minimum": 1,
-                  "maximum": 20
+                  "maximum": 1000
                 },
                 "width": {
                   "type": "integer",
@@ -197,7 +197,7 @@
                       "page": {
                         "type": "integer",
                         "minimum": 1,
-                        "maximum": 20
+                        "maximum": 1000
                       },
                       "bbox": {
                         "type": "array",
@@ -323,7 +323,7 @@
                       "page": {
                         "type": "integer",
                         "minimum": 1,
-                        "maximum": 20
+                        "maximum": 1000
                       },
                       "blockId": {
                         "type": "string",
@@ -533,12 +533,12 @@
         "pageCount": {
           "type": "integer",
           "minimum": 1,
-          "maximum": 1280
+          "maximum": 64000
         },
         "blockCount": {
           "type": "integer",
           "minimum": 1,
-          "maximum": 2560000
+          "maximum": 128000000
         },
         "occurrenceCount": {
           "type": "integer",
@@ -558,7 +558,7 @@
         "boxCount": {
           "type": "integer",
           "minimum": 0,
-          "maximum": 2560000
+          "maximum": 128000000
         },
         "coveredOccurrenceCount": {
           "type": "integer",
@@ -573,22 +573,22 @@
         "outputPageCount": {
           "type": "integer",
           "minimum": 0,
-          "maximum": 1280
+          "maximum": 64000
         },
         "paintedPageCount": {
           "type": "integer",
           "minimum": 0,
-          "maximum": 1280
+          "maximum": 64000
         },
         "unchangedPageCount": {
           "type": "integer",
           "minimum": 0,
-          "maximum": 1280
+          "maximum": 64000
         },
         "refusedPageCount": {
           "type": "integer",
           "minimum": 0,
-          "maximum": 1280
+          "maximum": 64000
         },
         "boxPixelCount": {
           "type": "integer",

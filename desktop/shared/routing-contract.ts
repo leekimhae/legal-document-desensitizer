@@ -1,3 +1,4 @@
+import { PDF_OCR_MAX_JSON_BYTES, PDF_OCR_MAX_PAGES, PDF_OCR_TIMEOUT_MS } from './pdf-ocr-limits.ts';
 import { z } from 'zod';
 import { ocrQualityReportSchema } from './ocr-contract.ts';
 import { errorCodeSchema, uuidSchema } from './ipc-contract.ts';
@@ -9,7 +10,7 @@ const recordedModeSchema=z.enum(['auto','force-markitdown','force-mineru']);
 export const routeEngineSchema=z.enum(['markitdown','mineru']);
 export const routeEngineVersions=Object.freeze({markitdown:'0.1.7',mineru:'paddleocr-3.7.0'} as const);
 export const routeInputSchema=z.strictObject({workspaceId:uuidSchema,materialId:uuidSchema,mode:routeModeSchema,
- timeoutMs:z.number().int().min(1).max(840000).default(840000)});
+ timeoutMs:z.number().int().min(1).max(PDF_OCR_TIMEOUT_MS).default(PDF_OCR_TIMEOUT_MS)});
 const attemptSchema=z.strictObject({engine:routeEngineSchema,engineVersion:z.enum(['0.1.7','3.4.5','paddleocr-3.7.0']),durationMs:z.number().int().nonnegative(),status:z.enum(['succeeded','failed','quality-rejected']),jobId:uuidSchema.nullable(),
  errorCode:errorCodeSchema.optional(),reasons:z.array(pdfReasonSchema).min(1).max(7).optional()}).superRefine((a,ctx)=>{
  if(!(a.engineVersion===routeEngineVersions[a.engine]||a.engine==='mineru'&&a.engineVersion==='3.4.5')||(a.jobId===null&&a.status!=='failed')||(a.status==='succeeded'&&(a.errorCode||a.reasons))||
@@ -19,7 +20,7 @@ const attemptSchema=z.strictObject({engine:routeEngineSchema,engineVersion:z.enu
 const common={schemaVersion:z.literal(1),policyVersion:z.literal('pdf-route-v1'),workspaceId:uuidSchema,materialId:uuidSchema,routeJobId:uuidSchema,completedAt:z.iso.datetime(),durationMs:z.number().int().nonnegative(),
  mode:recordedModeSchema,attempts:z.array(attemptSchema).max(2),status:z.enum(['succeeded','failed','cancelled']),finalEngine:routeEngineSchema.nullable(),
  errorCode:errorCodeSchema.optional(),failureStage:z.enum(['sampling','before-engine','engine']).optional(),productionReady:z.literal(false)};
-const artifactSchema=z.strictObject({jobId:uuidSchema,output:z.enum(['document.md','ocr.json']),sha256:z.string().regex(/^[a-f0-9]{64}$/),bytes:z.number().int().min(0).max(64*1024*1024)});
+const artifactSchema=z.strictObject({jobId:uuidSchema,output:z.enum(['document.md','ocr.json']),sha256:z.string().regex(/^[a-f0-9]{64}$/),bytes:z.number().int().min(0).max(PDF_OCR_MAX_JSON_BYTES)});
 const fallbackCodes=new Set(['INTERNAL_ERROR','TRANSPORT_ERROR','TIMEOUT','MODEL_LOAD_FAILED','MEMORY_LIMIT']);
 function validEmptyAttempts(route:{attempts:unknown[];status:string;failureStage?:string;errorCode?:string}):boolean {
  return route.attempts.length>0||route.status!=='succeeded'&&(route.failureStage==='sampling'||route.failureStage==='before-engine'&&
@@ -52,7 +53,7 @@ export const routeRecordSchema=z.strictObject({...common,sourceSha256:z.string()
  if(r.attempts.length&&r.status!=='succeeded'&&r.failureStage!=='engine')invalid();
  if(!validEmptyAttempts(r))invalid();
 });
-const publicSample=z.strictObject({policyVersion:z.literal('pdf-route-v1'),pageCount:z.number().int().min(1).max(200),samplePages:z.array(z.number().int().min(1).max(200)).min(1).max(5),
+const publicSample=z.strictObject({policyVersion:z.literal('pdf-route-v1'),pageCount:z.number().int().min(1).max(PDF_OCR_MAX_PAGES),samplePages:z.array(z.number().int().min(1).max(PDF_OCR_MAX_PAGES)).min(1).max(5),
  reasons:z.array(pdfReasonSchema).max(7),preferredEngine:routeEngineSchema});
 export const routeSummarySchema=z.strictObject({...common,sample:publicSample.nullable(),quality:ocrQualityReportSchema.nullable()}).superRefine((r,ctx)=>{
  const last=r.attempts.at(-1),invalid=()=>ctx.addIssue({code:'custom',message:'Invalid route summary'});

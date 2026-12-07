@@ -66,6 +66,7 @@ from . import categories
 from . import decisions
 from . import review
 from .unicode_text import is_scalar_text
+from ..ocr_quality import MAX_PAGES
 from .resolution import RESOLUTION_VERSION
 
 MANUAL_VERSION = 'sensitive-manual-v1'
@@ -318,7 +319,7 @@ def _documents(raw):
 def _page_map(raw, text):
     if raw is None:
         return None
-    if type(raw) not in (list, tuple) or not raw or len(raw) > 20:
+    if type(raw) not in (list, tuple) or not raw or len(raw) > MAX_PAGES:
         raise ManualError()
     pages, cursor = [], 0
     for index, entry in enumerate(raw):

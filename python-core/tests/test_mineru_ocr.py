@@ -46,13 +46,15 @@ def native_identity(path):
 
 
 class _Image:
-    def __init__(self, page, size=(200, 200)):
+    def __init__(self, page, size=(200, 200), trace=None):
         self.page = page
         self.size = size
         self.width, self.height = size
+        self.trace = trace
 
-    def copy(self):
-        return _Image(self.page, self.size)
+    def close(self):
+        if self.trace is not None:
+            self.trace.append('close-%d' % self.page)
 
     def crop(self, box):
         return _Image(self.page, (max(1, int(math.ceil(box[2]) - math.floor(box[0]))),
@@ -71,7 +73,7 @@ class _Position:
 class _Bitmap:
     def __init__(self, page, trace):
         self.width = self.height = 200
-        self.image = _Image(page, (200, 200))
+        self.image = _Image(page, (200, 200), trace)
         self.trace = trace
 
     def to_pil(self):
@@ -172,7 +174,7 @@ class OcrTests(unittest.TestCase):
         with self.assertRaises(o.OcrError):
             o.normalize_blocks([{'type': 'image', 'bbox': [.1, .2, .5, .6], 'content': '图'}], page, _Image(1), None)
 
-    def test_duplicate_ids_and_manifest_over_one_mib_are_rejected(self):
+    def test_duplicate_ids_fail_and_pdf_manifest_has_a_64_mib_limit(self):
         o = self.module()
         page = {'page': 1, 'width': 200, 'height': 200, 'pdfWidth': 72, 'pdfHeight': 72, 'rotation': 0,
                 'cropBox': [0, 0, 72, 72], 'pixelToPdf': [1, 0, 0, -1, 10, 210],
@@ -185,8 +187,11 @@ class OcrTests(unittest.TestCase):
                'pages': [page], 'blocks': [block, dict(block)]}
         with self.assertRaises(o.OcrError):
             o.validate_document(doc)
-        doc['blocks'] = [dict(block, text='x' * (1024 * 1024))]
-        with self.assertRaises(o.OcrError):
+        text = 'x' * 1_000_000
+        doc['blocks'] = [dict(block, text=text, id=f'p0001-b{i:04d}') for i in range(1, 3)]
+        self.assertGreater(len(o.encode_manifest(doc)), 1024**2)
+        doc['blocks'] = [dict(block, text=text, id=f'p0001-b{i:04d}') for i in range(1, 69)]
+        with self.assertRaisesRegex(o.OcrError, '^DOCUMENT_LIMIT_EXCEEDED$'):
             o.encode_manifest(doc)
 
     def test_total_artifact_budget_rejects_before_writing_excess_bytes(self):
@@ -194,7 +199,8 @@ class OcrTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as name:
             root = Path(name)
             budget = o.ArtifactBudget(4)
-            with self.assertRaises(o.OcrError):
+            self.assertEqual(o.ArtifactBudget().limit, 4 * 1024**3)
+            with self.assertRaisesRegex(o.OcrError, '^DOCUMENT_LIMIT_EXCEEDED$'):
                 o._write_new(root / 'too-large.bin', b'12345', root, native_identity(root), budget)
             self.assertFalse((root / 'too-large.bin').exists())
 
@@ -348,12 +354,12 @@ class OcrTests(unittest.TestCase):
                 result = o.ocr(params, lambda *event: stages.append(event))
             return result, output.read_bytes(), trace, stages, digest
 
-    def test_ocr_renders_every_page_before_real_two_step_extraction_and_writes_manifest_last(self):
+    def test_ocr_renders_and_releases_each_page_around_extraction_and_writes_manifest_last(self):
         o = self.module()
         result, payload, trace, stages, digest = self.run_synthetic_ocr(
             o, lambda page: [{'type': 'text', 'bbox': [.1, .2, .5, .6], 'content': '第%d页' % page}])
 
-        self.assertEqual(trace, ['render-1', 'render-2', 'recognize-1', 'recognize-2'])
+        self.assertEqual(trace, ['render-1', 'recognize-1', 'close-1', 'render-2', 'recognize-2', 'close-2'])
         self.assertEqual(stages, [('rendering', 50), ('recognizing', 60), ('writing', 90)])
         self.assertEqual({key: value for key, value in result.items() if key != 'quality'},
                          {'engine': 'mineru', 'state': 'ocr-complete', 'output': 'ocr.json',
@@ -373,7 +379,7 @@ class OcrTests(unittest.TestCase):
         except o.OcrError:
             self.fail('OCR must finish while layout confidence is disabled inside two_step_extract')
         self.assertEqual(result['pageCount'], 2)
-        self.assertEqual(trace, ['render-1', 'render-2', 'recognize-1', 'recognize-2'])
+        self.assertEqual(trace, ['render-1', 'recognize-1', 'close-1', 'render-2', 'recognize-2', 'close-2'])
         self.assertEqual([block['text'] for block in json.loads(payload)['blocks']], ['第1页', '第2页'])
 
     def test_ocr_still_reports_quality_when_the_model_cannot_be_scored(self):

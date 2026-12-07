@@ -735,8 +735,8 @@ def case_region_plan(request, cwd):
 
 
 REGION_INDEX_LIMIT = 32 * 1024 * 1024
-REGION_JOB_INPUT_LIMIT = 256 * 1024 * 1024
-REGION_JOB_OUTPUT_LIMIT = 256 * 1024 * 1024
+REGION_JOB_INPUT_LIMIT = 4 * 1024**3
+REGION_JOB_OUTPUT_LIMIT = 4 * 1024**3
 
 
 def _region_bytes(path, identity, size, digest, limit):

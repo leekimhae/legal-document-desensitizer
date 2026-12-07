@@ -28,6 +28,7 @@
 // being falsified rather than assuming a refinement that is never fed a lie does
 // anything at all.
 import { z } from 'zod';
+import { PDF_OCR_MAX_PAGES, PDF_OCR_MAX_TOTAL_BYTES } from './pdf-ocr-limits.ts';
 import { SENSITIVE_RESOLUTION_VERSION, sensitiveCategoryIdSchema } from './sensitive-contract.ts';
 import { SENSITIVE_REVIEW_RISKS, SENSITIVE_REVIEW_VERSION } from './review-contract.ts';
 
@@ -39,7 +40,7 @@ export const SENSITIVE_REGIONS_VERSION = 'sensitive-regions-v1';
 // box changed something".
 export const SENSITIVE_REGION_FILL = [0, 0, 0, 255] as const;
 
-export const SENSITIVE_REGION_MAX_PAGES = 20;
+export const SENSITIVE_REGION_MAX_PAGES = PDF_OCR_MAX_PAGES;
 export const SENSITIVE_REGION_MAX_SIDE = 2400;
 export const SENSITIVE_REGION_MAX_PIXELS = 1_000_000;
 export const SENSITIVE_REGION_MAX_BLOCKS_PER_PAGE = 2000;
@@ -53,8 +54,8 @@ export const SENSITIVE_REGION_MAX_TEXT = 1_000_000;
 // `MAX_PIXELS` four-byte pixels plus one filter byte per row.
 export const SENSITIVE_REGION_MAX_OUTPUT_BYTES = 8 * 1024 * 1024;
 export const SENSITIVE_REGION_MAX_INDEX_BYTES = 32 * 1024 * 1024;
-export const SENSITIVE_REGION_MAX_JOB_INPUT_BYTES = 256 * 1024 * 1024;
-export const SENSITIVE_REGION_MAX_JOB_OUTPUT_BYTES = 256 * 1024 * 1024;
+export const SENSITIVE_REGION_MAX_JOB_INPUT_BYTES = PDF_OCR_MAX_TOTAL_BYTES;
+export const SENSITIVE_REGION_MAX_JOB_OUTPUT_BYTES = PDF_OCR_MAX_TOTAL_BYTES;
 // The engine's own pattern is Python's (`\Z`), and it is pinned as that literal
 // rather than as a JavaScript one: the pin is compared byte-for-byte against what
 // the engine prints, and the validator below is a separate, JavaScript-valid

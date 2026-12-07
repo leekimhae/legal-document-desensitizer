@@ -1,4 +1,5 @@
 import { unicodeCodePoints, unicodeCodePointLength, unicodeScalarTextSchema } from './unicode-text.ts';
+import { PDF_OCR_MAX_PAGES } from './pdf-ocr-limits.ts';
 // The hand-written word rules (`sensitive-manual-v1`), as the renderer and the
 // acceptance read them.
 //
@@ -119,7 +120,7 @@ const textSchema = unicodeScalarTextSchema(1, SENSITIVE_MANUAL_MAX_TEXT);
 // Offsets index Unicode scalar values in the material on both sides.
 // The renderer converts DOM UTF-16 selections before these coordinates travel.
 const offsetSchema = z.number().int().min(0).max(SENSITIVE_MANUAL_MAX_TEXT);
-const pageNumberSchema = z.number().int().min(1).max(20);
+const pageNumberSchema = z.number().int().min(1).max(PDF_OCR_MAX_PAGES);
 // Repeated from the review contract rather than imported: the two spellings are
 // held together by the row ids that actually travel through both layers, and this
 // layer must not become a reason for another layer's file to move.
@@ -184,7 +185,7 @@ const selectionShape = {
   text: textSchema,
   length: z.number().int().min(1).max(SENSITIVE_MANUAL_MAX_SELECTION_LENGTH),
   paragraphCount: z.number().int().min(1).max(20_000),
-  pages: z.array(pageNumberSchema).max(20),
+  pages: z.array(pageNumberSchema).max(PDF_OCR_MAX_PAGES),
 };
 export const SENSITIVE_MANUAL_SELECTION_KEYS = Object.keys(selectionShape) as readonly string[];
 export const sensitiveManualSelectionSchema = z.strictObject(selectionShape);
@@ -215,7 +216,7 @@ const hitShape = {
   start: offsetSchema,
   end: offsetSchema,
   text: textSchema,
-  pages: z.array(pageNumberSchema).max(20),
+  pages: z.array(pageNumberSchema).max(PDF_OCR_MAX_PAGES),
   firstParagraph: z.number().int().min(0).max(20_000),
   lastParagraph: z.number().int().min(0).max(20_000),
   segments: z.array(sensitiveManualSegmentSchema).min(1).max(20_000),
@@ -240,7 +241,7 @@ const materialShape = {
   documentId: documentIdSchema,
   text: textSchema,
   paragraphs: z.array(sensitiveManualParagraphSchema).min(1).max(20_000),
-  pages: z.array(sensitiveManualPageSchema).min(1).max(20).nullable(),
+  pages: z.array(sensitiveManualPageSchema).min(1).max(PDF_OCR_MAX_PAGES).nullable(),
   hits: z.array(sensitiveManualHitSchema).max(SENSITIVE_MANUAL_MAX_HITS_PER_RULE),
 };
 export const SENSITIVE_MANUAL_MATERIAL_KEYS = Object.keys(materialShape) as readonly string[];

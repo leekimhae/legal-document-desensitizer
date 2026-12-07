@@ -28,8 +28,10 @@ class Harness {
   var host=Assembly.Load(System.IO.File.ReadAllBytes(args[0])).GetType("CaseRedactor.SidecarHost");
   var flags=BindingFlags.NonPublic|BindingFlags.Static;
   foreach(var key in new[]{"JobId","RequestId","CaseId"}) host.GetField(key,flags).SetValue(null,"11111111-1111-4111-8111-111111111111");
-  var value=new JavaScriptSerializer().Deserialize<Dictionary<string,object>>(args[2]);
-  if(args.Length>3&&args[3]=="text")host.GetField("StructuredText",flags).SetValue(null,true);
+  Console.InputEncoding=System.Text.Encoding.UTF8;
+  var value=new JavaScriptSerializer().Deserialize<Dictionary<string,object>>(Console.In.ReadToEnd());
+  if(args[2]=="text")host.GetField("StructuredText",flags).SetValue(null,true);
+  if(args[2]=="pdf")host.GetField("Method",flags).SetValue(null,"mineru.ocr");
   if(args[1]=="WorkerFrame"&&args[0].EndsWith("stdio.exe"))host.GetField("Method",flags).SetValue(null,"core.status");
   if(args[1]=="Run")host.GetField("Prepared",flags).SetValue(null,true);
   try { var method=host.GetMethod(args[1],flags); if(method==null){Console.Write("MISSING_METHOD");return 0;} var result=method.Invoke(null,new object[]{value});Console.Write(result==null?"OK":result.ToString()); }
@@ -49,7 +51,7 @@ class Harness {
 });
 after(() => { if (temp) rmSync(temp, { recursive: true, force: true }); });
 function invoke(engine, method, input, mode='ocr') {
-  const result = spawnSync(join(temp, 'Harness.exe'), [join(temp, `${engine}.exe`), method, JSON.stringify(input), mode], { encoding: 'utf8', windowsHide: true });
+  const result = spawnSync(join(temp, 'Harness.exe'), [join(temp, `${engine}.exe`), method, mode], { input: JSON.stringify(input), encoding: 'utf8', windowsHide: true });
   assert.equal(result.status, 0, result.stderr);
   return result.stdout;
 }
@@ -81,11 +83,14 @@ test('native OCR accepts fixed PDF parameters and rejects output and format subs
   const params={inputPath:'C:\\private\\input.pdf',outputPath:'C:\\private\\ocr.json',inputIdentity:'00000001:0000000000000001',outputDirectoryIdentity:'00000001:0000000000000002',format:'pdf',sourceSha256:'a'.repeat(64)};
   const request={...identity,type:'request',method:'mineru.ocr',params,timeoutMs:840000};
   assert.equal(invoke('mineru','ValidateRequest',request),'OK');
+  assert.equal(invoke('mineru','ValidateRequest',{...request,timeoutMs:86_400_000}),'OK');
+  assert.equal(invoke('mineru','ValidateRequest',{...request,timeoutMs:86_400_001}),'HOST_PROTOCOL');
   assert.equal(invoke('mineru','ValidateRequest',request,'text'),'HOST_PROTOCOL');
   assert.equal(invoke('mineru','ValidateRequest',{...request,method:'mineru.initialize',params:{}},'text'),'HOST_PROTOCOL');
   for(const [extension,format] of [['docx','docx'],['txt','txt'],['html','html'],['HTM','html']]){
     const converted={...request,params:{...params,format,inputPath:params.inputPath.replace(/pdf$/,extension)}};
     assert.equal(invoke('mineru','ValidateRequest',converted,'text'),'OK');
+    assert.equal(invoke('mineru','ValidateRequest',{...converted,timeoutMs:840001},'text'),'HOST_PROTOCOL');
     assert.equal(invoke('mineru','ValidateRequest',converted),'HOST_PROTOCOL');
   }
   for(const patch of [{format:'docx'},{outputPath:'C:\\private\\document.md'},{url:'https://example.com'},{sourceSha256:'wrong'}])
@@ -96,8 +101,21 @@ test('native OCR result limits metadata and validates boolean productionReady',(
  const value={engine:'mineru',state:'ocr-complete',output:'ocr.json',sha256:'a'.repeat(64),sourceSha256:'b'.repeat(64),bytes:100,pageCount:2,quality:qualityReport(2),productionReady:false};
  assert.equal(invoke('mineru','ValidateOcrResult',value),'OK');
  assert.equal(invoke('mineru','ValidateOcrResult',{...value,productionReady:true}),'OK');
- for(const patch of [{productionReady:'yes'},{output:'../ocr.json'},{bytes:1048577},{pageCount:21},{text:'private OCR content'}])
+ for(const pageCount of [250,1000])
+  assert.equal(invoke('mineru','ValidateOcrResult',{...value,bytes:64*1024*1024,pageCount,quality:qualityReport(pageCount)}),'OK');
+ for(const patch of [{productionReady:'yes'},{output:'../ocr.json'},{bytes:64*1024*1024+1},{pageCount:1001},{text:'private OCR content'}])
   assert.equal(invoke('mineru','ValidateOcrResult',{...value,...patch}),'HOST_PROTOCOL');
+});
+test('PDF errors travel through the compiled host with their fixed display text',()=>{
+ for(const [code,message] of Object.entries({
+  INVALID_PDF:'PDF 文件损坏或格式不受支持，无法解析。',
+  PDF_ENCRYPTED:'PDF 已加密，请先解除打开密码后再导入。',
+  DOCUMENT_LIMIT_EXCEEDED:'文档页数或体积超出单份处理上限（当前单份 PDF 最多 1000 页），请拆分后再导入。',
+ })){
+  const frame={...identity,type:'error',sequence:1,error:{code,message}};
+  assert.equal(invoke('mineru','WorkerFrame',frame,'pdf'),'OK');
+  assert.equal(invoke('mineru','WorkerFrame',{...frame,error:{code,message:'unknown'}},'pdf'),'HOST_PROTOCOL');
+ }
 });
 test('native OCR result bounds the quality report it forwards to the parent',()=>{
  const value={engine:'mineru',state:'ocr-complete',output:'ocr.json',sha256:'a'.repeat(64),sourceSha256:'b'.repeat(64),bytes:100,pageCount:2,quality:qualityReport(2),productionReady:false};

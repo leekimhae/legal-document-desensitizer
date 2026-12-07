@@ -1,3 +1,4 @@
+import { PDF_OCR_TIMEOUT_MS } from './pdf-ocr-limits.ts';
 import { z } from 'zod';
 import { ERROR_MESSAGES, uuidSchema } from './ipc-contract.ts';
 import { routeModeSchema, routeSummarySchema } from './routing-contract.ts';
@@ -46,7 +47,7 @@ export const workspaceRequestSchema = z.discriminatedUnion('action', [
   z.strictObject({ ...base, action: z.literal('create'), caseLabel: caseLabelSchema }),
   z.strictObject({ ...base, action: z.literal('open-registered'), workspaceId: uuidSchema }),
   z.strictObject({ ...base, action: z.enum(['open', 'status', 'import-files', 'import-folder', 'list-imports', 'list-routes']) }),
-  z.strictObject({ ...base, action: z.literal('route-material'), materialId: uuidSchema, mode: routeModeSchema, timeoutMs: z.number().int().min(1).max(840000) }),
+  z.strictObject({ ...base, action: z.literal('route-material'), materialId: uuidSchema, mode: routeModeSchema, timeoutMs: z.number().int().min(1).max(PDF_OCR_TIMEOUT_MS) }),
   z.strictObject({...base,action:z.literal('route-batch'),...parsingBatchInputSchema.shape}),
   z.strictObject({...base,action:z.enum(['route-batch-status','route-batch-cancel']),workspaceId:uuidSchema,batchId:uuidSchema}),
   z.strictObject({ ...base, action:z.literal('migration.inspect') }),

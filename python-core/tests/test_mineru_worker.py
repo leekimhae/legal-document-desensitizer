@@ -72,6 +72,14 @@ class WorkerTests(unittest.TestCase):
         for fmt in ('pdf', 'txt', 'docx', 'html'):
             typed = {**request, 'params': {**params, 'format': fmt}}
             self.assertEqual(w.read_message(io.BytesIO(frame(typed))), typed)
+            long_job = {**typed, 'timeoutMs': 86_400_000}
+            if fmt == 'pdf':
+                self.assertEqual(w.read_message(io.BytesIO(frame(long_job))), long_job)
+                with self.assertRaises(w.ProtocolError):
+                    w.read_message(io.BytesIO(frame({**long_job, 'timeoutMs': 86_400_001})))
+            else:
+                with self.assertRaises(w.ProtocolError):
+                    w.read_message(io.BytesIO(frame(long_job)))
         for changed in [dict(format='exe'), dict(outputPath='C:\\case\\document.md'), dict(extra='x')]:
             with self.subTest(changed=changed), self.assertRaises(w.ProtocolError):
                 w.read_message(io.BytesIO(frame({**request, 'params': params | changed})))
@@ -92,8 +100,15 @@ class WorkerTests(unittest.TestCase):
         process.stdin.write(frame(value)); process.stdin.flush()
 
     def complete(self, process):
+        # Drain concurrently with the worker. A thousand-page quality receipt is
+        # larger than the OS pipe buffer and the control pipe must stay open.
+        captured = []
+        reader = threading.Thread(target=lambda: captured.append(process.stdout.read()), daemon=True)
+        reader.start()
         process.wait(timeout=15)
-        data, err = process.stdout.read(), process.stderr.read()
+        reader.join(timeout=5)
+        self.assertFalse(reader.is_alive())
+        data, err = captured[0], process.stderr.read()
         self.assertEqual(err, b'')
         self.assertNotIn(b'PRIVATE', data)
         result = messages(data)
@@ -173,15 +188,17 @@ initialize = w.initialize
         self.assertEqual(output[-1]['type'], 'result')
 
     def test_ocr_preserves_initialization_then_emits_fixed_progress_and_result(self):
-        body = '''def initialize(progress):
+        body = '''sys.path.insert(0, TESTS_DIR)
+from test_mineru_worker import quality_report
+def initialize(progress):
  progress('checking',10);progress('loading-model',40);return dict(w._READY, productionReady=False, modelRevision='aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa')
 def ocr(params,progress):
  assert params['format']=='pdf'
  progress('rendering',50);progress('recognizing',60);progress('writing',90)
- return {'engine':'mineru','state':'ocr-complete','output':'ocr.json','sha256':'a'*64,'bytes':123,
-  'sourceSha256':params['sourceSha256'],'pageCount':2,'quality':QUALITY_REPORT,'productionReady':False}
+ return {'engine':'mineru','state':'ocr-complete','output':'ocr.json','sha256':'a'*64,'bytes':1048577,
+  'sourceSha256':params['sourceSha256'],'pageCount':1000,'quality':quality_report(1000),'productionReady':False}
 w.ocr=ocr
-'''.replace('QUALITY_REPORT', repr(quality_report(2)))
+'''.replace('TESTS_DIR', repr(str(Path(__file__).resolve().parent)))
         p = self.start(body)
         params = dict(inputPath='C:\\case\\source.pdf', outputPath='C:\\case\\ocr.json', format='pdf',
                       sourceSha256='b' * 64, inputIdentity='00000000:0000000000000001',
@@ -193,14 +210,16 @@ w.ocr=ocr
                          ['starting', 'checking', 'loading-model', 'rendering', 'recognizing', 'writing', 'complete'])
         self.assertEqual(output[-1]['result']['state'], 'ocr-complete')
         self.assertEqual(output[-1]['result']['sourceSha256'], 'b' * 64)
-        self.assertEqual(output[-1]['result']['quality']['pageCount'], 2)
+        self.assertEqual(output[-1]['result']['quality']['pageCount'], 1000)
+        for message in output:
+            self.assertLessEqual(len(frame(message)) - 4, self.worker().MAX_FRAME_BYTES)
 
-    def test_ocr_untrusted_result_cannot_cross_wire(self):
+    def test_ocr_oversized_result_reports_document_limit(self):
         body = '''def initialize(progress):
  progress('checking',10);progress('loading-model',40);return dict(w._READY, productionReady=False, modelRevision='aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa')
 def ocr(params,progress):
  progress('rendering',50);progress('recognizing',60);progress('writing',90)
- return {'engine':'mineru','state':'ocr-complete','output':'ocr.json','sha256':'a'*64,'bytes':1048577,
+ return {'engine':'mineru','state':'ocr-complete','output':'ocr.json','sha256':'a'*64,'bytes':67108865,
   'sourceSha256':params['sourceSha256'],'pageCount':2,'quality':QUALITY_REPORT,'productionReady':False}
 w.ocr=ocr
 '''.replace('QUALITY_REPORT', repr(quality_report(2)))
@@ -209,7 +228,29 @@ w.ocr=ocr
                       sourceSha256='b' * 64, inputIdentity='00000000:0000000000000001',
                       outputDirectoryIdentity='00000000:0000000000000002')
         self.send(p, {**self.request, 'method': 'mineru.ocr', 'params': params})
-        self.assertEqual(self.complete(p)[-1]['error']['code'], 'INTERNAL_ERROR')
+        self.assertEqual(self.complete(p)[-1]['error']['code'], 'DOCUMENT_LIMIT_EXCEEDED')
+
+    def test_pdf_failures_keep_codes_and_chinese_explanations_on_the_wire(self):
+        params = dict(inputPath='C:\\case\\source.pdf', outputPath='C:\\case\\ocr.json', format='pdf',
+                      sourceSha256='b' * 64, inputIdentity='00000000:0000000000000001',
+                      outputDirectoryIdentity='00000000:0000000000000002')
+        for code, message in {
+                'PDF_ENCRYPTED': 'PDF 已加密，请先解除打开密码后再导入。',
+                'INVALID_PDF': 'PDF 文件损坏或格式不受支持，无法解析。',
+                'DOCUMENT_LIMIT_EXCEEDED': '文档页数或体积超出单份处理上限（当前单份 PDF 最多 1000 页），请拆分后再导入。'}.items():
+            with self.subTest(code=code):
+                body = '''from desensitizer_core.paddle_ocr import OcrError
+def initialize(progress):
+ progress('checking',10);progress('loading-model',40)
+ return dict(w._READY, productionReady=True, modelRevision='a'*64)
+def ocr(params, progress):
+ progress('rendering',50)
+ raise OcrError(ERROR_CODE)
+w.ocr=ocr
+'''.replace('ERROR_CODE', repr(code))
+                p = self.start(body)
+                self.send(p, {**self.request, 'method': 'mineru.ocr', 'params': params})
+                self.assertEqual(self.complete(p)[-1]['error'], {'code': code, 'message': message})
 
     def test_ocr_quality_that_cannot_be_revalidated_or_belongs_to_another_page_count_fails_closed(self):
         broken = {'missing-report': 'PRIVATE', 'inconsistent-pages': quality_report(2) | {'pageCount': 1},

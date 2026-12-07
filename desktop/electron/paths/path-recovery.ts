@@ -2,8 +2,7 @@ import { basename, dirname, join } from 'node:path';
 import { lstat, opendir, readdir } from 'node:fs/promises';
 import { z } from 'zod';
 import { uuidSchema } from '../../shared/ipc-contract.ts';
-import { PUBLISH_MAX_ENTRIES, PUBLISH_STAGING_PREFIX, releaseManifestSchema } from '../../shared/atomic-release-contract.ts';
-import { SENSITIVE_REGION_MAX_DOCUMENTS, SENSITIVE_REGION_MAX_PAGES } from '../../shared/region-contract.ts';
+import { PUBLISH_MAX_ENTRIES, PUBLISH_MAX_SAFE_PAGES, PUBLISH_STAGING_PREFIX, releaseManifestSchema } from '../../shared/atomic-release-contract.ts';
 import { importReceiptSchema } from '../../shared/import-contract.ts';
 import { SALT_FILE_RELATIVE } from '../case/passphrase-record.ts';
 import { cleanAtomicTemps, digest, exists, readRecord, recoveryFailed, removeOwned } from '../workspace/recovery-io.ts';
@@ -32,7 +31,7 @@ const leaseV3=z.strictObject({schemaVersion:z.literal(3),role:z.literal('publish
   // are reconstructed under the fixed content-addressed page directory; this
   // keeps the 1280-page ceiling within the journal's bounded read size.
   safePages:z.array(z.strictObject({sha256:z.string().regex(/^[a-f0-9]{64}$/),identity}))
-    .min(1).max(SENSITIVE_REGION_MAX_DOCUMENTS*SENSITIVE_REGION_MAX_PAGES).optional()});
+    .min(1).max(PUBLISH_MAX_SAFE_PAGES).optional()});
 const safePageRef=z.strictObject({sha256:z.string().regex(/^[a-f0-9]{64}$/),identity});
 const safeTextFileRef=z.strictObject({name:z.string().min(1).max(80),bytes:z.number().int().min(0).max(1048576),
   sha256:z.string().regex(/^[a-f0-9]{64}$/),identity});
@@ -47,7 +46,7 @@ const leaseV6=z.strictObject({schemaVersion:z.literal(6),role:z.literal('publish
   safeText:z.strictObject({contextDigest:z.string().regex(/^[a-f0-9]{64}$/),
     reportDigest:z.string().regex(/^[a-f0-9]{64}$/),files:z.array(safeTextFileRef).min(2).max(65)}).optional(),
   targets:z.array(z.strictObject({resource,access:z.enum(['anchor','output','publish-parent','publish-file'])})).min(2).max(12),
-  safePages:z.array(safePageRef).min(1).max(SENSITIVE_REGION_MAX_DOCUMENTS*SENSITIVE_REGION_MAX_PAGES).optional()});
+  safePages:z.array(safePageRef).min(1).max(PUBLISH_MAX_SAFE_PAGES).optional()});
 const leaseV4=z.strictObject({schemaVersion:z.literal(4),role:z.literal('inspector'),grantId:uuidSchema,
   binding:z.strictObject({owner:uuidSchema,workspaceId:uuidSchema,jobId:uuidSchema}),
   sid:z.string().regex(SANDBOX_IDENTITY_PATTERN),rootKey:z.string().regex(/^[a-f0-9]{64}$/),
@@ -72,7 +71,7 @@ const leaseV8=z.strictObject({schemaVersion:z.literal(8),role:z.literal('planner
   safeText:z.strictObject({contextDigest:z.string().regex(/^[a-f0-9]{64}$/),
     reportDigest:z.string().regex(/^[a-f0-9]{64}$/),files:z.array(safeTextFileRef).min(2).max(65)}),
   targets:z.array(z.strictObject({resource,access:z.literal('anchor')})).min(5).max(8),
-  safePages:z.array(safePageRef).min(1).max(SENSITIVE_REGION_MAX_DOCUMENTS*SENSITIVE_REGION_MAX_PAGES).optional()});
+  safePages:z.array(safePageRef).min(1).max(PUBLISH_MAX_SAFE_PAGES).optional()});
 const leaseV9=z.strictObject({schemaVersion:z.literal(9),role:z.literal('publisher-recovery'),
   grantId:uuidSchema,
   binding:z.strictObject({owner:uuidSchema,workspaceId:uuidSchema,jobId:uuidSchema}),

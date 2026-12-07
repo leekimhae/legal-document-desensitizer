@@ -3,6 +3,28 @@ import test from 'node:test';
 import { ocrQualityReportSchema, ocrResultSchema, ocrQualitySchema } from '../../desktop/shared/ocr-contract.ts';
 import { ocrQualityReport, sampleVerdict } from '../../desktop/electron/sidecar/ocr-quality-report.ts';
 import { qualityReport, pdfSample, scoredReport } from './fixtures/ocr-quality.mjs';
+import { pdfSampleResultSchema } from '../../desktop/shared/pdf-routing-contract.ts';
+import { encodeFrame, FrameDecoder } from '../../desktop/electron/ipc/sidecar-codec.ts';
+import { MAX_FRAME_BYTES } from '../../desktop/shared/sidecar-contract.ts';
+import { randomUUID } from 'node:crypto';
+
+test('250 and 1000 page PDFs retain their sample and quality report within a single metadata frame', () => {
+  for (const count of [250, 1000]) {
+    const sample = pdfSampleResultSchema.parse(pdfSample(count));
+    const quality = qualityReport(count, 0);
+    const report = ocrQualityReport(quality, sample);
+    assert.equal(report.sampleComparison.at(-1).page, count);
+    const result = { engine: 'mineru', state: 'ocr-complete', output: 'ocr.json', bytes: 64 * 1024 ** 2,
+      sha256: 'a'.repeat(64), sourceSha256: 'b'.repeat(64), pageCount: count, quality, productionReady: true };
+    const message = { protocolVersion: 1, type: 'result', jobId: randomUUID(), caseId: randomUUID(),
+      requestId: randomUUID(), sequence: 1, result };
+    const frame = encodeFrame(message);
+    assert.ok(frame.length - 4 <= MAX_FRAME_BYTES);
+    assert.equal(new FrameDecoder().push(frame)[0].result.quality.blankPages.at(-1), count);
+  }
+  assert.equal(ocrQualitySchema.safeParse(qualityReport(1001)).success, false);
+  assert.equal(pdfSampleResultSchema.safeParse({ ...pdfSample(1000), pageCount: 1001 }).success, false);
+});
 
 test('quality schema accepts only internally consistent reports', () => {
   assert.equal(ocrQualitySchema.safeParse(qualityReport(1)).success, true);

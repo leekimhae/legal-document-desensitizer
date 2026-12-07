@@ -19,6 +19,9 @@ namespace CaseRedactor {
 sealed class HostFailure : Exception { internal HostFailure(string code) : base(code) {} }
 public static class SidecarHost {
     const int Maximum = 1048576;
+    const int MaxPdfPages = 1000;
+    const int MaxBlocksPerPage = 2000;
+    const int MaxOcrJsonBytes = 64 * 1024 * 1024;
     static readonly bool IsMineru = SidecarIntegrity.Engine == "mineru";
     static bool StructuredText, LegacyStdio;
     static string RuntimeRoot { get { return IsMineru&&!StructuredText?".runtime/paddleocr-cpu":".runtime/python"; } }
@@ -251,9 +254,9 @@ public static class SidecarHost {
     static bool Flag(Dictionary<string,object> d,string key){object v;if(!d.TryGetValue(key,out v)||!(v is bool))Fail("HOST_PROTOCOL");return(bool)v;}
     static int? MaybeInteger(Dictionary<string,object> d,string key,int min,int max){object v;if(!d.TryGetValue(key,out v))Fail("HOST_PROTOCOL");if(v==null)return null;if(!(v is int)||(int)v<min||(int)v>max)Fail("HOST_PROTOCOL");return(int)v;}
     static string MaybeReason(Dictionary<string,object> d,string key){object v;if(!d.TryGetValue(key,out v))Fail("HOST_PROTOCOL");if(v==null)return null;if(!(v is string)||System.Array.IndexOf(ConfidenceReasons,(string)v)<0)Fail("HOST_PROTOCOL");return(string)v;}
-    static void ValidateConfidence(Dictionary<string,object> c){
+    static void ValidateConfidence(Dictionary<string,object> c,int maxBlocks){
         Keys(c,"available","tokenCount","meanLogprobMilli","minLogprobMilli","perplexityMilli","scoredBlocks","totalBlocks","reason");
-        bool available=Flag(c,"available");int tokens=Integer(c,"tokenCount",0,200000000),scored=Integer(c,"scoredBlocks",0,40000),total=Integer(c,"totalBlocks",0,40000);
+        bool available=Flag(c,"available");int tokens=Integer(c,"tokenCount",0,200000000),scored=Integer(c,"scoredBlocks",0,maxBlocks),total=Integer(c,"totalBlocks",0,maxBlocks);
         int? mean=MaybeInteger(c,"meanLogprobMilli",-1000000,0),low=MaybeInteger(c,"minLogprobMilli",-1000000,0),perplexity=MaybeInteger(c,"perplexityMilli",1000,1000000000);
         string reason=MaybeReason(c,"reason");
         if(scored>total)Fail("HOST_PROTOCOL");
@@ -262,33 +265,34 @@ public static class SidecarHost {
     }
     static void ValidateOcrQuality(Dictionary<string,object> q,int pageCount){
         Keys(q,"policyVersion","pageCount","totalChars","totalBadChars","blankRatePermille","garbledRatePermille","blankPages","lowConfidencePages","confidence","pages");
-        if(Text(q,"policyVersion")!="ocr-quality-v1"||Integer(q,"pageCount",1,20)!=pageCount)Fail("HOST_PROTOCOL");
-        int maxChars=StructuredText?33554432:20000000;
+        if(Text(q,"policyVersion")!="ocr-quality-v1"||Integer(q,"pageCount",1,pageCount)!=pageCount)Fail("HOST_PROTOCOL");
+        int maxChars=33554432;
         int totalChars=Integer(q,"totalChars",0,maxChars),totalBad=Integer(q,"totalBadChars",0,maxChars);
         if(totalBad>totalChars)Fail("HOST_PROTOCOL");
         Integer(q,"blankRatePermille",0,1000);Integer(q,"garbledRatePermille",0,1000);
-        foreach(string key in new[]{"blankPages","lowConfidencePages"}){foreach(object number in List(q,key,0,20))if(!(number is int)||(int)number<1||(int)number>pageCount)Fail("HOST_PROTOCOL");}
-        System.Collections.IList pages=List(q,"pages",1,20);if(pages.Count!=pageCount)Fail("HOST_PROTOCOL");
+        foreach(string key in new[]{"blankPages","lowConfidencePages"}){foreach(object number in List(q,key,0,pageCount))if(!(number is int)||(int)number<1||(int)number>pageCount)Fail("HOST_PROTOCOL");}
+        System.Collections.IList pages=List(q,"pages",1,pageCount);if(pages.Count!=pageCount)Fail("HOST_PROTOCOL");
         int chars=0,bad=0,blocks=0,scored=0;
         for(int index=0;index<pages.Count;index++){
             var page=pages[index] as Dictionary<string,object>;if(page==null)Fail("HOST_PROTOCOL");
             Keys(page,"page","chars","badChars","blank","lowConfidence","confidence");
-            if(Integer(page,"page",1,20)!=index+1)Fail("HOST_PROTOCOL");
+            if(Integer(page,"page",1,pageCount)!=index+1)Fail("HOST_PROTOCOL");
             int pageLimit=StructuredText?2000000:1000000;
             int pageChars=Integer(page,"chars",0,pageLimit),pageBad=Integer(page,"badChars",0,pageLimit);
-            var confidence=Child(page,"confidence");ValidateConfidence(confidence);
+            var confidence=Child(page,"confidence");ValidateConfidence(confidence,MaxBlocksPerPage);
             if(pageBad>pageChars||Flag(page,"blank")!=(pageChars==0)||(Flag(page,"lowConfidence")&&!Flag(confidence,"available")))Fail("HOST_PROTOCOL");
-            chars+=pageChars;bad+=pageBad;blocks+=Integer(confidence,"totalBlocks",0,40000);scored+=Integer(confidence,"scoredBlocks",0,40000);
+            chars+=pageChars;bad+=pageBad;blocks+=Integer(confidence,"totalBlocks",0,MaxBlocksPerPage);scored+=Integer(confidence,"scoredBlocks",0,MaxBlocksPerPage);
         }
         if(chars!=totalChars||bad!=totalBad)Fail("HOST_PROTOCOL");
-        var document=Child(q,"confidence");ValidateConfidence(document);
-        if(Integer(document,"totalBlocks",0,40000)!=blocks||Integer(document,"scoredBlocks",0,40000)!=scored)Fail("HOST_PROTOCOL");
+        int maxBlocks=pageCount*MaxBlocksPerPage;
+        var document=Child(q,"confidence");ValidateConfidence(document,maxBlocks);
+        if(Integer(document,"totalBlocks",0,maxBlocks)!=blocks||Integer(document,"scoredBlocks",0,maxBlocks)!=scored)Fail("HOST_PROTOCOL");
     }
     static void ValidateOcrResult(Dictionary<string,object> r){
         Keys(r,"engine","state","output","sha256","bytes","sourceSha256","pageCount","quality","productionReady");object approved;
         if(Text(r,"engine")!="mineru"||Text(r,"state")!="ocr-complete"||Text(r,"output")!="ocr.json"||!r.TryGetValue("productionReady",out approved)||!(approved is bool))Fail("HOST_PROTOCOL");
         foreach(string key in new[]{"sha256","sourceSha256"})if(!Regex.IsMatch(Text(r,key),"^[a-f0-9]{64}$"))Fail("HOST_PROTOCOL");
-        ValidateOcrQuality(Child(r,"quality"),Integer(r,"pageCount",1,20));Integer(r,"bytes",1,StructuredText?67108864:1048576);
+        ValidateOcrQuality(Child(r,"quality"),Integer(r,"pageCount",1,StructuredText?20:MaxPdfPages));Integer(r,"bytes",1,MaxOcrJsonBytes);
     }
 
     // The case-channel engine methods share one param shape: a case root to
@@ -555,7 +559,10 @@ public static class SidecarHost {
     static readonly string[] PublishPublishStages={"starting","checking","staging-created","candidate-filled","candidate-prepared","version-committed","pointer-written","pointer-switched","instructions-written","done","complete"};
     static void ValidateRequest(Dictionary<string,object>d){
         Keys(d,"protocolVersion","type","jobId","requestId","caseId","method","params","timeoutMs");
-        string method=Text(d,"method");Integer(d,"timeoutMs",1,IsMineru?840000:1800000);
+        string method=Text(d,"method");
+        int maxTimeout=IsMineru?840000:1800000;
+        if(IsMineru && !StructuredText && method=="mineru.ocr")maxTimeout=86400000;
+        Integer(d,"timeoutMs",1,maxTimeout);
         var p=d.ContainsKey("params")?d["params"]as Dictionary<string,object>:null;if(p==null)Fail("HOST_PROTOCOL");
         if(IsMineru){
             if(method=="mineru.ocr"){
@@ -813,7 +820,7 @@ public static class SidecarHost {
             else if(IsAgentMethod(Method)){ValidateAgentResult(r);}
             else if(IsMineru&&Method=="mineru.ocr"){ValidateOcrResult(r);}else if(IsMineru){Keys(r,"engine","state","device","modelRevision","productionReady");object approved;if(Text(r,"engine")!="mineru"||Text(r,"state")!="ready"||Text(r,"device")!="cpu"||Text(r,"modelRevision")!=SidecarIntegrity.ModelRevision||!r.TryGetValue("productionReady",out approved)||!(approved is bool))Fail("HOST_PROTOCOL");}
             else{Keys(r,"core");if(Method!="core.status"||Text(r,"core")!="ready")Fail("HOST_PROTOCOL");}}
-        else if(type=="error"){Keys(d,"protocolVersion","type","jobId","requestId","caseId","sequence","error");var e=d["error"]as Dictionary<string,object>;if(e==null)Fail("HOST_PROTOCOL");Keys(e,"code","message");var messages=new Dictionary<string,string>{{"INVALID_REQUEST","请求格式不符合约定。"},{"UNSUPPORTED_VERSION","不支持此通信协议版本。"},{"UNKNOWN_METHOD","不支持此操作。"},{"FORBIDDEN","此页面无权执行该操作。"},{"INVALID_RESPONSE","响应格式不符合约定。"},{"INTERNAL_ERROR","操作未能完成。"},{"CANCELLED","操作已取消。"},{"TIMEOUT","操作已超时。"},{"DUPLICATE_REQUEST","请求标识已使用。"},{"RESOURCE_LIMIT","请求数量已达上限。"},{"TRANSPORT_ERROR","通信连接不可用。"},{"PROTOCOL_ERROR","通信协议校验失败。"},{"PDF_ENCRYPTED","PDF 已加密，无法读取。"},{"INVALID_PDF","PDF 文件无效或已损坏。"},{"DOCUMENT_LIMIT_EXCEEDED","文档超出处理限制。"},{"DOCUMENT_CONVERSION_FAILED","文档无效或无法解析。"},{"UNSUPPORTED_TEXT_ENCODING","无法识别文本编码。"}};if(IsMineru){messages.Add("RUNTIME_INTEGRITY","运行环境完整性校验失败。");messages.Add("MODEL_LOAD_FAILED","模型加载失败。");messages.Add("ISOLATION_REQUIRED","缺少必要的进程隔离。");messages.Add("MEMORY_LIMIT","运行内存不足。");}string code=Text(e,"code");if(Method!="mineru.ocr"&&Array.IndexOf(new[]{"PDF_ENCRYPTED","INVALID_PDF","DOCUMENT_LIMIT_EXCEEDED","DOCUMENT_CONVERSION_FAILED","UNSUPPORTED_TEXT_ENCODING"},code)>=0)Fail("HOST_PROTOCOL");
+        else if(type=="error"){Keys(d,"protocolVersion","type","jobId","requestId","caseId","sequence","error");var e=d["error"]as Dictionary<string,object>;if(e==null)Fail("HOST_PROTOCOL");Keys(e,"code","message");var messages=new Dictionary<string,string>{{"INVALID_REQUEST","请求格式不符合约定。"},{"UNSUPPORTED_VERSION","不支持此通信协议版本。"},{"UNKNOWN_METHOD","不支持此操作。"},{"FORBIDDEN","此页面无权执行该操作。"},{"INVALID_RESPONSE","响应格式不符合约定。"},{"INTERNAL_ERROR","操作未能完成。"},{"CANCELLED","操作已取消。"},{"TIMEOUT","操作已超时。"},{"DUPLICATE_REQUEST","请求标识已使用。"},{"RESOURCE_LIMIT","请求数量已达上限。"},{"TRANSPORT_ERROR","通信连接不可用。"},{"PROTOCOL_ERROR","通信协议校验失败。"},{"PDF_ENCRYPTED","PDF 已加密，请先解除打开密码后再导入。"},{"INVALID_PDF","PDF 文件损坏或格式不受支持，无法解析。"},{"DOCUMENT_LIMIT_EXCEEDED","文档页数或体积超出单份处理上限（当前单份 PDF 最多 1000 页），请拆分后再导入。"},{"DOCUMENT_CONVERSION_FAILED","文档无效或无法解析。"},{"UNSUPPORTED_TEXT_ENCODING","无法识别文本编码。"}};if(IsMineru){messages.Add("RUNTIME_INTEGRITY","运行环境完整性校验失败。");messages.Add("MODEL_LOAD_FAILED","模型加载失败。");messages.Add("ISOLATION_REQUIRED","缺少必要的进程隔离。");messages.Add("MEMORY_LIMIT","运行内存不足。");}string code=Text(e,"code");if(Method!="mineru.ocr"&&Array.IndexOf(new[]{"PDF_ENCRYPTED","INVALID_PDF","DOCUMENT_LIMIT_EXCEEDED","DOCUMENT_CONVERSION_FAILED","UNSUPPORTED_TEXT_ENCODING"},code)>=0)Fail("HOST_PROTOCOL");
             // The case methods answer with the *engine's* codes, not this layer's
             // (§4.3.1): `SENSITIVE_VAULT_*` and its siblings are named by the
             // layer that raised them, and Main passes them through unchanged.  A

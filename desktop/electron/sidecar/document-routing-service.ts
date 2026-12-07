@@ -56,13 +56,18 @@ export class DocumentRoutingService {
   try{return await task;}finally{options.signal?.removeEventListener('abort',abort);this.active=null;this.pending=null;}
  }
  private async run(input:ReturnType<typeof routeInputSchema.parse>,options:Options&{signal:AbortSignal},controller:AbortController):Promise<RouteSummary>{
-  const started=this.deps.now(),deadline=started+input.timeoutMs;let expired=false;
+  const started=this.deps.now();let deadline=started+input.timeoutMs,expired=false;
   const elapsed=(since:number)=>Math.max(0,Math.floor(this.deps.now()-since));
-  const timer=setTimeout(()=>{expired=true;controller.abort(new SidecarError('TIMEOUT'));},input.timeoutMs);
+  const expire=()=>{expired=true;controller.abort(new SidecarError('TIMEOUT'));};
+  let timer=setTimeout(expire,input.timeoutMs);
   const remaining=()=>{if(options.signal.aborted)throw new SidecarError(expired?'TIMEOUT':'CANCELLED');const ms=Math.floor(deadline-this.deps.now());if(ms<1)throw new SidecarError('TIMEOUT');return ms;};
   try{
    const material=(await this.deps.records.inputs(input.workspaceId,input.materialId)).find(i=>i.materialId===input.materialId);
    if(!material)throw new SidecarError('FORBIDDEN');assertParsingSource(material,options.expectedSource);
+   if(!material.path.toLowerCase().endsWith('.pdf')&&input.timeoutMs>840000){
+    deadline=started+840000;
+    clearTimeout(timer);timer=setTimeout(expire,Math.max(0,deadline-this.deps.now()));
+   }
    const record:RouteRecord={schemaVersion:1,policyVersion:'pdf-route-v1',workspaceId:input.workspaceId,materialId:input.materialId,routeJobId:randomUUID(),completedAt:this.deps.wallNow().toISOString(),durationMs:0,sourceSha256:material.sha256,mode:input.mode,sample:null,attempts:[],status:'failed',finalEngine:null,productionReady:false};
    let stage:NonNullable<RouteRecord['failureStage']>='before-engine';
    try{

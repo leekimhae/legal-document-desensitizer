@@ -232,6 +232,8 @@ export class RouteRecordStore {
     if('format' in doc)throw new SidecarError('INVALID_RESPONSE');
     const pages=[];
     const imageFiles=[];
+    const blocksByPage: (typeof doc.blocks)[] = doc.pages.map(()=>[]);
+    for(const block of doc.blocks)blocksByPage[block.page-1].push(block);
     for(const page of doc.pages){
      const path=join(directory,page.image.path),check={anchor:directory,anchorIdentity:info.identity};
      const image=await broker.inspect(path,check);
@@ -241,7 +243,7 @@ export class RouteRecordStore {
        ||header.subarray(0,16).toString('hex')!=='89504e470d0a1a0a0000000d49484452'
        ||header.readUInt32BE(16)!==page.width||header.readUInt32BE(20)!==page.height
        ||header[24]!==8||![2,6].includes(header[25]))throw new SidecarError('INVALID_RESPONSE');
-     const blocks=doc.blocks.filter(block=>block.page===page.page).map(block=>({
+     const blocks=blocksByPage[page.page-1].map(block=>({
       blockId:block.id,text:block.text,bbox:[Math.floor(block.bbox[0]),Math.floor(block.bbox[1]),
        Math.ceil(block.bbox[2]),Math.ceil(block.bbox[3])],
      }));

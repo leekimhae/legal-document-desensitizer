@@ -67,23 +67,17 @@ export class ParsingBatchService{
     let ocrTail:Promise<unknown>=Promise.resolve();
     const services=[this.deps.ocr(scoped),this.deps.ocr(scoped)];
     const workers=services.map(service=>this.deps.worker(scoped,{
-     convert:(raw:unknown,options:Parameters<MineruOcrService['convert']>[1])=>{
-      const run=async()=>{
-       if(signal.aborted||options?.signal?.aborted)throw new SidecarError('CANCELLED');
-       try{return await service.convert(raw,options);}
-       catch(error){if(!signal.aborted&&recoverable.has(errorCode(error)))await service.recover({signal});throw error;}
-      };
-      if(options?.expectedSource?.path&&/\.(?:docx|txt|html?)$/i.test(options.expectedSource.path))return run();
-      const task=ocrTail.then(run);ocrTail=task.catch(()=>undefined);return task;
+     convert:async(raw:unknown,options:Parameters<MineruOcrService['convert']>[1])=>{
+      if(signal.aborted||options?.signal?.aborted)throw new SidecarError('CANCELLED');
+      try{return await service.convert(raw,options);}
+      catch(error){if(!signal.aborted&&recoverable.has(errorCode(error)))await service.recover({signal});throw error;}
      },
      recover:async()=>{},close:async()=>{},
     }));
-    let cursor=0;
-    const work=async(worker:Worker)=>{
-     while(!signal.aborted&&cursor<this.snapshot!.items.length){
-      const item=this.snapshot!.items[cursor++];item.state='running';
-      const source=sources.find(source=>source.materialId===item.materialId)!;dispatched=true;
-      try{const route=await worker.route({workspaceId:input.workspaceId,mode:input.mode,timeoutMs:input.timeoutMs,materialId:item.materialId},{signal,expectedSource:source as ParsingSource,onProgress:(stage,percent)=>{
+    const dispatch=async(worker:Worker,item:ParsingBatchSnapshot['items'][number],source:ParsingSource)=>{
+      if(signal.aborted)return;
+      item.state='running';dispatched=true;
+      try{const route=await worker.route({workspaceId:input.workspaceId,mode:input.mode,timeoutMs:input.timeoutMs,materialId:item.materialId},{signal,expectedSource:source,onProgress:(stage,percent)=>{
        // Native stage names are enum validated; still constrain the presentation
        // surface so dependency failures cannot leak paths or arbitrary messages.
        if(/^[a-z][a-z0-9-]{0,63}$/.test(stage))item.stage=stage;
@@ -93,6 +87,16 @@ export class ParsingBatchService{
        if(route.status==='failed'&&route.errorCode&&!safeFailures.has(route.errorCode)&&!policyRefusal){unsafe=true;this.snapshot!.errorCode=route.errorCode;this.controller?.abort();}
       }catch(error){const code=errorCode(error);item.errorCode=code;item.state=code==='CANCELLED'?'cancelled':'failed';
        if(!safeFailures.has(code)){unsafe=true;this.snapshot!.errorCode=code;this.controller?.abort();}}
+    };
+    let cursor=0;
+    const work=async(worker:Worker)=>{
+     while(!signal.aborted&&cursor<this.snapshot!.items.length){
+      const item=this.snapshot!.items[cursor++],source=sources.find(source=>source.materialId===item.materialId)!;
+      // Waiting for another PDF must not consume this document's route deadline.
+      if(/\.pdf$/i.test(source.path)){
+       const task=ocrTail.then(()=>dispatch(worker,item,source));
+       ocrTail=task.catch(()=>undefined);await task;
+      }else await dispatch(worker,item,source);
      }
     };
     try{await Promise.all(workers.map(work));}

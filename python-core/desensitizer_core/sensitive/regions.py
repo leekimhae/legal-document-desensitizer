@@ -104,6 +104,7 @@ from . import categories
 from . import review
 from .manual import SCOPE_UNMARKED
 from .unicode_text import is_scalar_text
+from ..ocr_quality import MAX_BLOCKS_PER_PAGE, MAX_PAGES
 # Borrowed, not restated: a material whose document id the resolution layer would
 # refuse could describe a case the engine has never seen.
 from .resolution import (_DOCUMENT_ID, MAX_DOCUMENTS, RESOLUTION_VERSION,  # noqa: F401
@@ -116,15 +117,9 @@ REGIONS_VERSION = 'sensitive-regions-v1'
 # recoverable from the file this layer produces.
 OCCLUSION_FILL = (0, 0, 0, 255)
 
-# Page and block bounds are the OCR contract's (`desktop/shared/ocr-contract.ts`,
-# `mineru_ocr.py`): 20 pages, 2400 pixels a side, 2000 blocks a page.  Restated
-# rather than imported so this stays a pure text layer with no loader for the OCR
-# worker; the acceptance compares the two declarations so they cannot drift in
-# silence. Inline previews keep the smaller decoded-pixel budget. A staged
+# Inline previews keep the smaller decoded-pixel budget. A staged
 # worker verifies and paints one OCR file at a time at its original resolution.
-MAX_PAGES = 20
 MAX_SIDE = 2400
-MAX_BLOCKS_PER_PAGE = 2000
 MAX_PIXELS = 1_000_000
 MAX_STAGED_PAGE_PIXELS = MAX_SIDE * MAX_SIDE
 MAX_IMAGE_BYTES = 4 * 1024 * 1024

@@ -1,3 +1,4 @@
+import { PDF_OCR_TIMEOUT_MS } from '../../shared/pdf-ocr-limits.ts';
 import {matchesWorkspaceResponse,workspaceFailure,workspaceResponseSchema,type WorkspaceRequest,type WorkspaceResponse} from '../../shared/workspace-contract.ts';
 import {parsingErrorMessage} from './route-failure-message.ts';
 import type {ParsingBatchSnapshot} from '../../shared/parsing-batch-contract.ts';
@@ -58,7 +59,7 @@ export class ParsingBatchMonitor {
   this.batchId=batchId;this.statusPending=null;this.cancelling=false;
   noteWorkspaceRequestStarted(batchId);this.change({batch:null,busy:true,error:''});
   const response=await this.send({protocolVersion:1,requestId:batchId,action:'route-batch',
-   workspaceId:this.workspaceId,materialIds,mode,timeoutMs:840000});
+   workspaceId:this.workspaceId,materialIds,mode,timeoutMs:PDF_OCR_TIMEOUT_MS});
   if(!this.current(batchId,generation)||!this.state.busy)return;
   if(response.ok&&response.parsingBatch){this.accept(response.parsingBatch,batchId,generation);this.schedule(batchId,generation);return;}
   const failure=!response.ok?response:workspaceFailure(batchId,'INVALID_RESPONSE');

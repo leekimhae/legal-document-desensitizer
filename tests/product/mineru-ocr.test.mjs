@@ -4,7 +4,7 @@ import test from 'node:test';
 import { SidecarConversation } from '../../desktop/electron/ipc/sidecar-codec.ts';
 import { randomUUID } from 'node:crypto';
 import { createHash } from 'node:crypto';
-import { mkdtemp,mkdir,writeFile,rm } from 'node:fs/promises';
+import { mkdtemp,mkdir,open,readFile,stat,writeFile,rm } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { spawnSync } from 'node:child_process';
@@ -55,13 +55,53 @@ test('Main verifies OCR image hashes and rejects unlisted artifacts before compl
 
 test('Main counts manifest bytes in the aggregate artifact limit before reading assets',async()=>{
  const {validateOcrArtifacts}=await import('../../desktop/electron/sidecar/mineru-ocr-service.ts');
- const doc=fixture();doc.pages=[];doc.pageCount=8;
- for(let n=1;n<=8;n++)doc.pages.push({...fixture().pages[0],page:n,image:{path:`pages/page-${String(n).padStart(4,'0')}.png`,sha256:hash,bytes:32*1024**2-(n===1?1000:0)}});
- doc.markdown.bytes=1;const raw=Buffer.from(JSON.stringify(doc));assert.ok(raw.length>1000);
- let assetRead=false;
- const broker={inspect:async path=>{if(!path.endsWith('ocr.json')){assetRead=true;throw Error('Asset read before aggregate check');}return {directory:false,bytes:raw.length,identity:'manifest'};},hash:async()=>hash,read:async()=>raw};
- await assert.rejects(validateOcrArtifacts(broker,'C:/synthetic','directory',{engine:'mineru',state:'ocr-complete',output:'ocr.json',sha256:hash,bytes:raw.length,sourceSha256:hash,pageCount:8,quality:qualityReport(8),productionReady:false}),{code:'INVALID_RESPONSE'});
- assert.equal(assetRead,false);
+ const doc=fixture();doc.pages=[];doc.pageCount=128;
+ for(let n=1;n<=doc.pageCount;n++)doc.pages.push({...fixture().pages[0],page:n,image:{path:`pages/page-${String(n).padStart(4,'0')}.png`,sha256:hash,bytes:32*1024**2-(n===1?1000:0)}});
+ for(const markdownBytes of [1,2000]){
+  doc.markdown.bytes=markdownBytes;const raw=Buffer.from(JSON.stringify(doc));assert.ok(raw.length>1000);
+  let assetRead=false;
+  const broker={inspect:async path=>{if(!path.endsWith('ocr.json')){assetRead=true;throw Error('Asset read before aggregate check');}return {directory:false,bytes:raw.length,identity:'manifest'};},hash:async()=>hash,read:async()=>raw};
+  await assert.rejects(validateOcrArtifacts(broker,'C:/synthetic','directory',{engine:'mineru',state:'ocr-complete',output:'ocr.json',sha256:createHash('sha256').update(raw).digest('hex'),bytes:raw.length,sourceSha256:hash,pageCount:doc.pageCount,quality:qualityReport(doc.pageCount),productionReady:false}),{code:'DOCUMENT_LIMIT_EXCEEDED'});
+  assert.equal(assetRead,false);
+ }
+});
+
+test('PDF manifests over 1 MiB are read in chunks and over 64 MiB return the document limit',async()=>{
+ const {validateOcrArtifacts}=await import('../../desktop/electron/sidecar/mineru-ocr-service.ts');
+ const root=await mkdtemp(join(tmpdir(),'ocr-large-pdf-')),chunks=[];
+ const digest=bytes=>createHash('sha256').update(bytes).digest('hex');
+ const broker={
+  inspect:async path=>{const info=await stat(path);return {directory:info.isDirectory(),bytes:info.size,identity:path};},
+  hash:async path=>digest(await readFile(path)),
+  readChunk:async(path,offset,size,{identity,maxBytes})=>{
+   assert.equal(identity,path);assert.equal(maxBytes,64*1024**2);chunks.push([offset,size]);
+   const file=await open(path,'r'),bytes=Buffer.alloc(size);
+   try{assert.equal((await file.read(bytes,0,size,offset)).bytesRead,size);return bytes;}finally{await file.close();}
+  },
+ };
+ try{
+  const doc=fixture(),png=Buffer.alloc(33);
+  Buffer.from('89504e470d0a1a0a0000000d49484452','hex').copy(png);
+  png.writeUInt32BE(200,16);png.writeUInt32BE(200,20);
+  doc.blocks[0].text='证'.repeat(360000);
+  doc.markdown.sha256=digest('text');
+  doc.pages[0].image={...doc.pages[0].image,bytes:png.length,sha256:digest(png)};
+  await mkdir(join(root,'pages'));await writeFile(join(root,doc.pages[0].image.path),png);
+  await writeFile(join(root,'document.md'),'text');
+  const raw=Buffer.from(JSON.stringify(doc));assert.ok(raw.length>1024**2);
+  await writeFile(join(root,'ocr.json'),raw);
+  const {identity}=await broker.inspect(root);
+  const options={sourcePath:'test.pdf'},result={engine:'mineru',state:'ocr-complete',output:'ocr.json',sourceSha256:hash,pageCount:1,quality:qualityReport(1,360000),bytes:raw.length,sha256:digest(raw),productionReady:false};
+  const validated=await validateOcrArtifacts(broker,root,identity,result,options);
+  assert.equal(validated.blocks[0].text,doc.blocks[0].text);
+  assert.deepEqual(chunks,[[0,1024**2],[1024**2,raw.length-1024**2]]);
+  let reads=0;
+  await assert.rejects(validateOcrArtifacts({...broker,readChunk:async()=>{reads++;return Buffer.alloc(1);}},root,identity,result,options),{code:'INVALID_RESPONSE'});
+  assert.equal(reads,1,'a truncated first chunk must be rejected immediately');
+  // File metadata suffices to reject the excessive manifest without allocating its bytes.
+  const oversized={...result,bytes:64*1024**2+1};
+  await assert.rejects(validateOcrArtifacts({inspect:async()=>({directory:false,bytes:oversized.bytes,identity})},root,identity,oversized,options),{code:'DOCUMENT_LIMIT_EXCEEDED'});
+ }finally{await rm(root,{recursive:true,force:true});}
 });
 test('Main rejects a crop whose matching hash hides dimensions inconsistent with its pixel region',async()=>{
  const {validateOcrArtifacts}=await import('../../desktop/electron/sidecar/mineru-ocr-service.ts');
@@ -85,11 +125,24 @@ test('cancellation during post-exit cleanup prevents the Main completion receipt
   const info=await broker.inspect(root);let resolveConversation;
   const conversation=new Promise(resolve=>{resolveConversation=resolve;});
   const result={engine:'mineru',state:'ocr-complete',output:'ocr.json',sha256:hash,bytes:100,sourceSha256:hash,pageCount:1,quality:qualityReport(1),productionReady:false};
-  const pending=completeOcrConversation(conversation,controller.signal,broker,root,info.identity,{workspaceId:randomUUID(),materialId:randomUUID(),jobId:randomUUID()});
+  const pending=completeOcrConversation(conversation,controller.signal,broker,root,info.identity,{workspaceId:randomUUID(),materialId:randomUUID(),jobId:randomUUID()},{path:'source.pdf',sha256:hash});
   controller.abort();resolveConversation({type:'result',result});
   await assert.rejects(pending,{code:'CANCELLED'});
   assert.equal(existsSync(join(root,'ocr-complete.json')),false);
  }finally{await broker.close();await rm(root,{recursive:true,force:true});}
+});
+test('long OCR renews only its active bounded lease and stops after cleanup or renewal failure',async t=>{
+ const {maintainOcrLease}=await import('../../desktop/electron/sidecar/mineru-ocr-service.ts');
+ let now=0;
+ t.mock.method(performance,'now',()=>now);t.mock.timers.enable({apis:['setInterval']});
+ const renewals=[];let failures=0;
+ const tick=()=>{now+=450000;t.mock.timers.tick(450000);};
+ const stop=maintainOcrLease(24*60*60*1000,ttl=>renewals.push(ttl),()=>failures++);
+ tick();tick();assert.deepEqual(renewals,[900000,900000,900000]);
+ stop();tick();assert.equal(renewals.length,3);
+ let calls=0;
+ maintainOcrLease(24*60*60*1000,()=>{if(++calls===2)throw Error('expired');},()=>failures++);
+ tick();tick();assert.equal(failures,1);assert.equal(calls,2);
 });
 test('OCR protocol binds results to the requested source and rejects init results',()=>{
  const req={protocolVersion:1,type:'request',method:'mineru.ocr',requestId:randomUUID(),jobId:randomUUID(),caseId:randomUUID(),timeoutMs:840000,

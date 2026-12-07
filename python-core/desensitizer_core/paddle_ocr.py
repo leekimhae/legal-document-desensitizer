@@ -1,7 +1,8 @@
 """Paddle text/boxes mapped into the unchanged bounded OCR artifact contract."""
 import json
 import math
-from numbers import Real
+from contextlib import closing
+from numbers import Rational, Real
 import sys
 
 sys.dont_write_bytecode = True
@@ -29,7 +30,9 @@ def normalize_result(result, width, height):
         raise OcrError()
     texts = _sequence(result.get('rec_texts'))
     polygons = _sequence(result.get('rec_polys'))
-    if len(texts) != len(polygons) or len(texts) > _artifacts.MAX_BLOCKS_PER_PAGE:
+    if len(texts) > _artifacts.MAX_BLOCKS_PER_PAGE or len(polygons) > _artifacts.MAX_BLOCKS_PER_PAGE:
+        raise OcrError('DOCUMENT_LIMIT_EXCEEDED')
+    if len(texts) != len(polygons):
         raise OcrError()
     blocks = []
     for text, polygon in zip(texts, polygons):
@@ -42,18 +45,19 @@ def normalize_result(result, width, height):
         for point in points:
             point = _sequence(point)
             if len(point) != 2 or any(isinstance(v, bool) or not isinstance(v, Real)
-                    or not math.isfinite(float(v)) for v in point):
+                    or (not isinstance(v, Rational) and not math.isfinite(v)) for v in point):
                 raise OcrError()
-            x, y = map(float, point)
-            if not 0 <= x <= width or not 0 <= y <= height:
-                raise OcrError()
-            coordinates.append((x, y))
+            x, y = point
+            coordinates.append((float(max(0, min(width, x))), float(max(0, min(height, y)))))
         x0, x1 = min(p[0] for p in coordinates), max(p[0] for p in coordinates)
         y0, y1 = min(p[1] for p in coordinates), max(p[1] for p in coordinates)
-        if x0 >= x1 or y0 >= y1:
-            raise OcrError()
-        blocks.append({'type': 'text', 'bbox': [x0/width, y0/height, x1/width, y1/height],
-                       'content': text})
+        bbox = [x0/width, y0/height, x1/width, y1/height]
+        # Very thin polygons can lose their last fraction of a pixel at the
+        # manifest's coordinate precision. Check before assigning block IDs.
+        left, top, right, bottom = _artifacts.pixel_bbox(bbox, width, height)
+        if left >= right or top >= bottom:
+            continue
+        blocks.append({'type': 'text', 'bbox': bbox, 'content': text})
     return blocks
 
 
@@ -64,7 +68,11 @@ def recognize_page(image):
     import numpy
     # PaddleX ReadImage expects BGR numpy input. Document transforms are
     # disabled at construction; the polygons therefore refer to this bitmap.
-    bitmap = numpy.ascontiguousarray(numpy.asarray(image.convert('RGB'))[:, :, ::-1])
+    if image.mode == 'RGB':
+        bitmap = numpy.ascontiguousarray(numpy.asarray(image)[:, :, ::-1])
+    else:
+        with closing(image.convert('RGB')) as rgb:
+            bitmap = numpy.ascontiguousarray(numpy.asarray(rgb)[:, :, ::-1])
     results = iter(client.predict(bitmap))
     try:
         result = next(results)
@@ -86,12 +94,13 @@ def ocr(params, progress):
         budget = _artifacts.ArtifactBudget()
         if params['format'] == 'pdf':
             progress('rendering', 50)
-            rendered = _artifacts._render_pages(data, root, params['outputDirectoryIdentity'], budget, dpi=300)
-            progress('recognizing', 60)
-            pages = [page for page, _ in rendered]
-            blocks = []
-            for page, image in rendered:
-                blocks.extend(_artifacts.normalize_blocks(recognize_page(image), page, image, None))
+            pages, blocks = [], []
+            with closing(_artifacts._render_pages(data, root, params['outputDirectoryIdentity'], budget, dpi=300)) as rendered:
+                for page, image in rendered:
+                    if not pages:
+                        progress('recognizing', 60)
+                    blocks.extend(_artifacts.normalize_blocks(recognize_page(image), page, image, None))
+                    pages.append(page)
             content = _artifacts._markdown(blocks, len(pages))
         else:
             from desensitizer_core.paddle_documents import MAX_TEXT_MANIFEST, structured_text

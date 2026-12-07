@@ -4,11 +4,10 @@ import { lstat, opendir, unlink } from 'node:fs/promises';
 import { performance } from 'node:perf_hooks';
 import { z } from 'zod';
 import { uuidSchema } from '../../shared/ipc-contract.ts';
-import { SENSITIVE_REGION_MAX_DOCUMENTS, SENSITIVE_REGION_MAX_PAGES,
-  SENSITIVE_REGION_MAX_OUTPUT_BYTES } from '../../shared/region-contract.ts';
+import { SENSITIVE_REGION_MAX_OUTPUT_BYTES } from '../../shared/region-contract.ts';
 import { agentPointerSchema, classifyAgentPath, isAgentReadPathAllowed } from '../../shared/agent-policy.ts';
 import { generatedAgentInstructionText } from '../../shared/agent-instructions.ts';
-import { PUBLISH_MAX_ENTRIES, PUBLISH_MAX_FILE_BYTES, releaseManifestSchema } from '../../shared/atomic-release-contract.ts';
+import { PUBLISH_MAX_ENTRIES, PUBLISH_MAX_FILE_BYTES, PUBLISH_MAX_SAFE_PAGES, releaseManifestSchema } from '../../shared/atomic-release-contract.ts';
 import type { WorkspaceStore } from '../workspace/workspace-store.ts';
 import { atomicWrite } from '../workspace/atomic-file.ts';
 import { importedInputs } from '../import/import-store.ts';
@@ -179,7 +178,7 @@ export class PathGrantService {
     if ((role !== 'agent') !== !!binding.jobId) deny('PATH_INVALID');
     if (role === 'module' && (!materialIds.length || materialIds.length > 64 || new Set(materialIds).size !== materialIds.length || materialIds.some((id) => !uuidSchema.safeParse(id).success))) deny('PATH_INVALID');
     if ((role === 'publisher' || role === 'planner'||role==='preparer') && (materialIds.length || !uuidSchema.safeParse(releaseId).success)) deny('PATH_INVALID');
-    if ((role !== 'publisher' && role !== 'planner'&&role!=='preparer' && safePageDigests.length) || safePageDigests.length > SENSITIVE_REGION_MAX_DOCUMENTS * SENSITIVE_REGION_MAX_PAGES
+    if ((role !== 'publisher' && role !== 'planner'&&role!=='preparer' && safePageDigests.length) || safePageDigests.length > PUBLISH_MAX_SAFE_PAGES
       || new Set(safePageDigests).size !== safePageDigests.length
       || safePageDigests.some((digest) => !/^[a-f0-9]{64}$/.test(digest))) deny('PATH_INVALID');
     if (safeTextRefs && role !== 'publisher' && role !== 'planner'&&role!=='preparer') deny('PATH_INVALID');

@@ -494,7 +494,7 @@
                 },
                 "message": {
                   "type": "string",
-                  "const": "PDF 已加密，无法读取。"
+                  "const": "PDF 已加密，请先解除打开密码后再导入。"
                 }
               },
               "required": [
@@ -512,7 +512,7 @@
                 },
                 "message": {
                   "type": "string",
-                  "const": "PDF 文件无效或已损坏。"
+                  "const": "PDF 文件损坏或格式不受支持，无法解析。"
                 }
               },
               "required": [
@@ -530,7 +530,7 @@
                 },
                 "message": {
                   "type": "string",
-                  "const": "文档超出处理限制。"
+                  "const": "文档页数或体积超出单份处理上限（当前单份 PDF 最多 1000 页），请拆分后再导入。"
                 }
               },
               "required": [

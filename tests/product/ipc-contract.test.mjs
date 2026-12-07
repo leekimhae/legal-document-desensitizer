@@ -1,11 +1,13 @@
 import assert from 'node:assert/strict';
 import { workspaceRequestSchema } from '../../desktop/shared/workspace-contract.ts';
+import { PDF_OCR_TIMEOUT_MS } from '../../desktop/shared/pdf-ocr-limits.ts';
 
 test('workspace routing action admits bounded modes and rejects path, workspace injection and missing timeout', () => {
   const base={protocolVersion:1,requestId:randomUUID(),action:'route-material',materialId:randomUUID(),mode:'auto',timeoutMs:840000};
   assert.equal(workspaceRequestSchema.safeParse(base).success,true);
   assert.equal(workspaceRequestSchema.safeParse({protocolVersion:1,requestId:randomUUID(),action:'list-routes'}).success,true);
-  for(const extra of [{mode:'unknown'},{materialId:'not-uuid'},{timeoutMs:undefined},{timeoutMs:0},{timeoutMs:840001},{path:'C:/private'},{workspaceId:randomUUID()}]) assert.equal(workspaceRequestSchema.safeParse({...base,...extra}).success,false);
+  assert.equal(workspaceRequestSchema.safeParse({...base,timeoutMs:PDF_OCR_TIMEOUT_MS}).success,true);
+  for(const extra of [{mode:'unknown'},{materialId:'not-uuid'},{timeoutMs:undefined},{timeoutMs:0},{timeoutMs:PDF_OCR_TIMEOUT_MS+1},{path:'C:/private'},{workspaceId:randomUUID()}]) assert.equal(workspaceRequestSchema.safeParse({...base,...extra}).success,false);
 });
 import { randomUUID } from 'node:crypto';
 import { setTimeout as delay } from 'node:timers/promises';

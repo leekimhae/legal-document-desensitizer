@@ -4,6 +4,7 @@ import { open,readFile,readdir } from 'node:fs/promises';
 import { z } from 'zod';
 import { uuidSchema } from '../../shared/ipc-contract.ts';
 import { ocrArtifacts,paddleDocumentSchema,ocrResultSchema } from '../../shared/ocr-contract.ts';
+import { PDF_OCR_MAX_JSON_BYTES, PDF_OCR_MAX_TOTAL_BYTES, PDF_OCR_TIMEOUT_MS } from '../../shared/pdf-ocr-limits.ts';
 import { sidecarRequestSchema } from '../../shared/sidecar-contract.ts';
 import { importedInputs } from '../import/import-store.ts';
 import { NativePathBroker } from '../paths/native-broker.ts';
@@ -22,7 +23,7 @@ import {cleanDocumentFailures} from './document-failures.ts';
 
 function safeDiagnosticCode(code:unknown){const parsed=mineruDiagnosticPayloadSchema.shape.code.safeParse(code);return parsed.success?parsed.data:'UNKNOWN_CODE' as const;}
 
-const inputSchema=z.strictObject({workspaceId:uuidSchema,materialId:uuidSchema,timeoutMs:z.number().int().min(1).max(840000).default(840000)});
+const inputSchema=z.strictObject({workspaceId:uuidSchema,materialId:uuidSchema,timeoutMs:z.number().int().min(1).max(PDF_OCR_TIMEOUT_MS).default(PDF_OCR_TIMEOUT_MS)});
 const policySchema=z.discriminatedUnion('scope',[
  z.strictObject({schemaVersion:z.literal(1),scope:z.literal('synthetic-ocr-only'),productionReady:z.literal(false),allowedSourceSha256:z.array(z.string().regex(/^[a-f0-9]{64}$/)).min(1).max(100)}),
  z.strictObject({schemaVersion:z.literal(1),scope:z.literal('production-offline-ocr'),productionReady:z.literal(true),allowedSourceSha256:z.array(z.string().regex(/^[a-f0-9]{64}$/)).max(0)}),
@@ -36,40 +37,73 @@ function materialFormat(path:string){
  return extension==='htm'?'html':extension;
 }
 
-export async function validateOcrArtifacts(broker:NativePathBroker,directory:string,identity:string,raw:unknown,options:{includeCompletionReceipt?:boolean;sourcePath?:string}={}){
- const result=ocrResultSchema.parse(raw),check={anchor:directory,anchorIdentity:identity};
+/** Keep only the current document lease alive while a long CPU job is active. */
+export function maintainOcrLease(timeoutMs:number,renew:(ttlMs:number)=>void,onFailure:()=>void){
+ const maxLeaseMs=900000,graceMs=60000;
+ const deadline=performance.now()+timeoutMs+graceMs;
+ const refresh=()=>renew(Math.max(1,Math.min(maxLeaseMs,Math.ceil(deadline-performance.now()))));
+ refresh();
+ if(timeoutMs+graceMs<=maxLeaseMs)return ()=>{};
+ const timer=setInterval(()=>{
+  if(performance.now()>=deadline){clearInterval(timer);return;}
+  try{refresh();}catch{clearInterval(timer);onFailure();}
+ },maxLeaseMs/2);
+ timer.unref();
+ return ()=>clearInterval(timer);
+}
+
+export async function validateOcrArtifacts(broker:NativePathBroker,directory:string,identity:string,raw:unknown,options:{includeCompletionReceipt?:boolean;sourcePath?:string;signal?:AbortSignal}={}){
+ const check={anchor:directory,anchorIdentity:identity};
  const format=options.sourcePath?materialFormat(options.sourcePath):undefined;
- const maxBytes=format==='pdf'?1048576:64*1024*1024;
  const path=join(directory,'ocr.json'),info=await broker.inspect(path,check);
- if(info.directory||info.bytes!==result.bytes||result.bytes>maxBytes)throw new SidecarError('INVALID_RESPONSE');
+ if(!info.directory&&info.bytes>PDF_OCR_MAX_JSON_BYTES)throw new SidecarError('DOCUMENT_LIMIT_EXCEEDED');
+ const result=ocrResultSchema.parse(raw);
+ if(info.directory||info.bytes!==result.bytes)throw new SidecarError('INVALID_RESPONSE');
  const pinned={...check,identity:info.identity};
  let bytes:Buffer;
  if(info.bytes<=1048576)bytes=await broker.read(path,pinned);
  else{
-  const chunks=[];
-  for(let offset=0;offset<info.bytes;offset+=1048576)
-   chunks.push(await broker.readChunk(path,offset,Math.min(1048576,info.bytes-offset),{...pinned,maxBytes}));
-  bytes=Buffer.concat(chunks);
+  bytes=Buffer.allocUnsafe(info.bytes);
+  for(let offset=0;offset<info.bytes;offset+=1048576){
+   options.signal?.throwIfAborted();
+   const length=Math.min(1048576,info.bytes-offset);
+   const chunk=await broker.readChunk(path,offset,length,{...pinned,maxBytes:PDF_OCR_MAX_JSON_BYTES});
+   if(chunk.length!==length)throw new SidecarError('INVALID_RESPONSE');
+   chunk.copy(bytes,offset);
+  }
  }
  if(bytes.length!==result.bytes||createHash('sha256').update(bytes).digest('hex')!==result.sha256)throw new SidecarError('INVALID_RESPONSE');
- const doc=paddleDocumentSchema.parse(JSON.parse(new TextDecoder('utf-8',{fatal:true}).decode(bytes)));
+ const parsed=paddleDocumentSchema.safeParse(JSON.parse(new TextDecoder('utf-8',{fatal:true}).decode(bytes)));
+ if(!parsed.success){
+  const overLimit=parsed.error.issues.some(issue=>issue.code==='custom'&&issue.message==='DOCUMENT_LIMIT_EXCEEDED');
+  throw new SidecarError(overLimit?'DOCUMENT_LIMIT_EXCEEDED':'INVALID_RESPONSE');
+ }
+ const doc=parsed.data;
  if(doc.sourceSha256!==result.sourceSha256||doc.pageCount!==result.pageCount||
-    (format!==undefined&&format!==('format' in doc?doc.format:'pdf'))||(!('format' in doc)&&result.bytes>1048576))
+    (format!==undefined&&format!==('format' in doc?doc.format:'pdf')))
   throw new SidecarError('INVALID_RESPONSE');
- if(!('format' in doc)&&(result.quality.totalChars>20_000_000||result.quality.pages.some(page=>page.chars>1_000_000)))throw new SidecarError('INVALID_RESPONSE');
+ if(!('format' in doc)&&result.quality.pages.some(page=>page.chars>1_000_000))throw new SidecarError('INVALID_RESPONSE');
  const assets='format' in doc?[doc.markdown]:ocrArtifacts(doc);
- if(assets.reduce((total,asset)=>total+asset.bytes,result.bytes)>256*1024**2)throw new SidecarError('INVALID_RESPONSE');
+ if(assets.reduce((total,asset)=>total+asset.bytes,result.bytes)>PDF_OCR_MAX_TOTAL_BYTES)throw new SidecarError('DOCUMENT_LIMIT_EXCEEDED');
+ const dimensions=new Map<string,readonly [number,number]>();
+ if(!('format' in doc)){
+  for(const page of doc.pages)dimensions.set(page.image.path,[page.width,page.height]);
+  for(const block of doc.blocks)if(block.crop){
+   const [x0,y0,x1,y1]=block.bbox;
+   dimensions.set(block.crop.path,[Math.ceil(x1)-Math.floor(x0),Math.ceil(y1)-Math.floor(y0)]);
+  }
+ }
  const expected=options.includeCompletionReceipt?['ocr.json','ocr-complete.json']:['ocr.json'];
  for(const asset of assets){
+  options.signal?.throwIfAborted();
   const file=join(directory,asset.path),item=await broker.inspect(file,check);
   if(item.directory||item.bytes!==asset.bytes||await broker.hash(file,{...check,identity:item.identity})!==asset.sha256)throw new SidecarError('INVALID_RESPONSE');
-  if(!('format' in doc)&&asset.path.endsWith('.png')){
+  const size=dimensions.get(asset.path);
+  if(size){
    const handle=await open(file,'r'),header=Buffer.alloc(24);
    try{if((await handle.read(header,0,24,0)).bytesRead!==24)throw new SidecarError('INVALID_RESPONSE');}finally{await handle.close();}
    if(header.subarray(0,16).toString('hex')!=='89504e470d0a1a0a0000000d49484452')throw new SidecarError('INVALID_RESPONSE');
-   const width=header.readUInt32BE(16),height=header.readUInt32BE(20),page=doc.pages.find(p=>p.image.path===asset.path),block=doc.blocks.find(b=>b.crop?.path===asset.path);
-   const crop=block&&[Math.ceil(block.bbox[2])-Math.floor(block.bbox[0]),Math.ceil(block.bbox[3])-Math.floor(block.bbox[1])];
-   if(!width||!height||width>2400||height>2400||(page&&(width!==page.width||height!==page.height))||(crop&&(width!==crop[0]||height!==crop[1])))throw new SidecarError('INVALID_RESPONSE');
+   if(header.readUInt32BE(16)!==size[0]||header.readUInt32BE(20)!==size[1])throw new SidecarError('INVALID_RESPONSE');
   }
   expected.push(asset.path);
  }
@@ -84,11 +118,15 @@ export async function validateOcrArtifacts(broker:NativePathBroker,directory:str
  return doc;
 }
 
-export async function completeOcrConversation(conversation:Promise<unknown>,signal:AbortSignal,broker:NativePathBroker,directory:string,identity:string,binding:ReceiptBinding){
+export async function completeOcrConversation(conversation:Promise<unknown>,signal:AbortSignal,broker:NativePathBroker,directory:string,identity:string,binding:ReceiptBinding,source:{path:string;sha256:string}){
  const terminal=await conversation;
  if(signal.aborted)throw new SidecarError('CANCELLED');
  if(!terminal||typeof terminal!=='object'||!('type' in terminal)||(terminal as {type:unknown}).type!=='result'||!('result' in terminal))throw new SidecarError('INVALID_RESPONSE');
  const result=ocrResultSchema.parse((terminal as {result:unknown}).result);
+ if(result.sourceSha256!==source.sha256)throw new SidecarError('INVALID_RESPONSE');
+ try{await validateOcrArtifacts(broker,directory,identity,result,{sourcePath:source.path,signal});}
+ catch(error){if(signal.aborted)throw new SidecarError('CANCELLED');throw error;}
+ if(signal.aborted)throw new SidecarError('CANCELLED');
  await broker.writeNew(join(directory,'ocr-complete.json'),Buffer.from(JSON.stringify({schemaVersion:1,...binding,result})+'\n'),{anchor:directory,anchorIdentity:identity});
  return result;
 }
@@ -136,6 +174,7 @@ export class MineruOcrService {
  private async run(input:z.infer<typeof inputSchema>,options:Options&{signal:AbortSignal}):Promise<Result&{jobId:string;materialId:string}>{
   const broker=new NativePathBroker(),grants=new PathGrantService(this.store),jobId=randomUUID(),binding={owner:this.owner,workspaceId:input.workspaceId,jobId};let grantId:string|undefined,boundJob=false;
   const trace=createMineruDiagnosticTrace({internalRoot:this.store.internalRoot,workspaceId:input.workspaceId,jobId});
+  let stopRenewal=()=>{},renewalFailed=false;
   let finalCode:string|null=null,diagnosticPhase:Parameters<typeof diagnosticPayload>[0]='main-start';
   const note=(phase:Parameters<typeof diagnosticPayload>[0],outcome:Parameters<typeof diagnosticPayload>[1],code?:string)=>{try{trace.note('main',diagnosticPayload(phase,outcome,{code:safeDiagnosticCode(code??null)}));}catch{/* Diagnostics never alter business results. */}};
   note('main-start','started');
@@ -145,6 +184,7 @@ export class MineruOcrService {
    const material=(await importedInputs(this.store,input.workspaceId,new Set([input.materialId]))).find(m=>m.materialId===input.materialId);
    if(!material)throw new SidecarError('FORBIDDEN');
    const format=materialFormat(material.path);
+   const timeoutMs=format==='pdf'?input.timeoutMs:Math.min(input.timeoutMs,840000);
    if(!['pdf','docx','txt','html'].includes(format))throw new SidecarError('FORBIDDEN');
    assertParsingSource(material,options.expectedSource);
    const policy=policySchema.parse(JSON.parse(await readFile(join(this.install,'references/paddle/ocr-policy.json'),'utf8')));
@@ -155,39 +195,36 @@ export class MineruOcrService {
    const directory=join(this.store.internalRoot,input.workspaceId,'02_解析中间产物',jobId),out=await broker.inspect(directory);boundJob=true;note('main-bind-output','passed');
    const source=await broker.inspect(material.path);
    if(options.expectedSource&&source.identity!==options.expectedSource.identity)throw new SidecarError('INVALID_RESPONSE');
-   const request=sidecarRequestSchema.parse({protocolVersion:1,type:'request',method:'mineru.ocr',requestId:randomUUID(),jobId,caseId:input.workspaceId,timeoutMs:input.timeoutMs,
+   const request=sidecarRequestSchema.parse({protocolVersion:1,type:'request',method:'mineru.ocr',requestId:randomUUID(),jobId,caseId:input.workspaceId,timeoutMs,
     params:{inputPath:material.path,outputPath:join(directory,'ocr.json'),inputIdentity:source.identity,outputDirectoryIdentity:out.identity,format,sourceSha256:material.sha256}});
    const host=new NativeHostTransport(this.install,'mineru');
    const conversation=superviseConversation(host,request,{signal:options.signal,onProgress:options.onProgress,onStarted:options.onStarted,prepareTimeoutMs:600000,cleanupTimeoutMs:180000,
     onDiagnostic:(source,payload)=>{diagnosticPhase=payload.phase;trace.note(source,payload);},
-    onPrepared:async sid=>{grants.renewModule(grant.id,binding,Math.min(900000,input.timeoutMs+60000));await grants.applyAcl(grant.id,binding,sid);},
-    onExited:async terminal=>{
-     try{if(terminal?.type==='result'){
-      const result=ocrResultSchema.parse(terminal.result);if(result.sourceSha256!==material.sha256)throw new SidecarError('INVALID_RESPONSE');
-      await validateOcrArtifacts(broker,directory,out.identity,result,{sourcePath:material.path});
-     }}finally{
-      note('revoke','started');
-      try{await grants.revoke(grant.id,binding);note('revoke','passed');}
-      catch(error){
-       note('revoke','failed',(error as {code?:string})?.code??'UNKNOWN_CODE');
-       // Preserve the original finally-revoke error precedence.
-       // oxlint-disable-next-line no-unsafe-finally
-       throw error;
-      }
-     }
+    onPrepared:async sid=>{
+     stopRenewal=maintainOcrLease(timeoutMs,ttl=>grants.renewModule(grant.id,binding,ttl),()=>{
+      renewalFailed=true;this.active?.abort();
+     });
+     await grants.applyAcl(grant.id,binding,sid);
+    },
+    onExited:async ()=>{
+     stopRenewal();note('revoke','started');
+     try{await grants.revoke(grant.id,binding);note('revoke','passed');}
+     catch(error){note('revoke','failed',(error as {code?:string})?.code??'UNKNOWN_CODE');throw error;}
     }});
    diagnosticPhase='prepare-sent';note('prepare-sent','started');
    try{host.send({protocolVersion:1,type:'host.prepare',jobId,installRoot:this.install,recoveryRoot:this.recoveryRoot,
     ...(format==='pdf'?{}:{structuredText:true})});}catch{host.terminate();}
    // This Main-owned receipt is written only after child exit, validation and ACL/profile cleanup.
-   const result=await completeOcrConversation(conversation,options.signal,broker,directory,out.identity,{workspaceId:input.workspaceId,materialId:input.materialId,jobId});
+   const result=await completeOcrConversation(conversation,options.signal,broker,directory,out.identity,{workspaceId:input.workspaceId,materialId:input.materialId,jobId},material);
    return {...result,jobId,materialId:input.materialId};
-  }catch(error){
+  }catch(cause){
+   const error=renewalFailed?new SidecarError('ISOLATION_REQUIRED'):cause;
    finalCode=(error as {code?:string})?.code??'UNKNOWN_CODE';note(diagnosticPhase,'failed',finalCode);
    if(error instanceof SidecarError&&error.code==='ISOLATION_REQUIRED')this.isolationFailed=true;
-   if(!(error instanceof SidecarError)||!(['CANCELLED','TIMEOUT','FORBIDDEN','INVALID_REQUEST'].includes(error.code)||isParsingSession(this.store)&&cleanDocumentFailures.has(error.code)))this.blocked=true;
+   if(!(error instanceof SidecarError)||!(['CANCELLED','TIMEOUT','FORBIDDEN','INVALID_REQUEST','INVALID_PDF','PDF_ENCRYPTED','DOCUMENT_LIMIT_EXCEEDED'].includes(error.code)||isParsingSession(this.store)&&cleanDocumentFailures.has(error.code)))this.blocked=true;
    const failure=normalizeChildError(error,boundJob?jobId:undefined,'INVALID_RESPONSE');finalCode=failure.code;throw failure;
   }finally{
+   stopRenewal();
    try{note('revoke','started');if(grantId)await grants.revoke(grantId,binding);await grants.close();note('revoke','passed');}
    // oxlint-disable-next-line no-unsafe-finally
    catch{finalCode='ISOLATION_REQUIRED';note('revoke','failed',finalCode);this.dirtyGrants.add(grants);this.blocked=true;this.isolationFailed=true;throw new SidecarError('ISOLATION_REQUIRED',boundJob?jobId:undefined);}

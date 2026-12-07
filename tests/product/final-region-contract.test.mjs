@@ -3,8 +3,27 @@ import { existsSync } from 'node:fs';
 import { spawnSync } from 'node:child_process';
 import test from 'node:test';
 import { finalRegionPlanSchema, verifyFinalRegionPlanDigests } from '../../desktop/shared/final-region-contract.ts';
+import { sensitiveManualMaterialSchema } from '../../desktop/shared/manual-contract.ts';
 
 const python = '.runtime/python/python.exe';
+test('manual review and final region plans can reference page 1000', () => {
+  for (const count of [250, 1000, 1001]) {
+    const text = '甲'.repeat(count);
+    const pages = Array.from({ length: count }, (_, index) => ({
+      page: index + 1, start: index, end: index + 1,
+    }));
+    const manual = { documentId: 'thick', text, paragraphs: [{ index: 0, textStart: 0, length: count }], pages, hits: [] };
+    assert.equal(sensitiveManualMaterialSchema.safeParse(manual).success, count <= 1000);
+    const digest = 'a'.repeat(64);
+    const plan = { finalRegionVersion: 'sensitive-final-regions-v1', resolutionVersion: 'sensitive-resolution-v1',
+      sourceDigest: digest, resolutionDigest: digest, decisionDigest: digest, manualDigest: digest,
+      contextDigest: digest, planDigest: digest, fill: [0,0,0,255], publishable: true, blockers: [],
+      materials: [{ documentId: 'thick', pages: pages.map(({ page }) => ({
+        page, width: 1, height: 1, imageSha256: digest, boxes: [],
+      })) }] };
+    assert.equal(finalRegionPlanSchema.safeParse(plan).success, count <= 1000);
+  }
+});
 const script = `import json,sys
 sys.dont_write_bytecode=True
 sys.path[:0]=['python-core','python-core/tests']

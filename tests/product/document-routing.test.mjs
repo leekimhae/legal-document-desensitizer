@@ -38,6 +38,16 @@ async function fixture(config={}) {
 }
 const completed=()=>({jobId:randomUUID(),sourceSha256:hash,output:'ocr.json',sha256:hash,bytes:10,engine:'mineru',state:'ocr-complete',pageCount:1,quality:qualityReport(1),productionReady:false});
 const fail=code=>async()=>{throw {code,message:'C:/private document body'};};
+test('PDF gets a full-day CPU budget by default while text and explicit deadlines stay bounded',async()=>{
+ for(const [extension,expected] of [['pdf',24*60*60*1000],['txt',840000]]){
+  const f=await fixture({extension});
+  const {timeoutMs,...input}=f.input;
+  assert.equal((await f.router.route(input)).status,'succeeded');
+  assert.deepEqual(f.timeouts,[expected]);
+  assert.equal((await f.router.route({...input,timeoutMs})).status,'succeeded');
+  assert.equal(f.timeouts[1],timeoutMs);
+ }
+});
 test('deadline spent before the first engine persists TIMEOUT without blocking subsequent routes',async()=>{
  const config={inputsDuration:1000,extension:'txt'},f=await fixture(config);
  const result=await f.router.route(f.input);

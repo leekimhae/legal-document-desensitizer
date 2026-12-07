@@ -10,6 +10,19 @@ const rejectedFallback = { engine: 'markitdown', engineVersion: '0.1.7', duratio
 const failedRoute = { status: 'failed', errorCode: 'INVALID_RESPONSE', attempts: [originalFailure, rejectedFallback],
   sample: { reasons: ['IMAGE_DOMINANT', 'NO_TEXT_LAYER'] } };
 
+test('automatic parsing shows the PDF remedy for each terminal code in both views', () => {
+  for (const [code, message] of Object.entries({
+    PDF_ENCRYPTED: 'PDF 已加密，请先解除打开密码后再导入。',
+    INVALID_PDF: 'PDF 文件损坏或格式不受支持，无法解析。',
+    DOCUMENT_LIMIT_EXCEEDED: '文档页数或体积超出单份处理上限（当前单份 PDF 最多 1000 页），请拆分后再导入。',
+  })) {
+    const route = { status: 'failed', errorCode: code, attempts: [{ ...originalFailure, errorCode: code }] };
+    assert.equal(routeErrorMessage(route), message + '（' + code + '）');
+    assert.equal(batchErrorMessage({ errorCode: code, items: [{ state: 'failed', errorCode: code, route }] }),
+      routeErrorMessage(route));
+  }
+});
+
 test('the rejected fallback reports its real reasons and retains the original MinerU error', () => {
   const message = routeErrorMessage(failedRoute);
   assert.ok(message.startsWith('回退未取得文字，仍需 OCR'));

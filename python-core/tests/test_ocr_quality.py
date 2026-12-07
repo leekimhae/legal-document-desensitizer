@@ -24,6 +24,16 @@ class QualityTests(unittest.TestCase):
     def page(self, number, text, blocks=None):
         return {'id': 'p%04d-b0001' % number, 'page': number, 'text': text}
 
+    def test_thick_pdf_quality_covers_every_page_up_to_one_thousand(self):
+        q = self.module()
+        for count in (250, 1000):
+            pages = [{'page': number} for number in range(1, count + 1)]
+            report = q.build_quality(pages, [self.page(count, '乙')], [None])
+            self.assertEqual(q.validate_quality(report)['pages'][-1]['page'], count)
+            self.assertEqual(report['blankPages'], list(range(1, count)))
+        with self.assertRaises(q.QualityError):
+            q.build_quality(pages + [{'page': 1001}], [], [])
+
     def test_text_metrics_match_the_text_layer_definition(self):
         q = self.module()
         self.assertEqual(q.text_metrics(''), (0, 0))

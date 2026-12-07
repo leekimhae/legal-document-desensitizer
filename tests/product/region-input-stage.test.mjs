@@ -96,7 +96,7 @@ test('stage rejects missing duplicate reordered and misclassified OCR sources be
   }
 });
 
-test('the approved 64 by 20 page ceiling remains recoverable', async (t) => {
+test('an older 1280-page staging directory remains recoverable', async (t) => {
   const root = await mkdtemp(join(tmpdir(), 'wb03-region-1280-'));
   const output = join(root, 'output');
   const staged = join(output, 'region-input');

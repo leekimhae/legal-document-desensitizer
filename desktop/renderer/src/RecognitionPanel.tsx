@@ -1,3 +1,4 @@
+import { PDF_OCR_TIMEOUT_MS } from '../../shared/pdf-ocr-limits.ts';
 import { useEffect, useMemo, useRef, useState, useSyncExternalStore } from 'react';
 import { matchesWorkspaceResponse, workspaceFailure, workspaceMessages, workspaceResponseSchema, type WorkspaceRequest, type WorkspaceSummary } from '../../shared/workspace-contract.ts';
 import { parsingMonitor, type ParsingMonitorState } from './parsing-batch-monitor.ts';
@@ -118,7 +119,7 @@ function RecognitionSession({workspace,disabled,onBusyChange}:{
   const token=lifecycle.current,id=crypto.randomUUID();pending.current=true;setBusy(true);setMaterialError(null);
   noteWorkspaceRequestStarted(id);
   try{
-   const response=await request({protocolVersion:1,requestId:id,action:'route-material',materialId:material.materialId,mode,timeoutMs:840000});
+   const response=await request({protocolVersion:1,requestId:id,action:'route-material',materialId:material.materialId,mode,timeoutMs:PDF_OCR_TIMEOUT_MS});
    if(!token.live)return;
    if(response.ok&&response.route){
     const completedBatch=monitor?.getSnapshot().batch;

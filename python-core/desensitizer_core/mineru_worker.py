@@ -15,12 +15,15 @@ if _CORE_ROOT not in sys.path:
     sys.path.insert(0, _CORE_ROOT)
 from desensitizer_core.stdio_runtime import redirect_standard_output
 MAX_FRAME_BYTES = 1048576
+MAX_PDF_OCR_TIMEOUT_MS = 86_400_000
 _UUID = re.compile(r'[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}\Z')
 _IDENTITY = {'protocolVersion', 'requestId', 'caseId', 'jobId'}
 _ERRORS = {'PROTOCOL_ERROR': '通信协议校验失败。', 'INTERNAL_ERROR': '操作未能完成。',
     'CANCELLED': '操作已取消。', 'TIMEOUT': '操作已超时。', 'RUNTIME_INTEGRITY': '运行环境完整性校验失败。',
     'MODEL_LOAD_FAILED': '模型加载失败。', 'ISOLATION_REQUIRED': '缺少必要的进程隔离。', 'MEMORY_LIMIT': '运行内存不足。',
-    'DOCUMENT_CONVERSION_FAILED': '文档无效或无法解析。', 'DOCUMENT_LIMIT_EXCEEDED': '文档超出处理限制。',
+    'DOCUMENT_CONVERSION_FAILED': '文档无效或无法解析。',
+    'DOCUMENT_LIMIT_EXCEEDED': '文档页数或体积超出单份处理上限（当前单份 PDF 最多 1000 页），请拆分后再导入。',
+    'PDF_ENCRYPTED': 'PDF 已加密，请先解除打开密码后再导入。', 'INVALID_PDF': 'PDF 文件损坏或格式不受支持，无法解析。',
     'UNSUPPORTED_TEXT_ENCODING': '无法识别文本编码。'}
 _READY = {'engine': 'mineru', 'state': 'ready', 'device': 'cpu'}
 
@@ -92,7 +95,10 @@ def read_message(stream):
         if value.get('type') == 'request':
             if (set(value) != _IDENTITY | {'type', 'method', 'params', 'timeoutMs'}
                     or type(value['params']) is not dict or type(value['timeoutMs']) is not int
-                    or not 1 <= value['timeoutMs'] <= 840000):
+                    or value['timeoutMs'] < 1):
+                raise ProtocolError()
+            pdf_ocr = value['method'] == 'mineru.ocr' and value['params'].get('format') == 'pdf'
+            if value['timeoutMs'] > (MAX_PDF_OCR_TIMEOUT_MS if pdf_ocr else 840000):
                 raise ProtocolError()
             if value['method'] == 'mineru.initialize':
                 if value['params']:
@@ -246,8 +252,14 @@ def run_worker(input_stream, output_stream):
             value = ocr(request['params'], progress)
             expected = {'engine', 'state', 'output', 'sha256', 'bytes', 'sourceSha256', 'pageCount',
                         'quality', 'productionReady'}
+            from desensitizer_core.mineru_ocr import MAX_MANIFEST_BYTES, MAX_PAGES
+            from desensitizer_core.ocr_quality import MAX_LOGICAL_PAGES, validate_quality
+            page_limit = MAX_LOGICAL_PAGES if text_job else MAX_PAGES
+            if type(value) is dict and (
+                    (type(value.get('bytes')) is int and value['bytes'] > MAX_MANIFEST_BYTES)
+                    or (type(value.get('pageCount')) is int and value['pageCount'] > page_limit)):
+                raise WorkerError('DOCUMENT_LIMIT_EXCEEDED')
             try:
-                from desensitizer_core.ocr_quality import validate_quality
                 validate_quality(value['quality'] if type(value) is dict else None, logical_pages=text_job)
                 quality_ok = True
             except BaseException:
@@ -255,9 +267,9 @@ def run_worker(input_stream, output_stream):
             if (type(value) is not dict or set(value) != expected or value.get('engine') != 'mineru'
                     or value.get('state') != 'ocr-complete' or value.get('output') != 'ocr.json'
                     or type(value.get('sha256')) is not str or not re.fullmatch(r'[0-9a-f]{64}', value['sha256'])
-                    or type(value.get('bytes')) is not int or not 1 <= value['bytes'] <= (64 * 1024**2 if text_job else 1048576)
+                    or type(value.get('bytes')) is not int or value['bytes'] < 1
                     or value.get('sourceSha256') != request['params']['sourceSha256']
-                    or type(value.get('pageCount')) is not int or not 1 <= value['pageCount'] <= 20
+                    or type(value.get('pageCount')) is not int or value['pageCount'] < 1
                     or not quality_ok
                     or value['quality']['pageCount'] != value['pageCount']
                     or type(value.get('productionReady')) is not bool):

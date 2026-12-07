@@ -1,3 +1,4 @@
+import { PDF_OCR_TIMEOUT_MS } from './pdf-ocr-limits.ts';
 import { z } from 'zod';
 import {signaturePublicationBindingSchema} from './signature-v2-contract.ts';
 import { ERROR_MESSAGES, errorSchema, uuidSchema } from './ipc-contract.ts';
@@ -6,7 +7,7 @@ import { ocrResultSchema } from './ocr-contract.ts';
 import { releaseRecoverViewSchema, releaseStatusViewSchema, recoveryWarningViewSchema,
   recoveryGrantViewSchema, recoveryGrantIdSchema, releaseReviewerSchema,
   accessMaterialDisplaySchema } from './release-actions-contract.ts';
-import { PUBLISH_CHECKPOINTS } from './atomic-release-contract.ts';
+import { PUBLISH_CHECKPOINTS, PUBLISH_MAX_SAFE_PAGES } from './atomic-release-contract.ts';
 import { SENSITIVE_VAULT_MAX_RECORDS, SENSITIVE_VAULT_MAX_VALUES } from './sensitive-contract.ts';
 import { auditEntityProjectionSchema, auditDocumentProjectionSchema } from './release-audit-contract.ts';
 
@@ -42,7 +43,8 @@ const mineruRequest=z.strictObject({...identity,type:z.literal('request'),method
 export const mineruReadySchema=z.strictObject({engine:z.literal('mineru'),state:z.literal('ready'),device:z.literal('cpu'),
   modelRevision:z.string().regex(/^[a-f0-9]{64}$/),productionReady:z.boolean()});
 const ocrRequest=z.strictObject({...identity,type:z.literal('request'),method:z.literal('mineru.ocr'),
- params:conversionParamsSchema,timeoutMs:z.number().int().min(1).max(840000)});
+ params:conversionParamsSchema,timeoutMs:z.number().int().min(1).max(PDF_OCR_TIMEOUT_MS)})
+ .refine(request=>request.params.format==='pdf'||request.timeoutMs<=840000);
 // The three case-channel engine methods.  Their params are the stage's own
 // vocabulary, so they are carried as an opaque object here and validated by the
 // worker that owns the shape; the host checks the frame's envelope (ids, method
@@ -118,20 +120,20 @@ export const publishSealedRequest=z.strictObject({...identity,type:z.literal('re
   params:publishRoot.extend({releaseId:uuidSchema,sourcePlanDigest:digest,indexDigest:digest,
     reportDigest:digest,safeText:sealedSafeTextPackageSchema,
     safePages:z.array(z.strictObject({sha256:digest,bytes:z.number().int().min(1).max(8_388_608),
-      identity:fileIdentity})).max(1280)}),timeoutMs:z.number().int().min(1).max(1800000)});
+      identity:fileIdentity})).max(PUBLISH_MAX_SAFE_PAGES)}),timeoutMs:z.number().int().min(1).max(1800000)});
 const publicationBindingSchema=z.strictObject({workspaceId:uuidSchema,epochId:uuidSchema});
 export const publishPlanRequest=z.strictObject({...identity,type:z.literal('request'),method:z.literal('publish.plan'),
   params:z.strictObject({releaseId:uuidSchema,safeText:sealedSafeTextPackageSchema,
     publicationBinding:publicationBindingSchema.optional(),
     safePages:z.array(z.strictObject({sha256:digest,bytes:z.number().int().min(1).max(8_388_608),
-      identity:fileIdentity})).max(1280)}),timeoutMs:z.number().int().min(1).max(1800000)})
+      identity:fileIdentity})).max(PUBLISH_MAX_SAFE_PAGES)}),timeoutMs:z.number().int().min(1).max(1800000)})
   .refine(value=>!value.params.publicationBinding||value.params.publicationBinding.workspaceId===value.caseId);
 export const publishPrepareRequest=z.strictObject({...identity,type:z.literal('request'),method:z.literal('publish.prepare'),
   params:z.strictObject({releaseId:uuidSchema,sourcePlanDigest:digest,indexDigest:digest,reportDigest:digest,
     publicationBinding:publicationBindingSchema,candidate:z.strictObject({path:absolutePath,identity:fileIdentity,
       files:z.array(z.strictObject({name:z.string().regex(/^(safety-report\.json|案件材料索引\.md|documents\/[a-f0-9-]{36}\.md|assets\/[a-f0-9]{64}\.png)$/),identity:fileIdentity})).min(3).max(512)}),
     safeText:sealedSafeTextPackageSchema,safePages:z.array(z.strictObject({sha256:digest,
-      bytes:z.number().int().min(1).max(8_388_608),identity:fileIdentity})).max(1280)}),
+      bytes:z.number().int().min(1).max(8_388_608),identity:fileIdentity})).max(PUBLISH_MAX_SAFE_PAGES)}),
   timeoutMs:z.number().int().min(1).max(1800000)})
   .refine(value=>value.params.publicationBinding.workspaceId===value.caseId)
   .refine(value=>{const expected=new Set([...value.params.safeText.files.map(file=>file.name),

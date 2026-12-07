@@ -198,6 +198,7 @@ export const PUBLISH_LEDGER_ENTRY_KEYS = [
 export const PUBLISH_LEDGER_KINDS = ['published', 'rolled-back'] as const;
 
 export const PUBLISH_MAX_ENTRIES = 512;
+export const PUBLISH_MAX_SAFE_PAGES = 1280;
 export const PUBLISH_MAX_FILE_BYTES = 1_048_576;
 export const PUBLISH_DIGEST_LENGTH = 64;
 export const PUBLISH_RELEASE_ID_MAX_LENGTH = 64;

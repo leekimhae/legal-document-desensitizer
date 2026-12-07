@@ -8,7 +8,7 @@ async function fixture(run){
  const workspaceId=randomUUID(),materialIds=Array.from({length:5},()=>randomUUID());
  let active=0,peak=0,closed=0;
  const service=new ParsingBatchService({}, {prepare:async()=>{},session:async(_id,operation)=>operation({internalRoot:'C:/unused'}),
-  inputs:async()=>materialIds.map(materialId=>({materialId})),
+  inputs:async()=>materialIds.map(materialId=>({materialId,path:'source.txt'})),
   worker:()=>({route:async(input,options)=>{active++;peak=Math.max(peak,active);try{return await run(input,options);}finally{active--;}},close:async()=>{closed++;}})});
  return {service,workspaceId,materialIds,input:{workspaceId,materialIds,mode:'auto',timeoutMs:1000},metrics:()=>({active,peak,closed})};
 }
@@ -75,11 +75,13 @@ test('snapshot contract rejects contradictory, rebound and private progress payl
 test('shared OCR permit admits one engine while the global document bound stays two',async()=>{
  const {ParsingBatchService}=await import('../../desktop/electron/sidecar/parsing-batch-service.ts');
  const workspaceId=randomUUID(),materialIds=Array.from({length:4},()=>randomUUID());let active=0,peak=0,count=0;
- const service=new ParsingBatchService({}, {prepare:async()=>{},session:async(_id,operation)=>operation({}),inputs:async()=>materialIds.map(materialId=>({materialId})),
+ let routes=0,peakRoutes=0;
+ const service=new ParsingBatchService({}, {prepare:async()=>{},session:async(_id,operation)=>operation({}),inputs:async()=>materialIds.map(materialId=>({materialId,path:'scan.pdf'})),
   ocr:()=>({convert:async()=>{active++;peak=Math.max(peak,active);await tick();active--;count++;return {};},close:async()=>{},recover:async()=>{}}),
-  worker:(_store,ocr)=>({route:async(input,options)=>{await ocr.convert(input,options);return {workspaceId,materialId:input.materialId,status:'succeeded'};},close:async()=>{}})});
+  worker:(_store,ocr)=>({route:async(input,options)=>{routes++;peakRoutes=Math.max(peakRoutes,routes);await ocr.convert(input,options);routes--;return {workspaceId,materialId:input.materialId,status:'succeeded'};},close:async()=>{}})});
  const batchId=randomUUID();assert.equal(service.start({workspaceId,materialIds,mode:'auto',timeoutMs:1000},batchId).batchId,batchId);
  await service.drain();assert.equal(peak,1);assert.equal(count,4);
+ assert.equal(peakRoutes,1,'the next PDF starts its per-document deadline only after obtaining the OCR permit');
 });
 test('preflight failure is path-free, visible and blocks all dispatch',async()=>{
  const {ParsingBatchService}=await import('../../desktop/electron/sidecar/parsing-batch-service.ts');let started=0;

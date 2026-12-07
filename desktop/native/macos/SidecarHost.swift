@@ -539,7 +539,7 @@ private let stdioMethods: Set<String> = [
 ]
 private let mineruMethods: Set<String> = ["mineru.initialize","mineru.ocr"]
 
-private func validateResult(_ reply: Object, _ method: String) throws {
+private func validateResult(_ reply: Object, _ method: String, pdfOCR: Bool) throws {
     func hasDigest(_ key: String) -> Bool {
         guard let text = reply[key] as? String else { return false }
         return text.utf8.count == 64 && text.utf8.allSatisfy { (48...57).contains($0) || (97...102).contains($0) }
@@ -557,7 +557,7 @@ private func validateResult(_ reply: Object, _ method: String) throws {
         try requireKeys(reply, ["engine","state","output","sha256","bytes","sourceSha256","pageCount","quality","productionReady"])
         guard resultEngine == "mineru", state == "ocr-complete", reply["output"] as? String == "ocr.json",
               hasDigest("sha256"), hasDigest("sourceSha256"), reply["quality"] is Object,
-              (1...67_108_864).contains(integer(reply["bytes"]) ?? 0), (1...20).contains(integer(reply["pageCount"]) ?? 0),
+              (1...67_108_864).contains(integer(reply["bytes"]) ?? 0), (1...(pdfOCR ? 1000 : 20)).contains(integer(reply["pageCount"]) ?? 0),
               boolean(reply["productionReady"]) != nil else { throw Fault.wire }
     case "agent.read-material":
         try requireKeys(reply, ["engine","state","operation","productionReady","material","headingOrigin"])
@@ -582,7 +582,10 @@ private func validateError(_ reply: Object) throws {
         "PROTOCOL_ERROR":"通信协议校验失败。", "INTERNAL_ERROR":"操作未能完成。", "RESOURCE_LIMIT":"请求数量已达上限。",
         "CANCELLED":"操作已取消。", "TIMEOUT":"操作已超时。", "RUNTIME_INTEGRITY":"运行环境完整性校验失败。",
         "MODEL_LOAD_FAILED":"模型加载失败。", "ISOLATION_REQUIRED":"缺少必要的进程隔离。", "MEMORY_LIMIT":"运行内存不足。",
-        "DOCUMENT_CONVERSION_FAILED":"文档无效或无法解析。", "DOCUMENT_LIMIT_EXCEEDED":"文档超出处理限制。",
+        "DOCUMENT_CONVERSION_FAILED":"文档无效或无法解析。",
+        "DOCUMENT_LIMIT_EXCEEDED":"文档页数或体积超出单份处理上限（当前单份 PDF 最多 1000 页），请拆分后再导入。",
+        "PDF_ENCRYPTED":"PDF 已加密，请先解除打开密码后再导入。",
+        "INVALID_PDF":"PDF 文件损坏或格式不受支持，无法解析。",
         "UNSUPPORTED_TEXT_ENCODING":"无法识别文本编码。"
     ]
     if let known = messages[code] { guard message == known else { throw Fault.wire }; return }
@@ -596,6 +599,7 @@ private final class Session {
     private let upstream = Frames()
     private var queue: [Outbound] = []
     private var requestID: String?, caseID: String?, method: String?
+    private var pdfOCR = false
     private var sequence = 0, recoveryPhase = 0
     private var secretSent = false, terminal = false, exited = false, done = false
     private var disconnectDeadline: TimeInterval?
@@ -649,9 +653,12 @@ private final class Session {
             if type == "request" {
                 try requireKeys(control, ["protocolVersion","type","requestId","caseId","jobId","method","params","timeoutMs"])
                 guard requestID == nil, let name = control["method"] as? String,
-                      control["params"] is Object, (1...1_800_000).contains(integer(control["timeoutMs"]) ?? 0),
+                      let params = control["params"] as? Object,
                       (engine == "mineru" ? mineruMethods : stdioMethods).contains(name),
                       !secretSent || name != "sensitive.recovery-session" else { throw Fault.wire }
+                pdfOCR = name == "mineru.ocr" && params["format"] as? String == "pdf"
+                let timeoutLimit = pdfOCR ? 86_400_000 : (engine == "mineru" ? 840_000 : 1_800_000)
+                guard (1...timeoutLimit).contains(integer(control["timeoutMs"]) ?? 0) else { throw Fault.wire }
                 requestID = rid; caseID = cid; method = name
             } else {
                 guard rid == requestID, cid == caseID else { throw Fault.wire }
@@ -691,7 +698,7 @@ private final class Session {
             try requireKeys(value, keys + [kind])
             guard let reply = value[kind] as? Object, let method else { throw Fault.wire }
             if kind == "error" { try validateError(reply) }
-            else { try validateResult(reply, method) }
+            else { try validateResult(reply, method, pdfOCR: pdfOCR) }
             terminal = true
         case "recovery.state":
             try requireKeys(value, keys + ["stage","data"])

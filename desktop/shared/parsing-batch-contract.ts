@@ -1,10 +1,11 @@
+import { PDF_OCR_TIMEOUT_MS } from './pdf-ocr-limits.ts';
 import {z} from 'zod';
 import {uuidSchema,errorCodeSchema} from './ipc-contract.ts';
 import {routeModeSchema,routeSummarySchema} from './routing-contract.ts';
 
 export const parsingBatchInputSchema=z.strictObject({workspaceId:uuidSchema,
  materialIds:z.array(uuidSchema).min(1).max(256).refine(ids=>new Set(ids).size===ids.length),
- mode:routeModeSchema,timeoutMs:z.number().int().min(1).max(840000)});
+ mode:routeModeSchema,timeoutMs:z.number().int().min(1).max(PDF_OCR_TIMEOUT_MS)});
 export const parsingBatchSnapshotSchema=z.strictObject({batchId:uuidSchema,workspaceId:uuidSchema,
  state:z.enum(['running','cancelling','completed','cancelled','failed']),
  errorCode:errorCodeSchema.optional(),

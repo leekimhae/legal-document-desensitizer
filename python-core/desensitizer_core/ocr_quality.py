@@ -19,7 +19,8 @@ POLICY_VERSION = 'ocr-quality-v1'
 LOW_CONFIDENCE_MEAN_LOGPROB_MILLI = -1500
 MAX_LOGPROB_MILLI_MAGNITUDE = 1_000_000
 MAX_PERPLEXITY_MILLI = 1_000_000_000
-MAX_PAGES = 20
+MAX_PAGES = 1000
+MAX_LOGICAL_PAGES = 20
 MAX_BLOCKS_PER_PAGE = 2000
 MAX_TEXT_CHARS = 1_000_000
 MAX_LOGICAL_PAGE_CHARS = 2_000_000
@@ -170,7 +171,8 @@ def validate_quality(quality, *, logical_pages=False):
     if (type(quality) is not dict or set(quality) != {'policyVersion', 'pageCount', 'totalChars', 'totalBadChars',
             'blankRatePermille', 'garbledRatePermille', 'blankPages', 'lowConfidencePages', 'confidence', 'pages'}
             or quality['policyVersion'] != POLICY_VERSION or type(quality['pageCount']) is not int
-            or not 1 <= quality['pageCount'] <= MAX_PAGES or type(quality['pages']) is not list
+            or not 1 <= quality['pageCount'] <= (MAX_LOGICAL_PAGES if logical_pages else MAX_PAGES)
+            or type(quality['pages']) is not list
             or len(quality['pages']) != quality['pageCount']
             or any(type(quality[key]) is not int or quality[key] < 0 for key in ('totalChars', 'totalBadChars'))
             or not 0 <= quality['garbledRatePermille'] <= 1000 or not 0 <= quality['blankRatePermille'] <= 1000):

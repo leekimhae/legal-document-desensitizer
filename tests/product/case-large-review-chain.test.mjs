@@ -153,3 +153,41 @@ test('overlong scan text returns the named Chinese limit without a scan commit',
   assert.equal(answer.error.code, 'SENSITIVE_SCAN_LIMIT_EXCEEDED');
   assert.match(answer.error.message, /上限.*拆分/u);
 });
+
+test('adjacent non-overlapping half-open findings pass scan and resolution schemas while true overlaps fail', {
+  skip: !existsSync(python) && 'requires the local Python runtime',
+}, () => {
+  const script = [
+    'import json, sys; sys.path.insert(0, "python-core")',
+    'from desensitizer_core import sensitive',
+    'text = "地址：云浮市云城区金丰路10号金濠花苑A区6座501单元"',
+    'pol = {"policyVersion": "sensitive-policy-v2", "enabled": ["address"]}',
+    'scan = sensitive.scan(text, pol)',
+    'res = sensitive.resolve([{"documentId": "d1", "text": text}], policy=pol)',
+    'print(json.dumps({"scan": scan, "resolve": res}, ensure_ascii=True))',
+  ].join('\n');
+  const done = spawnSync(python, ['-I', '-B', '-c', script], { encoding: 'utf8', maxBuffer: 4 * MiB });
+  assert.equal(done.status, 0, done.stderr);
+  const { scan, resolve } = JSON.parse(done.stdout);
+  assert.equal(scan.findings.length, 2);
+  assert.equal(scan.findings[0].end, scan.findings[1].start);
+  const scanReceipt = {
+    policyVersion: scan.policyVersion, ruleSetVersion: scan.ruleSetVersion,
+    foldingVersion: scan.foldingVersion, enabled: scan.enabled, disabled: scan.disabled,
+    policyDigest: 'a'.repeat(64),
+    documents: [{
+      documentId: 'd1', textLength: scan.textLength,
+      textSha256: resolve.documents[0].textSha256, findings: scan.findings, stats: scan.stats,
+    }],
+  };
+  assert.equal(caseScanRunResultSchema.parse(scanReceipt).documents[0].findings.length, 2);
+  assert.equal(sensitiveResolutionReceiptSchema.parse(resolve).documents[0].findings.length, 2);
+  const overlapping = structuredClone(scanReceipt);
+  overlapping.documents[0].findings[1].start -= 1;
+  overlapping.documents[0].findings[1].length += 1;
+  assert.equal(caseScanRunResultSchema.safeParse(overlapping).success, false);
+  const overlappingRes = structuredClone(resolve);
+  overlappingRes.documents[0].findings[1].start -= 1;
+  overlappingRes.documents[0].findings[1].length += 1;
+  assert.equal(sensitiveResolutionReceiptSchema.safeParse(overlappingRes).success, false);
+});

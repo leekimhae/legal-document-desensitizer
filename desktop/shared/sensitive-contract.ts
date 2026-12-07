@@ -322,7 +322,7 @@ function scanTextChecks(receipt: { findings: SensitiveFinding[]; stats: Sensitiv
     invalid('Superseded candidates are neither nested nor overlapping');
   let cursor = -1;
   for (const finding of receipt.findings) {
-    if (finding.start <= cursor) return invalid('Findings overlap or are out of order');
+    if (finding.start < cursor) return invalid('Findings overlap or are out of order');
     if (finding.end > receipt.textLength) return invalid('Finding lies outside the scanned text');
     cursor = finding.end;
   }
@@ -664,7 +664,7 @@ export const sensitiveResolutionDocumentSchema = z.strictObject({ textSha256: z.
   .superRefine((document, ctx) => {
     let cursor = -1;
     for (const finding of document.findings) {
-      if (finding.start <= cursor) { ctx.addIssue({ code: 'custom', message: 'Findings overlap or are out of order' }); break; }
+      if (finding.start < cursor) { ctx.addIssue({ code: 'custom', message: 'Findings overlap or are out of order' }); break; }
       if (finding.end > document.textLength) { ctx.addIssue({ code: 'custom', message: 'Finding lies outside the scanned text' }); break; }
       cursor = finding.end;
     }

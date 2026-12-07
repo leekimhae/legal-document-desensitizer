@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
+import { SENSITIVE_BATCH_MAX_VALUES } from '../../desktop/shared/batch-contract.ts';
 import { decisionTrailDigest } from '../../desktop/shared/decision-contract.ts';
 import { acceptSuggestions, suggestedRows } from '../../desktop/renderer/src/review-suggestions.ts';
 
@@ -17,7 +18,7 @@ test('whole-case suggestions keep earlier decisions, edited tokens and unplaced 
 });
 
 test('large cases use row-scoped plans within the protocol limit and CAS the preceding committed trail', async () => {
-  const rows = Array.from({ length: 135 }, (_, i) => row(String(i)));
+  const rows = Array.from({ length: 2 * SENSITIVE_BATCH_MAX_VALUES + 7 }, (_, i) => row(String(i)));
   const writes = [];
   const committed = await acceptSuggestions(rows, trail, {
     async plan(selection) { return planFor(selection); },
@@ -26,7 +27,7 @@ test('large cases use row-scoped plans within the protocol limit and CAS the pre
       return { records: [{ digest: 'commit-' + writes.length }] };
     },
   });
-  assert.deepEqual(writes.map(a => a.selection.values.length), [64, 64, 7]);
+  assert.deepEqual(writes.map(a => a.selection.values.length), [SENSITIVE_BATCH_MAX_VALUES, SENSITIVE_BATCH_MAX_VALUES, 7]);
   assert.deepEqual(writes.map(a => a.expected), [decisionTrailDigest(trail), 'commit-1', 'commit-2']);
   assert.equal(decisionTrailDigest(committed), 'commit-3', 'the final confirmed decision view drives the comparison');
   assert.deepEqual(writes.flatMap(a => a.selection.values), rows.map(item => item.rowId));
@@ -54,7 +55,7 @@ test('changed row, existing keep, changed alias or duplicate in a new plan stops
 });
 
 test('failure partway through leaves completed chunks intact and never retries a write on its own', async () => {
-  const rows = Array.from({ length: 130 }, (_, i) => row(String(i)));
+  const rows = Array.from({ length: SENSITIVE_BATCH_MAX_VALUES + 66 }, (_, i) => row(String(i)));
   const written = [];
   let calls = 0;
   await assert.rejects(acceptSuggestions(rows, trail, {
@@ -66,7 +67,7 @@ test('failure partway through leaves completed chunks intact and never retries a
       return { records: [{ digest: 'first' }] };
     },
   }), /stale/);
-  assert.equal(written.length, 64);
+  assert.equal(written.length, SENSITIVE_BATCH_MAX_VALUES);
   assert.equal(calls, 2);
   const entries = rows.map(({ rowId }) => ({ rowId, state: written.includes(rowId) ? 'confirmed' : 'undecided' }));
   assert.equal(suggestedRows({ rows }, { entries }).length, 66);

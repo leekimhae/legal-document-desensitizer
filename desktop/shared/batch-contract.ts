@@ -52,7 +52,7 @@ export const SENSITIVE_BATCH_JOURNAL_KEYS = ['batchVersion', 'decisionsVersion',
   'saltFingerprint', 'records'] as const;
 
 export const SENSITIVE_BATCH_MAX_BATCHES = 20_000;
-export const SENSITIVE_BATCH_MAX_VALUES = 64;
+export const SENSITIVE_BATCH_MAX_VALUES = 10_000;
 export const SENSITIVE_BATCH_MAX_VALUE_LENGTH = 128;
 export const SENSITIVE_BATCH_MAX_ACTOR = 64;
 export const SENSITIVE_BATCH_MAX_SALT = 256;

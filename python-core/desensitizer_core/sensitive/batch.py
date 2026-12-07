@@ -98,7 +98,7 @@ BATCH_JOURNAL_KEYS = ('batchVersion', 'decisionsVersion', 'resolutionVersion',
                       'saltFingerprint', 'records')
 
 MAX_BATCHES = 20_000
-MAX_VALUES = 64
+MAX_VALUES = 10_000
 MAX_VALUE_LENGTH = 128
 MAX_ACTOR = decisions.MAX_ACTOR
 MAX_SALT = decisions.MAX_SALT

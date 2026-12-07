@@ -18,6 +18,12 @@ export function sidecarRequestLimitCode(method: unknown) {
     case 'sensitive.scan': return 'SENSITIVE_SCAN_LIMIT_EXCEEDED';
     case 'sensitive.resolve': return 'SENSITIVE_RESOLUTION_LIMIT_EXCEEDED';
     case 'sensitive.vault-seal': return 'SENSITIVE_VAULT_LIMIT_EXCEEDED';
+    case 'sensitive.manual':
+    case 'sensitive.region-plan':
+    case 'sensitive.region-final-plan':
+    case 'sensitive.region-render':
+    case 'sensitive.publish-safe-text':
+      return 'RESOURCE_LIMIT';
     default: return undefined;
   }
 }

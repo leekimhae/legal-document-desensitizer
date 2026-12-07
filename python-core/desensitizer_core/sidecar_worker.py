@@ -62,6 +62,11 @@ _CASE_FRAME_LIMIT_ERRORS = {
     "sensitive.scan": "SENSITIVE_SCAN_LIMIT_EXCEEDED",
     "sensitive.resolve": "SENSITIVE_RESOLUTION_LIMIT_EXCEEDED",
     "sensitive.vault-seal": "SENSITIVE_VAULT_LIMIT_EXCEEDED",
+    "sensitive.manual": "RESOURCE_LIMIT",
+    "sensitive.region-plan": "RESOURCE_LIMIT",
+    "sensitive.region-final-plan": "RESOURCE_LIMIT",
+    "sensitive.region-render": "RESOURCE_LIMIT",
+    "sensitive.publish-safe-text": "RESOURCE_LIMIT",
 }
 _CASE_PARAMS = frozenset(("inputPath", "outputPath", "inputIdentity", "outputDirectoryIdentity",
                           "format", "sourceSha256", "input"))
@@ -765,7 +770,7 @@ def case_region_plan(request, cwd):
                                    case_documents=payload['caseDocuments'])
     except module.RegionError as error:
         raise EngineError(error.code) from None
-    if len(json.dumps(plan, ensure_ascii=False).encode('utf-8')) > MAX_FRAME_BYTES - 4096:
+    if len(json.dumps(plan, ensure_ascii=False).encode('utf-8')) > MAX_CASE_FRAME_BYTES - 4096:
         raise EngineError('RESOURCE_LIMIT')
     return {"engine": "sensitive", "state": "complete", "productionReady": False,
             "receipt": plan}
@@ -900,7 +905,7 @@ def case_region_final_plan(request, cwd):
                   case_documents=index['caseDocuments'])
     except module.RegionError as error:
         raise EngineError(error.code) from None
-    if len(json.dumps(plan, ensure_ascii=False).encode('utf-8')) > MAX_FRAME_BYTES - 4096:
+    if len(json.dumps(plan, ensure_ascii=False).encode('utf-8')) > MAX_CASE_FRAME_BYTES - 4096:
         raise EngineError('RESOURCE_LIMIT')
     return {'engine': 'sensitive', 'state': 'complete', 'productionReady': False,
             'receipt': plan}
@@ -1066,7 +1071,7 @@ def case_region_render(request, cwd, control=None):
         receipt = {'planDigest': plan['planDigest'], 'contextDigest': plan['contextDigest'],
                    'pages': produced}
         body = json.dumps(receipt, sort_keys=True, separators=(',', ':')).encode('utf-8')
-        if len(body) > MAX_FRAME_BYTES - 4096:
+        if len(body) > MAX_CASE_FRAME_BYTES - 4096:
             raise EngineError('RESOURCE_LIMIT')
         temporary = output / '.receipt.tmp'
         with temporary.open('xb') as stream:

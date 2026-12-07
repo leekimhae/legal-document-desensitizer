@@ -540,7 +540,7 @@ private let stdioMethods: Set<String> = [
     "publish.publish","publish.plan","publish.prepare"
 ]
 private let mineruMethods: Set<String> = ["mineru.initialize","mineru.ocr"]
-private let largeCaseMethods: Set<String> = ["sensitive.scan","sensitive.resolve","sensitive.vault-seal"]
+private let largeCaseMethods: Set<String> = ["sensitive.scan","sensitive.resolve","sensitive.vault-seal","sensitive.manual","sensitive.region-plan","sensitive.region-final-plan","sensitive.region-render","sensitive.publish-safe-text"]
 
 private func validateResult(_ reply: Object, _ method: String, pdfOCR: Bool) throws {
     func hasDigest(_ key: String) -> Bool {

@@ -82,7 +82,7 @@ test('Swift host reserves 64 MiB frames for named case requests and their termin
   const source = readFileSync(new URL('../../desktop/native/macos/SidecarHost.swift', import.meta.url), 'utf8');
   assert.match(source, /private let limit = 1_048_576/u);
   assert.match(source, /private let caseFrameLimit = 64 \* 1024 \* 1024/u);
-  assert.match(source, /private let largeCaseMethods: Set<String> = \["sensitive.scan","sensitive.resolve","sensitive.vault-seal"\]/u);
+  assert.match(source, /private let largeCaseMethods: Set<String> = \["sensitive.scan","sensitive.resolve","sensitive.vault-seal","sensitive.manual","sensitive.region-plan","sensitive.region-final-plan","sensitive.region-render","sensitive.publish-safe-text"\]/u);
   assert.match(source, /requestID == nil && !exited \? caseFrameLimit : limit/u);
   assert.match(source, /if body.count > limit \{\s*guard type == "request", let name = control\["method"\] as\? String,\s*largeCaseMethods.contains\(name\)/u);
   assert.match(source, /kind == "result" && largeCaseMethods.contains\(method \?\? ""\) \? caseFrameLimit : limit/u);

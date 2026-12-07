@@ -135,7 +135,7 @@ public static class SidecarHost {
     static Dictionary<string,object> StrictJson(byte[] bytes,int maximum=4194304){string text=Utf8.GetString(bytes);new JsonKeys(text).Validate();var d=Json(maximum).Deserialize<Dictionary<string,object>>(text);if(d==null)Fail("HOST_PROTOCOL");return d;}
     static Dictionary<string,object> Decode(byte[] bytes) { try {var result=StrictJson(bytes,bytes.Length>Maximum?MaximumCaseFrame:Maximum);Version(result);return result;} catch(HostFailure){throw;}catch{Fail("HOST_PROTOCOL");return null;} }
     static bool LargeCaseMethod(string method) {
-        return method=="sensitive.scan"||method=="sensitive.resolve"||method=="sensitive.vault-seal";
+        return method=="sensitive.scan"||method=="sensitive.resolve"||method=="sensitive.vault-seal"||method=="sensitive.manual"||method=="sensitive.region-plan"||method=="sensitive.region-final-plan"||method=="sensitive.region-render"||method=="sensitive.publish-safe-text";
     }
     static Dictionary<string,object> DecodeUpstream(byte[] bytes) {
         var message=Decode(bytes);

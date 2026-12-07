@@ -22,6 +22,7 @@ public sealed class PathLease : IDisposable {
     public void Dispose() { for (int i = Handles.Count - 1; i >= 0; i--) Handles[i].Dispose(); }
 }
 public static partial class Broker {
+    const int MaxSourceFileBytes = 1024 * 1024 * 1024;
     static readonly HashSet<string> OwnedAcls = new HashSet<string>();
     static readonly Dictionary<string, Mutex> Locks = new Dictionary<string, Mutex>();
     static readonly Dictionary<string, PathLease> LockPaths = new Dictionary<string, PathLease>();
@@ -158,13 +159,17 @@ public static partial class Broker {
         string text = value as string; if (text == null) Fail("PATH_PROTOCOL"); return text;
     }
     static int Number(Dictionary<string, object> input, string name, int maximum) {
-        object raw; if (!input.TryGetValue(name, out raw) || !(raw is int)) { Fail("PATH_PROTOCOL"); return 0; }
-        int value = (int)raw; if (value < 1 || value > maximum) Fail("PATH_LIMIT"); return value;
+        long value = Integer(input,name);
+        if (value < 1 || value > maximum) Fail("PATH_LIMIT"); return (int)value;
     }
     static void Expected(PathLease lease, string identity) { if (identity != null && Identity(lease.Info) != identity) Fail("PATH_CHANGED"); }
+    static long Integer(Dictionary<string, object> input, string name) {
+        object raw; if (!input.TryGetValue(name, out raw) || (!(raw is int) && !(raw is long))) { Fail("PATH_PROTOCOL"); return 0; }
+        return Convert.ToInt64(raw);
+    }
     static long Long(Dictionary<string, object> input, string name) {
-        object raw; if (!input.TryGetValue(name, out raw) || !(raw is int)) { Fail("PATH_PROTOCOL"); return 0; }
-        long value = (int)raw; if (value < 0 || value > 1073741824L) Fail("PATH_LIMIT"); return value;
+        long value = Integer(input,name);
+        if (value < 0 || value > 1073741824L) Fail("PATH_LIMIT"); return value;
     }
     // WB-02.  Append writes at EOF and cannot create: first creation is the
     // existing `write` op, so the two paths stay separately atomic instead of one
@@ -371,7 +376,7 @@ public static partial class Broker {
         return new Dictionary<string, object> {{"applied",true}};
     }
     static object CopyNew(Dictionary<string, object> input, string path, string anchor, string anchorIdentity,
-                          string identity, int maximumAllowed = 8*1024*1024) {
+                          string identity, bool sourceImport) {
         string destination = Validate(Str(input,"destination"));
         string targetAnchor = Str(input,"destinationAnchor");
         string targetAnchorIdentity = Str(input,"destinationAnchorIdentity");
@@ -381,24 +386,13 @@ public static partial class Broker {
             !Regex.IsMatch(targetAnchorIdentity,"^[a-f0-9]{8}:[a-f0-9]{16}$")) Fail("PATH_PROTOCOL");
         // The source OCR page is capped at 4 MiB by its caller; a painted safe
         // page may re-encode to 8 MiB. This primitive enforces either bound.
-        int maximum = Number(input,"maxBytes",maximumAllowed);
+        long maximum = Number(input,"maxBytes",sourceImport ? MaxSourceFileBytes : 8*1024*1024);
         using (PathLease source = Open(path,0x80000000u,3u,anchor,anchorIdentity)) {
             Expected(source,identity);
-            if ((source.Info.Attributes & 0x10) != 0 || (Size(source.Info) == 0 && maximumAllowed != 33554432) || Size(source.Info) > maximum)
+            long sourceBytes = Size(source.Info);
+            if ((source.Info.Attributes & 0x10) != 0 || (sourceBytes == 0 && !sourceImport) || sourceBytes > maximum)
                 Fail("PATH_LIMIT");
-            string actual;
-            using (SHA256 hash = SHA256.Create()) {
-                byte[] chunk = new byte[65536]; long remaining = Size(source.Info);
-                while (remaining > 0) {
-                    uint got; uint want = (uint)Math.Min((long)chunk.Length,remaining);
-                    if (!ReadFile(source.Handle,chunk,want,out got,IntPtr.Zero)) NativeFailure();
-                    if (got == 0) Fail("PATH_CHANGED");
-                    hash.TransformBlock(chunk,0,(int)got,null,0);
-                    remaining -= got;
-                }
-                hash.TransformFinalBlock(new byte[0],0,0);
-                actual = BitConverter.ToString(hash.Hash).Replace("-","").ToLowerInvariant();
-            }
+            string actual = HeldDigest(source,sourceBytes);
             if (actual != expected) Fail("PATH_CHANGED");
             // The parent is pinned separately from the source's anchor; no
             // directory borrowed from an OCR route can become an output target.
@@ -418,9 +412,9 @@ public static partial class Broker {
                             count += got; if (count > maximum) Fail("PATH_LIMIT");
                             writer.Write(chunk,0,got);
                         }
-                        if (count != Size(source.Info)) Fail("PATH_CHANGED");
+                        if (count != sourceBytes) Fail("PATH_CHANGED");
                         writer.Flush(true);
-                        if (maximumAllowed == 33554432) {
+                        if (sourceImport) {
                             // Migration copies are readonly before the creation handle closes.
                             byte[] basic = new byte[40]; basic[32] = 1;
                             if (!SetFileInformationByHandle(target.Handle,0,basic,40)) NativeFailure();
@@ -434,7 +428,7 @@ public static partial class Broker {
                 }
                 throw;
             }
-            return new Dictionary<string, object> { {"bytes",Size(source.Info)}, {"sha256",actual},
+            return new Dictionary<string, object> { {"bytes",sourceBytes}, {"sha256",actual},
                                                     {"identity",createdIdentity} };
         }
     }
@@ -519,8 +513,8 @@ public static partial class Broker {
             return GenerationOperation(input,op,path,anchor,anchorIdentity,identity);
         if (input.ContainsKey("leaseId") || input.ContainsKey("leases")) Fail("PATH_PROTOCOL");
         if (op == "remove" || op == "remove-empty") return Remove(path,identity,anchor,anchorIdentity,op == "remove-empty");
-        if (op == "copy-new") return CopyNew(input,path,anchor,anchorIdentity,identity);
-        if (op == "copy-source-new") return CopyNew(input,path,anchor,anchorIdentity,identity,33554432);
+        if (op == "copy-new" || op == "copy-source-new")
+            return CopyNew(input,path,anchor,anchorIdentity,identity,op == "copy-source-new");
         if (op == "atomic-write") return AtomicWrite(input,path,anchor,anchorIdentity,identity);
         if (op == "move-new") {
             string destination = Validate(Str(input,"destination"));
@@ -565,7 +559,8 @@ public static partial class Broker {
                 return new Dictionary<string, object> {{"bytes", writeBytes.Length}};
             }
             bool manifestRead=(op=="read-chunk"||op=="hash")&&Path.GetFileName(path)=="ocr.json";
-            int maximum = Number(input,"maxBytes", manifestRead ? 67108864 : 33554432); if (Size(lease.Info) > maximum) Fail("PATH_LIMIT");
+            int readLimit = manifestRead ? 67108864 : op == "hash" ? MaxSourceFileBytes : 32 * 1024 * 1024;
+            long maximum = Number(input,"maxBytes",readLimit); if (Size(lease.Info) > maximum) Fail("PATH_LIMIT");
             using (FileStream stream = new FileStream(lease.Handle, FileAccess.Read)) {
                 if (op == "hash") { using (SHA256 hash = SHA256.Create()) return new Dictionary<string, object> {{"sha256", BitConverter.ToString(hash.ComputeHash(stream)).Replace("-","").ToLowerInvariant()}}; }
                 if (op == "read-chunk") {

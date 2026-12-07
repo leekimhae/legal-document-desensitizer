@@ -688,6 +688,24 @@
               "properties": {
                 "code": {
                   "type": "string",
+                  "const": "FILE_TOO_LARGE"
+                },
+                "message": {
+                  "type": "string",
+                  "const": "单份导入文件最多 1 GiB，请拆分文件后重试。"
+                }
+              },
+              "required": [
+                "code",
+                "message"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "properties": {
+                "code": {
+                  "type": "string",
                   "const": "IMPORT_CHANGED"
                 },
                 "message": {

@@ -1,6 +1,7 @@
 import { randomUUID } from 'node:crypto';
 import { dirname, join } from 'node:path';
 import { z } from 'zod';
+import { importLimits } from '../../shared/import-contract.ts';
 import { migrationViewSchema, migrationReceiptSchema, type MigrationView } from '../../shared/migration-contract.ts';
 import { bytesDigest, canonicalJson, verifyContainer } from '../case/commit-container.ts';
 import { newSaltRecord, saltRecordText, SALT_FILE_RELATIVE } from '../case/passphrase-record.ts';
@@ -23,11 +24,13 @@ import { withLegacyMigrationSource, type LegacyMigrationSource } from './migrati
 
 const digest = z.string().regex(/^[a-f0-9]{64}$/u), identity = z.string().regex(/^[a-f0-9]{8}:[a-f0-9]{16}$/u);
 const relative = z.string().min(1).max(2048).refine(value => value.split('/').every(part=>
+  // eslint-disable-next-line no-control-regex -- Migration paths reject control characters in every component.
   part.length>0&&!/[\\:\x00-\x1f]/u.test(part)&&part!=='.'&&part!=='..'&&!/[. ]$/u.test(part)));
-const historyRow = z.strictObject({ domain:z.enum(['case','publication','publication-control']),relative,bytes:z.number().int().min(0).max(33554432),sha256:digest });
+const historyRow = z.strictObject({ domain:z.enum(['case','publication','publication-control']),relative,bytes:z.number().int().min(0).max(32 * 1024 ** 2),sha256:digest });
+const originalRow = historyRow.extend({bytes:z.number().int().min(0).max(importLimits.fileBytes)});
 const provenanceSchema=z.strictObject({schemaVersion:z.literal(1),operationId:z.uuid(),sourceWorkspaceId:z.uuid(),targetWorkspaceId:z.uuid(),
   sourceDigest:digest,sourceSummary:migrationViewSchema,createdAt:z.iso.datetime(),
-  history:z.array(historyRow).min(1).max(4096),originals:z.array(historyRow).max(256),
+  history:z.array(historyRow).min(1).max(4096),originals:z.array(originalRow).max(256),
   mappingAuthenticated:z.boolean(),mappingHeadDigest:digest.nullable(),policyHeadDigest:digest.nullable(),
   excludedDerivedState:z.tuple([z.literal('scan'),z.literal('resolve'),z.literal('decisions'),z.literal('region'),z.literal('preview-confirmation'),z.literal('publication'),z.literal('signatures')])});
 const intentSchema=z.strictObject({schemaVersion:z.literal(1),clientToken:z.uuid(),operationId:z.uuid(),sourceWorkspaceId:z.uuid(),
@@ -58,7 +61,7 @@ async function readProvenance(store:WorkspaceStore,workspaceId:string){
     for(const file of proof.history){
       const path=join(root,'history',proof.sourceWorkspaceId,file.domain,...file.relative.split('/'));
       const info=await broker.inspect(path,check);
-      if(info.directory||!info.readonly||info.bytes!==file.bytes||await broker.hash(path,{...check,identity:info.identity})!==file.sha256)
+      if(info.directory||!info.readonly||info.bytes!==file.bytes||await broker.hash(path,{...check,identity:info.identity,maxBytes:Math.max(1,file.bytes)})!==file.sha256)
         throw new WorkspaceError('WORKSPACE_RECOVERY');
     }
     return {proof,sha256:bytesDigest(held.data)};
@@ -152,7 +155,7 @@ export async function migrateLegacyWorkspace(deps:MigrationDeps,input:{workspace
           checked(signal);await ensure(dirname(destination));
           const anchor=file.domain==='case'?source.caseRoot:file.domain==='publication'?source.publishRoot:dirname(source.publishRoot);
           const copied=await broker.copySourceNew(file.path,destination,{anchor,anchorIdentity:(await broker.inspect(anchor)).identity,
-            identity:file.identity,destinationAnchor:target.caseRoot,destinationAnchorIdentity:target.case.rootIdentity,expectedSha256:file.sha256});
+            identity:file.identity,destinationAnchor:target.caseRoot,destinationAnchorIdentity:target.case.rootIdentity,expectedSha256:file.sha256,maxBytes:Math.max(1,file.bytes)});
           if(copied.bytes!==file.bytes)throw new WorkspaceError('WORKSPACE_RECOVERY');
           const held=await broker.holdSourceFile(destination,{...targetCheck,identity:copied.identity,expectedBytes:file.bytes,expectedSha256:file.sha256});
           targetLeases.push(held.leaseId);

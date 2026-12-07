@@ -89,24 +89,24 @@ def recognize_page(image):
 
 def ocr(params, progress):
     try:
-        data, output, root = _artifacts._prepare(params, policy_path=POLICY, formats=('pdf', 'docx', 'txt', 'html'))
-        production_ready = _artifacts._load_policy(params['sourceSha256'], policy_path=POLICY)
-        budget = _artifacts.ArtifactBudget()
-        if params['format'] == 'pdf':
-            progress('rendering', 50)
-            pages, blocks = [], []
-            with closing(_artifacts._render_pages(data, root, params['outputDirectoryIdentity'], budget, dpi=300)) as rendered:
-                for page, image in rendered:
-                    if not pages:
-                        progress('recognizing', 60)
-                    blocks.extend(_artifacts.normalize_blocks(recognize_page(image), page, image, None))
-                    pages.append(page)
-            content = _artifacts._markdown(blocks, len(pages))
-        else:
-            from desensitizer_core.paddle_documents import MAX_TEXT_MANIFEST, structured_text
-            progress('converting', 50)
-            text, pages, blocks = structured_text(data, params['format'])
-            content = text.encode('utf-8')
+        with _artifacts._prepare(params, policy_path=POLICY, formats=('pdf', 'docx', 'txt', 'html')) as (source, output, root):
+            production_ready = _artifacts._load_policy(params['sourceSha256'], policy_path=POLICY)
+            budget = _artifacts.ArtifactBudget()
+            if params['format'] == 'pdf':
+                progress('rendering', 50)
+                pages, blocks = [], []
+                with closing(_artifacts._render_pages(source, root, params['outputDirectoryIdentity'], budget, dpi=300)) as rendered:
+                    for page, image in rendered:
+                        if not pages:
+                            progress('recognizing', 60)
+                        blocks.extend(_artifacts.normalize_blocks(recognize_page(image), page, image, None))
+                        pages.append(page)
+                content = _artifacts._markdown(blocks, len(pages))
+            else:
+                from desensitizer_core.paddle_documents import MAX_TEXT_MANIFEST, structured_text
+                progress('converting', 50)
+                text, pages, blocks = structured_text(source, params['format'])
+                content = text.encode('utf-8')
         quality = _quality.validate_quality(_quality.build_quality(pages, blocks, [None] * len(blocks), 'LOGPROBS_UNAVAILABLE'),
                                             logical_pages=params['format'] != 'pdf')
         progress('writing', 90)

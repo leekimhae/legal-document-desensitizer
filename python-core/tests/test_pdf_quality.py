@@ -1,6 +1,6 @@
 """Verify real PDF rasterization for the frozen T03.4 input corpus."""
 import hashlib
-from contextlib import closing
+from contextlib import closing, nullcontext
 from io import BytesIO
 import json
 from pathlib import Path
@@ -8,6 +8,7 @@ import sys
 import tempfile
 import unittest
 from unittest.mock import patch
+import uuid
 
 REPO = Path(__file__).resolve().parents[2]
 sys.path[:0] = [str(REPO / 'python-core'), str(Path(__file__).resolve().parent)]
@@ -61,6 +62,36 @@ class PdfQualityTests(unittest.TestCase):
                 self.assertEqual(page['width'], image.width)
                 self.assertEqual(image.width, 2400)
 
+    def test_large_source_renders_from_the_hashed_file_handle(self):
+        data = self.blank_pdf(1)
+        # Place 40 MiB of PDF whitespace in front of the cross-reference table.
+        # Existing object offsets stay valid; only the table's location changes.
+        header, reference = data.rsplit(b'startxref', 1)
+        offset = int(reference.split()[0])
+        padding = 40 * 1024 ** 2
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            source = root / '01_原始材料' / str(uuid.uuid4()) / (str(uuid.uuid4()) + '.pdf')
+            out = root / '02_解析中间产物' / str(uuid.uuid4()) / 'ocr.json'
+            source.parent.mkdir(parents=True)
+            out.parent.mkdir(parents=True)
+            with source.open('wb') as stream:
+                stream.write(header[:offset])
+                stream.seek(offset + padding)
+                stream.write(header[offset:] + b'startxref\n' + str(offset + padding).encode() + b'\n%%EOF\n')
+            with source.open('rb') as stream:
+                digest = hashlib.sha256()
+                for chunk in iter(lambda: stream.read(1024 ** 2), b''):
+                    digest.update(chunk)
+            params = dict(inputPath=str(source), outputPath=str(out), format='pdf',
+                          inputIdentity=native_identity(source), outputDirectoryIdentity=native_identity(out.parent),
+                          sourceSha256=digest.hexdigest())
+            with patch.object(paddle_ocr, 'recognize_page', return_value=[]):
+                result = paddle_ocr.ocr(params, lambda *_: None)
+            self.assertEqual(result['pageCount'], 1)
+            self.assertEqual(result['sourceSha256'], digest.hexdigest())
+            self.assertTrue((out.parent / 'pages/page-0001.png').is_file())
+
     def test_large_pdf_releases_each_pil_image_before_next_render_and_passes_quality(self):
         data = self.blank_pdf(250)
         with tempfile.TemporaryDirectory() as temp:
@@ -80,7 +111,7 @@ class PdfQualityTests(unittest.TestCase):
                 image.getpixel((0, 0))
                 previous[:] = [image]
                 return []
-            with patch.object(mineru_ocr, '_prepare', return_value=(data, out / 'ocr.json', out)), \
+            with patch.object(mineru_ocr, '_prepare', return_value=nullcontext((data, out / 'ocr.json', out))), \
                     patch.object(PdfPage, 'render', render_page), \
                     patch.object(paddle_ocr, 'recognize_page', recognize):
                 result = paddle_ocr.ocr(params, lambda *_: None)
@@ -109,7 +140,7 @@ class PdfQualityTests(unittest.TestCase):
             def fail(image):
                 seen.append(image)
                 raise paddle_ocr.OcrError('MODEL_LOAD_FAILED')
-            with patch.object(mineru_ocr, '_prepare', return_value=(data, out / 'ocr.json', out)), \
+            with patch.object(mineru_ocr, '_prepare', return_value=nullcontext((data, out / 'ocr.json', out))), \
                     patch.object(paddle_ocr, 'recognize_page', side_effect=fail), \
                     self.assertRaisesRegex(paddle_ocr.OcrError, '^MODEL_LOAD_FAILED$'):
                 paddle_ocr.ocr(params, lambda *_: None)

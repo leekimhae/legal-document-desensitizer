@@ -116,6 +116,8 @@ export function ImportPanel({ workspace, onWorkspaceChange, onBusyChange, disabl
         <div className="collector-top"><span className="folder-icon" aria-hidden="true">▱</span><span className="card-kicker">添加文件</span></div>
         <h3>选择待处理材料</h3>
         <p id={hidden ? undefined : 'stage-prerequisite'}>{workspace ? '支持 PDF / DOCX / TXT / HTML' : '请先在上方创建或打开工作区'}</p>
+        <p className="workspace-help">导入单份最多 {size(importLimits.fileBytes)}，每批最多 {importLimits.batchFiles} 份、{size(importLimits.batchBytes)}，每案最多 {importLimits.workspaceFiles} 份、{size(importLimits.workspaceBytes)}。</p>
+        <p className="workspace-help">解析 DOCX / TXT / HTML 时，单份须在 32 MiB 以内。识别与归并每案最多处理 64 份材料，超过时请拆分案件。</p>
         <div className="material-actions collector-actions">
           <button className="primary-button" type="button" data-action="select-files" disabled={locked} onClick={() => void request('import-files')}>＋ 选择文件</button>
           <button className="secondary-button" type="button" data-action="select-folder" disabled={locked} onClick={() => void request('import-folder')}>选择文件夹</button>

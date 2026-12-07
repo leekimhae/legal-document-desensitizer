@@ -1,11 +1,15 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
+import { createReadStream } from 'node:fs';
 import fs, { mkdtemp, mkdir, readFile, readdir, writeFile, rm, link, symlink, chmod, open } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join, relative, resolve, isAbsolute } from 'node:path';
 import crypto, { createHash } from 'node:crypto';
 import { syncBuiltinESMExports } from 'node:module';
 import { WorkspaceStore } from '../../desktop/electron/workspace/workspace-store.ts';
+import { importLimits } from '../../desktop/shared/import-contract.ts';
+import { hashHandle } from '../../desktop/electron/import/source-copy.ts';
+import { identifyFile } from '../../desktop/electron/import/file-kind.ts';
 
 const apiUrl = new URL('../../desktop/electron/import/import-store.ts', import.meta.url);
 const hash = (bytes) => createHash('sha256').update(bytes).digest('hex');
@@ -81,12 +85,55 @@ test('internal roots, overlapping folder selections and destination directory co
   assert.equal(await readFile(join(g.caseRoot, '00_任务配置/imports'), 'utf8'), 'existing file');
 });
 
-test('oversized files and binary text are rejected before successful records are emitted', async (t) => {
+// Add PDF whitespace before the xref table. Object offsets stay valid and only
+// startxref changes. Seek directly to the table to avoid allocating the padding.
+async function writeLargePdf(path) {
+  const pdf = await readFile(new URL('../fixtures/T03.4/text-chinese.pdf', import.meta.url));
+  const xref = pdf.indexOf('\nxref\n') + 1;
+  assert.ok(xref > 0);
+  const tableAt = 40 * 1024 ** 2;
+  const table = Buffer.from(pdf.subarray(xref).toString('ascii').replace(`startxref\n${xref}\n`, `startxref\n${tableAt}\n`));
+  const file = await open(path, 'wx');
+  try {
+    await file.writeFile(pdf.subarray(0, xref));
+    await file.write(table, 0, table.length, tableAt);
+  } finally { await file.close(); }
+  return tableAt + table.length;
+}
+
+test('a large PDF is identified and hashed in bounded chunks before copying', async (t) => {
+  const root = await mkdtemp(join(tmpdir(), 'import-stream-'));
+  t.after(() => rm(root, { recursive: true, force: true }));
+  const path = join(root, 'large.pdf');
+  const size = await writeLargePdf(path);
+  const file = await open(path, 'r');
+  try {
+    assert.equal(await identifyFile(file, '.pdf', size), 'application/pdf');
+    let copied = 0;
+    const sha = await hashHandle(file, size, () => true, async chunk => {
+      assert.ok(chunk.length <= 64 * 1024);
+      copied += chunk.length;
+    });
+    assert.equal(copied, size);
+    const expected = createHash('sha256');
+    for await (const chunk of createReadStream(path)) expected.update(chunk);
+    assert.equal(sha, expected.digest('hex'));
+  } finally { await file.close(); }
+});
+
+test('imports and reopens a 40 MiB PDF, reporting separate errors for oversized files and binary text', async (t) => {
   const f = await fixture(t); const api = await import(apiUrl);
-  const large = join(f.source, 'large.txt'); const handle = await open(large, 'wx'); await handle.truncate(32 * 1024 * 1024 + 1); await handle.close();
+  const size = await writeLargePdf(join(f.source, 'valid.pdf'));
+  const handle = await open(join(f.source, 'too-large.pdf'), 'wx');
+  try { await handle.truncate(importLimits.fileBytes + 1); } finally { await handle.close(); }
   await writeFile(join(f.source, 'binary.txt'), Buffer.from([0, 1, 2, 3]));
   const result = await api.importSelected(f.store, f.id, [f.source]);
-  assert.equal(result.documents.length, 0); assert.equal(result.lastBatch.rejected.length, 2);
+  assert.deepEqual(result.documents.map(doc => [doc.name, doc.bytes]), [['valid.pdf', size]]);
+  assert.deepEqual(Object.fromEntries(result.lastBatch.rejected.map(row => [row.name, row.code])),
+    { 'too-large.pdf': 'FILE_TOO_LARGE', 'binary.txt': 'IMPORT_TYPE' });
+  const reopened = new WorkspaceStore(f.internal, '0.1.0');
+  await reopened.open(f.id);
+  assert.deepEqual(await api.listImports(reopened, f.id), result);
 });
 
 test('changing the source during copy is detected and never recorded as a successful import', async (t) => {

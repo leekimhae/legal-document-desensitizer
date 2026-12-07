@@ -44,7 +44,7 @@ export async function exportLegacyPublication(store:WorkspaceStore,input:{worksp
         await ensure(dirname(destination));
         const copied=await broker.copySourceNew(file.path,destination,{anchor:source.publishRoot,
           anchorIdentity:(await broker.inspect(source.publishRoot)).identity,identity:file.identity,expectedSha256:file.sha256,
-          destinationAnchor:root,destinationAnchorIdentity:check.anchorIdentity});
+          destinationAnchor:root,destinationAnchorIdentity:check.anchorIdentity,maxBytes:Math.max(1,file.bytes)});
         if(copied.bytes!==file.bytes)throw new WorkspaceError('WORKSPACE_RECOVERY');
         const held=await broker.holdSourceFile(destination,{...check,identity:copied.identity,expectedBytes:file.bytes,expectedSha256:file.sha256});
         leases.push(held.leaseId);

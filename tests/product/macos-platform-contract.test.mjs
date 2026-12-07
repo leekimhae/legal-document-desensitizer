@@ -294,6 +294,25 @@ test('broker binds descriptor-relative paths, identity and operation codes to th
   for (const operation of new Set(operations)) assert.ok(broker.includes('"' + operation + '"'), operation);
 });
 
+test('both native brokers bound source copies and leases at 1 GiB and stream the copy', () => {
+  const swift = source('desktop/native/macos/PathBroker.swift');
+  assert.match(swift, /let mib = 1 << 20/u);
+  assert.match(swift, /let maxSourceFileBytes = 1024 \* mib/u);
+  assert.match(swift, /sourceImport \? maxSourceFileBytes : 8 \* mib/u);
+  assert.match(swift, /"hold-source-file" \? maxSourceFileBytes : mib/u);
+  assert.match(swift, /"hash" \? maxSourceFileBytes : 32 \* mib/u);
+  assert.match(swift, /fileDigest\(source, count: count, copyingTo: target\)/u);
+  assert.match(swift, /min\(64 \* 1024, length - offset\)/u);
+  assert.match(swift, /private func readPart\([^{}]+\{\s*guard \(0\.\.\.mib\)\.contains\(count\) else \{ throw Failure.limit \}\s*var result = Data\(count: count\)/u);
+  const cs = source('desktop/native/PathBroker.cs');
+  assert.match(cs, /MaxSourceFileBytes = 1024 \* 1024 \* 1024/u);
+  assert.match(cs, /sourceImport \? MaxSourceFileBytes : 8\*1024\*1024/u);
+  assert.match(cs, /"hash" \? MaxSourceFileBytes/u);
+  const leases = source('desktop/native/GenerationLeases.cs');
+  assert.match(leases, /"hold-source-file" \? MaxSourceFileBytes : 1048576/u);
+  assert.match(leases, /ReadHeldBytes\(PathLease lease, int length\) \{\s*if \(length < 0 \|\| length > 1048576\) Fail\("PATH_LIMIT"\);[^{}]+new byte\[length\]/u);
+});
+
 test('host uses bounded binary secret frames and process-group cleanup; prompt outputs metadata only', () => {
   const host = source('desktop/native/macos/SidecarHost.swift');
   assert.ok(host.includes('(allow file-read-data (literal "/"))'));

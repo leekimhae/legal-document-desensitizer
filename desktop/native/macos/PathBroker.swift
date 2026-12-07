@@ -5,6 +5,7 @@ import Darwin
 
 typealias Object = [String: Any]
 private let mib = 1 << 20
+private let maxSourceFileBytes = 1024 * mib
 private let leaseLimit = 6144
 private let applied = ["applied": true]
 
@@ -227,12 +228,13 @@ private func children(_ fd: FD) throws -> [String] {
     }
 }
 
-private func readPart(_ file: FD, _ offset: Int, _ count: Int) throws -> Data {
+private func readPart(_ file: FD, _ offset: Int64, _ count: Int) throws -> Data {
+    guard (0...mib).contains(count) else { throw Failure.limit }
     var result = Data(count: count)
     try result.withUnsafeMutableBytes { (buf: UnsafeMutableRawBufferPointer) in
         var used = 0
         while used < count {
-            let n = pread(file.raw, buf.baseAddress!.advanced(by: used), count - used, off_t(offset + used))
+            let n = pread(file.raw, buf.baseAddress!.advanced(by: used), count - used, offset + Int64(used))
             if n < 0 && errno == EINTR { continue }
             guard n > 0 else { throw n == 0 ? Failure.changed : osError() }
             used += n
@@ -244,15 +246,18 @@ private func readPart(_ file: FD, _ offset: Int, _ count: Int) throws -> Data {
 private func size(_ file: FD, limit: Int) throws -> Int {
     let st = try file.status()
     guard !directory(st) else { throw Failure.denied }
-    guard st.st_size <= limit else { throw Failure.limit }
+    guard st.st_size <= Int64(limit) else { throw Failure.limit }
     return Int(st.st_size)
 }
 
-private func fileDigest(_ file: FD, count: Int, normalize: Bool = false) throws -> String {
-    var hash = SHA256(), pendingCR = false, offset = 0
-    while offset < count {
-        let bytes = try readPart(file, offset, min(64 * 1024, count - offset))
-        offset += bytes.count
+private func fileDigest(_ file: FD, count: Int, normalize: Bool = false, copyingTo destination: FD? = nil) throws -> String {
+    var hash = SHA256(), pendingCR = false
+    var offset: Int64 = 0
+    let length = Int64(count)
+    while offset < length {
+        let bytes = try readPart(file, offset, Int(min(64 * 1024, length - offset)))
+        offset += Int64(bytes.count)
+        if let destination { try writeAll(destination.raw, bytes) }
         if !normalize { hash.update(data: bytes); continue }
         var normalized = Data()
         for byte in bytes {
@@ -286,12 +291,12 @@ private func syncFD(_ file: FD) throws {
 }
 
 // Stage in the pinned parent. RENAME_EXCL makes first publication create-only.
-private func publishBytes(_ leaf: Leaf, _ bytes: Data, replacing old: FD? = nil, readonly: Bool = false) throws -> FD {
+private func publishFile(_ leaf: Leaf, replacing old: FD? = nil, readonly: Bool = false, write: (FD) throws -> Void) throws -> FD {
     let stage = Leaf(parent: leaf.parent, name: ".case-stage-" + uuid())
     let fd = try stage.open(O_RDWR | O_CREAT | O_EXCL)
     var staged = true
     defer { if staged { try? stage.erase(fd) } }
-    try writeAll(fd.raw, bytes)
+    try write(fd)
     if readonly, fchmod(fd.raw, 0o400) != 0 { throw osError() }
     try syncFD(fd); try stage.matches(fd)
     if let old {
@@ -312,6 +317,10 @@ private func publishBytes(_ leaf: Leaf, _ bytes: Data, replacing old: FD? = nil,
     try leaf.matches(fd)
     try syncFD(leaf.parent)
     return fd
+}
+
+private func publishBytes(_ leaf: Leaf, _ bytes: Data, replacing old: FD? = nil) throws -> FD {
+    try publishFile(leaf, replacing: old) { try writeAll($0.raw, bytes) }
 }
 
 private final class Held {
@@ -351,14 +360,15 @@ private final class Broker {
             guard UUID(uuidString: id) != nil else { throw Failure.proto }
             if op == "release-held" || op == "release-lease" { held.removeValue(forKey: id); return applied }
             guard let item = held[id] else { throw Failure.expired }
-            try item.verify()
             if op == "delete-held" {
                 guard item.mayDelete else { throw Failure.denied }
+                try item.verify()
                 try item.fd.lock(LOCK_EX)
                 try Leaf(item.path, item.anchor).erase(item.fd); held.removeValue(forKey: id)
                 return applied
             }
             guard item.count <= mib else { throw Failure.limit }
+            try item.verify()
             return ["data": try readPart(item.fd, 0, item.count).base64EncodedString()]
         case "hold-file", "hold-source-file", "hold-owned-file", "read-held-file", "create-held-file", "activate-held":
             guard let anchor, path != anchor.path else { throw Failure.denied }
@@ -390,13 +400,15 @@ private final class Broker {
             let source = try openPath(path, anchor)
             try source.lock(LOCK_SH)
             _ = try verifyIdentity(source, expected)
-            let maximum = try q.number("maxBytes", 1...(op == "copy-source-new" ? 32 * mib : 8 * mib))
+            let sourceImport = op == "copy-source-new"
+            let maximum = try q.number("maxBytes", 1...(sourceImport ? maxSourceFileBytes : 8 * mib))
             let count = try size(source, limit: maximum)
-            guard op == "copy-source-new" || count > 0 else { throw Failure.limit }
-            let bytes = try readPart(source, 0, count), hash = digest(bytes)
-            guard try q.hash("expectedSha256") == hash, try source.status().st_size == count else { throw Failure.changed }
+            guard sourceImport || count > 0 else { throw Failure.limit }
+            let hash = try q.hash("expectedSha256")
             let dest = try Leaf(q.string("destination"), destAnchor)
-            let fd = try publishBytes(dest, bytes, readonly: op == "copy-source-new")
+            let fd = try publishFile(dest, readonly: sourceImport) { target in
+                guard try fileDigest(source, count: count, copyingTo: target) == hash else { throw Failure.changed }
+            }
             return ["bytes": count, "sha256": hash, "identity": try identity(fd.status())]
         case "inspect", "list-names", "read", "read-file", "hash", "read-chunk", "append", "append-verified",
              "move-new", "remove", "remove-empty", "set-readonly", "lock", "unlock",
@@ -413,7 +425,8 @@ private final class Broker {
         case "read", "read-file", "hash", "read-chunk":
             try fd.lock(LOCK_SH)
             let ocr = path.hasSuffix("/ocr.json") && (op == "read-chunk" || op == "hash")
-            let max = try q["maxBytes"] != nil ? q.number("maxBytes", 1...(ocr ? 64 * mib : 32 * mib)) : mib
+            let readLimit = ocr ? 64 * mib : (op == "hash" ? maxSourceFileBytes : 32 * mib)
+            let max = try q["maxBytes"] != nil ? q.number("maxBytes", 1...readLimit) : mib
             let count = try size(fd, limit: max)
             if op == "hash" { return ["sha256": try fileDigest(fd, count: count)] }
             var offset = 0, length = count
@@ -421,7 +434,7 @@ private final class Broker {
                 offset = try q.number("offset", 0...1_073_741_824); length = try q.number("chunkBytes", 1...mib)
             } else if q["prefixBytes"] != nil { length = try q.number("prefixBytes", 1...1024) }
             guard length <= mib, offset + length <= count else { throw Failure.limit }
-            return ["data": try readPart(fd, offset, length).base64EncodedString()]
+            return ["data": try readPart(fd, Int64(offset), length).base64EncodedString()]
         case "append", "append-verified":
             let bytes = try q.data(), count = try q.number("expectedBytes", 0...1_073_741_824)
             try fd.lock(LOCK_EX)
@@ -597,11 +610,12 @@ private final class Broker {
             fd = try publishBytes(leaf, bytes); hash = digest(bytes); count = bytes.count
         } else {
             fd = try leaf.open()
-            count = try size(fd, limit: op == "hold-source-file" ? 32 * mib : mib)
+            let maximum = op == "hold-source-file" ? maxSourceFileBytes : mib
+            count = try size(fd, limit: maximum)
             if op == "read-held-file" { hash = try fileDigest(fd, count: count) }
             else {
                 _ = try verifyIdentity(fd, q.string("identity"))
-                guard try count == q.number("expectedBytes", 0...(32 * mib)) else { throw Failure.changed }
+                guard try count == q.number("expectedBytes", 0...maximum) else { throw Failure.changed }
                 hash = try q.hash("expectedSha256")
             }
         }

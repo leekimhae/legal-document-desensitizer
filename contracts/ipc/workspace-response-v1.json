@@ -89,7 +89,7 @@
                   "bytes": {
                     "type": "integer",
                     "minimum": 1,
-                    "maximum": 33554432
+                    "maximum": 1073741824
                   },
                   "sha256": {
                     "type": "string",
@@ -160,6 +160,7 @@
                               "IMPORT_COLLISION",
                               "IMPORT_TYPE",
                               "IMPORT_LIMIT",
+                              "FILE_TOO_LARGE",
                               "IMPORT_CHANGED",
                               "IMPORT_INTEGRITY",
                               "IMPORT_IO",
@@ -3246,6 +3247,24 @@
                 "message": {
                   "type": "string",
                   "const": "材料超过导入上限。请按界面列出的单文件、每批和案件限额缩小批次，或拆分案件后重试。"
+                }
+              },
+              "required": [
+                "code",
+                "message"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "properties": {
+                "code": {
+                  "type": "string",
+                  "const": "FILE_TOO_LARGE"
+                },
+                "message": {
+                  "type": "string",
+                  "const": "单份导入文件最多 1 GiB，请拆分文件后重试。"
                 }
               },
               "required": [

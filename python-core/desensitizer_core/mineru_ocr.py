@@ -3,7 +3,7 @@ import sys
 sys.dont_write_bytecode = True
 
 from copy import copy
-from contextlib import closing
+from contextlib import ExitStack, closing, contextmanager
 import hashlib
 from html import escape, unescape
 from html.parser import HTMLParser
@@ -20,6 +20,7 @@ from desensitizer_core import sidecar_worker as _safe_io
 
 REPO = Path(__file__).absolute().parents[2]
 POLICY = REPO / 'references/mineru/ocr-policy.json'
+MAX_SOURCE_PDF_BYTES = 1024 * 1024 * 1024
 MAX_MANIFEST_BYTES = 64 * 1024 * 1024
 MAX_ARTIFACT_BYTES = 32 * 1024 * 1024
 MAX_TOTAL_BYTES = 4 * 1024 * 1024 * 1024
@@ -372,45 +373,85 @@ def _load_policy(source_sha256, policy_path=None):
     return policy['productionReady']
 
 
+def _check_source_stat(stream, before, limit):
+    after = os.fstat(stream.fileno())
+    if after.st_size > limit:
+        raise OcrError('DOCUMENT_LIMIT_EXCEEDED')
+    # Windows denies writes on the verified read handle. On POSIX, ctime also
+    # detects an in-place edit that restores mtime while PDFium is reading.
+    if ((before.st_dev, before.st_ino, before.st_size, before.st_mtime_ns)
+            != (after.st_dev, after.st_ino, after.st_size, after.st_mtime_ns)
+            or (os.name != 'nt' and before.st_ctime_ns != after.st_ctime_ns)):
+        _fail()
+
+
+def _hash_pdf(stream, size):
+    digest = hashlib.sha256()
+    remaining = size
+    while remaining:
+        chunk = stream.read(min(1024 * 1024, remaining))
+        if not chunk:
+            _fail()
+        digest.update(chunk)
+        remaining -= len(chunk)
+    stream.seek(0)
+    return digest
+
+
+@contextmanager
 def _prepare(params, *, policy_path=None, formats=('pdf',)):
-    try:
-        if (type(params) is not dict or set(params) != {'inputPath', 'outputPath', 'format', 'sourceSha256',
-                'inputIdentity', 'outputDirectoryIdentity'} or params['format'] not in formats
-                or type(params['sourceSha256']) is not str or not _HASH.fullmatch(params['sourceSha256'])):
-            _fail()
-        source, output = _safe_io._path(params['inputPath']), _safe_io._path(params['outputPath'])
-        work = output.parent
-        suffix = source.suffix.lower()
-        source_format = 'html' if suffix == '.htm' else suffix[1:]
-        if (output.name != 'ocr.json' or source_format != params['format'] or not _UUID.fullmatch(source.stem)
-                or not _UUID.fullmatch(source.parent.name) or source.parent.parent.name != '01_原始材料'
-                or work.parent.name != '02_解析中间产物' or not _UUID.fullmatch(work.name)
-                or not _safe_io._same_path(source.parent.parent.parent, work.parent.parent)
-                or any(os.path.lexists(work / name) for name in ('ocr.json', 'document.md', 'pages', 'crops'))):
-            _fail()
-        directory = _safe_io._open_verified(work, params['outputDirectoryIdentity'], True)
-        os.close(directory)
-        descriptor = _safe_io._open_verified(source, params['inputIdentity'])
-        with os.fdopen(descriptor, 'rb') as stream:
+    """Keep the identity-checked PDF descriptor alive until its last page is consumed."""
+    with ExitStack() as opened:
+        try:
+            if (type(params) is not dict or set(params) != {'inputPath', 'outputPath', 'format', 'sourceSha256',
+                    'inputIdentity', 'outputDirectoryIdentity'} or params['format'] not in formats
+                    or type(params['sourceSha256']) is not str or not _HASH.fullmatch(params['sourceSha256'])):
+                _fail()
+            source, output = _safe_io._path(params['inputPath']), _safe_io._path(params['outputPath'])
+            work = output.parent
+            suffix = source.suffix.lower()
+            source_format = 'html' if suffix == '.htm' else suffix[1:]
+            if (output.name != 'ocr.json' or source_format != params['format'] or not _UUID.fullmatch(source.stem)
+                    or not _UUID.fullmatch(source.parent.name) or source.parent.parent.name != '01_原始材料'
+                    or work.parent.name != '02_解析中间产物' or not _UUID.fullmatch(work.name)
+                    or not _safe_io._same_path(source.parent.parent.parent, work.parent.parent)
+                    or any(os.path.lexists(work / name) for name in ('ocr.json', 'document.md', 'pages', 'crops'))):
+                _fail()
+            directory = _safe_io._open_verified(work, params['outputDirectoryIdentity'], True)
+            os.close(directory)
+            descriptor = _safe_io._open_verified(source, params['inputIdentity'])
+            stream = opened.enter_context(os.fdopen(descriptor, 'rb'))
             before = os.fstat(stream.fileno())
-            if before.st_size > _safe_io.MAX_INPUT_BYTES:
+            is_pdf = params['format'] == 'pdf'
+            limit = MAX_SOURCE_PDF_BYTES if is_pdf else _safe_io.MAX_INPUT_BYTES
+            if before.st_size > limit:
                 raise OcrError('DOCUMENT_LIMIT_EXCEEDED')
-            if before.st_size == 0 and params['format'] == 'pdf':
+            if before.st_size == 0 and is_pdf:
                 raise OcrError('INVALID_PDF')
             if before.st_size < 1:
                 _fail()
-            data = stream.read(_safe_io.MAX_INPUT_BYTES + 1)
-            after = os.fstat(stream.fileno())
-            if (len(data) != before.st_size or (before.st_dev, before.st_ino, before.st_size, before.st_mtime_ns)
-                    != (after.st_dev, after.st_ino, after.st_size, after.st_mtime_ns)
-                    or hashlib.sha256(data).hexdigest() != params['sourceSha256']):
+            if is_pdf:
+                digest = _hash_pdf(stream, before.st_size)
+            else:
+                data = stream.read(limit + 1)
+                if len(data) > limit:
+                    raise OcrError('DOCUMENT_LIMIT_EXCEEDED')
+                if len(data) != before.st_size:
+                    _fail()
+                digest = hashlib.sha256(data)
+            _check_source_stat(stream, before, limit)
+            if digest.hexdigest() != params['sourceSha256']:
                 _fail()
-        _load_policy(params['sourceSha256'], policy_path)
-        return data, output, work
-    except OcrError:
-        raise
-    except (OSError, ValueError, TypeError, KeyError):
-        _fail()
+            _load_policy(params['sourceSha256'], policy_path)
+            if not is_pdf:
+                stream.close()
+        except OcrError:
+            raise
+        except (OSError, ValueError, TypeError, KeyError):
+            _fail()
+        yield stream if is_pdf else data, output, work
+        if is_pdf:
+            _check_source_stat(stream, before, limit)
 
 
 def _make_directory(path):
@@ -665,35 +706,35 @@ def _block_confidence(raw_blocks):
 def ocr(params, progress):
     """Run one initialized client's real two-step extraction for each rendered page."""
     try:
-        data, output, root = _prepare(params)
-        budget = ArtifactBudget()
-        progress('rendering', 50)
-        client = _initialized_client()
-        _cap_generation(client)
-        _enable_cpu_sdpa(client)
-        # Confidence is a measurement, not a gate: an unavailable scored path
-        # must leave the recognised text and the manifest untouched.
-        confidence_reason = _enable_scored_confidence(client)
-        crops_dir = root / 'crops'
-        _make_directory(crops_dir)
-        pages, blocks = [], []
-        confidences = []
-        from desensitizer_core import mineru_scored
-        def write_crop(block_id, bbox, source_image):
-            with closing(source_image.crop((math.floor(bbox[0]), math.floor(bbox[1]),
-                                            math.ceil(bbox[2]), math.ceil(bbox[3])))) as crop:
-                return _write_new(crops_dir / f'{block_id}.png', _png(crop), root,
-                                  params['outputDirectoryIdentity'], budget)
-        with closing(_render_pages(data, root, params['outputDirectoryIdentity'], budget)) as rendered:
-            for page, image in rendered:
-                if not pages:
-                    progress('recognizing', 60)
-                with mineru_scored.without_layout_confidence(client):
-                    raw_blocks = client.two_step_extract(image)
-                raw_blocks = list(raw_blocks) if not isinstance(raw_blocks, list) else raw_blocks
-                confidences.extend(_block_confidence(raw_blocks))
-                blocks.extend(normalize_blocks(raw_blocks, page, image, write_crop))
-                pages.append(page)
+        with _prepare(params) as (source, output, root):
+            budget = ArtifactBudget()
+            progress('rendering', 50)
+            client = _initialized_client()
+            _cap_generation(client)
+            _enable_cpu_sdpa(client)
+            # Confidence is a measurement, not a gate: an unavailable scored path
+            # must leave the recognised text and the manifest untouched.
+            confidence_reason = _enable_scored_confidence(client)
+            crops_dir = root / 'crops'
+            _make_directory(crops_dir)
+            pages, blocks = [], []
+            confidences = []
+            from desensitizer_core import mineru_scored
+            def write_crop(block_id, bbox, source_image):
+                with closing(source_image.crop((math.floor(bbox[0]), math.floor(bbox[1]),
+                                                math.ceil(bbox[2]), math.ceil(bbox[3])))) as crop:
+                    return _write_new(crops_dir / f'{block_id}.png', _png(crop), root,
+                                      params['outputDirectoryIdentity'], budget)
+            with closing(_render_pages(source, root, params['outputDirectoryIdentity'], budget)) as rendered:
+                for page, image in rendered:
+                    if not pages:
+                        progress('recognizing', 60)
+                    with mineru_scored.without_layout_confidence(client):
+                        raw_blocks = client.two_step_extract(image)
+                    raw_blocks = list(raw_blocks) if not isinstance(raw_blocks, list) else raw_blocks
+                    confidences.extend(_block_confidence(raw_blocks))
+                    blocks.extend(normalize_blocks(raw_blocks, page, image, write_crop))
+                    pages.append(page)
         if not blocks:
             _fail()
         quality = _quality.validate_quality(_quality.build_quality(

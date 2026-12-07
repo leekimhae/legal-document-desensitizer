@@ -34,7 +34,8 @@ export async function copySource(candidate: Candidate, destination: string, impo
   if (!extension.success) refuse('IMPORT_TYPE');
   const before = await inspectSource(candidate.path);
   if (!before.isFile()) refuse('IMPORT_PATH');
-  if (before.size < 1n || before.size > BigInt(Math.min(importLimits.fileBytes, maxBytes))) refuse('IMPORT_LIMIT');
+  if (before.size > BigInt(importLimits.fileBytes)) refuse('FILE_TOO_LARGE');
+  if (before.size < 1n || before.size > BigInt(maxBytes)) refuse('IMPORT_LIMIT');
   const source = await open(candidate.path, 'r');
   const materialId = randomUUID(); const final = join(destination, `${materialId}${extension.data}`);
   const temporary = join(destination, `.${materialId}.tmp`);

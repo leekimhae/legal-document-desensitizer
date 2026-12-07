@@ -58,6 +58,7 @@ public static partial class Broker {
         if (!FlushFileBuffers(lease.Handle)) NativeFailure();
     }
     static byte[] ReadHeldBytes(PathLease lease, int length) {
+        if (length < 0 || length > 1048576) Fail("PATH_LIMIT");
         if (!SetFilePointerEx(lease.Handle,0,IntPtr.Zero,0)) NativeFailure();
         byte[] bytes = new byte[length]; int offset = 0;
         while (offset < length) {
@@ -121,7 +122,8 @@ public static partial class Broker {
                 length = Size(lease.Info); if (length > 1048576) Fail("PATH_LIMIT");
             } else {
                 length = Long(input,"expectedBytes");
-                if (length < 0 || length > (op == "hold-source-file" ? 33554432 : 1048576)) Fail("PATH_LIMIT");
+                long maximum = op == "hold-source-file" ? MaxSourceFileBytes : 1048576;
+                if (length > maximum || Size(lease.Info) > maximum) Fail("PATH_LIMIT");
                 if (Size(lease.Info) != length) Fail("PATH_CHANGED");
             }
             string digest = HeldDigest(lease,length);

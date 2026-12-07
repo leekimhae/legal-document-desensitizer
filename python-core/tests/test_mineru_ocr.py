@@ -345,13 +345,19 @@ class OcrTests(unittest.TestCase):
                     return recognize(image.page)
             params = {'inputPath': str(source), 'outputPath': str(output), 'format': 'pdf', 'sourceSha256': digest,
                       'inputIdentity': native_identity(source), 'outputDirectoryIdentity': native_identity(output.parent)}
-            fake_pdfium = type('Pdfium', (), {'PdfDocument': lambda _, data: _Document(data, trace)})()
+            sources = []
+            def open_document(stream):
+                self.assertEqual(stream.read(4), b'%PDF')
+                sources.append(stream)
+                return _Document(stream, trace)
+            fake_pdfium = types.SimpleNamespace(PdfDocument=open_document)
             stages = []
             reason = None if scores_enabled else 'MODEL_GENERATE_UNAVAILABLE'
             with patch.object(o, 'POLICY', policy), patch.object(o, '_pdfium', return_value=fake_pdfium), \
                     patch.object(o, '_initialized_client', return_value=Client()), \
                     patch.object(o, '_enable_scored_confidence', return_value=reason):
                 result = o.ocr(params, lambda *event: stages.append(event))
+            self.assertTrue(sources[0].closed)
             return result, output.read_bytes(), trace, stages, digest
 
     def test_ocr_renders_and_releases_each_page_around_extraction_and_writes_manifest_last(self):

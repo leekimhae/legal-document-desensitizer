@@ -22,7 +22,8 @@ export async function collectSources(selections: string[], forbiddenRoots: strin
         for await (const entry of directory) await visit(join(path, entry.name), selectionRoot, depth + 1);
       } else {
         if (!extensionSchema.safeParse(extname(path).toLowerCase()).success) refuse('IMPORT_TYPE');
-        if (stat.size < 1n || stat.size > BigInt(importLimits.fileBytes)) refuse('IMPORT_LIMIT');
+        if (stat.size > BigInt(importLimits.fileBytes)) refuse('FILE_TOO_LARGE');
+        if (stat.size < 1n) refuse('IMPORT_LIMIT');
         // Candidates have not passed content validation yet. Successful-copy quotas
         // belong to importSelected, so a rejected candidate cannot displace a valid one.
         files.push({ path, selectionRoot, relativeSource: relative(selectionRoot, path).replaceAll('\\', '/') || basename(path) });

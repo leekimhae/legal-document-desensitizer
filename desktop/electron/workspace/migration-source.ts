@@ -215,7 +215,7 @@ export async function withLegacyMigrationSource<T>(store: WorkspaceStore, worksp
       for (const file of files) {
         const root = roots[file.domain];
         if ((await broker.inspect(file.path, { ...root, identity: file.identity })).bytes !== file.bytes ||
-          await broker.hash(file.path, { ...root, identity: file.identity }) !== file.sha256) invalid();
+          await broker.hash(file.path, { ...root, identity: file.identity, maxBytes: Math.max(1, file.bytes) }) !== file.sha256) invalid();
       }
     };
     const sourceDigest = bytesDigest(Buffer.from(canonicalJson(files.map(({ relative, domain, bytes, sha256 }) =>

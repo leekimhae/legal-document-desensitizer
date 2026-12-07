@@ -1,7 +1,16 @@
 import { spawn, type ChildProcessWithoutNullStreams } from 'node:child_process';
 import { randomUUID } from 'node:crypto';
 import { z } from 'zod';
+import { importLimits } from '../../shared/import-contract.ts';
 import { isSupportedPlatform, isWindows, resolveMinimalChildEnv, resolveNativeBinaryFromModule } from '../platform.ts';
+
+const ordinaryReadBytes = 32 * 1024 * 1024;
+// Large source jobs can include reads from old and new copies on slow disks.
+function sourceIoTimeout(bytes: number, passes = 1): number {
+  if (bytes <= ordinaryReadBytes) return 15000;
+  const boundedBytes = Math.min(bytes, 2 * importLimits.workspaceBytes);
+  return 15000 + passes * Math.ceil(boundedBytes / (8 * 1024 * 1024)) * 1000;
+}
 
 export const pathCodes = ['PATH_INVALID','PATH_DENIED','PATH_LINK','PATH_CHANGED','PATH_COLLISION','PATH_LIMIT','PATH_BUSY','PATH_IO','PATH_PROTOCOL','PATH_EXPIRED','PATH_REVOKED','PATH_RECOVERY'] as const;
 export class PathError extends Error { readonly code: typeof pathCodes[number]; constructor(code: typeof pathCodes[number]) { super(code); this.code = code; } }
@@ -32,6 +41,7 @@ function binaryPath(): string {
 }
 export class NativePathBroker {
   private child?: ChildProcessWithoutNullStreams;
+  private readonly sourceLeaseBytes = new Map<string, number>();
   private pending = new Map<string, { resolve: (value: unknown) => void; reject: (error: PathError) => void; timer: NodeJS.Timeout }>();
   private buffer = ''; private closed = false;
   private readonly inspectionSignal?: AbortSignal;
@@ -101,12 +111,17 @@ export class NativePathBroker {
   async readPrefix(path: string, bytes: number, check: PathCheck = {}): Promise<Buffer> {
     if (!Number.isInteger(bytes) || bytes < 1 || bytes > 1024) throw new PathError('PATH_LIMIT');
     const result = z.strictObject({ data: z.string().max(1368).regex(/^(?:[A-Za-z0-9+/]{4})*(?:[A-Za-z0-9+/]{2}==|[A-Za-z0-9+/]{3}=)?$/) }).parse(await this.request('read', path,
-      { ...check, maxBytes: 33554432, prefixBytes: bytes }));
+      { maxBytes: ordinaryReadBytes, ...check, prefixBytes: bytes }));
     const prefix = Buffer.from(result.data, 'base64');
     if (prefix.length !== bytes) throw new PathError('PATH_PROTOCOL');
     return prefix;
   }
-  async hash(path: string, check: PathCheck = {}): Promise<string> { return z.strictObject({ sha256: z.string().regex(/^[a-f0-9]{64}$/) }).parse(await this.request('hash', path, { maxBytes: 33554432, ...check })).sha256; }
+  async hash(path: string, check: PathCheck = {}): Promise<string> {
+    const maxBytes = check.maxBytes ?? ordinaryReadBytes;
+    const timeout = /[\\/]ocr\.json$/u.test(path) ? undefined : sourceIoTimeout(maxBytes);
+    return z.strictObject({ sha256: z.string().regex(/^[a-f0-9]{64}$/) })
+      .parse(await this.request('hash', path, { ...check, maxBytes }, timeout)).sha256;
+  }
   async writeNew(path: string, bytes: Buffer, check: PathCheck = {}): Promise<void> {
     if (bytes.length > 1048576) throw new PathError('PATH_LIMIT'); z.strictObject({ bytes: z.literal(bytes.length) }).parse(await this.request('write', path, { ...check, data: bytes.toString('base64') }));
   }
@@ -116,10 +131,12 @@ export class NativePathBroker {
   }
   /** Migration originals may be larger; their bytes stay off the generation JSON pipe. */
   async holdSourceFile(path: string, check: RootCheck & { identity: string; expectedBytes: number; expectedSha256: string }): Promise<HeldFile> {
-    if (!Number.isSafeInteger(check.expectedBytes) || check.expectedBytes < 0 || check.expectedBytes > 33554432)
+    if (!Number.isSafeInteger(check.expectedBytes) || check.expectedBytes < 0 || check.expectedBytes > importLimits.fileBytes)
       throw new PathError('PATH_LIMIT');
-    return heldFileSchema.extend({ bytes: z.number().int().min(0).max(33554432) })
-      .parse(await this.request('hold-source-file', path, { ...check }));
+    const held = heldFileSchema.extend({ bytes: z.literal(check.expectedBytes) })
+      .parse(await this.request('hold-source-file', path, { ...check }, sourceIoTimeout(check.expectedBytes)));
+    this.sourceLeaseBytes.set(held.leaseId, held.bytes);
+    return held;
   }
   async createHeldFile(path: string, bytes: Buffer, check: RootCheck): Promise<HeldFile> {
     if (bytes.length > 1048576) throw new PathError('PATH_LIMIT');
@@ -141,11 +158,13 @@ export class NativePathBroker {
   }
   async activateHeld(path: string, record: Buffer, check: RootCheck & { leases: string[] }): Promise<HeldFile> {
     if (record.length === 0 || record.length > 4096) throw new PathError('PATH_LIMIT');
+    const sourceBytes = check.leases.reduce((sum, id) => sum + (this.sourceLeaseBytes.get(id) ?? 0), 0);
     return heldFileSchema.extend({ bytes: z.literal(record.length) })
-      .parse(await this.request('activate-held', path, { ...check, data: record.toString('base64') }));
+      .parse(await this.request('activate-held', path, { ...check, data: record.toString('base64') }, sourceIoTimeout(sourceBytes)));
   }
   async releaseHeld(leaseId: string): Promise<void> {
     z.strictObject({ applied: z.literal(true) }).parse(await this.request('release-held', '', { leaseId }));
+    this.sourceLeaseBytes.delete(leaseId);
   }
   async deleteHeld(leaseId:string):Promise<void>{
     z.strictObject({applied:z.literal(true)}).parse(await this.request('delete-held','',{leaseId}));
@@ -191,11 +210,13 @@ export class NativePathBroker {
       .parse(await this.request('copy-new', source, { ...check, destination }));
   }
   async copySourceNew(source: string, destination: string, check: RootCheck & {
-    identity: string; destinationAnchor: string; destinationAnchorIdentity: string; expectedSha256: string;
+    identity: string; destinationAnchor: string; destinationAnchorIdentity: string; expectedSha256: string; maxBytes?: number;
   }): Promise<{ bytes: number; sha256: string; identity: string }> {
-    return z.strictObject({ bytes: z.number().int().nonnegative().max(33554432),
+    const maxBytes = check.maxBytes ?? importLimits.fileBytes;
+    if (!Number.isSafeInteger(maxBytes) || maxBytes < 1 || maxBytes > importLimits.fileBytes) throw new PathError('PATH_LIMIT');
+    return z.strictObject({ bytes: z.number().int().nonnegative().max(maxBytes),
       sha256: z.literal(check.expectedSha256), identity: nativeInfoSchema.shape.identity })
-      .parse(await this.request('copy-source-new', source, { ...check, maxBytes: 33554432, destination }));
+      .parse(await this.request('copy-source-new', source, { ...check, maxBytes, destination }, sourceIoTimeout(maxBytes, 3)));
   }
   /** Appends through the handle that was validated, after the two CAS readings
    *  agree.  Returns the identity so a caller can keep using it without a second

@@ -8,7 +8,8 @@ import test from 'node:test';
 
 const root = fileURLToPath(new URL('../..', import.meta.url));
 const read = path => readFileSync(resolve(root, path), 'utf8').replaceAll('\r\n', '\n');
-const entries = ['agents.md', 'README.md', 'docs/项目导航.md', 'docs/WorkBuddy交付收口任务书.md',
+const entries = ['agents.md', 'README.md', 'docs/项目导航.md', 'docs/记录索引.md', 'docs/模块索引.md',
+  'docs/WorkBuddy交付收口任务书.md',
   'docs/superpowers/specs/2026-10-07-wb05-content-activation-design.md',
   'docs/superpowers/plans/2026-10-07-wb05-generation-store.md'];
 
@@ -365,6 +366,57 @@ test('project entry links resolve inside this checkout without requiring local r
   }
 });
 
+test('release links use matching package reports on the homepage and in the index', () => {
+  const repo = 'https://github.com/leekimhae/mac-legal-document-desensitizer';
+  const rows = page => read(page).split('\n').filter(line => line.startsWith('|'));
+  const links = row => [...row.matchAll(/\[[^\]\n]+\]\(([^)\n]+)\)/g)].map(([, url]) => url);
+  const homeRows = rows('README.md');
+  const indexLinks = rows('docs/记录索引.md').map(links);
+  for (const platform of ['windows', 'macos']) {
+    const suffix = new RegExp('-' + platform + '(?:[.-].+)?$');
+    const record = indexLinks.find(urls => urls.some(url =>
+      url.startsWith(repo + '/releases/tag/') && suffix.test(url)));
+    assert.ok(record, 'Missing ' + platform + ' release in the records index');
+    const release = record.find(url => url.startsWith(repo + '/releases/tag/') && suffix.test(url));
+    const report = record.find(url => url.startsWith(repo + '/blob/') &&
+      /\/blob\/[0-9a-f]{40}\/reports\/run-\d+\/summary\.md$/.test(url));
+    assert.ok(report, 'Missing immutable package report for ' + platform);
+    const home = homeRows.map(links).find(urls => urls.includes(release));
+    assert.ok(home?.includes(report), 'Homepage must pair the ' + platform + ' release with its package report');
+  }
+});
+
+test('agent installation verifies release downloads before trying either platform', () => {
+  const guide = read('README.md').split('\n## 用 Agent 安装\n')[1]?.split('\n## ')[0];
+  assert.ok(guide, 'Missing Agent installation guide');
+  assert.match(guide, /Release[\s\S]+Assets[\s\S]+SHA256SUMS\.txt/);
+  for (const [checksum, install] of [
+    ['Get-FileHash -Algorithm SHA256', '运行 EXE'],
+    ['shasum -a 256', '打开 DMG'],
+  ]) {
+    const checksumIndex = guide.indexOf(checksum);
+    assert.ok(checksumIndex >= 0 && guide.indexOf(install) > checksumIndex, `Verify the download before ${install}`);
+  }
+  assert.match(guide, /Gatekeeper[\s\S]+停止/);
+});
+
+test('reader guide follows the desktop stages in their displayed order', () => {
+  const labels = [...read('desktop/renderer/src/shell-model.ts').matchAll(/\bid: '[^']+', label: '([^']+)'/g)]
+    .map(match => match[1]);
+  const steps = [...read('README.md').matchAll(/^\d+\. \*\*([^*（]+)(?:（按需）)?\*\*/gm)]
+    .map(match => match[1]);
+  assert.ok(labels.length > 0, 'Expected desktop stage labels');
+  assert.deepEqual(steps, labels);
+});
+
+test('reader guide permits paid work and preserves original authorship', () => {
+  const terms = read('README.md').split('\n## 使用与署名\n')[1]?.split('\n## ')[0];
+  assert.ok(terms, 'Missing use and attribution terms');
+  assert.match(terms, /允许个人和组织安装、运行.+在有偿业务中使用/);
+  assert.match(terms, /原作者署名.+原仓库链接/);
+  assert.match(terms, /不得.+冒充.+独立开发.+以此名义.+收费/);
+});
+
 test('README current stage matches the authoritative roadmap instead of a historical handoff', () => {
   const stage = text => text.match(/^> 当前阶段：(.+)$/m)?.[1].trim();
   const authoritative = stage(read('docs/产品设计与分阶段任务书.md'));
@@ -383,8 +435,8 @@ test('README current stage matches the authoritative roadmap instead of a histor
 test('initial project guidance remains bounded as historical records accumulate', () => {
   const author = '金桥百信（深圳）律师事务所 李金海';
   assert.equal(JSON.parse(read('package.json')).author, author);
-  const byline = `署名：${author}\n\n`;
-  assert.ok(read('README.md').startsWith(`# 中国法律文书脱敏工具\n\n${byline}`));
+  const byline = '署名：金桥百信深圳办公室 LEEKIMHAE\n\n';
+  assert.ok(read('README.md').startsWith(`# 材料脱敏助手\n\n${byline}`));
   const readmeBudget = 6144 + Buffer.byteLength(byline);
   for (const [entry, bytes] of [['agents.md', 4096], ['README.md', readmeBudget], ['docs/项目导航.md', 8192]]) {
     assert.ok(existsSync(resolve(root, entry)), `Missing entry: ${entry}`);

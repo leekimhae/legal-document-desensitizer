@@ -38,8 +38,14 @@ async function checkout(t, convert) {
   const guide = '[readme](README.md)\n' + prerequisites.map(path => `[prerequisite](${path})\n`).join('');
   await put(directory, 'agents.md', convert(guide + 'x\n'.repeat(100) +
     'x'.repeat(4096 - Buffer.byteLength(guide) - 200)));
-  await put(directory, 'README.md', convert('> 当前阶段：P00\n[nav](docs/项目导航.md)\nWB-03 状态：部分完成\n'));
+  const author = '金桥百信（深圳）律师事务所 李金海';
+  await put(directory, 'package.json', JSON.stringify({ author }));
+  await put(directory, 'desktop/renderer/src/shell-model.ts', convert("export const stages = [{ id: 'import', label: '添加材料' }];\n"));
+  await put(directory, 'README.md', convert(`# 材料脱敏助手\n\n署名：${author}\n\n` +
+    '1. **添加材料** 选择文件。\n> 当前阶段：P00\n[nav](docs/项目导航.md)\nWB-03 状态：部分完成\n'));
   await put(directory, 'docs/项目导航.md', convert('[rules](../agents.md)\n'));
+  for (const page of ['docs/记录索引.md', 'docs/模块索引.md'])
+    await put(directory, page, convert('[导航](项目导航.md)\n'));
   await put(directory, 'docs/产品设计与分阶段任务书.md', convert('> 当前阶段：P00\n' +
     'WB08-UI-01 UI 美化；WB08-UI-02 布局漂移修复。两项均为待办，等 WB-08 本轮测试结束后统一修改。\n'));
   // project-navigation.test.mjs:9 lists every project entry file and requires its links to
@@ -73,7 +79,14 @@ async function checkout(t, convert) {
 }
 
 function run(directory, program) {
-  return spawnSync(process.execPath, [join(directory, program)], {
+  // The synthetic checkout models the entry documents and their prerequisites.
+  // The full repository run also checks the archived evidence for each round.
+  const entryTests = ['project entry links', 'reader guide follows', 'README current stage',
+    'initial project guidance', 'Git ignores new root-level', 'WB-08 reported UI follow-ups'];
+  const args = program === programs[2]
+    ? ['--test-name-pattern', `^(${entryTests.join('|')})`, join(directory, program)]
+    : [join(directory, program)];
+  return spawnSync(process.execPath, args, {
     cwd: directory, encoding: 'utf8', timeout: 30_000, windowsHide: true,
   });
 }

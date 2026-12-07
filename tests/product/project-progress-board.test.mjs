@@ -6,7 +6,7 @@ import test from 'node:test';
 
 const root = fileURLToPath(new URL('../..', import.meta.url));
 const boardPath = 'docs/项目进度看板.md';
-const board = readFileSync(resolve(root, boardPath), 'utf8');
+const board = readFileSync(resolve(root, boardPath), 'utf8').replaceAll('\r\n', '\n');
 const section = title => board.split(`## ${title}\n`)[1]?.split('\n## ')[0];
 const rows = title => section(title).split('\n').filter(line => line.startsWith('| '))
   .slice(2).map(line => line.split('|').slice(1, -1).map(cell => cell.trim()));

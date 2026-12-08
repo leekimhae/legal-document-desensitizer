@@ -1,0 +1,300 @@
+--validated:/private/var/folders/9d/l02zfgrs7c16twd3wbpdmhkc0000gn/T/real apple signatures gkJczS/材料脱敏助手.app/Contents/Frameworks/Electron.app/Contents/Frameworks/Electron Helper (GPU).app
+--prepared:/private/var/folders/9d/l02zfgrs7c16twd3wbpdmhkc0000gn/T/real apple signatures gkJczS/材料脱敏助手.app/Contents/Frameworks/Electron.app/Contents/Frameworks/Electron Framework.framework/Versions/Current/Helpers/chrome_crashpad_handler
+--validated:/private/var/folders/9d/l02zfgrs7c16twd3wbpdmhkc0000gn/T/real apple signatures gkJczS/材料脱敏助手.app/Contents/Frameworks/Electron.app/Contents/Frameworks/Electron Framework.framework/Versions/Current/Helpers/chrome_crashpad_handler
+--validated:/private/var/folders/9d/l02zfgrs7c16twd3wbpdmhkc0000gn/T/real apple signatures gkJczS/材料脱敏助手.app/Contents/Frameworks/Electron.app/Contents/Frameworks/Electron Framework.framework/Versions/Current/.
+/private/var/folders/9d/l02zfgrs7c16twd3wbpdmhkc0000gn/T/real apple signatures gkJczS/材料脱敏助手.app/Contents/Frameworks/Electron.app: valid on disk
+/private/var/folders/9d/l02zfgrs7c16twd3wbpdmhkc0000gn/T/real apple signatures gkJczS/材料脱敏助手.app/Contents/Frameworks/Electron.app: satisfies its Designated Requirement
+/private/var/folders/9d/l02zfgrs7c16twd3wbpdmhkc0000gn/T/real apple signatures gkJczS/材料脱敏助手.app/Contents/Resources/app/.runtime/python/lib/site-packages/test/unlisted.so: code object is not signed at all
+In architecture: arm64
+✔ signs each nested code object before its container, verifies Resource code, and reseals the manifest (29.187417ms)
+✔ signs nested helpers and framework versions by bundle name when their executable key is absent (16.245625ms)
+✔ only infers an exact Mach-O for a missing key and diagnoses invalid or unresolved declarations (18.915208ms)
+✔ ad hoc uses no credential or timestamp and a failing nested signature prevents sealing (15.352125ms)
+✔ mounted verification fails on an invalid Resource extension without writing anything (14.065333ms)
+✔ discovery keeps framework aliases intact (12.243667ms)
+✔ an external directory link fails before the first signature write (10.504792ms)
+✔ Apple codesign accepts the sealed fixture and detects unsigned code in Resources after a fresh outer seal (2069.736458ms)
+✔ 仅按第 9 次映像摘要选择卷内的历史包名和启动入口 (1.483875ms)
+✔ worker failures retain closed-set stages and exit facts without free-form output (85.8395ms)
+✔ only a silent MineruHost exit without a terminal frame uses its bootstrap code (1.606583ms)
+✔ 验收工作流使用 UTF-8、独立推送分支、run 9 默认输入和 Apple Silicon runner (3.62475ms)
+✔ 下载指定产物、传播验收退出码、上传报告，并把两份脱敏文件推回证据分支 (0.204ms)
+✔ 验收脚本可由 Node 直接解析，并通过仓库锁定版本的 oxlint (183.519625ms)
+✔ 不匹配的 DMG 摘要产生五项真实报告并阻止安装 (80.1605ms)
+✔ 下载失败后仍向两种报告写入原始失败阶段和退出码 (86.315541ms)
+✔ 窗口探针区分不可用窗口表、空表及目标 PID 的可见窗口 (2.602916ms)
+✔ JXA 在按键权限接口缺失或权限不足时，于读取口令前标记 GUI 受阻 (1.13125ms)
+✔ Electron GUI 入口完成模块求值后才等待 ready，后台入口等待完整任务 (37.974583ms)
+✔ 导出逐项要求四个合成原值来自 OCR、被识别、以复核代称替换 (0.754125ms)
+✔ macOS workflow exists and uses UTF-8 without a BOM or tab indentation (4.596542ms)
+✔ push and manual builds select the requested Mac architecture (0.976ms)
+✔ manual builds are validation-only by default and publication is serialized (1.026042ms)
+✔ Release publication requires an explicit manual dispatch, successful acceptance and the designated arm64 repository (1.252542ms)
+✔ Release publication requires an explicit nonempty valid tag ref (77.271167ms)
+✔ Release publication creates a new source-bound draft, verifies both asset digests, then publishes (0.678792ms)
+✔ Release evidence is added to both the run directory and latest on the acceptance branch (0.234833ms)
+✔ macOS build, acceptance, real-bundle verification and DMG upload run in order (0.129291ms)
+✔ release credentials are checked before dependencies and signing mode reaches acceptance (0.230834ms)
+✔ DMG finalization signs nested app before packing and hashes the stapled image (0.249208ms)
+✔ release preflight accepts either complete notarization method and fails closed on missing secrets (23.797ms)
+✔ model archives come from a separate commit and are checked against the original archive lock (10.823209ms)
+ℹ tests 62
+ℹ suites 0
+ℹ pass 59
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 2
+ℹ todo 0
+ℹ duration_ms 4207.786542
+
+✖ failing tests:
+
+test at tests/product/macos-platform-contract.test.mjs:297:1
+✖ both native brokers bound source copies and leases at 1 GiB and stream the copy (2.771083ms)
+  AssertionError [ERR_ASSERTION]: The input did not match the regular expression /sourceImport \? maxSourceFileBytes : 8 \* mib/u. Input:
+  
+  'import Foundation\n' +
+    'import CoreFoundation\n' +
+    'import CryptoKit\n' +
+    'import Darwin\n' +
+    '\n' +
+    'typealias Object = [String: Any]\n' +
+    'private let mib = 1 << 20\n' +
+    'private let caseContainerMaxBytes = 132 * mib\n' +
+    'private let maxSourceFileBytes = 1024 * mib\n' +
+    'private let leaseLimit = 20480\n' +
+    'private let maxPublicationEntries = 4352\n' +
+    'private let maxPublicationFile = 32 * mib\n' +
+    'private let maxPublicationManifest = 4 * mib\n' +
+    'private let maxPublicationOwnership = 8 * mib\n' +
+    'private let applied = ["applied": true]\n' +
+    '\n' +
+    'enum Failure: String, Error {\n' +
+    '    case invalid = "PATH_INVALID", denied = "PATH_DENIED", link = "PATH_LINK"\n' +
+    '    case changed = "PATH_CHANGED", collision = "PATH_COLLISION", limit = "PATH_LIMIT"\n' +
+    '    case busy = "PATH_BUSY", io = "PATH_IO", proto = "PATH_PROTOCOL"\n' +
+    '    case expired = "PATH_EXPIRED", revoked = "PATH_REVOKED", recovery = "PATH_RECOVERY"\n' +
+    '}\n' +
+    '\n' +
+    'private func osError(_ code: Int32 = errno) -> Failure {\n' +
+    '    switch code {\n' +
+    '    case ELOOP: return .link\n' +
+    '    case EEXIST, ENOTEMPTY: return .collision\n' +
+    '    case EWOULDBLOCK, EBUSY: return .busy\n' +
+    '    case EACCES, EPERM, EROFS: return .denied\n' +
+    '    case EMFILE, ENFILE, EFBIG, ENAMETOOLONG: return .limit\n' +
+    '    case ENOTDIR, EINVAL: return .invalid\n' +
+    '    default: return .io\n' +
+    '    }\n' +
+    '}\n' +
+    '\n' +
+    'private extension Dictionary where Key == String, Value == Any {\n' +
+    '    func string(_ key: String) throws -> String {\n' +
+    '        guard let value = self[key] as? String else { throw Failure.proto }\n' +
+    '        return value\n' +
+    '    }\n' +
+    '    func optional(_ key: String) throws -> String? { try self[key] == nil ? nil : string(key) }\n' +
+    '    func number(_ key: String, _ range: ClosedRange<Int>) throws -> Int {\n' +
+    '        guard let n = self[key] as? NSNumber, CFGetTypeID(n) != CFBooleanGetTypeID(),\n' +
+    '              n.doubleValue == Double(n.int64Value) else { throw Failure.proto }\n' +
+    '        guard let i = Int(exactly: n.int64Value), range.contains(i) else { throw Failure.limit }\n' +
+    '        return i\n' +
+    '    }\n' +
+    '    func data(_ key: String = "data", limit: Int = mib) throws -> Data {\n' +
+    '        guard let value = Data(base64Encoded: try string(key)) else { throw Failure.proto }\n' +
+    '        guard value.count <= limit else { throw Failure.limit }\n' +
+    '        return value\n' +
+    '    }\n' +
+    '    func hash(_ key: String) throws -> String {\n' +
+    '        let value = try string(key)\n' +
+    '        guard value.utf8.count == 64, value.utf8.allSatisfy({ (48...57).contains($0) || (97...102).contains($0) })\n' +
+    '        else { throw Failure.proto }\n' +
+    '        return value\n' +
+    '    }\n' +
+    '}\n' +
+    '\n' +
+    'private func hex(_ digest: SHA256.Digest) -> String { digest.map { String(format: "%02x", $0) }.joined() }\n' +
+    'private func digest(_ bytes: Data) -> String { hex(SHA256.hash(data: bytes)) }\n' +
+    'private func uuid() -> String { UUID().uuidString.lowercased() }\n' +
+    'private func identity(_ st: stat) -> String {\n' +
+    '    String(format: "%08x:%016llx", UInt32(bitPattern: st.st_dev), UInt64(st.st_ino))\n' +
+    '}\n' +
+    'private func directory(_ st: stat) -> Bool { (st.st_mode & S_IFMT) == S_IFDIR }\n' +
+    'private let noFollow = O_CLOEXEC | O_NOFOLLOW | O_NONBLOCK\n' +
+    '\n' +
+    'private final class FD {\n' +
+    '    let raw: Int32\n' +
+    '    init(_ descriptor: Int32) throws {\n' +
+    '        guard descriptor >= 0 else { throw osError() }\n' +
+    '        raw = descriptor\n' +
+    '    }\n' +
+    '    deinit { _ = Darwin.close(raw) }\n' +
+    '    func status() throws -> stat {\n' +
+    '        var st = stat()\n' +
+    '        guard fstat(raw, &st) == 0 else { throw osError() }\n' +
+    '        if !directory(st) {\n' +
+    '            guard (st.st_mode & S_IFMT) == S_IFREG else { throw Failure.denied }\n' +
+    '            guard st.st_nlink == 1 else { throw Failure.link }\n' +
+    '        }\n' +
+    '        guard st.st_size >= 0, st.st_size <= 9_007_199_254_740_991 else { throw Failure.limit }\n' +
+    '        return st\n' +
+    '    }\n' +
+    '    func lock(_ kind: Int32) throws {\n' +
+    '        guard flock(raw, kind | LOCK_NB) == 0 else { throw osError() }\n' +
+    '    }\n' +
+    '}\n' +
+    '\n' +
+    'private func checkedParts(_ path: String) throws -> [String] {\n' +
+    '    guard path.hasPrefix("/"), path.utf8.count < Int(PATH_MAX),\n' +
+    '          !path.utf8.contains(where: { $0 < 32 || $0 == 127 }) else { throw Failure.invalid }\n' +
+    '    if path == "/" { return [] }\n' +
+    '    let parts = path.dropFirst().split(separator: "/", omittingEmptySubsequences: false)\n' +
+    '    guard parts.allSatisfy({ !$0.isEmpty && $0 != "." && $0 != ".." && $0.utf8.count <= Int(NAME_MAX) })\n' +
+    '    else { throw Failure.invalid }\n' +
+    '    return parts.map(String.init)\n' +
+    '}\n' +
+    '\n' +
+    'private struct Anchor {\n' +
+    '    let path: String\n' +
+    '    let id: String\n' +
+    '    let parts: [String]\n' +
+    '    init?(_ q: Object, _ pathKey: String = "anchor", _ idKey: String = "anchorIdentity") throws {\n' +
+    '        let pathValue = try q.optional(pathKey), idValue = try q.optional(idKey)\n' +
+    '        if pathValue == nil && idValue == nil { return nil }\n' +
+    '        guard let p = pathValue, let i = idValue else { throw Failure.proto }\n' +
+    '        path = p; id = i; parts = try checkedParts(p)\n' +
+    '    }\n' +
+    '}\n' +
+    '\n' +
+    'private func verifyIdentity(_ file: FD, _ expected: String?) throws -> stat {\n' +
+    '    let st = try file.status()\n' +
+    '    if let expected, identity(st) != expected { throw Failure.changed }\n' +
+    '    return st\n' +
+    '}\n' +
+    '\n' +
+    'private func openChild(_ parent: FD, _ name: String, _ flags: Int32, mode: mode_t = 0o600) throws -> FD {\n' +
+    '    var before = stat()\n' +
+    '    let existed = fstatat(parent.raw, name, &before, AT_SYMLINK_NOFOLLOW) == 0\n' +
+    '    if existed {\n' +
+    '        let kind = before.st_mode & S_IFMT\n' +
+    '        if kind == S_IFLNK || (kind == S_IFREG && before.st_nlink != 1) { throw Failure.link }\n' +
+    '        guard kind == S_IFREG || kind == S_IFDIR else { throw Failure.denied }\n' +
+    '    } else if errno != ENOENT { throw osError() }\n' +
+    '    let value = openat(parent.raw, name, flags | noFollow, mode)\n' +
+    '    if value < 0 {\n' +
+    '        let code = errno\n' +
+    '        // O_DIRECTORY | O_NOFOLLOW may report ENOTDIR for a symlink on Darwin.\n' +
+    '        var st = stat()\n' +
+    '        if (code == ENOTDIR || code == EEXIST), fstatat(parent.raw, name, &st, AT_SYMLINK_NOFOLLOW) == 0,\n' +
+    '           (st.st_mode & S_IFMT) == S_IFLNK { throw Failure.link }\n' +
+    '        throw osError(code)\n' +
+    '    }\n' +
+    '    let result = try FD(value)\n' +
+    '    _ = try verifyIdentity(result, existed ? identity(before) : nil)\n' +
+    '    return result\n' +
+    '}\n' +
+    '\n' +
+    'private func walk(_ parts: [String], _ anchor: Anchor?) throws -> FD {\n' +
+    '    if let anchor, !parts.starts(with: anchor.parts) { throw Failure.denied }\n' +
+    '    var fd = try FD(open("/", O_RDONLY | O_DIRECTORY | O_NOFOLLOW | O_CLOEXEC))\n' +
+    '    if let anchor, anchor.parts.isEmpty { _ = try verifyIdentity(fd, anchor.id) }\n' +
+    '    for (index, part) in parts.enumerated() {\n' +
+    '        fd = try openChild(fd, part, O_RDONLY | O_DIRECTORY)\n' +
+    '        if let anchor, index + 1 == anchor.parts.count { _ = try verifyIdentity(fd, anchor.id) }\n' +
+    '    }\n' +
+    '    return fd\n' +
+    '}\n' +
+    '\n' +
+    'private struct Leaf {\n' +
+    '    let parent: FD\n' +
+    '    let name: String\n' +
+    '    init(_ path: String, _ anchor: Anchor?) throws {\n' +
+    '        let parts = try checkedParts(path)\n' +
+    '        guard let last = parts.last else { throw Failure.denied }\n' +
+    '        parent = try walk(Array(parts.dropLast()), anchor); name = last\n' +
+    '    }\n' +
+    '    init(parent: FD, name: String) { self.parent = parent; self.name = name }\n' +
+    '    func open(_ flags: Int32 = O_RDONLY) throws -> FD { try openChild(parent, name, flags) }\n' +
+    '    func missing() throws -> Bool {\n' +
+    '        var st = stat()\n' +
+    '        if fstatat(parent.raw, name, &st, AT_SYMLINK_NOFOLLOW) == 0 { return false }\n' +
+    '        if errno == ENOENT { return true }\n' +
+    '        throw osError()\n' +
+    '    }\n' +
+    '    func matches(_ file: FD) throws {\n' +
+    '        let st = try file.status()\n' +
+    '        var current = stat()\n' +
+    '        guard fstatat(parent.raw, name, &current, AT_SYMLINK_NOFOLLOW) == 0,\n' +
+    '              current.st_dev == st.st_dev, current.st_ino == st.st_ino else { throw Failure.changed }\n' +
+    '    }\n' +
+    '    func erase(_ file: FD) throws {\n' +
+    '        try matches(file)\n' +
+    '        let flags = try directory(file.status()) ? AT_REMOVEDIR : 0\n' +
+    '        // A name may change after fstatat. Claim it under a fresh private name,\n' +
+    '        // then compare against the open handle again before unlinking anything.\n' +
+    '        let claimed = Leaf(parent: parent, name: ".case-remove-" + uuid())\n' +
+    '        guard renameatx_np(parent.raw, name, parent.raw, claimed.name, UInt32(RENAME_EXCL)) == 0 else { throw osError() }\n' +
+    '        do {\n' +
+    '            try claimed.matches(file)\n' +
+    '            guard unlinkat(parent.raw, claimed.name, flags) == 0 else { throw osError() }\n' +
+    '        } catch {\n' +
+    '            guard renameatx_np(parent.raw, claimed.name, parent.raw, name, UInt32(RENAME_EXCL)) == 0 else { throw Failure.recovery }\n' +
+    '            throw error\n' +
+    '        }\n' +
+    '    }\n' +
+    '    func mkdir(existingOK: Bool = false) throws -> FD {\n' +
+    '        if mkdirat(parent.raw, name, 0o700) != 0 && !(existingOK && errno == EEXIST) { throw osError() }\n' +
+    '        return try open(O_RDONLY | O_DIRECTORY)\n' +
+    '    }\n' +
+    '}\n' +
+    '\n' +
+    'private func openPath(_ path: String, _ anchor: Anchor?, _ flags: Int32 = O_RDONLY) throws -> FD {\n' +
+    '    if path == "/" { return try walk([], anchor) }\n' +
+    '    if let anchor, path == anchor.path {\n' +
+    '        // A verified TXT source can be its own anchor. Walk its parents as\n' +
+    '        // directories and bind the opened leaf (file or directory) to the grant.\n' +
+    '        let file = try Leaf(path, nil).open(flags)\n' +
+    '        _ = try verifyIdentity(file, anchor.id)\n' +
+    '        return file\n' +
+    '    }\n' +
+    '    return try Leaf(path, anchor).open(flags)\n' +
+    '}\n' +
+    '\n' +
+    'private func info(_ st: stat) -> Object {\n' +
+    '    ["identity": identity(st), "directory": directory(st), "readonly": (st.st_mode & 0o222) == 0, "bytes": st.st_size]\n' +
+    '}\n' +
+    '\n' +
+    'private func children(_ fd: FD) throws -> [String] {\n' +
+    '    guard try directory(fd.status()) else { throw Failure.denied }\n' +
+    '    let copy = openat(fd.raw, ".", O_RDONLY | O_CLOEXEC | O_DIRECTORY)\n' +
+    '    guard copy >= 0 else { throw osError() }\n' +
+    '    guard let stream = fdopendir(copy) else { let e = errno; close(copy); throw osError(e) }\n' +
+    '    defer { closedir(stream) }\n' +
+    '    var result = [String]()\n' +
+    '    while true {\n' +
+    '        errno = 0\n' +
+    '        guard let item = readdir(stream) else {\n' +
+    '            if errno != 0 { throw osError() }\n' +
+    '            return result.sorted()\n' +
+    '        }\n' +
+    '        let capacity = Int(item.pointee.d_namlen) + 1\n' +
+    '        let name = withUnsafePointer(to: &item.pointee.d_name) {\n' +
+    '            $0.withMemoryRebound(to: CChar.self, capacity: capacity) { String(validatingUTF8: $0) }\n' +
+    '        }\n' +
+    '        guard let name else { throw Failure.invalid }\n' +
+    '        if name == "." || name ='... 41289 more characters
+  
+      at TestContext.<anonymous> (file:///Users/runner/work/legal-document-desensitizer/legal-document-desensitizer/tests/product/macos-platform-contract.test.mjs:301:10)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'import Foundation\nimport CoreFoundation\nimport CryptoKit\nimport Darwin\n\ntypealias Object = [String: Any]\nprivate let mib = 1 << 20\nprivate let caseContainerMaxBytes = 132 * mib\nprivate let maxSourceFileBytes = 1024 * mib\nprivate let leaseLimit = 20480\nprivate let maxPublicationEntries = 4352\nprivate let maxPublicationFile = 32 * mib\nprivate let maxPublicationManifest = 4 * mib\nprivate let maxPublicationOwnership = 8 * mib\nprivate let applied = ["applied": true]\n\nenum Failure: String, Error {\n    case invalid = "PATH_INVALID", denied = "PATH_DENIED", link = "PATH_LINK"\n    case changed = "PATH_CHANGED", collision = "PATH_COLLISION", limit = "PATH_LIMIT"\n    case busy = "PATH_BUSY", io = "PATH_IO", proto = "PATH_PROTOCOL"\n    case expired = "PATH_EXPIRED", revoked = "PATH_REVOKED", recovery = "PATH_RECOVERY"\n}\n\nprivate func osError(_ code: Int32 = errno) -> Failure {\n    switch code {\n    case ELOOP: return .link\n    case EEXIST, ENOTEMPTY: return .collision\n    case EWOULDBLOCK, EBUSY: return .busy\n    case EACCES, EPERM, EROFS: return .denied\n    case EMFILE, ENFILE, EFBIG, ENAMETOOLONG: return .limit\n    case ENOTDIR, EINVAL: return .invalid\n    default: return .io\n    }\n}\n\nprivate extension Dictionary where Key == String, Value == Any {\n    func string(_ key: String) throws -> String {\n        guard let value = self[key] as? String else { throw Failure.proto }\n        return value\n    }\n    func optional(_ key: String) throws -> String? { try self[key] == nil ? nil : string(key) }\n    func number(_ key: String, _ range: ClosedRange<Int>) throws -> Int {\n        guard let n = self[key] as? NSNumber, CFGetTypeID(n) != CFBooleanGetTypeID(),\n              n.doubleValue == Double(n.int64Value) else { throw Failure.proto }\n        guard let i = Int(exactly: n.int64Value), range.contains(i) else { throw Failure.limit }\n        return i\n    }\n    func data(_ key: String = "data", limit: Int = mib) throws -> Data {\n        guard let value = Data(base64Encoded: try string(key)) else { throw Failure.proto }\n        guard value.count <= limit else { throw Failure.limit }\n        return value\n    }\n    func hash(_ key: String) throws -> String {\n        let value = try string(key)\n        guard value.utf8.count == 64, value.utf8.allSatisfy({ (48...57).contains($0) || (97...102).contains($0) })\n        else { throw Failure.proto }\n        return value\n    }\n}\n\nprivate func hex(_ digest: SHA256.Digest) -> String { digest.map { String(format: "%02x", $0) }.joined() }\nprivate func digest(_ bytes: Data) -> String { hex(SHA256.hash(data: bytes)) }\nprivate func uuid() -> String { UUID().uuidString.lowercased() }\nprivate func identity(_ st: stat) -> String {\n    String(format: "%08x:%016llx", UInt32(bitPattern: st.st_dev), UInt64(st.st_ino))\n}\nprivate func directory(_ st: stat) -> Bool { (st.st_mode & S_IFMT) == S_IFDIR }\nprivate let noFollow = O_CLOEXEC | O_NOFOLLOW | O_NONBLOCK\n\nprivate final class FD {\n    let raw: Int32\n    init(_ descriptor: Int32) throws {\n        guard descriptor >= 0 else { throw osError() }\n        raw = descriptor\n    }\n    deinit { _ = Darwin.close(raw) }\n    func status() throws -> stat {\n        var st = stat()\n        guard fstat(raw, &st) == 0 else { throw osError() }\n        if !directory(st) {\n            guard (st.st_mode & S_IFMT) == S_IFREG else { throw Failure.denied }\n            guard st.st_nlink == 1 else { throw Failure.link }\n        }\n        guard st.st_size >= 0, st.st_size <= 9_007_199_254_740_991 else { throw Failure.limit }\n        return st\n    }\n    func lock(_ kind: Int32) throws {\n        guard flock(raw, kind | LOCK_NB) == 0 else { throw osError() }\n    }\n}\n\nprivate func checkedParts(_ path: String) throws -> [String] {\n    guard path.hasPrefix("/"), path.utf8.count < Int(PATH_MAX),\n          !path.utf8.contains(where: { $0 < 32 || $0 == 127 }) else { throw Failure.invalid }\n    if path == "/" { return [] }\n    let parts = path.dropFirst().split(separator: "/", omittingEmptySubsequences: false)\n    guard parts.allSatisfy({ !$0.isEmpty && $0 != "." && $0 != ".." && $0.utf8.count <= Int(NAME_MAX) })\n    else { throw Failure.invalid }\n    return parts.map(String.init)\n}\n\nprivate struct Anchor {\n    let path: String\n    let id: String\n    let parts: [String]\n    init?(_ q: Object, _ pathKey: String = "anchor", _ idKey: String = "anchorIdentity") throws {\n        let pathValue = try q.optional(pathKey), idValue = try q.optional(idKey)\n        if pathValue == nil && idValue == nil { return nil }\n        guard let p = pathValue, let i = idValue else { throw Failure.proto }\n        path = p; id = i; parts = try checkedParts(p)\n    }\n}\n\nprivate func verifyIdentity(_ file: FD, _ expected: String?) throws -> stat {\n    let st = try file.status()\n    if let expected, identity(st) != expected { throw Failure.changed }\n    return st\n}\n\nprivate func openChild(_ parent: FD, _ name: String, _ flags: Int32, mode: mode_t = 0o600) throws -> FD {\n    var before = stat()\n    let existed = fstatat(parent.raw, name, &before, AT_SYMLINK_NOFOLLOW) == 0\n    if existed {\n        let kind = before.st_mode & S_IFMT\n        if kind == S_IFLNK || (kind == S_IFREG && before.st_nlink != 1) { throw Failure.link }\n        guard kind == S_IFREG || kind == S_IFDIR else { throw Failure.denied }\n    } else if errno != ENOENT { throw osError() }\n    let value = openat(parent.raw, name, flags | noFollow, mode)\n    if value < 0 {\n        let code = errno\n        // O_DIRECTORY | O_NOFOLLOW may report ENOTDIR for a symlink on Darwin.\n        var st = stat()\n        if (code == ENOTDIR || code == EEXIST), fstatat(parent.raw, name, &st, AT_SYMLINK_NOFOLLOW) == 0,\n           (st.st_mode & S_IFMT) == S_IFLNK { throw Failure.link }\n        throw osError(code)\n    }\n    let result = try FD(value)\n    _ = try verifyIdentity(result, existed ? identity(before) : nil)\n    return result\n}\n\nprivate func walk(_ parts: [String], _ anchor: Anchor?) throws -> FD {\n    if let anchor, !parts.starts(with: anchor.parts) { throw Failure.denied }\n    var fd = try FD(open("/", O_RDONLY | O_DIRECTORY | O_NOFOLLOW | O_CLOEXEC))\n    if let anchor, anchor.parts.isEmpty { _ = try verifyIdentity(fd, anchor.id) }\n    for (index, part) in parts.enumerated() {\n        fd = try openChild(fd, part, O_RDONLY | O_DIRECTORY)\n        if let anchor, index + 1 == anchor.parts.count { _ = try verifyIdentity(fd, anchor.id) }\n    }\n    return fd\n}\n\nprivate struct Leaf {\n    let parent: FD\n    let name: String\n    init(_ path: String, _ anchor: Anchor?) throws {\n        let parts = try checkedParts(path)\n        guard let last = parts.last else { throw Failure.denied }\n        parent = try walk(Array(parts.dropLast()), anchor); name = last\n    }\n    init(parent: FD, name: String) { self.parent = parent; self.name = name }\n    func open(_ flags: Int32 = O_RDONLY) throws -> FD { try openChild(parent, name, flags) }\n    func missing() throws -> Bool {\n        var st = stat()\n        if fstatat(parent.raw, name, &st, AT_SYMLINK_NOFOLLOW) == 0 { return false }\n        if errno == ENOENT { return true }\n        throw osError()\n    }\n    func matches(_ file: FD) throws {\n        let st = try file.status()\n        var current = stat()\n        guard fstatat(parent.raw, name, &current, AT_SYMLINK_NOFOLLOW) == 0,\n              current.st_dev == st.st_dev, current.st_ino == st.st_ino else { throw Failure.changed }\n    }\n    func erase(_ file: FD) throws {\n        try matches(file)\n        let flags = try directory(file.status()) ? AT_REMOVEDIR : 0\n        // A name may change after fstatat. Claim it under a fresh private name,\n        // then compare against the open handle again before unlinking anything.\n        let claimed = Leaf(parent: parent, name: ".case-remove-" + uuid())\n        guard renameatx_np(parent.raw, name, parent.raw, claimed.name, UInt32(RENAME_EXCL)) == 0 else { throw osError() }\n        do {\n            try claimed.matches(file)\n            guard unlinkat(parent.raw, claimed.name, flags) == 0 else { throw osError() }\n        } catch {\n            guard renameatx_np(parent.raw, claimed.name, parent.raw, name, UInt32(RENAME_EXCL)) == 0 else { throw Failure.recovery }\n            throw error\n        }\n    }\n    func mkdir(existingOK: Bool = false) throws -> FD {\n        if mkdirat(parent.raw, name, 0o700) != 0 && !(existingOK && errno == EEXIST) { throw osError() }\n        return try open(O_RDONLY | O_DIRECTORY)\n    }\n}\n\nprivate func openPath(_ path: String, _ anchor: Anchor?, _ flags: Int32 = O_RDONLY) throws -> FD {\n    if path == "/" { return try walk([], anchor) }\n    if let anchor, path == anchor.path {\n        // A verified TXT source can be its own anchor. Walk its parents as\n        // directories and bind the opened leaf (file or directory) to the grant.\n        let file = try Leaf(path, nil).open(flags)\n        _ = try verifyIdentity(file, anchor.id)\n        return file\n    }\n    return try Leaf(path, anchor).open(flags)\n}\n\nprivate func info(_ st: stat) -> Object {\n    ["identity": identity(st), "directory": directory(st), "readonly": (st.st_mode & 0o222) == 0, "bytes": st.st_size]\n}\n\nprivate func children(_ fd: FD) throws -> [String] {\n    guard try directory(fd.status()) else { throw Failure.denied }\n    let copy = openat(fd.raw, ".", O_RDONLY | O_CLOEXEC | O_DIRECTORY)\n    guard copy >= 0 else { throw osError() }\n    guard let stream = fdopendir(copy) else { let e = errno; close(copy); throw osError(e) }\n    defer { closedir(stream) }\n    var result = [String]()\n    while true {\n        errno = 0\n        guard let item = readdir(stream) else {\n            if errno != 0 { throw osError() }\n            return result.sorted()\n        }\n        let capacity = Int(item.pointee.d_namlen) + 1\n        let name = withUnsafePointer(to: &item.pointee.d_name) {\n            $0.withMemoryRebound(to: CChar.self, capacity: capacity) { String(validatingUTF8: $0) }\n        }\n        guard let name else { throw Failure.invalid }\n        if name == "." || name ='... 41289 more characters,
+    expected: /sourceImport \? maxSourceFileBytes : 8 \* mib/u,
+    operator: 'match',
+    diff: 'simple'
+  }

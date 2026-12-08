@@ -1,4 +1,5 @@
 import { z } from 'zod';
+import { PUBLISH_MAX_ENTRIES, PUBLISH_MAX_FILE_BYTES, PUBLISH_MAX_MANIFEST_BYTES } from './publication-limits.ts';
 
 const uuid = '[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}';
 const publishedPngName = `(?:${uuid}|[a-f0-9]{64})`;
@@ -17,7 +18,7 @@ const rule = (id: string, kind: string, path: string, pattern: string, mediaType
 export const agentDataPolicy = freeze({
   schemaVersion: 1, policyVersion: 1, id: 'case-redactor-agent-data-v1', defaultDecision: 'deny',
   rootName: '02_Agent脱敏材料', access: 'read-only', versionSelection: 'current-pointer-only',
-  maxArtifacts: 1024, maxTotalBytes: 256 * MiB,
+  maxArtifacts: PUBLISH_MAX_ENTRIES + 2, maxTotalBytes: 8 * 1024 * MiB,
   forbiddenData: ['original-documents', 'raw-ocr', 'reversible-mapping', 'internal-configuration', 'database', 'cache', 'logs', 'keys', 'credentials'],
   requiredChecks: { review: 'approved', sensitiveScan: 'passed', metadataScan: 'passed', linkScan: 'passed', linkType: 'none' },
   trust: 'Main supplies verified declarations; declarations alone do not scan or sanitize bytes.',
@@ -25,12 +26,12 @@ export const agentDataPolicy = freeze({
   rules: [
     rule('instructions','instructions','AGENTS.md','^AGENTS\\.md$','text/markdown','public-control','main-generated',true),
     rule('pointer','pointer','current.json','^current\\.json$','application/json','public-control','main-generated',true),
-    rule('manifest','manifest','versions/<release-id>/manifest.json',`^${release}manifest\\.json$`,'application/json','public-control','main-generated',true),
-    rule('safety-report','safety-report','versions/<release-id>/safety-report.json',`^${release}safety-report\\.json$`,'application/json','public-control','main-generated',true),
-    rule('index','index','versions/<release-id>/案件材料索引.md',`^${release}案件材料索引\\.md$`,'text/markdown','deidentified','main-generated',true),
-    rule('document','document','versions/<release-id>/documents/<artifact-id>.md',`^${release}documents/${uuid}\\.md$`,'text/markdown','deidentified','redaction-pipeline',false),
-    rule('table','table','versions/<release-id>/tables/<artifact-id>.json',`^${release}tables/${uuid}\\.json$`,'application/json','deidentified','redaction-pipeline',false),
-    rule('png','image','versions/<release-id>/assets/<artifact-id>.png',`^${release}assets/${publishedPngName}\\.png$`,'image/png','deidentified','redaction-pipeline',false,8*MiB),
+    rule('manifest','manifest','versions/<release-id>/manifest.json',`^${release}manifest\\.json$`,'application/json','public-control','main-generated',true,PUBLISH_MAX_MANIFEST_BYTES),
+    rule('safety-report','safety-report','versions/<release-id>/safety-report.json',`^${release}safety-report\\.json$`,'application/json','public-control','main-generated',true,PUBLISH_MAX_FILE_BYTES),
+    rule('index','index','versions/<release-id>/案件材料索引.md',`^${release}案件材料索引\\.md$`,'text/markdown','deidentified','main-generated',true,PUBLISH_MAX_FILE_BYTES),
+    rule('document','document','versions/<release-id>/documents/<artifact-id>.md',`^${release}documents/${uuid}\\.md$`,'text/markdown','deidentified','redaction-pipeline',false,PUBLISH_MAX_FILE_BYTES),
+    rule('table','table','versions/<release-id>/tables/<artifact-id>.json',`^${release}tables/${uuid}\\.json$`,'application/json','deidentified','redaction-pipeline',false,PUBLISH_MAX_FILE_BYTES),
+    rule('png','image','versions/<release-id>/assets/<artifact-id>.png',`^${release}assets/${publishedPngName}\\.png$`,'image/png','deidentified','redaction-pipeline',false,PUBLISH_MAX_FILE_BYTES),
     rule('jpeg','image','versions/<release-id>/assets/<artifact-id>.jpg',`^${release}assets/${uuid}\\.jpg$`,'image/jpeg','deidentified','redaction-pipeline',false,8*MiB),
   ],
 });

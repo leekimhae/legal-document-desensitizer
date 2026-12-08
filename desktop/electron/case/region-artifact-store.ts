@@ -3,11 +3,12 @@ import { lstat, readdir } from 'node:fs/promises';
 import { join } from 'node:path';
 import { finalRegionPlanSchema, verifyFinalRegionPlanDigests, type FinalRegionPlan } from '../../shared/final-region-contract.ts';
 import { SENSITIVE_REGION_MAX_JOB_OUTPUT_BYTES,
-  SENSITIVE_REGION_MAX_OUTPUT_BYTES } from '../../shared/region-contract.ts';
+  SENSITIVE_REGION_MAX_OUTPUT_BYTES, SENSITIVE_REGION_MAX_RECEIPT_BYTES, regionBoxPixelCount } from '../../shared/region-contract.ts';
 import { regionManifestSchema, regionWorkerReceiptSchema,
   type RegionManifest } from '../../shared/region-render-contract.ts';
 import { NativePathBroker, PathError, type NativeInfo } from '../paths/native-broker.ts';
 
+const CHUNK = 1024 * 1024;
 const PNG_SIGNATURE = Buffer.from('89504e470d0a1a0a', 'hex');
 const sha = (bytes: Buffer) => createHash('sha256').update(bytes).digest('hex');
 const canonical = (value: unknown): string => JSON.stringify(value, (_key, item) =>
@@ -124,18 +125,28 @@ export async function stageRegionProduct(broker: NativePathBroker, caseRoot: str
   try {
     outputInfo = await broker.inspect(output, { anchor: job, anchorIdentity: jobIdentity });
     if (!outputInfo.directory) throw Error();
-    const expectedNames = ['receipt.json', ...planned.map(({ materialIndex, pageIndex }) =>
-      `page-${String(materialIndex + 1).padStart(4, '0')}-${String(pageIndex + 1).padStart(4, '0')}.png`)];
+    const expectedNames = new Set(['receipt.json', ...planned.map(({ materialIndex, pageIndex }) =>
+      `page-${String(materialIndex + 1).padStart(4, '0')}-${String(pageIndex + 1).padStart(4, '0')}.png`)]);
     const observedNames = await readdir(output);
-    if (observedNames.length !== expectedNames.length
-        || observedNames.some((name) => !expectedNames.includes(name))) throw Error();
-    const receiptInfo = await broker.inspect(join(output, 'receipt.json'),
-      { anchor: output, anchorIdentity: outputInfo.identity });
-    if (receiptInfo.directory || receiptInfo.bytes > 1024 * 1024) throw Error();
-    const bytes = await broker.read(join(output, 'receipt.json'),
-      { anchor: output, anchorIdentity: outputInfo.identity,
-        identity: receiptInfo.identity, maxBytes: 1024 * 1024 });
-    if (bytes.toString('utf8') !== canonical(receipt)) throw Error();
+    if (observedNames.length !== expectedNames.size
+        || observedNames.some((name) => !expectedNames.has(name))) throw Error();
+    const path = join(output, 'receipt.json');
+    const anchor = { anchor: output, anchorIdentity: outputInfo.identity };
+    const info = await broker.inspect(path, anchor);
+    const expected = Buffer.from(canonical(receipt), 'utf8');
+    if (info.directory || info.bytes !== expected.length || info.bytes > SENSITIVE_REGION_MAX_RECEIPT_BYTES)
+      throw Error();
+    const check = { ...anchor, identity: info.identity };
+    if (info.bytes <= CHUNK) {
+      if (!(await broker.read(path, { ...check, maxBytes: CHUNK })).equals(expected)) throw Error();
+    } else {
+      for (let offset = 0; offset < info.bytes; offset += CHUNK) {
+        const part = expected.subarray(offset, offset + CHUNK);
+        const bytes = await broker.readChunk(path, offset, part.length,
+          { ...check, maxBytes: SENSITIVE_REGION_MAX_RECEIPT_BYTES });
+        if (!bytes.equals(part)) throw Error();
+      }
+    }
   } catch { throw new RegionArtifactError(code); }
 
   const pages: RegionManifest['pages'] = [];
@@ -146,6 +157,7 @@ export async function stageRegionProduct(broker: NativePathBroker, caseRoot: str
     const name = `page-${String(materialIndex + 1).padStart(4, '0')}-${String(pageIndex + 1).padStart(4, '0')}.png`;
     if (item.documentId !== material.documentId || item.page !== page.page
         || item.name !== name || item.boxCount !== page.boxes.length
+        || item.boxPixelCount !== regionBoxPixelCount(page.boxes)
         || (item.boxCount === 0 && item.sha256 !== page.imageSha256))
       throw new RegionArtifactError(code);
     total += item.bytes;
@@ -169,13 +181,13 @@ export async function stageRegionProduct(broker: NativePathBroker, caseRoot: str
     const regionInfo = await ensureDirectory(broker, region, candidate, candidateInfo.identity);
     const pageRoot = join(region, 'pages');
     const pageRootInfo = await ensureDirectory(broker, pageRoot, region, regionInfo.identity);
-    for (const item of verified) {
+    for (const [index, item] of verified.entries()) {
       const destination = join(pageRoot, `${item.sha256}.png`);
       if (await present(destination)) {
         await pageInfo(broker, destination, pageRoot, pageRootInfo.identity,
-          { bytes: receipt.pages[verified.indexOf(item)].bytes,
-            sha256: item.sha256, width: pages[verified.indexOf(item)].width,
-            height: pages[verified.indexOf(item)].height },
+          { bytes: receipt.pages[index].bytes,
+            sha256: item.sha256, width: pages[index].width,
+            height: pages[index].height },
           'SENSITIVE_REGION_MANIFEST_TAMPERED');
       } else {
         await broker.copyNew(item.source, destination,

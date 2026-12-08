@@ -1,6 +1,6 @@
 import { z } from 'zod';
 import { SENSITIVE_AUDIT_ENTRY_VERSION, SENSITIVE_AUDIT_ACTIONS, SENSITIVE_AUDIT_OUTCOMES,
-  SENSITIVE_AUDIT_STRUCTURAL_LABELS, SENSITIVE_VAULT_SECRET_LABELS,
+  SENSITIVE_AUDIT_STRUCTURAL_LABELS, SENSITIVE_MAX_CASE_FINDINGS, SENSITIVE_VAULT_SECRET_LABELS,
   sensitiveCategoryIdSchema, SENSITIVE_INTEGRITY_ISSUE_CODES } from './sensitive-contract.ts';
 
 const handle = (max: number) => z.string().min(1).max(max).refine(text => !!text.trim() &&
@@ -35,4 +35,4 @@ const projectionId = z.string().regex(/^[A-Za-z0-9_.-]{1,128}$/u);
 export const auditEntityProjectionSchema = z.strictObject({ entityId: projectionId,
   categoryId: projectionId.max(64), token: z.string().max(40), ordinal: z.number().int().min(0).max(2_147_483_647).nullable() });
 export const auditDocumentProjectionSchema = z.strictObject({ documentId: projectionId,
-  findings: z.array(z.strictObject({ entityId: projectionId.nullable(), suggestedToken: z.string().max(40).nullable() })).max(20_000) });
+  findings: z.array(z.strictObject({ entityId: projectionId.nullable(), suggestedToken: z.string().max(40).nullable() })).max(SENSITIVE_MAX_CASE_FINDINGS) });

@@ -66,7 +66,7 @@ export const SENSITIVE_MANUAL_MAX_SELECTION_LENGTH = 200;
 export const SENSITIVE_MANUAL_MAX_DOCUMENTS = 64;
 export const SENSITIVE_MANUAL_MAX_ACTOR = 64;
 export const SENSITIVE_MANUAL_MAX_SALT = 256;
-export const SENSITIVE_MANUAL_MAX_TEXT = 1_000_000;
+export const SENSITIVE_MANUAL_MAX_TEXT = 10_000_000;
 export const SENSITIVE_MANUAL_MAX_SALT_FINGERPRINT = 64;
 
 // Pinned as literals rather than checked for being strings: a pin that only asked
@@ -152,7 +152,7 @@ export const sensitiveManualRequestSchema = z.strictObject(requestShape);
 // searching for it - and searching is what would put a repeated line's selection
 // on the wrong copy.
 const paragraphShape = {
-  index: z.number().int().min(0).max(20_000),
+  index: z.number().int().min(0).max(100_000),
   textStart: offsetSchema,
   length: z.number().int().min(0).max(SENSITIVE_MANUAL_MAX_TEXT),
 };
@@ -171,7 +171,7 @@ export const sensitiveManualPageSchema = z.strictObject(pageShape);
 // inside the paragraph it belongs to rather than inside the first paragraph that
 // says the same thing.
 const segmentShape = {
-  paragraphIndex: z.number().int().min(0).max(20_000),
+  paragraphIndex: z.number().int().min(0).max(100_000),
   start: offsetSchema,
   end: offsetSchema,
 };
@@ -184,7 +184,7 @@ const selectionShape = {
   end: offsetSchema,
   text: textSchema,
   length: z.number().int().min(1).max(SENSITIVE_MANUAL_MAX_SELECTION_LENGTH),
-  paragraphCount: z.number().int().min(1).max(20_000),
+  paragraphCount: z.number().int().min(1).max(100_000),
   pages: z.array(pageNumberSchema).max(PDF_OCR_MAX_PAGES),
 };
 export const SENSITIVE_MANUAL_SELECTION_KEYS = Object.keys(selectionShape) as readonly string[];
@@ -217,9 +217,9 @@ const hitShape = {
   end: offsetSchema,
   text: textSchema,
   pages: z.array(pageNumberSchema).max(PDF_OCR_MAX_PAGES),
-  firstParagraph: z.number().int().min(0).max(20_000),
-  lastParagraph: z.number().int().min(0).max(20_000),
-  segments: z.array(sensitiveManualSegmentSchema).min(1).max(20_000),
+  firstParagraph: z.number().int().min(0).max(100_000),
+  lastParagraph: z.number().int().min(0).max(100_000),
+  segments: z.array(sensitiveManualSegmentSchema).min(1).max(100_000),
 };
 export const SENSITIVE_MANUAL_HIT_KEYS = Object.keys(hitShape) as readonly string[];
 export const sensitiveManualHitSchema = z.strictObject(hitShape);
@@ -240,7 +240,7 @@ export const sensitiveManualSubsumedSchema = z.strictObject(subsumedShape);
 const materialShape = {
   documentId: documentIdSchema,
   text: textSchema,
-  paragraphs: z.array(sensitiveManualParagraphSchema).min(1).max(20_000),
+  paragraphs: z.array(sensitiveManualParagraphSchema).min(1).max(100_000),
   pages: z.array(sensitiveManualPageSchema).min(1).max(PDF_OCR_MAX_PAGES).nullable(),
   hits: z.array(sensitiveManualHitSchema).max(SENSITIVE_MANUAL_MAX_HITS_PER_RULE),
 };
@@ -266,11 +266,11 @@ export const sensitiveManualByMaterialSchema = z.strictObject(byMaterialShape);
 const planStatsShape = {
   caseMaterialCount: z.number().int().min(1).max(SENSITIVE_MANUAL_MAX_DOCUMENTS),
   affectedMaterialCount: z.number().int().min(1).max(SENSITIVE_MANUAL_MAX_DOCUMENTS),
-  paragraphCount: z.number().int().min(1).max(SENSITIVE_MANUAL_MAX_DOCUMENTS * 20_000),
+  paragraphCount: z.number().int().min(1).max(SENSITIVE_MANUAL_MAX_DOCUMENTS * 100_000),
   hitCount: z.number().int().min(1).max(SENSITIVE_MANUAL_MAX_HITS_PER_RULE),
   crossMaterial: z.boolean(),
   crossMaterialHitCount: z.number().int().min(1).max(SENSITIVE_MANUAL_MAX_HITS_PER_RULE),
-  subsumedRowCount: z.number().int().min(0).max(20_000),
+  subsumedRowCount: z.number().int().min(0).max(100_000),
   selectionLength: z.number().int().min(1).max(SENSITIVE_MANUAL_MAX_SELECTION_LENGTH),
   redactedCharacterCount: z.number().int().min(1).max(SENSITIVE_MANUAL_MAX_TEXT),
 };
@@ -290,7 +290,7 @@ const planShape = {
   hitCount: z.number().int().min(1).max(SENSITIVE_MANUAL_MAX_HITS_PER_RULE),
   affectedMaterialCount: z.number().int().min(1).max(SENSITIVE_MANUAL_MAX_DOCUMENTS),
   crossMaterialHitCount: z.number().int().min(1).max(SENSITIVE_MANUAL_MAX_HITS_PER_RULE),
-  subsumed: z.array(sensitiveManualSubsumedSchema).max(20_000),
+  subsumed: z.array(sensitiveManualSubsumedSchema).max(100_000),
   planDigest: shas,
   stats: sensitiveManualPlanStatsSchema,
 };
@@ -569,7 +569,7 @@ const draftStatsShape = {
   plainCharacterCount: z.number().int().min(0).max(SENSITIVE_MANUAL_MAX_TEXT * SENSITIVE_MANUAL_MAX_DOCUMENTS),
   draftLength: z.number().int().min(0).max(SENSITIVE_MANUAL_MAX_TEXT * SENSITIVE_MANUAL_MAX_DOCUMENTS),
   sourceLength: z.number().int().min(0).max(SENSITIVE_MANUAL_MAX_TEXT * SENSITIVE_MANUAL_MAX_DOCUMENTS),
-  unplacedRowCount: z.number().int().min(0).max(20_000),
+  unplacedRowCount: z.number().int().min(0).max(100_000),
   affectedMaterialCount: z.number().int().min(0).max(SENSITIVE_MANUAL_MAX_DOCUMENTS),
 };
 export const SENSITIVE_MANUAL_DRAFT_STATS_KEYS = Object.keys(draftStatsShape) as readonly string[];

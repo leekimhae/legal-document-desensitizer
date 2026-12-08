@@ -15,7 +15,7 @@
     "sourceLength": {
       "type": "integer",
       "minimum": 0,
-      "maximum": 1000000
+      "maximum": 33554432
     },
     "sourceDigest": {
       "type": "string",
@@ -24,7 +24,7 @@
     "safeLength": {
       "type": "integer",
       "minimum": 0,
-      "maximum": 1000000
+      "maximum": 33554432
     },
     "safeDigest": {
       "type": "string",
@@ -50,32 +50,32 @@
           "inputLength": {
             "type": "integer",
             "minimum": 0,
-            "maximum": 1000000
+            "maximum": 33554432
           },
           "outputLength": {
             "type": "integer",
             "minimum": 0,
-            "maximum": 1000000
+            "maximum": 33554432
           },
           "findingCount": {
             "type": "integer",
             "minimum": 0,
-            "maximum": 20000
+            "maximum": 100000
           },
           "removedCharacterCount": {
             "type": "integer",
             "minimum": 0,
-            "maximum": 1000000
+            "maximum": 33554432
           },
           "keptReferenceCount": {
             "type": "integer",
             "minimum": 0,
-            "maximum": 20000
+            "maximum": 100000
           },
           "refusedReferenceCount": {
             "type": "integer",
             "minimum": 0,
-            "maximum": 20000
+            "maximum": 100000
           },
           "inputDigest": {
             "type": "string",
@@ -101,7 +101,7 @@
       }
     },
     "findings": {
-      "maxItems": 20000,
+      "maxItems": 100000,
       "type": "array",
       "items": {
         "type": "object",
@@ -141,17 +141,17 @@
           "start": {
             "type": "integer",
             "minimum": 0,
-            "maximum": 1000000
+            "maximum": 33554432
           },
           "end": {
             "type": "integer",
             "minimum": 0,
-            "maximum": 1000000
+            "maximum": 33554432
           },
           "length": {
             "type": "integer",
             "minimum": 1,
-            "maximum": 1000000
+            "maximum": 33554432
           },
           "removals": {
             "minItems": 1,
@@ -163,12 +163,12 @@
                 "start": {
                   "type": "integer",
                   "minimum": 0,
-                  "maximum": 1000000
+                  "maximum": 33554432
                 },
                 "end": {
                   "type": "integer",
                   "minimum": 0,
-                  "maximum": 1000000
+                  "maximum": 33554432
                 }
               },
               "required": [
@@ -266,22 +266,22 @@
         "sourceCharacterCount": {
           "type": "integer",
           "minimum": 0,
-          "maximum": 1000000
+          "maximum": 33554432
         },
         "safeCharacterCount": {
           "type": "integer",
           "minimum": 0,
-          "maximum": 1000000
+          "maximum": 33554432
         },
         "removedCharacterCount": {
           "type": "integer",
           "minimum": 0,
-          "maximum": 1000000
+          "maximum": 33554432
         },
         "findingCount": {
           "type": "integer",
           "minimum": 0,
-          "maximum": 20000
+          "maximum": 100000
         },
         "kindCount": {
           "type": "integer",
@@ -304,17 +304,17 @@
         "keptReferenceCount": {
           "type": "integer",
           "minimum": 0,
-          "maximum": 20000
+          "maximum": 100000
         },
         "refusedReferenceCount": {
           "type": "integer",
           "minimum": 0,
-          "maximum": 20000
+          "maximum": 100000
         },
         "referenceCount": {
           "type": "integer",
           "minimum": 0,
-          "maximum": 20000
+          "maximum": 100000
         }
       },
       "required": [

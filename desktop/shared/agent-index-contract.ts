@@ -31,6 +31,7 @@
 // acceptance feeds each one a lie rather than trusting a refinement that is never
 // asked anything.
 import { z } from 'zod';
+import { PUBLISH_MAX_ENTRIES, PUBLISH_MAX_FILE_BYTES } from './publication-limits.ts';
 
 export const AGENT_INDEX_VERSION = 'agent-index-v1';
 
@@ -138,8 +139,8 @@ export const AGENT_INDEX_FACTS_CLOSE = '--- end facts ---';
 export const AGENT_INDEX_PATH_ORDER = 'utf8-bytes';
 export const AGENT_INDEX_PATH_CASE = process.platform === 'win32' ? 'insensitive' : 'sensitive';
 export const AGENT_INDEX_DIGEST_RULE = 'sha256-over-bytes-as-they-are-on-disk';
-export const AGENT_INDEX_MAX_ENTRIES = 512;
-export const AGENT_INDEX_MAX_FILE_BYTES = 1_048_576;
+export const AGENT_INDEX_MAX_ENTRIES = PUBLISH_MAX_ENTRIES;
+export const AGENT_INDEX_MAX_FILE_BYTES = PUBLISH_MAX_FILE_BYTES;
 
 // ---------------------------------------------------------------------------
 // One request, as far as a string can be read

@@ -1,3 +1,4 @@
+import { PUBLISH_MAX_FILE_BYTES } from '../../shared/publication-limits.ts';
 import { createHash } from 'node:crypto';
 import { join } from 'node:path';
 import { publishPointerSchema, releaseManifestSchema } from '../../shared/atomic-release-contract.ts';
@@ -16,8 +17,8 @@ import {runReleaseSignV2} from './release-sign-v2.ts';
 const sha = (bytes: Buffer) => createHash('sha256').update(bytes).digest('hex');
 async function readBound(broker: NativePathBroker, root: string, relative: string) {
   const anchor = await broker.inspect(root);
-  return await broker.read(join(root, ...relative.split('/')),
-    { anchor: root, anchorIdentity: anchor.identity, maxBytes: 1_048_576 });
+  return await broker.readBounded(join(root, ...relative.split('/')),
+    { anchor: root, anchorIdentity: anchor.identity, maxBytes: PUBLISH_MAX_FILE_BYTES });
 }
 async function publishedSnapshot(broker: NativePathBroker, publishRoot: string,
   expected?: ReleaseSignInput) {
@@ -40,9 +41,9 @@ async function publishedSnapshot(broker: NativePathBroker, publishRoot: string,
 export async function reportReading(broker: NativePathBroker, safeText: SafeTextPackageReference) {
   const reference = safeText.files.find(file => file.name === 'safety-report.json');
   if (!reference) throw new SidecarError('SENSITIVE_SIGN_REPORT_ABSENT');
-  const raw = await broker.read(join(safeText.packagePath, reference.name), {
+  const raw = await broker.readBounded(join(safeText.packagePath, reference.name), {
     anchor: safeText.packagePath, anchorIdentity: safeText.packageIdentity,
-    identity: reference.identity, maxBytes: 1_048_576 });
+    identity: reference.identity, maxBytes: PUBLISH_MAX_FILE_BYTES });
   if (raw.length !== reference.bytes || sha(raw) !== reference.sha256)
     throw new SidecarError('SENSITIVE_SIGN_REPORT_DRIFT');
   return JSON.parse(raw.toString('utf8')) as Record<string, unknown>;

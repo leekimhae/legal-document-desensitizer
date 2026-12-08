@@ -211,9 +211,9 @@ def _body_blocks(container):
             raise ValueError('UNSUPPORTED_DOCX_STRUCTURE')
 
 
-def docx_to_html(data: bytes) -> str:
+def docx_to_html(data: bytes, *, main_xml_limit=16 * 1024**2) -> str:
     with zipfile.ZipFile(io.BytesIO(data)) as archive:
-        _validate_archive(archive)
+        _validate_archive(archive, main_xml_limit=main_xml_limit)
         doc_root = _load_xml(archive, 'word/document.xml')
         body = doc_root.find(W + 'body')
         if body is None:

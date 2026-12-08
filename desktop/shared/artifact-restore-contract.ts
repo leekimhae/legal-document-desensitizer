@@ -3,7 +3,9 @@ import { correlationId, uuidSchema } from './ipc-contract.ts';
 import { caseLabelSchema } from './workspace-contract.ts';
 
 export const artifactRestoreChannel = 'case-redactor:artifact-restore-v1';
-export const artifactTextLimit = 1_048_576;
+export const artifactTextLimit = 32 * 1024 * 1024;
+export const artifactFileLimit = artifactTextLimit;
+export const artifactWordWireLimit = 256 * 1024 * 1024;
 const text = z.string().min(1).max(artifactTextLimit);
 export const artifactBatchLimit = 64;
 const envelope = { protocolVersion: z.literal(1), requestId: uuidSchema };
@@ -44,7 +46,7 @@ export const artifactRestoreMessages = {
   OUTPUT_WRITE: '无法保存复敏文件。请在有写入权限的本机私有目录中新建 .docx、.md 或 .txt 文件。',
   CASE_UNAVAILABLE: '当前案件目录或发布记录未通过校验。请保留案件目录，重新打开本案后重试。',
   FILE_ERROR: '文件无法安全读取或写入。请确认格式受支持，并选择本机普通目录和一个尚不存在的新文件名。',
-  FILE_LIMIT: '文件超出本机处理范围。输入文件最多 32 MiB，复敏正文最多 1 MiB（UTF-8）。',
+  FILE_LIMIT: '文件超出本机处理范围。输入文件、复敏正文（UTF-8）和生成的 Word 文件最多 32 MiB。',
   BATCH_LIMIT: '所选范围太大。每批最多 64 份文件，文件夹最多检查 4096 项、32 层子目录。请缩小选择范围。',
   NO_FILES: '所选文件夹中没有可处理的普通 .md、.txt 或 .docx 文件。',
   MATCH_WARNING: '当前项目与产物的代称匹配度过低，已按选择跳过。请核对案件代号。',
@@ -72,10 +74,14 @@ declare global { interface Window { caseRestore: ArtifactRestoreBridge } }
 export function restoreFailure(requestId: string | null, code: ArtifactRestoreCode): ArtifactRestoreResponse {
   return { protocolVersion: 1, requestId, ok: false, error: { code, message: artifactRestoreMessages[code] } };
 }
+export function restoreRequestFailure(requestId: string | null, error: z.ZodError): ArtifactRestoreResponse {
+  const oversizedText = error.issues.some(issue => issue.code === 'too_big' && issue.path[0] === 'text');
+  return restoreFailure(requestId, oversizedText ? 'FILE_LIMIT' : 'INVALID_REQUEST');
+}
 export function createArtifactRestoreBridge(invoke: (channel: string, input: unknown) => Promise<unknown>): ArtifactRestoreBridge {
   return Object.freeze({ async request(raw: ArtifactRestoreRequest) {
     const request = artifactRestoreRequestSchema.safeParse(raw);
-    if (!request.success) return restoreFailure(correlationId(raw), 'INVALID_REQUEST');
+    if (!request.success) return restoreRequestFailure(correlationId(raw), request.error);
     const id = request.data.requestId;
     try {
       const response = artifactRestoreResponseSchema.safeParse(await invoke(artifactRestoreChannel, request.data));

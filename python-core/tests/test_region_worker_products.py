@@ -25,8 +25,10 @@ def digest(data):
     return hashlib.sha256(data).hexdigest()
 
 
-def prepare(root, *, all_keep=False, mixed=False):
-    if mixed:
+def prepare(root, *, all_keep=False, mixed=False, fixture=None):
+    if fixture is not None:
+        materials, receipt, decision, draft, documents = fixture
+    elif mixed:
         materials, receipt, decision, draft, documents = mixed_case()
     else:
         materials, receipt, decision, draft = case(all_keep=all_keep)
@@ -175,9 +177,9 @@ class RegionFiles(unittest.TestCase):
         self.assertEqual(caught.exception.code, 'SENSITIVE_REGION_REGION_STALE')
         self.assertFalse((self.job / 'region-output').exists())
 
-    def test_declared_page_over_four_mib_has_named_resource_refusal(self):
+    def test_declared_page_over_ocr_file_limit_has_named_resource_refusal(self):
         forged = copy.deepcopy(self.index)
-        forged['pages'][0]['bytes'] = 4 * 1024 * 1024 + 1
+        forged['pages'][0]['bytes'] = regions.MAX_IMAGE_BYTES + 1
         body = json.dumps(forged, ensure_ascii=False, separators=(',', ':')).encode('utf-8')
         (self.job / 'region-input' / 'index.json').write_bytes(body)
         changed = copy.deepcopy(self.request)

@@ -264,17 +264,8 @@ test('the refusal vocabulary is a closed set, in both directions', () => {
   // code without a sentence reaches them as a bare identifier, which is the
   // failure mode the case channel already records for its own table.
   //
-  // Two codes are exceptions, and they are named rather than excused: the case
-  // channel's passthrough admits the scan family while `caseErrorMessages` never
-  // carried its two sentences (`case-contract.ts:124-160` spreads eleven message
-  // tables and not the scan one).  That hole is *inherited*, not introduced here -
-  // `SENSITIVE_TEXT_INVALID` cannot be raised by any 04a action - and it is
-  // reported as a debt rather than silently patched, because the text belongs to
-  // the scan contract's owner.  Held as an exact set, so a *new* hole fails this
-  // board while the two known ones stay visible.
-  const KNOWN_UNLABELLED = ['SENSITIVE_SCAN_LIMIT_EXCEEDED', 'SENSITIVE_TEXT_INVALID'];
   const unlabelled = [...admitted].filter((code) => !releaseErrorMessages[code]).sort();
-  assert.deepEqual(unlabelled, KNOWN_UNLABELLED,
+  assert.deepEqual(unlabelled, [],
     'a newly admitted code with no sentence is a refusal that would read as an identifier');
   for (const code of admitted) {
     const refusal = releaseFailure(UUID, code);

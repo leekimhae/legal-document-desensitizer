@@ -7,7 +7,7 @@ const module = await import('../../desktop/electron/ipc/sidecar-codec.ts').catch
   throw error;
 });
 const contracts = await import('../../desktop/shared/sidecar-contract.ts');
-const { PUBLISH_CHECKPOINTS } = await import('../../desktop/shared/atomic-release-contract.ts');
+const { PUBLISH_CHECKPOINTS, PUBLISH_MAX_ENTRIES } = await import('../../desktop/shared/atomic-release-contract.ts');
 const request = () => ({
   protocolVersion: 1, type: 'request', requestId: randomUUID(), jobId: randomUUID(), caseId: randomUUID(),
   method: 'core.status', params: {}, timeoutMs: 100,
@@ -119,7 +119,7 @@ test('a named sensitive-engine refusal crosses the worker frame unchanged', () =
 test('invalid lengths, UTF-8, JSON, schemas and truncation permanently poison a decoder', () => {
   const input = request();
   const oversized = Buffer.alloc(4);
-  oversized.writeUInt32BE(64 * 1024 * 1024 + 1);
+  oversized.writeUInt32BE(contracts.MAX_CASE_FRAME_BYTES + 1);
   for (const bytes of [
     Buffer.alloc(4), oversized, rawFrame(Buffer.from([0xc0, 0xaf])),
     rawFrame(Buffer.from('not json')), rawFrame({ ...input, secret: 'private' }),
@@ -174,7 +174,7 @@ test('publish sidecar methods require pinned root, a closed operation and no fra
   assert.deepEqual(new module.FrameDecoder().push(rawFrame(terminal)), [terminal]);
   for (const receipt of [
     { ...terminal.result.receipt, ledger: { entries: [] } },
-    { ...terminal.result.receipt, versions: Array.from({ length: 513 }, () => randomUUID()) },
+    { ...terminal.result.receipt, versions: Array.from({ length: PUBLISH_MAX_ENTRIES + 1 }, () => randomUUID()) },
     { ...terminal.result.receipt, versions: ['foreign-release'] },
   ]) assert.throws(() => new module.FrameDecoder().push(rawFrame({ ...terminal,
     result: { ...terminal.result, receipt } })), { message: 'PROTOCOL_ERROR' });

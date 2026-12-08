@@ -1,3 +1,4 @@
+import { PUBLISH_MAX_ENTRIES } from '../../shared/publication-limits.ts';
 import { createHash, randomUUID } from 'node:crypto';
 import { mkdir } from 'node:fs/promises';
 import { join } from 'node:path';
@@ -6,7 +7,7 @@ import {signatureRecordV2Schema} from '../../shared/signature-v2-contract.ts';
 import { digestSchema } from '../../shared/case-contract.ts';
 import { uuidSchema } from '../../shared/ipc-contract.ts';
 import { releaseReviewerSchema } from '../../shared/release-actions-contract.ts';
-import { signatureParamsSchema, sidecarRequestSchema, caseEngineResultSchema }
+import { MAX_CASE_FRAME_BYTES, signatureParamsSchema, sidecarRequestSchema, caseEngineResultSchema }
   from '../../shared/sidecar-contract.ts';
 import { SENSITIVE_POLICY_VERSION, SENSITIVE_RULE_SET_VERSION, supportedRecognitionVersionSchema, SENSITIVE_SIGN_RECORD_VERSION }
   from '../../shared/sensitive-contract.ts';
@@ -21,7 +22,7 @@ export const signatureRecordSchema = z.strictObject({
   ruleSetVersion: supportedRecognitionVersionSchema,
   policyVersion: z.literal(SENSITIVE_POLICY_VERSION), reportDigest: digestSchema,
   reportDocumentCount: z.number().int().min(0), reportRefusedCount: z.literal(0),
-  materialCount: z.number().int().min(1).max(4096), materialRoot: digestSchema,
+  materialCount: z.number().int().min(1).max(PUBLISH_MAX_ENTRIES), materialRoot: digestSchema,
   signedAt: z.string().regex(/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d{1,6})?Z$/u),
   correlationId: z.string().min(1).max(64), recordDigest: z.string().regex(/^[a-f0-9]{32}$/u),
 });
@@ -46,7 +47,7 @@ export async function runSignatureCalculation(deps: { installRoot: string; recov
   const frame = sidecarRequestSchema.parse({ protocolVersion: 1, type: 'request',
     requestId: randomUUID(), jobId, caseId: workspaceId, method: 'sensitive.signature',
     params, timeoutMs: 60_000 });
-  if (Buffer.byteLength(JSON.stringify(frame), 'utf8') > 1_048_576)
+  if (Buffer.byteLength(JSON.stringify(frame), 'utf8') > MAX_CASE_FRAME_BYTES)
     throw new SidecarError('RESOURCE_LIMIT');
   await mkdir(deps.recoveryRoot, { recursive: true });
   const host = new NativeHostTransport(deps.installRoot);

@@ -20,7 +20,7 @@ public static partial class Broker {
         internal int Written;
     }
     static readonly Dictionary<string,HeldFile> HeldFiles = new Dictionary<string,HeldFile>();
-    const int HeldLimit = 6144;
+    const int HeldLimit = 20480;
     const int HeldChunkBytes = 1024 * 1024;
     const int CaseContainerMaxBytes = 132 * HeldChunkBytes;
     static HeldUpload CurrentUpload;
@@ -183,7 +183,7 @@ public static partial class Broker {
                 if (length > maximum) Fail("PATH_LIMIT");
             } else {
                 length = Long(input,"expectedBytes");
-                long maximum = op == "hold-source-file" ? MaxSourceFileBytes : 1048576;
+                long maximum = op == "hold-source-file" ? MaxSourceFileBytes : MaxPublicationFile;
                 if (length > maximum || Size(lease.Info) > maximum) Fail("PATH_LIMIT");
                 if (Size(lease.Info) != length) Fail("PATH_CHANGED");
             }
@@ -197,7 +197,7 @@ public static partial class Broker {
             lease.Info = Check(lease.Handle,path);
             if (Size(lease.Info) != length) Fail("PATH_CHANGED");
             string id = Guid.NewGuid().ToString("D");
-            var held = new HeldFile {Lease=lease,Bytes=length,Digest=digest,MayDelete=created || op == "hold-owned-file",ChunkReadable=chunked};
+            var held = new HeldFile {Lease=lease,Bytes=length,Digest=digest,MayDelete=created || op == "hold-owned-file",ChunkReadable=chunked || op == "hold-file"};
             var result = HeldInfo(id,held);
             if (observed) {
                 result.Add("present",true);

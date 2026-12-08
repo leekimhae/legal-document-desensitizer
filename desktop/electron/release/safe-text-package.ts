@@ -35,13 +35,16 @@ async function namesMatch(path: string, expected: readonly string[]): Promise<vo
 
 /** A report digest is an internal field, not its file SHA-256. Check that the
  * sealed file itself carries the receipt's release and report IDs. */
-async function verifyReport(broker: Pick<NativePathBroker, 'read'>,
+async function verifyReport(broker: Pick<NativePathBroker, 'read' | 'readBounded'>,
   packagePath: string, packageIdentity: string,
   report: SafeTextPackageReference['files'][number], releaseId: string,
   reportDigest: string): Promise<void> {
-  const bytes = await broker.read(join(packagePath, 'safety-report.json'), {
+  const path = join(packagePath, 'safety-report.json');
+  const check = {
     anchor: packagePath, anchorIdentity: packageIdentity,
-    identity: report.identity, maxBytes: MAX_FILE_BYTES });
+    identity: report.identity };
+  const bytes = report.bytes <= 1024 * 1024 ? await broker.read(path, check)
+    : await broker.readBounded(path, { ...check, maxBytes: MAX_FILE_BYTES });
   if (bytes.length !== report.bytes ||
       createHash('sha256').update(bytes).digest('hex') !== report.sha256) drift();
   let parsed: unknown;
@@ -52,7 +55,7 @@ async function verifyReport(broker: Pick<NativePathBroker, 'read'>,
       (parsed as Record<string, unknown>).reportDigest !== reportDigest) drift();
 }
 
-async function inspectPackage(broker: Pick<NativePathBroker, 'inspect' | 'hash' | 'read'>,
+async function inspectPackage(broker: Pick<NativePathBroker, 'inspect' | 'hash' | 'read' | 'readBounded'>,
   reference: SafeTextPackageReference): Promise<void> {
   const outputPath = dirname(reference.packagePath);
   const packageInfo = await broker.inspect(reference.packagePath,
@@ -98,7 +101,7 @@ async function inspectPackage(broker: Pick<NativePathBroker, 'inspect' | 'hash' 
  * anything is made readable to the publisher. Paths are derived from the job;
  * neither the worker nor a caller may pick a file elsewhere in the case. */
 export async function verifySafeTextPackage(
-  broker: Pick<NativePathBroker, 'inspect' | 'hash' | 'read'>,
+  broker: Pick<NativePathBroker, 'inspect' | 'hash' | 'read' | 'readBounded'>,
   outputDirectory: string, outputIdentity: string,
   expected: { releaseId: string; contextDigest: string }, raw: unknown,
 ): Promise<SafeTextPackageReference> {
@@ -138,7 +141,7 @@ export async function verifySafeTextPackage(
 /** Revalidate before handing the reference to a publisher grant. The publisher
  * repeats these checks at actual read, closing a later write/swap window. */
 export async function recheckSafeTextPackage(
-  broker: Pick<NativePathBroker, 'inspect' | 'hash' | 'read'>,
+  broker: Pick<NativePathBroker, 'inspect' | 'hash' | 'read' | 'readBounded'>,
   reference: SafeTextPackageReference): Promise<void> {
   try { await inspectPackage(broker, reference); }
   catch { drift(); }

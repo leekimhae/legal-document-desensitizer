@@ -8,6 +8,7 @@ import { SENSITIVE_REGION_MAX_OUTPUT_BYTES } from '../../shared/region-contract.
 import { agentPointerSchema, classifyAgentPath, isAgentReadPathAllowed } from '../../shared/agent-policy.ts';
 import { generatedAgentInstructionText } from '../../shared/agent-instructions.ts';
 import { PUBLISH_MAX_ENTRIES, PUBLISH_MAX_FILE_BYTES, PUBLISH_MAX_SAFE_PAGES, releaseManifestSchema } from '../../shared/atomic-release-contract.ts';
+import { PUBLISH_MAX_MANIFEST_BYTES } from '../../shared/publication-limits.ts';
 import type { WorkspaceStore } from '../workspace/workspace-store.ts';
 import { atomicWrite } from '../workspace/atomic-file.ts';
 import { importedInputs } from '../import/import-store.ts';
@@ -103,7 +104,7 @@ async function scanSafePageAcl(broker: NativePathBroker, directory: Resource): P
   }
   return files.sort((left, right) => left.path.localeCompare(right.path));
 }
-const MAX_AGENT_ACL_SCAN = 4096;
+const MAX_AGENT_ACL_SCAN = PUBLISH_MAX_ENTRIES + 8;
 async function scanAgentAcl(broker: NativePathBroker, version: Resource): Promise<{ directories: Resource[]; files: Resource[] }> {
   const directories: Resource[] = [], files: Resource[] = [];
   async function collect(parent: Resource, depth: number): Promise<void> {
@@ -456,8 +457,8 @@ export class PathGrantService {
           anchor: versionsPath, anchorIdentity: versionsInfo.identity };
         const manifestPath = join(versionPath, 'manifest.json');
         let manifestBytes: Buffer;
-        try { manifestBytes = await this.broker.read(manifestPath,
-          { anchor: versionPath, anchorIdentity: versionInfo.identity }); }
+        try { manifestBytes = await this.broker.readBounded(manifestPath,
+          { anchor: versionPath, anchorIdentity: versionInfo.identity, maxBytes: PUBLISH_MAX_FILE_BYTES }); }
         catch { deny('PATH_CHANGED'); }
         const manifestDigest = createHash('sha256').update(manifestBytes).digest('hex');
         if (manifestDigest !== pointer.manifestSha256) deny('PATH_CHANGED');
@@ -649,7 +650,7 @@ export class PathGrantService {
       const manifest = agent.files.find(resource => resource.path === join(agent.version.path, 'manifest.json'));
       if (!manifest) deny('PATH_CHANGED');
       const digest = await this.broker.hash(manifest.path,
-        { ...check(manifest), identity: manifest.identity, maxBytes: 1048576 });
+        { ...check(manifest), identity: manifest.identity, maxBytes: PUBLISH_MAX_MANIFEST_BYTES });
       if (digest !== agent.manifestSha256) deny('PATH_CHANGED');
     } catch { deny('PATH_CHANGED'); }
   }
@@ -680,7 +681,7 @@ export class PathGrantService {
         if (relative !== 'manifest.json' && !entry) deny();
         const file = agent.files.find(resource => resource.path === path);
         if (!file) deny('PATH_CHANGED');
-        try { data = await this.broker.read(path, { ...check(file), identity: file.identity }); }
+        try { data = await this.broker.readBounded(path, { ...check(file), identity: file.identity, maxBytes: PUBLISH_MAX_FILE_BYTES }); }
         catch { deny('PATH_CHANGED'); }
         const digest = createHash('sha256').update(data).digest('hex');
         if (relative === 'manifest.json' ? digest !== agent.manifestSha256

@@ -1,10 +1,10 @@
 import { z } from 'zod';
 import {
-  SENSITIVE_REGION_MAX_DOCUMENTS, SENSITIVE_REGION_MAX_PAGES,
+  SENSITIVE_REGION_MAX_CASE_PAGES, SENSITIVE_REGION_MAX_DOCUMENTS, SENSITIVE_REGION_MAX_PAGES,
   SENSITIVE_REGION_MAX_SIDE,
   SENSITIVE_REGION_MAX_BLOCKS_PER_PAGE,
 } from './region-contract.ts';
-import { SENSITIVE_RESOLUTION_VERSION, type CaseScanReceipt,
+import { SENSITIVE_MAX_CASE_FINDINGS, SENSITIVE_RESOLUTION_VERSION, type CaseScanReceipt,
   type SensitiveResolutionReceipt } from './sensitive-contract.ts';
 
 export const FINAL_REGIONS_VERSION = 'sensitive-final-regions-v1';
@@ -20,7 +20,7 @@ const fill = z.tuple([z.literal(0), z.literal(0), z.literal(0), z.literal(255)])
 const box = z.strictObject({
   blockId, page: z.number().int().min(1).max(SENSITIVE_REGION_MAX_PAGES),
   bbox, fill,
-  rowIds: z.array(rowId).max(SENSITIVE_REGION_MAX_BLOCKS_PER_PAGE),
+  rowIds: z.array(rowId).max(SENSITIVE_MAX_CASE_FINDINGS),
   ruleIds: z.array(ruleId).max(SENSITIVE_REGION_MAX_BLOCKS_PER_PAGE),
 }).refine((value) => value.rowIds.length + value.ruleIds.length > 0,
   'A final box must name a standing decision or manual rule');
@@ -49,6 +49,8 @@ export const finalRegionPlanSchema = z.strictObject({
   if (value.publishable !== (value.blockers.length === 0)
       || new Set(value.blockers).size !== value.blockers.length)
     issue('Blockers and publishability disagree');
+  if (value.materials.reduce((total, item) => total + item.pages.length, 0) > SENSITIVE_REGION_MAX_CASE_PAGES)
+    issue('Too many pages in the case');
   const documents = new Set<string>();
   for (const item of value.materials) {
     if (documents.has(item.documentId)) issue('Duplicate document');

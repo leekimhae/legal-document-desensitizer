@@ -7,12 +7,15 @@ import { ocrResultSchema } from './ocr-contract.ts';
 import { releaseRecoverViewSchema, releaseStatusViewSchema, recoveryWarningViewSchema,
   recoveryGrantViewSchema, recoveryGrantIdSchema, releaseReviewerSchema,
   accessMaterialDisplaySchema } from './release-actions-contract.ts';
-import { PUBLISH_CHECKPOINTS, PUBLISH_MAX_SAFE_PAGES } from './atomic-release-contract.ts';
+import { PUBLISH_CHECKPOINTS, PUBLISH_MAX_ENTRIES, PUBLISH_MAX_FILE_BYTES, PUBLISH_MAX_SAFE_PAGES } from './atomic-release-contract.ts';
 import { SENSITIVE_VAULT_MAX_RECORDS, SENSITIVE_VAULT_MAX_VALUES } from './sensitive-contract.ts';
+import { PUBLISH_MAX_MANIFEST_BYTES } from './publication-limits.ts';
+import { SENSITIVE_REGION_MAX_INDEX_BYTES } from './region-contract.ts';
+import { CASE_CONTAINER_MAX_BYTES } from './case-storage-limits.ts';
 import { auditEntityProjectionSchema, auditDocumentProjectionSchema } from './release-audit-contract.ts';
 
 export const MAX_FRAME_BYTES = 1_048_576;
-export const MAX_CASE_FRAME_BYTES = 64 * 1024 * 1024;
+export const MAX_CASE_FRAME_BYTES = 96 * 1024 * 1024;
 export function sidecarRequestLimitCode(method: unknown) {
   switch (method) {
     case 'sensitive.scan': return 'SENSITIVE_SCAN_LIMIT_EXCEEDED';
@@ -23,6 +26,14 @@ export function sidecarRequestLimitCode(method: unknown) {
     case 'sensitive.region-final-plan':
     case 'sensitive.region-render':
     case 'sensitive.publish-safe-text':
+    case 'sensitive.signature':
+    case 'sensitive.recovery-session':
+    case 'sensitive.audit-verify':
+    case 'publish.inspect':
+    case 'publish.recover':
+    case 'publish.plan':
+    case 'publish.prepare':
+    case 'publish.publish':
       return 'RESOURCE_LIMIT';
     default: return undefined;
   }
@@ -84,7 +95,7 @@ const renderRegionRequest=z.strictObject({...identity,type:z.literal('request'),
   params:caseInput,timeoutMs:z.number().int().min(1).max(1800000)});
 const digest=z.string().regex(/^[a-f0-9]{64}$/);
 const safeTextReference=z.strictObject({
-  indexSha256:digest,indexBytes:z.number().int().min(1).max(32*1024*1024),
+  indexSha256:digest,indexBytes:z.number().int().min(1).max(SENSITIVE_REGION_MAX_INDEX_BYTES),
   indexIdentity:fileIdentity,releaseId:uuidSchema,expectedContextDigest:digest,
 });
 const safeTextRequest=z.strictObject({...identity,type:z.literal('request'),
@@ -119,7 +130,7 @@ const rollbackPublishRequest=z.strictObject({...identity,type:z.literal('request
   params:publishRoot.extend({releaseId:uuidSchema}),timeoutMs:z.number().int().min(1).max(1800000)});
 const safeTextBoundFileSchema=z.strictObject({
   name:z.string().regex(/^(?:documents\/[a-f0-9]{8}-[a-f0-9]{4}-4[a-f0-9]{3}-[89ab][a-f0-9]{3}-[a-f0-9]{12}\.md|safety-report\.json)$/),
-  bytes:z.number().int().min(0).max(8_388_608),sha256:digest,identity:fileIdentity,
+  bytes:z.number().int().min(0).max(PUBLISH_MAX_FILE_BYTES),sha256:digest,identity:fileIdentity,
 });
 export const sealedSafeTextPackageSchema=z.strictObject({
   packagePath:absolutePath.regex(/[\\/]02_解析中间产物[\\/][a-f0-9]{8}-[a-f0-9]{4}-4[a-f0-9]{3}-[89ab][a-f0-9]{3}-[a-f0-9]{12}[\\/]publish-safe-text$/u),
@@ -134,21 +145,21 @@ export const sealedSafeTextPackageSchema=z.strictObject({
 export const publishSealedRequest=z.strictObject({...identity,type:z.literal('request'),method:z.literal('publish.publish'),
   params:publishRoot.extend({releaseId:uuidSchema,sourcePlanDigest:digest,indexDigest:digest,
     reportDigest:digest,safeText:sealedSafeTextPackageSchema,
-    safePages:z.array(z.strictObject({sha256:digest,bytes:z.number().int().min(1).max(8_388_608),
+    safePages:z.array(z.strictObject({sha256:digest,bytes:z.number().int().min(1).max(PUBLISH_MAX_FILE_BYTES),
       identity:fileIdentity})).max(PUBLISH_MAX_SAFE_PAGES)}),timeoutMs:z.number().int().min(1).max(1800000)});
 const publicationBindingSchema=z.strictObject({workspaceId:uuidSchema,epochId:uuidSchema});
 export const publishPlanRequest=z.strictObject({...identity,type:z.literal('request'),method:z.literal('publish.plan'),
   params:z.strictObject({releaseId:uuidSchema,safeText:sealedSafeTextPackageSchema,
     publicationBinding:publicationBindingSchema.optional(),
-    safePages:z.array(z.strictObject({sha256:digest,bytes:z.number().int().min(1).max(8_388_608),
+    safePages:z.array(z.strictObject({sha256:digest,bytes:z.number().int().min(1).max(PUBLISH_MAX_FILE_BYTES),
       identity:fileIdentity})).max(PUBLISH_MAX_SAFE_PAGES)}),timeoutMs:z.number().int().min(1).max(1800000)})
   .refine(value=>!value.params.publicationBinding||value.params.publicationBinding.workspaceId===value.caseId);
 export const publishPrepareRequest=z.strictObject({...identity,type:z.literal('request'),method:z.literal('publish.prepare'),
   params:z.strictObject({releaseId:uuidSchema,sourcePlanDigest:digest,indexDigest:digest,reportDigest:digest,
     publicationBinding:publicationBindingSchema,candidate:z.strictObject({path:absolutePath,identity:fileIdentity,
-      files:z.array(z.strictObject({name:z.string().regex(/^(safety-report\.json|案件材料索引\.md|documents\/[a-f0-9-]{36}\.md|assets\/[a-f0-9]{64}\.png)$/),identity:fileIdentity})).min(3).max(512)}),
+      files:z.array(z.strictObject({name:z.string().regex(/^(safety-report\.json|案件材料索引\.md|documents\/[a-f0-9-]{36}\.md|assets\/[a-f0-9]{64}\.png)$/),identity:fileIdentity})).min(3).max(PUBLISH_MAX_ENTRIES)}),
     safeText:sealedSafeTextPackageSchema,safePages:z.array(z.strictObject({sha256:digest,
-      bytes:z.number().int().min(1).max(8_388_608),identity:fileIdentity})).max(PUBLISH_MAX_SAFE_PAGES)}),
+      bytes:z.number().int().min(1).max(PUBLISH_MAX_FILE_BYTES),identity:fileIdentity})).max(PUBLISH_MAX_SAFE_PAGES)}),
   timeoutMs:z.number().int().min(1).max(1800000)})
   .refine(value=>value.params.publicationBinding.workspaceId===value.caseId)
   .refine(value=>{const expected=new Set([...value.params.safeText.files.map(file=>file.name),
@@ -158,7 +169,7 @@ export const publishPrepareRequest=z.strictObject({...identity,type:z.literal('r
 const agentMaterialRelativePath=z.string().regex(/^documents\/[a-f0-9]{8}-[a-f0-9]{4}-4[a-f0-9]{3}-[89ab][a-f0-9]{3}-[a-f0-9]{12}\.md$/);
 export const agentMaterialParamsSchema=z.strictObject({
   filePath:absolutePath,fileIdentity,relativePath:agentMaterialRelativePath,
-  sourceSha256:digest,sourceBytes:z.number().int().min(0).max(1_048_576),releaseId:uuidSchema,
+  sourceSha256:digest,sourceBytes:z.number().int().min(0).max(MAX_FRAME_BYTES),releaseId:uuidSchema,
 }).refine((params)=>{
   const parts = params.filePath.split(/[\\/]/u);
   return isPublishRootName(parts.at(-5) ?? '') && parts.every(part => !/[. ]$/u.test(part))
@@ -169,10 +180,10 @@ const agentMaterialRequest=z.strictObject({...identity,type:z.literal('request')
   method:z.literal('agent.read-material'),params:agentMaterialParamsSchema,
   timeoutMs:z.number().int().min(1).max(1800000)});
 export const signatureParamsSchema = z.strictObject({
-  manifestBase64: z.string().min(1).max(MAX_FRAME_BYTES),
+  manifestBase64: z.string().min(1).max(Math.ceil(PUBLISH_MAX_MANIFEST_BYTES / 3) * 4),
   manifestSha256: digest, report: z.record(z.string(), z.unknown()).nullable(),
   materialReadings: z.array(z.strictObject({ path: z.string().min(1).max(1024),
-    byteSize: z.number().int().min(0).max(1_048_576), digest })).min(1).max(4096),
+    byteSize: z.number().int().min(0).max(PUBLISH_MAX_FILE_BYTES), digest })).min(1).max(PUBLISH_MAX_ENTRIES),
   reviewer: z.string().min(1).max(64), signedAt: z.string().min(20).max(30),
   correlationId: uuidSchema, ledgerBase64: z.string().max(MAX_FRAME_BYTES).nullable(),
   publicationBinding: signaturePublicationBindingSchema.optional(),
@@ -185,7 +196,7 @@ const signatureRequest = z.strictObject({ ...identity, type: z.literal('request'
 export const recoveryCommitContextSchema = z.strictObject({ operationId: uuidSchema,
   requestDigest: digest, inputDigest: digest, preStateDigest: digest.nullable() });
 export const recoverySessionParamsSchema = z.strictObject({
-  envelopeBase64: z.string().min(1).max(700_000), saltRecordBase64: z.string().min(1).max(8192),
+  envelopeBase64: z.string().min(1).max(MAX_CASE_FRAME_BYTES - 65536), saltRecordBase64: z.string().min(1).max(8192),
   caseRootIdentity: fileIdentity, recoveryDirectoryIdentity: fileIdentity, inputDigest: digest,
 });
 const recoverySessionRequest = z.strictObject({ ...identity, type: z.literal('request'),
@@ -201,7 +212,7 @@ export const recoveryCommandSchema = z.discriminatedUnion('stage', [
 ]);
 export const recoveryStagedViewSchema = z.strictObject({
   operationId: uuidSchema, containerSha256: digest, artifactSha256: digest,
-  artifactBytes: z.number().int().min(1).max(1_048_576),
+  artifactBytes: z.number().int().min(1).max(CASE_CONTAINER_MAX_BYTES),
   recordCount: z.number().int().min(1).max(SENSITIVE_VAULT_MAX_RECORDS), valueCount: z.number().int().min(1).max(SENSITIVE_VAULT_MAX_VALUES),
 });
 export const recoveryStateSchema = z.discriminatedUnion('stage', [
@@ -212,7 +223,7 @@ export const recoveryStateSchema = z.discriminatedUnion('stage', [
 ]);
 export const auditReadParamsSchema = z.strictObject({ logBase64: z.string().max(MAX_FRAME_BYTES),
   logSha256: digest, limit: z.number().int().min(1).max(100) });
-export const auditVerifyParamsSchema = z.strictObject({ envelopeBase64: z.string().min(1).max(700_000),
+export const auditVerifyParamsSchema = z.strictObject({ envelopeBase64: z.string().min(1).max(MAX_CASE_FRAME_BYTES - 65536),
   saltRecordBase64: z.string().min(1).max(8192),
   entities: z.array(auditEntityProjectionSchema).max(SENSITIVE_VAULT_MAX_RECORDS).nullable(),
   documents: z.array(auditDocumentProjectionSchema).max(4096).nullable() });
@@ -241,7 +252,7 @@ export const caseEngineResultSchema = z.strictObject({engine:z.enum(['sensitive'
   receipt:z.record(z.string(),z.unknown()),productionReady:z.literal(false)});
 const safeTextFileSchema=z.strictObject({
   name:z.string().regex(/^(?:documents\/[a-f0-9]{8}-[a-f0-9]{4}-4[a-f0-9]{3}-[89ab][a-f0-9]{3}-[a-f0-9]{12}\.md|safety-report\.json)$/),
-  bytes:z.number().int().min(0).max(1_048_576),sha256:digest,
+  bytes:z.number().int().min(0).max(PUBLISH_MAX_FILE_BYTES),sha256:digest,
 });
 export const publishSafeTextReceiptSchema=z.strictObject({
   releaseId:uuidSchema,contextDigest:digest,reportDigest:digest,
@@ -275,9 +286,9 @@ const publishSealedReceiptSchema=z.strictObject({
 export const publishPlanReceiptSchema=z.strictObject({releaseId:uuidSchema,
   sourcePlanDigest:digest,indexDigest:digest,reportDigest:digest,candidateContentDigest:digest,
   manifestDigest:digest,
-  materialByteSizes:z.array(z.number().int().min(0).max(1_048_576)).max(510),
-  reportBytes:z.number().int().min(1).max(1_048_576),
-  indexBytes:z.number().int().min(1).max(1_048_576)});
+  materialByteSizes:z.array(z.number().int().min(0).max(PUBLISH_MAX_FILE_BYTES)).max(PUBLISH_MAX_ENTRIES - 2),
+  reportBytes:z.number().int().min(1).max(PUBLISH_MAX_FILE_BYTES),
+  indexBytes:z.number().int().min(1).max(PUBLISH_MAX_FILE_BYTES)});
 // A result frame has no request method field. The operation discriminator keeps
 // the three engine operations from admitting one another's raw state.
 export const publishEngineResultSchema = z.discriminatedUnion('operation', [

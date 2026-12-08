@@ -50,7 +50,7 @@ public static partial class Broker {
         Fail("PATH_PROTOCOL");return null;
     }
     static Dictionary<string,object> PublicationDocument(byte[] bytes) {
-        var map=PublicationMap(new JavaScriptSerializer {MaxJsonLength=2097152,RecursionLimit=16}.DeserializeObject(new UTF8Encoding(false,true).GetString(bytes)));
+        var map=PublicationMap(new JavaScriptSerializer {MaxJsonLength=MaxPublicationManifest,RecursionLimit=16}.DeserializeObject(new UTF8Encoding(false,true).GetString(bytes)));
         if(PublicationCanonical(map)!=new UTF8Encoding(false,true).GetString(bytes))Fail("PATH_CHANGED");return map;
     }
     static void PublicationHash(string value){if(!Regex.IsMatch(value,"^[a-f0-9]{64}$"))Fail("PATH_PROTOCOL");}
@@ -119,15 +119,15 @@ public static partial class Broker {
         lease.Info = Check(lease.Handle,lease.Path);
         if (Size(lease.Info) != bytes || HeldDigest(lease,bytes) != digest) Fail("PATH_CHANGED");
         string id = Guid.NewGuid().ToString("D");
-        HeldFiles.Add(id,new HeldFile {Lease=lease,Bytes=bytes,Digest=digest}); owned.Add(id); return id;
+        HeldFiles.Add(id,new HeldFile {Lease=lease,Bytes=bytes,Digest=digest,ChunkReadable=true}); owned.Add(id); return id;
     }
     static void PublicationJournal(HeldFile journal, Dictionary<string,object> entry) {
         byte[] line = Encoding.UTF8.GetBytes(new JavaScriptSerializer().Serialize(entry) + "\n");
-        if (journal.Bytes + line.Length > 1048576) Fail("PATH_LIMIT");
+        if (journal.Bytes + line.Length > MaxPublicationOwnership) Fail("PATH_LIMIT");
         if (!SetFilePointerEx(journal.Lease.Handle,journal.Bytes,IntPtr.Zero,0)) NativeFailure();
         WriteHeld(journal.Lease,line); journal.Bytes += line.Length;
         journal.Lease.Info = Check(journal.Lease.Handle,journal.Lease.Path);
-        journal.Digest = HeldDigest(journal.Lease,journal.Bytes);
+
     }
     static void PublicationNames(string root, List<string> paths, string anchor, string anchorIdentity) {
         var expected=new Dictionary<string,HashSet<string>>(StringComparer.OrdinalIgnoreCase);
@@ -144,8 +144,26 @@ public static partial class Broker {
             foreach(string name in names)if(!pair.Value.Contains(name))Fail("PATH_CHANGED");
         }
     }
+    static void CopyHeld(PathLease source, PathLease destination, long length) {
+        if (length < 0 || length > MaxPublicationFile) Fail("PATH_LIMIT");
+        if (!SetFilePointerEx(source.Handle,0,IntPtr.Zero,0)) NativeFailure();
+        byte[] buffer = new byte[65536]; long remaining = length;
+        while (remaining > 0) {
+            uint read, written, want = (uint)Math.Min(remaining,buffer.Length);
+            if (!ReadFile(source.Handle,buffer,want,out read,IntPtr.Zero)) NativeFailure();
+            if (read == 0) Fail("PATH_CHANGED");
+            if (!WriteFile(destination.Handle,buffer,read,out written,IntPtr.Zero)) NativeFailure();
+            if (written != read) Fail("PATH_IO");
+            remaining -= read;
+        }
+        if (!FlushFileBuffers(destination.Handle)) NativeFailure();
+    }
     // One request owns every source and newly-created final material until the
     // successor insertion has completed. No per-file pipe gap or directory move.
+    const int MaxPublicationEntries = 4352;
+    const int MaxPublicationFile = 32 * 1024 * 1024;
+    const int MaxPublicationManifest = 4 * 1024 * 1024;
+    const int MaxPublicationOwnership = 8 * 1024 * 1024;
     static object CommitPublicationHeld(Dictionary<string,object> input, string target, string anchor, string anchorIdentity) {
         if (anchor == null || anchorIdentity == null) Fail("PATH_PROTOCOL");
         target = Validate(target); anchor = Validate(anchor);
@@ -160,9 +178,9 @@ public static partial class Broker {
             !operationPath.StartsWith(anchor + "\\activation-v2\\operations\\",StringComparison.OrdinalIgnoreCase)) Fail("PATH_DENIED");
         object raw; if (!input.TryGetValue("files",out raw)) Fail("PATH_PROTOCOL");
         ArrayList files = raw as ArrayList;
-        if (files == null || files.Count == 0 || files.Count > 512 || HeldFiles.Count + 2*files.Count + 3 > HeldLimit) Fail("PATH_LIMIT");
+        if (files == null || files.Count == 0 || files.Count > MaxPublicationEntries || HeldFiles.Count + 2*files.Count + 3 > HeldLimit) Fail("PATH_LIMIT");
         byte[] manifest = Convert.FromBase64String(Str(input,"manifestData")), activation = Convert.FromBase64String(Str(input,"activationData"));
-        if (manifest.Length == 0 || manifest.Length > 1048576 || activation.Length == 0 || activation.Length > 4096) Fail("PATH_LIMIT");
+        if (manifest.Length == 0 || manifest.Length > MaxPublicationManifest || activation.Length == 0 || activation.Length > 4096) Fail("PATH_LIMIT");
         var owned = new List<string>(); var directoryPins = new List<PathLease>();
         var sources = new List<HeldFile>(); var relativeNames = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
         var identities = new HashSet<string>(); var materials = new List<object>();
@@ -173,7 +191,7 @@ public static partial class Broker {
                 var file = PublicationMap(item); PublicationKeys(file,"relative","path","identity","bytes","sha256");
                 string relative = PublicationRelative(Str(file,"relative"));
                 if (!relativeNames.Add(relative) || String.Equals(relative,"manifest.json",StringComparison.OrdinalIgnoreCase)) Fail("PATH_COLLISION");
-                long length = Long(file,"bytes"); if (length > 1048576) Fail("PATH_LIMIT");
+                long length = Long(file,"bytes"); if (length > MaxPublicationFile) Fail("PATH_LIMIT");
                 string digest = Str(file,"sha256"); if (!Regex.IsMatch(digest,"^[a-f0-9]{64}$")) Fail("PATH_PROTOCOL");
                 PathLease source = Open(Str(file,"path"),0x80000000u,3u,sourceAnchor,sourceIdentity);
                 try {
@@ -214,7 +232,7 @@ public static partial class Broker {
                 string outputId;
                 try {
                     // Bytes come directly from the actual retained source handle.
-                    VerifyHeld(sources[i]); WriteHeld(output,ReadHeldBytes(sources[i].Lease,(int)sources[i].Bytes));
+                    VerifyHeld(sources[i]); CopyHeld(sources[i].Lease,output,sources[i].Bytes);
                     outputId = PublicationHold(output,sources[i].Bytes,sources[i].Digest,owned); output = null;
                 } finally { if (output != null) output.Dispose(); }
                 var result = HeldInfo(outputId,HeldFiles[outputId]); result.Add("relative",Str(file,"relative")); materials.Add(result);
@@ -236,12 +254,14 @@ public static partial class Broker {
             PublicationNames(sourceAnchor,sourceNames,sourceAnchor,sourceIdentity);
             // Verify the predecessor, every source, every destination and journal
             // in the same session immediately before create-only activation.
+            journal.Digest = HeldDigest(journal.Lease,journal.Bytes);
             var all = new ArrayList(supplied); foreach (string id in owned) all.Add(id);
             var activationInput = new Dictionary<string,object>{{"data",Convert.ToBase64String(activation)},{"leases",all}};
             var committed = PublicationMap(ActivateHeld(activationInput,activationPath,anchor,anchorIdentity));
             owned.Add(Str(committed,"leaseId"));
             PublicationJournal(journal,new Dictionary<string,object>{{"kind","activated"},{"path",activationPath},
                 {"sha256",Str(committed,"sha256")},{"identity",Str(committed,"identity")}});
+            journal.Digest = HeldDigest(journal.Lease,journal.Bytes);
             returned = true;
             return new Dictionary<string,object>{{"leases",owned.ToArray()},{"materials",materials.ToArray()},
                 {"manifest",HeldInfo(manifestId,HeldFiles[manifestId])},{"activation",committed},

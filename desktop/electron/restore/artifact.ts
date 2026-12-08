@@ -1,8 +1,10 @@
+import { randomUUID } from 'node:crypto';
 import { execFile } from 'node:child_process';
 import { basename, dirname, extname, isAbsolute, join } from 'node:path';
-import { artifactTextLimit, type ArtifactRestoreCode } from '../../shared/artifact-restore-contract.ts';
+import { artifactFileLimit, artifactTextLimit, type ArtifactRestoreCode } from '../../shared/artifact-restore-contract.ts';
 import { sensitiveDecisionTokenSchema } from '../../shared/decision-contract.ts';
 import { resolveMinimalChildEnv, resolvePythonBinary } from '../platform.ts';
+import { CASE_CONTAINER_MAX_BYTES } from '../../shared/case-storage-limits.ts';
 import { bytesDigest } from '../case/commit-container.ts';
 import { foldLedger, type LedgerRow } from '../case/idempotency-ledger.ts';
 import { recoveryArtifactNames } from '../paths/contained-recovery-lease.ts';
@@ -43,19 +45,22 @@ export function preflightArtifactText(source: string, pairs: readonly MappingPai
     else if (originals.get(token) !== original) originals.set(token, null);
   }
   const matched = new Set<string>(), unmatched = new Set<string>(), ambiguous = new Set<string>();
-  let count = 0, outputBytes = Buffer.byteLength(source);
-  const restoredText = source.replace(/【[^【】\n\u2028\u2029]{1,26}】/gu, token => {
+  let count = 0, outputBytes = 0, cursor = 0;
+  const restoredText = source.replace(/【[^【】\n\u2028\u2029]{1,26}】/gu, (token, offset: number) => {
     const original = originals.get(token);
+    const emitted = original ?? token;
+    outputBytes += Buffer.byteLength(source.slice(cursor, offset)) + Buffer.byteLength(emitted);
+    if (outputBytes > artifactTextLimit) throw new ArtifactRestoreError('FILE_LIMIT');
+    cursor = offset + token.length;
     if (original === null) ambiguous.add(token);
     else if (original !== undefined) {
       matched.add(token);
-      outputBytes += Buffer.byteLength(original) - Buffer.byteLength(token);
-      if (outputBytes > artifactTextLimit) throw new ArtifactRestoreError('FILE_LIMIT');
       count++;
-      return original;
     } else if (sensitiveDecisionTokenSchema.safeParse(token).success) unmatched.add(token);
-    return token;
+    return emitted;
   });
+  if (outputBytes + Buffer.byteLength(source.slice(cursor)) > artifactTextLimit)
+    throw new ArtifactRestoreError('FILE_LIMIT');
   const total = matched.size + ambiguous.size + unmatched.size;
   const warning = unmatched.size === 0 || unmatched.size * 5 < total * 4 ? null :
     unmatched.size === total ? `检测到 ${total} 种代称，在当前所选项目中均未命中。可能选错了项目，请核对案件代号。` :
@@ -70,7 +75,7 @@ export async function verifiedRecoveredPairs(broker: NativePathBroker, caseRoot:
   workspaceId: string, encryptedInputDigest: string, rows: LedgerRow[]): Promise<MappingPair[]> {
   const root = await broker.inspect(caseRoot);
   const raw = await broker.tryReadHeldFile(recoveryArtifactNames(caseRoot).target,
-    { anchor: caseRoot, anchorIdentity: root.identity });
+    { anchor: caseRoot, anchorIdentity: root.identity, maxBytes: CASE_CONTAINER_MAX_BYTES });
   if (!raw.present) throw new ArtifactRestoreError('UNLOCK_REQUIRED');
   try {
     const { container, records } = verifyRecoveryContainer(raw.data, workspaceId);
@@ -116,6 +121,7 @@ export async function saveRestoredText(publishRoots: RestorePublishRoots, destin
 export async function saveRestoredBytes(publishRoots: RestorePublishRoots, destination: string, bytes: Buffer, check: () => void,
   expectedDirectoryIdentity?: string) {
   await assertRestoreDestination(publishRoots, destination);
+  if (bytes.length > artifactFileLimit) throw new ArtifactRestoreError('FILE_LIMIT');
   if (!['.txt', '.md', '.docx'].includes(extname(destination).toLowerCase())) throw new ArtifactRestoreError('OUTPUT_WRITE');
   await withNativePaths(async broker => {
     const parent = await plainDirectory(dirname(destination), false, undefined, broker);
@@ -124,7 +130,25 @@ export async function saveRestoredBytes(publishRoots: RestorePublishRoots, desti
     await assertRestoreDestination(publishRoots, target);
     check();
     // Atomic create binds the complete directory chain and never overwrites a source file.
-    await broker.atomicWrite(target, bytes, { mode: 'create', anchor: parent, anchorIdentity: info.identity });
+    const anchor = { anchor: parent, anchorIdentity: info.identity };
+    if (bytes.length <= 1024 * 1024) {
+      await broker.atomicWrite(target, bytes, { ...anchor, mode: 'create' });
+      return;
+    }
+    const stage = join(parent, `.restore-${randomUUID()}.tmp`);
+    const held = await broker.createHeldFile(stage, bytes, { ...anchor, maxBytes: artifactFileLimit });
+    const binding = { ...anchor, identity: held.identity };
+    let moved = false;
+    try {
+      await broker.releaseHeld(held.leaseId);
+      await assertRestoreDestination(publishRoots, target);
+      check();
+      // This create-only move checks the staging file's identity and bytes.
+      await broker.moveNew(stage, target, { ...binding, expectedBytes: held.bytes, expectedDigest: held.sha256 });
+      moved = true;
+    } finally {
+      if (!moved) await broker.remove(stage, binding);
+    }
   }).catch(error => {
     if (error instanceof ArtifactRestoreError) throw error;
     throw new ArtifactRestoreError(error instanceof PathError && error.code === 'PATH_COLLISION' ? 'OUTPUT_EXISTS' : 'OUTPUT_WRITE');
@@ -136,7 +160,7 @@ function docxMarkdown(bytes: Buffer, installRoot: string, signal?: AbortSignal):
     if (signal?.aborted) { reject(new ArtifactRestoreError('CASE_CHANGED')); return; }
     const child = execFile(resolvePythonBinary(installRoot),
       ['-I', '-B', join(installRoot, 'python-core/desensitizer_core/artifact_document.py')],
-      { cwd: installRoot, env: resolveMinimalChildEnv(), signal, windowsHide: true, encoding: 'buffer', maxBuffer: artifactTextLimit, timeout: 30_000 },
+      { cwd: installRoot, env: resolveMinimalChildEnv(), signal, windowsHide: true, encoding: 'buffer', maxBuffer: artifactTextLimit, timeout: 120_000 },
       (error, stdout) => {
         if (error) {
           if (signal?.aborted || error.name === 'AbortError' || error.code === 'ABORT_ERR') {
@@ -180,7 +204,7 @@ export async function readArtifactBytes(file: string, signal?: AbortSignal) {
     const info = await broker.inspect(file);
     if (info.directory) throw new ArtifactRestoreError('INPUT_READ');
     if (!info.bytes) throw new ArtifactRestoreError('INPUT_FORMAT');
-    const maxBytes = 32 * 1024 ** 2;
+    const maxBytes = artifactFileLimit;
     if (info.bytes > maxBytes) throw new ArtifactRestoreError('FILE_LIMIT');
     const anchor = dirname(file), parent = await broker.inspect(anchor);
     const check = { anchor, anchorIdentity: parent.identity, identity: info.identity, maxBytes };
@@ -190,7 +214,9 @@ export async function readArtifactBytes(file: string, signal?: AbortSignal) {
       const chunks: Buffer[] = [];
       for (let offset = 0; offset < info.bytes; offset += 1_048_576)
         chunks.push(await broker.readChunk(file, offset, Math.min(1_048_576, info.bytes - offset), check));
-      return Buffer.concat(chunks);
+      const data = Buffer.concat(chunks);
+      if (bytesDigest(data) !== expectedSha256) throw new ArtifactRestoreError('INPUT_READ');
+      return data;
     } finally { await broker.releaseHeld(held.leaseId); }
   }).catch(error => {
     if (error instanceof ArtifactRestoreError) throw error;

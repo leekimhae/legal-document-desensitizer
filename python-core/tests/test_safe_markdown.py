@@ -697,7 +697,7 @@ class Contract(unittest.TestCase):
             self.assertNotRegex(bad, sm.DOCUMENT_PATH_PATTERN, bad)
 
     def test_the_two_boundaries_the_module_states_are_the_boundaries_it_enforces(self):
-        self.assertEqual(sm.MAX_TEXT_CHARACTERS, 1_000_000)
+        self.assertEqual(sm.MAX_TEXT_CHARACTERS, 32 * 1024 * 1024)
         self.assertEqual(sm.MAX_DOCUMENTS, 64)
         self.assertEqual(sm.MAX_ROUNDS, 8)
         self.assertTrue(sm.INVISIBLE_CODEPOINTS.isdisjoint({0x09, 0x0A}))

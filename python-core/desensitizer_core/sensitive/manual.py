@@ -144,7 +144,7 @@ MAX_HITS_PER_RULE = 2000
 # A selection is a word, a phrase, a sentence - not a document.  The bound keeps
 # one rule's enumeration finite and is stated rather than discovered.
 MAX_SELECTION_LENGTH = 200
-MAX_REVIEW_ROWS = 20_000
+MAX_REVIEW_ROWS = 100_000
 MAX_DOCUMENTS = decisions.MAX_DOCUMENTS
 MAX_ACTOR = decisions.MAX_ACTOR
 MAX_SALT = decisions.MAX_SALT

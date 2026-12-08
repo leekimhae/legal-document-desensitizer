@@ -11,7 +11,7 @@ const documentErrorCodes = new Set(['PDF_ENCRYPTED', 'INVALID_PDF', 'DOCUMENT_LI
 
 export function isCaseEngineResult(message: SidecarMessage): boolean {
   return message.type === 'result' && 'engine' in message.result && message.result.engine === 'sensitive'
-    && !('operation' in message.result);
+    || message.type === 'result' && 'engine' in message.result && message.result.engine === 'publish';
 }
 
 function assertRequestSize(method: unknown, bytes: number): void {

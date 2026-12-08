@@ -37,7 +37,7 @@ if _CORE_ROOT not in sys.path:
 from desensitizer_core.stdio_runtime import redirect_standard_output
 MAX_INPUT_BYTES = 32 * 1024 * 1024
 MAX_FRAME_BYTES = 1048576
-MAX_CASE_FRAME_BYTES = 64 * 1024 * 1024
+MAX_CASE_FRAME_BYTES = 96 * 1024 * 1024
 MAX_SECRET_BYTES = 4096
 _UUID = re.compile(r"[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}\Z")
 _HASH = re.compile(r"[0-9a-f]{64}\Z")
@@ -67,6 +67,14 @@ _CASE_FRAME_LIMIT_ERRORS = {
     "sensitive.region-final-plan": "RESOURCE_LIMIT",
     "sensitive.region-render": "RESOURCE_LIMIT",
     "sensitive.publish-safe-text": "RESOURCE_LIMIT",
+    "sensitive.signature": "RESOURCE_LIMIT",
+    "sensitive.recovery-session": "RESOURCE_LIMIT",
+    "sensitive.audit-verify": "RESOURCE_LIMIT",
+    "publish.inspect": "RESOURCE_LIMIT",
+    "publish.recover": "RESOURCE_LIMIT",
+    "publish.plan": "RESOURCE_LIMIT",
+    "publish.prepare": "RESOURCE_LIMIT",
+    "publish.publish": "RESOURCE_LIMIT",
 }
 _CASE_PARAMS = frozenset(("inputPath", "outputPath", "inputIdentity", "outputDirectoryIdentity",
                           "format", "sourceSha256", "input"))
@@ -74,7 +82,8 @@ _PUBLISH_METHODS = ("publish.inspect", "publish.recover", "publish.rollback", "p
                     "publish.plan", "publish.prepare")
 _PUBLISH_PARAMS = frozenset(("rootPath", "rootIdentity", "rootKey"))
 _PUBLISH_FILE = re.compile(r"documents/[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}\.md\Z")
-_PUBLISH_FILE_BUDGET = 1_048_576
+from desensitizer_core.publication_limits import (MAX_ENTRIES as PUBLISH_MAX_ENTRIES,
+    MAX_SAFE_PAGES as PUBLISH_MAX_SAFE_PAGES, MAX_FILE_BYTES as _PUBLISH_FILE_BUDGET)
 _AGENT_METHOD = "agent.read-material"
 _WINDOWS_RENAME_RETRY = os.name == "nt"
 _WINDOWS_RENAME_WINERRORS = frozenset((5, 32, 33))
@@ -182,7 +191,7 @@ def _validate_sealed_publish_params(request):
                 or not _NATIVE_ID.fullmatch(candidate["identity"])):
             raise ProtocolError()
         files = candidate['files']
-        if (type(files) is not list or not 3 <= len(files) <= 512 or any(
+        if (type(files) is not list or not 3 <= len(files) <= PUBLISH_MAX_ENTRIES or any(
                 type(item) is not dict or set(item) != {'name', 'identity'}
                 or type(item['name']) is not str or not re.fullmatch(
                     r'(safety-report\.json|案件材料索引\.md|documents/[a-f0-9-]{36}\.md|assets/[a-f0-9]{64}\.png)', item['name'])
@@ -206,7 +215,7 @@ def _validate_sealed_publish_params(request):
             or not _HASH.fullmatch(package["contextDigest"])
             or type(package["files"]) is not list
             or not 2 <= len(package["files"]) <= 65
-            or type(pages) is not list or len(pages) > 1280):
+            or type(pages) is not list or len(pages) > PUBLISH_MAX_SAFE_PAGES):
         raise ProtocolError()
     names = []
     for item in package["files"]:
@@ -293,7 +302,7 @@ def _validate(value):
         elif value['method'] == 'sensitive.recovery-session':
             if (set(params) != {'envelopeBase64', 'saltRecordBase64', 'caseRootIdentity',
                                'recoveryDirectoryIdentity', 'inputDigest'}
-                    or type(params['envelopeBase64']) is not str or not 1 <= len(params['envelopeBase64']) <= 700_000
+                    or type(params['envelopeBase64']) is not str or not 1 <= len(params['envelopeBase64']) <= MAX_CASE_FRAME_BYTES - 65536
                     or type(params['saltRecordBase64']) is not str or not 1 <= len(params['saltRecordBase64']) <= 8192
                     or any(type(params[key]) is not str or not _NATIVE_ID.fullmatch(params[key])
                            for key in ('caseRootIdentity', 'recoveryDirectoryIdentity'))
@@ -392,7 +401,7 @@ def _validate(value):
                     or type(params["sourceSha256"]) is not str
                     or not _HASH.fullmatch(params["sourceSha256"])
                     or type(params["sourceBytes"]) is not int
-                    or not 0 <= params["sourceBytes"] <= _PUBLISH_FILE_BUDGET
+                    or not 0 <= params["sourceBytes"] <= MAX_FRAME_BYTES
                     or not _uuid(params["releaseId"])):
                 raise ProtocolError()
         else:
@@ -776,7 +785,8 @@ def case_region_plan(request, cwd):
             "receipt": plan}
 
 
-REGION_INDEX_LIMIT = 32 * 1024 * 1024
+REGION_INDEX_LIMIT = 128 * 1024 * 1024
+REGION_RECEIPT_LIMIT = 8 * 1024 * 1024
 REGION_JOB_INPUT_LIMIT = 4 * 1024**3
 REGION_JOB_OUTPUT_LIMIT = 4 * 1024**3
 
@@ -871,8 +881,9 @@ def _region_index(request, cwd, *, render=False, extra_keys=()):
     expected = [(material_index, page_index, material['documentId'], page)
                 for material_index, material in enumerate(index['materials'], 1)
                 for page_index, page in enumerate(material['pages'], 1)]
-    if len(expected) > module.MAX_DOCUMENTS * module.MAX_PAGES \
-            or len(expected) != len(index['pages']):
+    if len(expected) > module.MAX_CASE_PAGES:
+        raise EngineError('RESOURCE_LIMIT')
+    if len(expected) != len(index['pages']):
         raise EngineError('SENSITIVE_REGION_INPUT_INVALID')
     total = len(body)
     for (material_index, page_index, document_id, page), file in zip(expected, index['pages']):
@@ -1071,7 +1082,7 @@ def case_region_render(request, cwd, control=None):
         receipt = {'planDigest': plan['planDigest'], 'contextDigest': plan['contextDigest'],
                    'pages': produced}
         body = json.dumps(receipt, sort_keys=True, separators=(',', ':')).encode('utf-8')
-        if len(body) > MAX_CASE_FRAME_BYTES - 4096:
+        if len(body) > REGION_RECEIPT_LIMIT:
             raise EngineError('RESOURCE_LIMIT')
         temporary = output / '.receipt.tmp'
         with temporary.open('xb') as stream:
@@ -1196,14 +1207,14 @@ def _validate_audit_params(params, verify):
             raise ProtocolError()
         return
     if set(params) != {'envelopeBase64', 'saltRecordBase64', 'entities', 'documents'} or \
-            type(params['envelopeBase64']) is not str or not 1 <= len(params['envelopeBase64']) <= 700_000 or \
+            type(params['envelopeBase64']) is not str or not 1 <= len(params['envelopeBase64']) <= MAX_CASE_FRAME_BYTES - 65536 or \
             type(params['saltRecordBase64']) is not str or not 1 <= len(params['saltRecordBase64']) <= 8192:
         raise ProtocolError()
     def identifier(value):
         return type(value) is str and bool(re.fullmatch(r'[A-Za-z0-9_.-]{1,128}', value))
     entities, documents = params['entities'], params['documents']
     if entities is not None:
-        if type(entities) is not list or len(entities) > 2000:
+        if type(entities) is not list or len(entities) > 100_000:
             raise ProtocolError()
         for item in entities:
             if type(item) is not dict or set(item) != {'entityId', 'categoryId', 'token', 'ordinal'} or \
@@ -1216,7 +1227,7 @@ def _validate_audit_params(params, verify):
             raise ProtocolError()
         for item in documents:
             if type(item) is not dict or set(item) != {'documentId', 'findings'} or \
-                    not identifier(item['documentId']) or type(item['findings']) is not list or len(item['findings']) > 20_000:
+                    not identifier(item['documentId']) or type(item['findings']) is not list or len(item['findings']) > 100_000:
                 raise ProtocolError()
             for finding in item['findings']:
                 if type(finding) is not dict or set(finding) != {'entityId', 'suggestedToken'} or \
@@ -1431,7 +1442,7 @@ def _case_recovery_session(request, cwd, control):
             control.check()
             path = directory / ('.' + recovery.RECOVERED_NAME + recovery.STAGING_SUFFIX)
             raw = path.read_bytes()
-            if len(raw) > MAX_FRAME_BYTES:
+            if len(raw) > 132 * 1024 * 1024:
                 raise WorkerError('RESOURCE_LIMIT')
             container = recovery.validate_container(raw)
             result = container['resultPayload']
@@ -1536,11 +1547,11 @@ def _bound_agent_material(request):
         descriptor = _open_verified(path, params["fileIdentity"])
         with os.fdopen(descriptor, 'rb') as stream:
             before = os.fstat(stream.fileno())
-            body = stream.read(_PUBLISH_FILE_BUDGET + 1)
+            body = stream.read(MAX_FRAME_BYTES + 1)
             after = os.fstat(stream.fileno())
     except (OSError, WorkerError):
         raise EngineError(agent_access.CODE_READ_UNSTABLE) from None
-    if (len(body) != params["sourceBytes"] or len(body) > _PUBLISH_FILE_BUDGET
+    if (len(body) != params["sourceBytes"] or len(body) > MAX_FRAME_BYTES
             or (before.st_dev, before.st_ino, before.st_size, before.st_mtime_ns)
             != (after.st_dev, after.st_ino, after.st_size, after.st_mtime_ns)
             or not hmac.compare_digest(hashlib.sha256(body).hexdigest(), params["sourceSha256"])):
@@ -1887,7 +1898,7 @@ def _publish_status(value, root):
                  and (current is None or release_id != current["releaseId"])]
     status = {"current": current, "versions": versions,
               "unclaimed": unclaimed, "issues": issues}
-    if len(json.dumps(status, ensure_ascii=False, separators=(",", ":")).encode("utf-8")) > MAX_FRAME_BYTES - 4096:
+    if len(json.dumps(status, ensure_ascii=False, separators=(",", ":")).encode("utf-8")) > MAX_CASE_FRAME_BYTES - 4096:
         raise EngineError(atomic_release.CODE_TOO_MANY_ENTRIES)
     return status
 

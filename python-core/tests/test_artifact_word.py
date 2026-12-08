@@ -2,7 +2,7 @@ import io
 import unittest
 import zipfile
 from xml.etree import ElementTree as E
-from desensitizer_core.artifact_word import prepare, render, safe_body, W, visible
+from desensitizer_core.artifact_word import LIMIT, prepare, render, safe_body, W, visible
 import base64
 
 
@@ -41,7 +41,7 @@ class ArtifactWordTests(unittest.TestCase):
             with self.assertRaises(Exception):
                 prepare('docx', base64.b64encode(data).decode())
         with self.assertRaises(OverflowError):
-            prepare('txt', '字' * 400000)
+            prepare('txt', '字' * (LIMIT // 3 + 1))
 
     def test_txt_is_not_markdown_and_numbers_use_real_numbering(self):
         model = prepare('txt', '# 普通正文\n\n* 非列表\n**原样**')

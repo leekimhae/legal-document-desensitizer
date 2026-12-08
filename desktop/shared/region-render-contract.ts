@@ -1,14 +1,14 @@
 import { z } from 'zod';
 import { uuidSchema } from './ipc-contract.ts';
 import {
-  SENSITIVE_REGION_MAX_DOCUMENTS, SENSITIVE_REGION_MAX_OUTPUT_BYTES,
-  SENSITIVE_REGION_MAX_PAGES, SENSITIVE_REGION_MAX_PIXELS, SENSITIVE_REGION_MAX_SIDE,
+  SENSITIVE_REGION_MAX_CASE_PAGES, SENSITIVE_REGION_MAX_OUTPUT_BYTES,
+  SENSITIVE_REGION_MAX_PAGES, SENSITIVE_REGION_MAX_SIDE,
 } from './region-contract.ts';
 
 const sha = z.string().regex(/^[0-9a-f]{64}$/);
 const documentId = z.string().min(1).max(64).regex(/^[A-Za-z0-9_.-]+$/);
 const page = z.number().int().min(1).max(SENSITIVE_REGION_MAX_PAGES);
-const count = z.number().int().min(0).max(SENSITIVE_REGION_MAX_PIXELS * 2000);
+const count = z.number().int().min(0).max(SENSITIVE_REGION_MAX_SIDE ** 2);
 const workerPageBase = z.strictObject({
   documentId, page,
   name: z.string().regex(/^page-\d{4}-\d{4}\.png$/),
@@ -33,7 +33,7 @@ const checkPaintStats = (value: Omit<z.infer<typeof workerPageBase>, 'name'>,
 const workerPage = workerPageBase.superRefine(checkPaintStats);
 export const regionWorkerReceiptSchema = z.strictObject({
   planDigest: sha, contextDigest: sha,
-  pages: z.array(workerPage).min(1).max(SENSITIVE_REGION_MAX_DOCUMENTS * SENSITIVE_REGION_MAX_PAGES),
+  pages: z.array(workerPage).min(1).max(SENSITIVE_REGION_MAX_CASE_PAGES),
 });
 export type RegionWorkerReceipt = z.infer<typeof regionWorkerReceiptSchema>;
 
@@ -45,7 +45,7 @@ const manifestPage = workerPageBase.omit({ name: true }).extend({
 export const regionManifestSchema = z.strictObject({
   version: z.literal('region-manifest-v1'), workspaceId: uuidSchema,
   planDigest: sha, contextDigest: sha,
-  pages: z.array(manifestPage).min(1).max(SENSITIVE_REGION_MAX_DOCUMENTS * SENSITIVE_REGION_MAX_PAGES),
+  pages: z.array(manifestPage).min(1).max(SENSITIVE_REGION_MAX_CASE_PAGES),
   renderDigest: sha,
 });
 export type RegionManifest = z.infer<typeof regionManifestSchema>;

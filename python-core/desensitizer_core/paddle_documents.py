@@ -157,14 +157,14 @@ class _Blocks(HTMLParser):
         return self.blocks
 
 
-def structured_text(data, fmt):
+def structured_text(data, fmt, *, main_xml_limit=16 * 1024**2):
     if fmt == 'txt':
         markdown = _decode(data, fmt)
         # TXT has no pagination. Preserve exact spacing, including final newlines.
         parts = [('paragraph', markdown)]
     elif fmt in ('html','docx'):
         try:
-            html = docx_to_html(data) if fmt == 'docx' else _decode(data, fmt)
+            html = docx_to_html(data, main_xml_limit=main_xml_limit) if fmt == 'docx' else _decode(data, fmt)
             parser = _Blocks()
             parser.feed(html)
             parts = parser.finish()

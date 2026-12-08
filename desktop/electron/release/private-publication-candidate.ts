@@ -1,6 +1,7 @@
 import {createHash} from 'node:crypto';
 import {join} from 'node:path';
 import {z} from 'zod';
+import { PUBLISH_MAX_ENTRIES } from '../../shared/publication-limits.ts';
 import type {NativePathBroker} from '../paths/native-broker.ts';
 import type {V2StorageContext} from '../workspace/v2-workspace.ts';
 import {ActivationError,canonicalBytes} from '../../shared/activation-contract.ts';
@@ -13,7 +14,7 @@ export const privateCandidateOwnershipSchema=z.strictObject({jobId:z.uuid(),jour
 export type PrivateCandidateOwnership=z.infer<typeof privateCandidateOwnershipSchema>;
 const journalSchema=z.strictObject({schemaVersion:z.literal(1),workspaceId:z.uuid(),epochId:z.uuid(),caseIdentity:identity,
  jobId:z.uuid(),releaseId:z.uuid(),candidateIdentity:identity,directories:z.array(z.strictObject({name:z.enum(['documents','assets']),identity})).min(1).max(2),
- files:z.array(z.strictObject({name,identity})).min(3).max(512)});
+ files:z.array(z.strictObject({name,identity})).min(3).max(PUBLISH_MAX_ENTRIES)});
 const sha=(body:Uint8Array)=>createHash('sha256').update(body).digest('hex');
 function refuse():never{throw new ActivationError('OUTCOME_UNCERTAIN');}
 const paths=(context:V2StorageContext,jobId:string)=>({candidate:join(context.caseRoot,'05_发布暂存','publication-candidates',jobId),
@@ -30,7 +31,7 @@ export async function createPrivatePublicationCandidate(broker:NativePathBroker,
  await broker.inspect(candidate.path,{...check,identity:candidate.identity});
  if((await broker.listNames(candidate.path,check)).length)refuse();
  const names=[...input.safeText.files.map(file=>file.name),...input.safePages.map(page=>`assets/${page.sha256}.png`),'案件材料索引.md'];
- if(names.length>512||new Set(names).size!==names.length)refuse();names.forEach(value=>name.parse(value));
+ if(names.length>PUBLISH_MAX_ENTRIES||new Set(names).size!==names.length)refuse();names.forEach(value=>name.parse(value));
  const journalDirectory=join(context.caseRoot,'05_发布暂存','publication-ownership');
  if(await exists(journalDirectory))await broker.inspect(journalDirectory,check);else await broker.mkdir(journalDirectory,check);
  if((await broker.listNames(journalDirectory,check)).length>=4096)throw new ActivationError('CHAIN_LIMIT');

@@ -4,7 +4,7 @@ import { spawn, spawnSync } from 'node:child_process';
 import { existsSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
-import { PUBLISH_CHECKPOINTS } from '../../desktop/shared/atomic-release-contract.ts';
+import { PUBLISH_CHECKPOINTS, PUBLISH_MAX_ENTRIES, PUBLISH_MAX_FILE_BYTES } from '../../desktop/shared/atomic-release-contract.ts';
 
 const exe = resolve('out/native/SidecarHost.exe');
 let validator;
@@ -26,7 +26,7 @@ var v=t.GetMethod(a[1],f).Invoke(null,new object[]{bytes});t.GetMethod(a[1]=="De
 t.GetMethod("Write",f).Invoke(null,new object[]{output,bytes,true,limit()});
 output.Position=0;var copy=(byte[])t.GetMethod("Read",f).Invoke(null,new object[]{output,limit});
 if(!System.Linq.Enumerable.SequenceEqual(bytes,copy))throw new Exception("WIRE_MISMATCH");}}
-else{var v=new JavaScriptSerializer().Deserialize<Dictionary<string,object>>(a[2]);t.GetMethod(a[1],f).Invoke(null,new object[]{v});}Console.Write("OK");}catch(TargetInvocationException e){Console.Write(e.InnerException.Message);}return 0;} }`);
+else{var json=a[2]=="--json"?new System.IO.StreamReader(Console.OpenStandardInput(),new System.Text.UTF8Encoding(false,true)).ReadToEnd():a[2];var v=new JavaScriptSerializer().Deserialize<Dictionary<string,object>>(json);t.GetMethod(a[1],f).Invoke(null,new object[]{v});}Console.Write("OK");}catch(TargetInvocationException e){Console.Write(e.InnerException.Message);}return 0;} }`);
   const compiler=join(process.env.SystemRoot??'C:\\Windows','Microsoft.NET/Framework64/v4.0.30319/csc.exe');
   for(const [name,sources] of [['host.exe',[resolve('desktop/native/SidecarHost.cs'),join(validator,'Integrity.cs')]],['harness.exe',[join(validator,'Harness.cs')]]]){
     const result=spawnSync(compiler,['/nologo','/codepage:65001','/platform:x64','/target:exe','/reference:System.Web.Extensions.dll',`/out:${join(validator,name)}`,...sources],{encoding:'utf8',windowsHide:true});
@@ -34,7 +34,7 @@ else{var v=new JavaScriptSerializer().Deserialize<Dictionary<string,object>>(a[2
   }
 });
 after(()=>{if(validator)rmSync(validator,{recursive:true,force:true});});
-function validate(method,value,wireMethod,rollbackTarget,safeTextTarget,safeTextContext,materialCount){const args=[join(validator,'host.exe'),method,JSON.stringify(value)];if(wireMethod)args.push(wireMethod);if(rollbackTarget||safeTextTarget)args.push(rollbackTarget??'');if(safeTextTarget)args.push(safeTextTarget);if(safeTextContext)args.push(safeTextContext);if(materialCount!==undefined){while(args.length<7)args.push('');args.push(String(materialCount));}const result=spawnSync(join(validator,'harness.exe'),args,{encoding:'utf8',windowsHide:true});assert.equal(result.status,0,result.stderr);return result.stdout;}
+function validate(method,value,wireMethod,rollbackTarget,safeTextTarget,safeTextContext,materialCount){const args=[join(validator,'host.exe'),method,'--json'];if(wireMethod)args.push(wireMethod);if(rollbackTarget||safeTextTarget)args.push(rollbackTarget??'');if(safeTextTarget)args.push(safeTextTarget);if(safeTextContext)args.push(safeTextContext);if(materialCount!==undefined){while(args.length<7)args.push('');args.push(String(materialCount));}const result=spawnSync(join(validator,'harness.exe'),args,{input:Buffer.from(JSON.stringify(value)),encoding:'utf8',windowsHide:true});assert.equal(result.status,0,result.stderr);return result.stdout;}
 function decodeNative(direction, wireMethod, input) {
   const body = Buffer.from(input);
   const header = Buffer.alloc(4);
@@ -188,10 +188,10 @@ test('native host closes publisher request and result shapes and checkpoint stag
       {receipt:{'C:\\secret\\mapping.json':1}},{receipt:{issue:'unsafe C:\\secret\\mapping.json'}}])
       assert.equal(validate('WorkerFrame',{...result,result:{...result.result,...patch}},method),'HOST_PROTOCOL');
     if(operation==='inspect')for(const bad of [{...receipt,ledger:{entries:[]}},
-      {...receipt,versions:Array.from({length:513},()=>id)}, {...receipt,versions:['foreign-release']}])
+      {...receipt,versions:Array.from({length:PUBLISH_MAX_ENTRIES+1},()=>id)}, {...receipt,versions:['foreign-release']}])
       assert.equal(validate('WorkerFrame',{...result,result:{...result.result,receipt:bad}},method),'HOST_PROTOCOL');
     if(operation==='recover')for(const bad of [{...receipt,after:{ledger:{entries:[]}}},
-      {...receipt,actions:Array.from({length:513},()=>'nothing-to-do')},
+      {...receipt,actions:Array.from({length:PUBLISH_MAX_ENTRIES+1},()=>'nothing-to-do')},
       {...receipt,actions:['unknown-action']}])
       assert.equal(validate('WorkerFrame',{...result,result:{...result.result,receipt:bad}},method),'HOST_PROTOCOL');
     if(operation==='rollback')for(const bad of [{}, {...receipt,versionPath:`versions/${id}`},
@@ -244,7 +244,7 @@ test('native host binds sealed publisher references and all publish checkpoints'
   for(const bad of [{rawOcrPath:'C:\\case\\raw.txt'},
     {safeText:{...safeText,packagePath:'C:\\case\\02_解析中间产物\\not-uuid\\publish-safe-text'}},
     {safeText:{...safeText,files:[safeText.files[0],safeText.files[0]]}},
-    {safePages:[{...params.safePages[0],bytes:8_388_609}]}])
+    {safePages:[{...params.safePages[0],bytes:PUBLISH_MAX_FILE_BYTES+1}]}])
     assert.equal(validate('ValidateRequest',{...request,params:{...params,...bad}}),'HOST_PROTOCOL');
   const receipt={current:{releaseId:id,manifestSha256:digest},reached:[...PUBLISH_CHECKPOINTS]};
   const result={protocolVersion:1,type:'result',jobId:id,requestId:id,caseId:id,sequence:1,
@@ -287,7 +287,7 @@ test('native host binds read-only plan to sealed files and size receipt',()=>{
   for(const bad of [{...receipt,releaseId:job},{...receipt,materialByteSizes:[10]},
     {...receipt,candidateContentDigest:null},{...receipt,candidateContentDigest:'wrong'},
     {...receipt,manifestDigest:undefined},{...receipt,manifestDigest:null},{...receipt,manifestDigest:'wrong'},
-    {...receipt,materialByteSizes:[10,-1]},{...receipt,indexBytes:1_048_577},
+    {...receipt,materialByteSizes:[10,-1]},{...receipt,indexBytes:32 * 1024 * 1024 + 1},
     {...receipt,rootPath:'C:\\case\\raw'}])
     assert.equal(validate('WorkerFrame',{...result,result:{...result.result,receipt:bad}},
       'publish.plan',id,undefined,undefined,2),'HOST_PROTOCOL');

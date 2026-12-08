@@ -22,6 +22,7 @@
 //     re-derived, because a publisher stricter than the builder would refuse the
 //     output of the layer it exists to publish.
 import { z } from 'zod';
+import { PUBLISH_MAX_ENTRIES, PUBLISH_MAX_FILE_BYTES } from './publication-limits.ts';
 import { foldReleaseName } from './release-allowlist-contract.ts';
 
 export const ATOMIC_RELEASE_VERSION = 'atomic-release-v1';
@@ -197,9 +198,7 @@ export const PUBLISH_LEDGER_ENTRY_KEYS = [
 ] as const;
 export const PUBLISH_LEDGER_KINDS = ['published', 'rolled-back'] as const;
 
-export const PUBLISH_MAX_ENTRIES = 512;
-export const PUBLISH_MAX_SAFE_PAGES = 1280;
-export const PUBLISH_MAX_FILE_BYTES = 1_048_576;
+export { PUBLISH_MAX_ENTRIES, PUBLISH_MAX_SAFE_PAGES, PUBLISH_MAX_FILE_BYTES } from './publication-limits.ts';
 export const PUBLISH_DIGEST_LENGTH = 64;
 export const PUBLISH_RELEASE_ID_MAX_LENGTH = 64;
 

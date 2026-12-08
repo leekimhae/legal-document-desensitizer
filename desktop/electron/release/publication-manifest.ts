@@ -1,3 +1,4 @@
+import { PUBLISH_MAX_MANIFEST_BYTES } from '../../shared/publication-limits.ts';
 import { createHash } from 'node:crypto';
 import { z } from 'zod';
 import { canonicalBytes, ActivationError } from '../../shared/activation-contract.ts';
@@ -20,11 +21,11 @@ function checked(raw:unknown):PublicationManifest{
   return manifest;
 }
 export function publicationManifestBytes(raw:unknown):Uint8Array{
-  const bytes=canonicalBytes(checked(raw));if(bytes.length>1048576)throw new ActivationError('OBJECT_INCOMPLETE');return bytes;
+  const bytes=canonicalBytes(checked(raw));if(bytes.length>PUBLISH_MAX_MANIFEST_BYTES)throw new ActivationError('OBJECT_INCOMPLETE');return bytes;
 }
 export function parsePublicationManifest(bytes:Uint8Array):PublicationManifest{
   try{
-    if(bytes.length>1048576)throw new ActivationError('OBJECT_INCOMPLETE');
+    if(bytes.length>PUBLISH_MAX_MANIFEST_BYTES)throw new ActivationError('OBJECT_INCOMPLETE');
     const raw=strictJson(new TextDecoder('utf-8',{fatal:true}).decode(bytes)),manifest=checked(raw);
     if(!Buffer.from(publicationManifestBytes(manifest)).equals(Buffer.from(bytes)))throw new ActivationError('OBJECT_INCOMPLETE');return manifest;
   }catch{throw new ActivationError('OBJECT_INCOMPLETE');}

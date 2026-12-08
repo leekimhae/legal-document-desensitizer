@@ -1,3 +1,4 @@
+import { MAX_CASE_FRAME_BYTES } from '../../shared/sidecar-contract.ts';
 import { randomUUID } from 'node:crypto';
 import { mkdir } from 'node:fs/promises';
 import { join } from 'node:path';
@@ -98,7 +99,7 @@ export async function openReleaseRecoveryEngineSession(deps: ReleaseRecoveryEngi
         params: { envelopeBase64: facts.envelope.toString('base64'), saltRecordBase64: facts.salt.toString('base64'),
           caseRootIdentity: caseIdentity.identity, recoveryDirectoryIdentity: directoryIdentity.identity,
           inputDigest: facts.inputDigest } });
-      if (Buffer.byteLength(JSON.stringify(frame)) > 1_048_576) refusal('RESOURCE_LIMIT');
+      if (Buffer.byteLength(JSON.stringify(frame)) > MAX_CASE_FRAME_BYTES) refusal('RESOURCE_LIMIT');
       await mkdir(deps.recoveryRoot, { recursive: true });
       const host = new NativeHostTransport(deps.installRoot);
       const command = (stage: 'confirm' | 'run' | 'commit', data: unknown) => host.send(recoveryCommandSchema.parse({

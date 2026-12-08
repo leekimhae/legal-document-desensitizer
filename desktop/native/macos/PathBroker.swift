@@ -7,7 +7,11 @@ typealias Object = [String: Any]
 private let mib = 1 << 20
 private let caseContainerMaxBytes = 132 * mib
 private let maxSourceFileBytes = 1024 * mib
-private let leaseLimit = 6144
+private let leaseLimit = 20480
+private let maxPublicationEntries = 4352
+private let maxPublicationFile = 32 * mib
+private let maxPublicationManifest = 4 * mib
+private let maxPublicationOwnership = 8 * mib
 private let applied = ["applied": true]
 
 enum Failure: String, Error {
@@ -229,8 +233,8 @@ private func children(_ fd: FD) throws -> [String] {
     }
 }
 
-private func readPart(_ file: FD, _ offset: Int64, _ count: Int) throws -> Data {
-    guard (0...mib).contains(count) else { throw Failure.limit }
+private func readPart(_ file: FD, _ offset: Int64, _ count: Int, limit: Int = mib) throws -> Data {
+    guard (0...limit).contains(count) else { throw Failure.limit }
     var result = Data(count: count)
     try result.withUnsafeMutableBytes { (buf: UnsafeMutableRawBufferPointer) in
         var used = 0
@@ -427,7 +431,7 @@ private final class Broker {
             try source.lock(LOCK_SH)
             _ = try verifyIdentity(source, expected)
             let sourceImport = op == "copy-source-new"
-            let maximum = try q.number("maxBytes", 1...(sourceImport ? maxSourceFileBytes : 8 * mib))
+            let maximum = try q.number("maxBytes", 1...(sourceImport ? maxSourceFileBytes : maxPublicationFile))
             let count = try size(source, limit: maximum)
             guard sourceImport || count > 0 else { throw Failure.limit }
             let hash = try q.hash("expectedSha256")
@@ -475,6 +479,11 @@ private final class Broker {
             let a = try Leaf(path, anchor), b = try Leaf(q.string("destination"), anchor)
             guard try identity(a.parent.status()) == identity(b.parent.status()) else { throw Failure.denied }
             try fd.lock(LOCK_EX); try a.matches(fd)
+            if q["expectedBytes"] != nil || q["expectedDigest"] != nil {
+                let count = try q.number("expectedBytes", 0...maxPublicationFile)
+                guard try Int(fd.status().st_size) == count,
+                      try fileDigest(fd, count: count) == q.hash("expectedDigest") else { throw Failure.changed }
+            }
             guard renameatx_np(a.parent.raw, a.name, b.parent.raw, b.name, UInt32(RENAME_EXCL)) == 0 else { throw osError() }
             do { try b.matches(fd) } catch {
                 guard renameatx_np(b.parent.raw, b.name, a.parent.raw, a.name, UInt32(RENAME_EXCL)) == 0 else { throw Failure.recovery }
@@ -485,7 +494,7 @@ private final class Broker {
             guard anchor != nil, path != anchor?.path, expected != nil else { throw Failure.denied }
             var plan = [(Leaf, String)]()
             func collect(_ leaf: Leaf, _ item: FD, depth: Int) throws {
-                guard depth <= 32, plan.count < 4096 else { throw Failure.limit }
+                guard depth <= 32, plan.count < 8192 else { throw Failure.limit }
                 let current = try item.status()
                 if op == "remove", directory(current) {
                     for name in try children(item) {
@@ -568,7 +577,7 @@ private final class Broker {
                     guard depth <= 32 else { throw Failure.limit }
                     for name in try children(dir) {
                         count += 1
-                        guard count <= 4096 else { throw Failure.limit }
+                        guard count <= 8192 else { throw Failure.limit }
                         let child = try openChild(dir, name, O_RDONLY)
                         if try directory(child.status()) { try validateTree(child, depth: depth + 1) }
                     }
@@ -668,7 +677,7 @@ private final class Broker {
             fd = try publishBytes(leaf, bytes); hash = digest(bytes); count = bytes.count
         } else {
             fd = try leaf.open()
-            let maximum = chunked ? try q.number("maxBytes", 1...caseContainerMaxBytes) : (op == "hold-source-file" ? maxSourceFileBytes : mib)
+            let maximum = chunked ? try q.number("maxBytes", 1...caseContainerMaxBytes) : (op == "hold-source-file" ? maxSourceFileBytes : (observed ? mib : maxPublicationFile))
             count = try size(fd, limit: maximum)
             if observed {
                 _ = try verifyIdentity(fd, q.optional("identity"))
@@ -682,7 +691,7 @@ private final class Broker {
         }
         do {
             let key = try addHeld(fd, path, anchor, count, hash,
-                                  mayDelete: op == "create-held-file" || op == "hold-owned-file", chunkReadable: chunked)
+                                  mayDelete: op == "create-held-file" || op == "hold-owned-file", chunkReadable: chunked || op == "hold-file")
             var result = held[key]!.result(key)
             if observed { result["present"] = true }
             if observed && !chunked {
@@ -778,7 +787,7 @@ private extension Broker {
         for key in provenance.keys { _ = try provenance.hash(key) }
         let paths = try entries.map { try $0.string("path") }
         guard paths.contains("案件材料索引.md"), paths.contains("safety-report.json") else { throw Failure.changed }
-        let byteCount = try entries.reduce(0) { try $0 + $1.number("byteSize", 0...mib) }
+        let byteCount = try entries.reduce(0) { try $0 + $1.number("byteSize", 0...maxPublicationFile) }
         let contentDigest = try digest(Data(canonical(entries).utf8))
         manifest["entries"] = entries
         manifest["counts"] = ["entryCount": entries.count, "byteCount": byteCount]
@@ -819,9 +828,9 @@ private extension Broker {
         guard let source = try Anchor(q, "sourceAnchor", "sourceAnchorIdentity"),
               !source.parts.starts(with: anchor.parts), !anchor.parts.starts(with: source.parts),
               try Array(checkedParts(target).dropLast()) == anchor.parts + ["versions"] else { throw Failure.denied }
-        guard let files = q["files"] as? [Object], (1...512).contains(files.count),
+        guard let files = q["files"] as? [Object], (1...maxPublicationEntries).contains(files.count),
               held.count + 2 * files.count + 3 <= leaseLimit, let predecessors = q["leases"] as? [String] else { throw Failure.limit }
-        let manifest = try q.data("manifestData"), activation = try q.data("activationData", limit: 4096)
+        let manifest = try q.data("manifestData", limit: maxPublicationManifest), activation = try q.data("activationData", limit: 4096)
         let activationPath = try q.string("activationPath"), journalPath = try q.string("operationPath")
         var ids = [String](), sources = [Held](), relative = [String](), sourceRelative = [String](), entries = [Object]()
         var names = Set<String>(), identities = Set<String>()
@@ -833,7 +842,7 @@ private extension Broker {
             let name = try f.string("relative"), sourcePath = try f.string("path"), parts = try checkedParts("/" + name)
             guard !parts.isEmpty, !name.contains("\\"), name.utf8.count <= 800 else { throw Failure.invalid }
             guard name.lowercased() != "manifest.json", names.insert(name.lowercased()).inserted else { throw Failure.collision }
-            let fd = try Leaf(sourcePath, source).open(), count = try f.number("bytes", 0...mib), hash = try f.hash("sha256")
+            let fd = try Leaf(sourcePath, source).open(), count = try f.number("bytes", 0...maxPublicationFile), hash = try f.hash("sha256")
             let st = try verifyIdentity(fd, f.string("identity"))
             guard !directory(st), identities.insert(identity(st)).inserted else { throw Failure.link }
             let key = try addHeld(fd, sourcePath, source, count, hash)
@@ -846,20 +855,22 @@ private extension Broker {
 
         func create(_ path: String, _ data: Data) throws -> String {
             let fd = try publishBytes(Leaf(path, anchor), data)
-            let id = try addHeld(fd, path, anchor, data.count, digest(data))
+            let id = try addHeld(fd, path, anchor, data.count, digest(data), chunkReadable: true)
             ids.append(id); return id
         }
         let journalId = try create(journalPath, Data())
         let journal = held[journalId]!
+        var journalDigest = SHA256()
         func record(_ entry: Object) throws {
             var data = try JSONSerialization.data(withJSONObject: entry, options: [.withoutEscapingSlashes])
             data.append(10)
-            guard journal.count + data.count <= mib else { throw Failure.limit }
-            try journal.verify()
+            guard journal.count + data.count <= maxPublicationOwnership else { throw Failure.limit }
+            try journal.verifyIdentityAndSize()
             guard lseek(journal.fd.raw, off_t(journal.count), SEEK_SET) == journal.count else { throw Failure.io }
             try writeAll(journal.fd.raw, data); try syncFD(journal.fd)
             journal.count += data.count
-            journal.hash = try fileDigest(journal.fd, count: journal.count)
+            journalDigest.update(data: data)
+
         }
         try record(["kind":"intent","target":target,"rootIdentity":anchor.id,"activationPath":activationPath,
                     "activationSha256":digest(activation),"manifestSha256":digest(manifest)])
@@ -883,7 +894,7 @@ private extension Broker {
             }
             let input = sources[index], path = target + "/" + name
             try input.verify()
-            let bytes = try readPart(input.fd, 0, input.count)
+            let bytes = try readPart(input.fd, 0, input.count, limit: maxPublicationFile)
             guard digest(bytes) == input.hash else { throw Failure.changed }
             let id = try create(path, bytes)
             var material = held[id]!.result(id)
@@ -895,10 +906,14 @@ private extension Broker {
         for (path, fd) in dirs { try Leaf(path, anchor).matches(fd) }
         try matchingNames(target, relative + ["manifest.json"], anchor)
         try matchingNames(source.path, sourceRelative, source)
+        var checkpointDigest = journalDigest
+        journal.hash = checkpointDigest.finalize().map { String(format: "%02x", $0) }.joined()
         try verifyLeases(predecessors + ids)
         let activationId = try create(activationPath, activation)
         let successor = held[activationId]!
         try record(["kind":"activated","path":activationPath,"sha256":successor.hash,"identity":successor.id])
+        journal.hash = journalDigest.finalize().map { String(format: "%02x", $0) }.joined()
+        try journal.verify()
         let metrics = try statistics()
         completed = true
         return ["leases":ids,"materials":materials,"manifest":held[manifestId]!.result(manifestId),
@@ -907,20 +922,24 @@ private extension Broker {
 }
 
 private let frameLimit = 2 * mib
+private let publicationFrameLimit = 12 * mib
 private func reply(_ line: Data, _ broker: Broker) throws {
     var id: Any = NSNull()
     let response: Object
+    var replyLimit = frameLimit
     do {
         guard let q = try JSONSerialization.jsonObject(with: line) as? Object else { throw Failure.proto }
         let requestId = try q.string("id")
         guard UUID(uuidString: requestId) != nil else { throw Failure.proto }
         id = requestId
+        if try q.string("op") == "commit-publication-held" { replyLimit = publicationFrameLimit }
+        if line.count > replyLimit { throw Failure.limit }
         response = ["id":id,"ok":true,"result":try broker.run(q)]
     } catch {
         response = ["id":id,"ok":false,"code":(error as? Failure ?? .proto).rawValue]
     }
     var data = try JSONSerialization.data(withJSONObject: response, options: [.withoutEscapingSlashes])
-    if data.count >= frameLimit {
+    if data.count >= replyLimit {
         data = try JSONSerialization.data(withJSONObject: ["id":id, "ok":false, "code":Failure.limit.rawValue])
     }
     data.append(10); try writeAll(STDOUT_FILENO, data)
@@ -948,12 +967,12 @@ private func serve() throws {
         if n == 0 { if !line.isEmpty { throw Failure.proto }; return }
         var start = 0
         for index in 0..<n where chunk[index] == 10 {
-            guard line.count + index - start < frameLimit else { throw Failure.limit }
+            guard line.count + index - start < publicationFrameLimit else { throw Failure.limit }
             line.append(contentsOf: chunk[start..<index])
             try autoreleasepool { try reply(line, broker) }
             line.removeAll(keepingCapacity: true); start = index + 1
         }
-        guard line.count + n - start < frameLimit else { throw Failure.limit }
+        guard line.count + n - start < publicationFrameLimit else { throw Failure.limit }
         line.append(contentsOf: chunk[start..<n])
     }
 }

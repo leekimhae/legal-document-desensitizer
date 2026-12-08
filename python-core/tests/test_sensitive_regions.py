@@ -518,7 +518,6 @@ class Materials(unittest.TestCase):
             'a block id of the wrong shape': lambda m: block_id(m, 'b1'),
             'a degenerate block': lambda m: m['pages'][0]['blocks'][0].update({'bbox': [8, 8, 8, 18]}),
             'a block outside its page': lambda m: m['pages'][0]['blocks'][1].update({'bbox': [8, 24, 200, 34]}),
-            'two blocks over the same pixels': lambda m: m['pages'][0]['blocks'][2].update({'bbox': [8, 8, 48, 18]}),
             'a text that is not the blocks read in order': lambda m: m.update({'text': '别的。'}),
             'a missing key on the material': lambda m: m.pop('text'),
             'an extra key on the material': lambda m: m.update({'note': 'x'}),
@@ -528,8 +527,9 @@ class Materials(unittest.TestCase):
             # The material's own shape is checked first, so a material with no text
             # at all is handed to the layer against the honest case's receipt.
             receipt = None if 'text' in wrong[0] else receipt_of(good)
-            expected = {'a text that is not the blocks read in order':
-                        'SENSITIVE_REGION_TEXT_MISMATCH'}.get(name, 'SENSITIVE_REGION_INPUT_INVALID')
+            expected = {'a text that is not the blocks read in order': 'SENSITIVE_REGION_TEXT_MISMATCH',
+                        'no blocks': 'SENSITIVE_REGION_TEXT_MISMATCH',
+                        'a block with an empty text': 'SENSITIVE_REGION_TEXT_MISMATCH'}.get(name, 'SENSITIVE_REGION_INPUT_INVALID')
             # The text that disagrees with its blocks is refused under the name
             # that says *which* equality failed, so a caller can tell "the
             # material is malformed" from "the coordinates would be wrong".

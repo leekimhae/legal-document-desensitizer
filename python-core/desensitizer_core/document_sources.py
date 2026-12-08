@@ -35,9 +35,9 @@ class _BoundedTree(ET.TreeBuilder):
         raise ValueError('UNSAFE_DOCX_CONTAINER')
 
 
-def _validate_archive(archive):
+def _validate_archive(archive, *, main_xml_limit=16 * 1024**2):
     infos = archive.infolist()
-    if len(infos) > 2048 or sum(info.file_size for info in infos) > 64 * 1024**2:
+    if len(infos) > 2048 or sum(info.file_size for info in infos) > max(64 * 1024**2, main_xml_limit):
         raise ValueError('DOCUMENT_LIMIT_EXCEEDED')
     names = set()
     required_parts = {'[content_types].xml', '_rels/.rels', 'word/document.xml'}
@@ -59,7 +59,11 @@ def _validate_archive(archive):
         names.add(key)
         if not raw.endswith('/') and mode != stat.S_IFDIR:
             required_parts.discard(key)
-        if info.file_size > 16 * 1024**2 or info.file_size > max(info.compress_size, 1) * 200:
+        part_limit = main_xml_limit if raw == 'word/document.xml' else 16 * 1024**2
+        # Restore validates the main XML's absolute size and its bounded tree.
+        # A generated document can contain long, highly compressible text.
+        ratio_limit = part_limit if part_limit > 16 * 1024**2 else max(info.compress_size, 1) * 200
+        if info.file_size > min(part_limit, ratio_limit):
             raise ValueError('DOCUMENT_LIMIT_EXCEEDED')
     if required_parts:
         raise ValueError('INVALID_DOCUMENT')

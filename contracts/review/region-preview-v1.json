@@ -49,7 +49,7 @@
       ]
     },
     "blockingRowIds": {
-      "maxItems": 20000,
+      "maxItems": 100000,
       "type": "array",
       "items": {
         "type": "string",
@@ -73,8 +73,7 @@
           },
           "text": {
             "type": "string",
-            "minLength": 1,
-            "maxLength": 1000000
+            "maxLength": 10000000
           },
           "pages": {
             "minItems": 1,
@@ -115,7 +114,6 @@
                   "pattern": "^[a-f0-9]{64}$"
                 },
                 "blocks": {
-                  "minItems": 1,
                   "maxItems": 2000,
                   "type": "array",
                   "items": {
@@ -155,16 +153,15 @@
                       },
                       "text": {
                         "type": "string",
-                        "minLength": 1,
-                        "maxLength": 1000000
+                        "maxLength": 10000000
                       },
                       "textStart": {
                         "type": "integer",
                         "minimum": 0,
-                        "maximum": 1000000
+                        "maximum": 10000000
                       },
                       "rowIds": {
-                        "maxItems": 2000,
+                        "maxItems": 100000,
                         "type": "array",
                         "items": {
                           "type": "string",
@@ -239,7 +236,7 @@
                       },
                       "rowIds": {
                         "minItems": 1,
-                        "maxItems": 2000,
+                        "maxItems": 100000,
                         "type": "array",
                         "items": {
                           "type": "string",
@@ -260,7 +257,7 @@
                   }
                 },
                 "occurrences": {
-                  "maxItems": 2000,
+                  "maxItems": 100000,
                   "type": "array",
                   "items": {
                     "type": "object",
@@ -305,7 +302,7 @@
                       "text": {
                         "type": "string",
                         "minLength": 1,
-                        "maxLength": 1000000
+                        "maxLength": 10000000
                       },
                       "token": {
                         "anyOf": [
@@ -332,12 +329,12 @@
                       "ocrStart": {
                         "type": "integer",
                         "minimum": 0,
-                        "maximum": 1000000
+                        "maximum": 10000000
                       },
                       "ocrEnd": {
                         "type": "integer",
                         "minimum": 0,
-                        "maximum": 1000000
+                        "maximum": 10000000
                       },
                       "bbox": {
                         "type": "array",
@@ -400,12 +397,12 @@
                         "bytes": {
                           "type": "integer",
                           "minimum": 1,
-                          "maximum": 8388608
+                          "maximum": 33554432
                         },
                         "image": {
                           "type": "string",
                           "minLength": 4,
-                          "maxLength": 11184812,
+                          "maxLength": 44739244,
                           "allOf": [
                             {
                               "pattern": "^[A-Za-z0-9+/]+={0,2}$"
@@ -527,33 +524,33 @@
       "properties": {
         "materialCount": {
           "type": "integer",
-          "minimum": 1,
+          "minimum": 0,
           "maximum": 64
         },
         "pageCount": {
           "type": "integer",
-          "minimum": 1,
+          "minimum": 0,
           "maximum": 64000
         },
         "blockCount": {
           "type": "integer",
-          "minimum": 1,
+          "minimum": 0,
           "maximum": 128000000
         },
         "occurrenceCount": {
           "type": "integer",
           "minimum": 0,
-          "maximum": 20000
+          "maximum": 100000
         },
         "placedOccurrenceCount": {
           "type": "integer",
           "minimum": 0,
-          "maximum": 20000
+          "maximum": 100000
         },
         "blockingCount": {
           "type": "integer",
           "minimum": 0,
-          "maximum": 20000
+          "maximum": 100000
         },
         "boxCount": {
           "type": "integer",
@@ -563,12 +560,12 @@
         "coveredOccurrenceCount": {
           "type": "integer",
           "minimum": 0,
-          "maximum": 20000
+          "maximum": 100000
         },
         "plannedBoxPixelCount": {
           "type": "integer",
           "minimum": 0,
-          "maximum": 64000000
+          "maximum": 23592960000
         },
         "outputPageCount": {
           "type": "integer",
@@ -593,22 +590,22 @@
         "boxPixelCount": {
           "type": "integer",
           "minimum": 0,
-          "maximum": 64000000
+          "maximum": 23592960000
         },
         "changedPixelCount": {
           "type": "integer",
           "minimum": 0,
-          "maximum": 64000000
+          "maximum": 23592960000
         },
         "filledPixelCount": {
           "type": "integer",
           "minimum": 0,
-          "maximum": 64000000
+          "maximum": 23592960000
         },
         "outsideChangedPixelCount": {
           "type": "integer",
           "minimum": 0,
-          "maximum": 64000000
+          "maximum": 23592960000
         }
       },
       "required": [

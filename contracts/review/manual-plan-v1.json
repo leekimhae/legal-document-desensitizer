@@ -39,17 +39,17 @@
         "start": {
           "type": "integer",
           "minimum": 0,
-          "maximum": 1000000
+          "maximum": 10000000
         },
         "end": {
           "type": "integer",
           "minimum": 0,
-          "maximum": 1000000
+          "maximum": 10000000
         },
         "text": {
           "type": "string",
           "minLength": 1,
-          "maxLength": 1000000
+          "maxLength": 10000000
         },
         "length": {
           "type": "integer",
@@ -59,7 +59,7 @@
         "paragraphCount": {
           "type": "integer",
           "minimum": 1,
-          "maximum": 20000
+          "maximum": 100000
         },
         "pages": {
           "maxItems": 1000,
@@ -154,11 +154,11 @@
           "text": {
             "type": "string",
             "minLength": 1,
-            "maxLength": 1000000
+            "maxLength": 10000000
           },
           "paragraphs": {
             "minItems": 1,
-            "maxItems": 20000,
+            "maxItems": 100000,
             "type": "array",
             "items": {
               "type": "object",
@@ -166,17 +166,17 @@
                 "index": {
                   "type": "integer",
                   "minimum": 0,
-                  "maximum": 20000
+                  "maximum": 100000
                 },
                 "textStart": {
                   "type": "integer",
                   "minimum": 0,
-                  "maximum": 1000000
+                  "maximum": 10000000
                 },
                 "length": {
                   "type": "integer",
                   "minimum": 0,
-                  "maximum": 1000000
+                  "maximum": 10000000
                 }
               },
               "required": [
@@ -204,12 +204,12 @@
                     "start": {
                       "type": "integer",
                       "minimum": 0,
-                      "maximum": 1000000
+                      "maximum": 10000000
                     },
                     "end": {
                       "type": "integer",
                       "minimum": 0,
-                      "maximum": 1000000
+                      "maximum": 10000000
                     }
                   },
                   "required": [
@@ -239,17 +239,17 @@
                 "start": {
                   "type": "integer",
                   "minimum": 0,
-                  "maximum": 1000000
+                  "maximum": 10000000
                 },
                 "end": {
                   "type": "integer",
                   "minimum": 0,
-                  "maximum": 1000000
+                  "maximum": 10000000
                 },
                 "text": {
                   "type": "string",
                   "minLength": 1,
-                  "maxLength": 1000000
+                  "maxLength": 10000000
                 },
                 "pages": {
                   "maxItems": 1000,
@@ -263,16 +263,16 @@
                 "firstParagraph": {
                   "type": "integer",
                   "minimum": 0,
-                  "maximum": 20000
+                  "maximum": 100000
                 },
                 "lastParagraph": {
                   "type": "integer",
                   "minimum": 0,
-                  "maximum": 20000
+                  "maximum": 100000
                 },
                 "segments": {
                   "minItems": 1,
-                  "maxItems": 20000,
+                  "maxItems": 100000,
                   "type": "array",
                   "items": {
                     "type": "object",
@@ -280,17 +280,17 @@
                       "paragraphIndex": {
                         "type": "integer",
                         "minimum": 0,
-                        "maximum": 20000
+                        "maximum": 100000
                       },
                       "start": {
                         "type": "integer",
                         "minimum": 0,
-                        "maximum": 1000000
+                        "maximum": 10000000
                       },
                       "end": {
                         "type": "integer",
                         "minimum": 0,
-                        "maximum": 1000000
+                        "maximum": 10000000
                       }
                     },
                     "required": [
@@ -346,7 +346,7 @@
           "redactedCharacterCount": {
             "type": "integer",
             "minimum": 0,
-            "maximum": 1000000
+            "maximum": 10000000
           }
         },
         "required": [
@@ -373,7 +373,7 @@
       "maximum": 2000
     },
     "subsumed": {
-      "maxItems": 20000,
+      "maxItems": 100000,
       "type": "array",
       "items": {
         "type": "object",
@@ -392,12 +392,12 @@
           "start": {
             "type": "integer",
             "minimum": 0,
-            "maximum": 1000000
+            "maximum": 10000000
           },
           "end": {
             "type": "integer",
             "minimum": 0,
-            "maximum": 1000000
+            "maximum": 10000000
           }
         },
         "required": [
@@ -429,7 +429,7 @@
         "paragraphCount": {
           "type": "integer",
           "minimum": 1,
-          "maximum": 1280000
+          "maximum": 6400000
         },
         "hitCount": {
           "type": "integer",
@@ -447,7 +447,7 @@
         "subsumedRowCount": {
           "type": "integer",
           "minimum": 0,
-          "maximum": 20000
+          "maximum": 100000
         },
         "selectionLength": {
           "type": "integer",
@@ -457,7 +457,7 @@
         "redactedCharacterCount": {
           "type": "integer",
           "minimum": 1,
-          "maximum": 1000000
+          "maximum": 10000000
         }
       },
       "required": [

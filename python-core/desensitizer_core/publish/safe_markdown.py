@@ -178,8 +178,8 @@ REPORT_KEYS = ('schemaVersion', 'publishVersion', 'releaseId', 'documents', 'fin
                'byKind', 'byFamily', 'stats', 'reportDigest')
 
 MAX_DOCUMENTS = 64
-MAX_TEXT_CHARACTERS = 1_000_000
-MAX_FINDINGS = 20_000
+MAX_TEXT_CHARACTERS = 32 * 1024 * 1024
+MAX_FINDINGS = 100_000
 MAX_ROUNDS = 8
 
 RELEASE_ID_PATTERN = (r'^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}'

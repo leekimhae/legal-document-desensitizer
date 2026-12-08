@@ -133,8 +133,8 @@ class InMemoryPlanTest(TreeTestCase):
         self.assertEqual(count, len(metadata))
         return root, report, metadata
 
-    def test_510_source_entries_leave_room_for_both_boundary_documents(self):
-        root, report, metadata = self.release_with_source_count(510)
+    def test_maximum_source_entries_leave_room_for_both_boundary_documents(self):
+        root, report, metadata = self.release_with_source_count(ai.MAX_ENTRIES - len(ai.BOUNDARY_FILES) - 1)
         planned = ai.plan_index(metadata, report)
         disk = ai.build_index(root, report)
         self.assertEqual(planned, disk)
@@ -142,9 +142,9 @@ class InMemoryPlanTest(TreeTestCase):
         prepared = ar.prepare(root, RELEASE_ID)
         self.assertEqual(ai.MAX_ENTRIES, prepared['entryCount'])
 
-    def test_511_source_entries_refuse_before_a_boundary_file_is_written(self):
-        root, report, metadata = self.release_with_source_count(511)
-        self.assertEqual(511, ra.plan_entries(metadata)['counts']['copyCount'])
+    def test_excess_source_entries_refuse_before_a_boundary_file_is_written(self):
+        root, report, metadata = self.release_with_source_count(ai.MAX_ENTRIES - len(ai.BOUNDARY_FILES))
+        self.assertEqual(len(metadata), ra.plan_entries(metadata)['counts']['copyCount'])
         for build in (lambda: ai.plan_index(metadata, report),
                       lambda: ai.build_index(root, report)):
             with self.assertRaises(ai.AgentIndexError) as caught:

@@ -36,12 +36,12 @@ export async function readAdoptionFacts(deps: AdoptionIoDeps, workspaceId: strin
     if (!root.directory) throw new PathError('PATH_CHANGED');
     const version = join(publishRoot, PUBLISH_VERSIONS_DIRECTORY, releaseId);
     let manifestBytes: Buffer;
-    try { manifestBytes = await broker.read(join(version, PUBLISH_MANIFEST_NAME),
+    try { manifestBytes = await broker.readBounded(join(version, PUBLISH_MANIFEST_NAME),
       { anchor: publishRoot, anchorIdentity: root.identity,
         maxBytes: PUBLISH_MAX_FILE_BYTES }); }
     catch { throw new ReleaseAdoptionError('SENSITIVE_PUBLISH_NO_VERSION'); }
     let reportBytes: Buffer;
-    try { reportBytes = await broker.read(join(version, 'safety-report.json'),
+    try { reportBytes = await broker.readBounded(join(version, 'safety-report.json'),
       { anchor: publishRoot, anchorIdentity: root.identity,
         maxBytes: PUBLISH_MAX_FILE_BYTES }); }
     catch { throw new ReleaseAdoptionError('SENSITIVE_PUBLISH_CANDIDATE_DRIFT'); }
@@ -63,7 +63,7 @@ export async function readAdoptionPointer(store: Pick<WorkspaceStore, 'importCon
           error.code === 'ENOENT') return null;
       throw new PathError('PATH_CHANGED');
     }
-    try { return await broker.read(pointerPath,
+    try { return await broker.readBounded(pointerPath,
       { anchor: publishRoot, anchorIdentity: root.identity, maxBytes: 4096 }); }
     catch { throw new PathError('PATH_CHANGED'); }
   } finally { await broker.close(); }

@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {randomUUID,createHash} from 'node:crypto';
+import {PUBLISH_MAX_ENTRIES,PUBLISH_MAX_FILE_BYTES} from '../../desktop/shared/publication-limits.ts';
 import {canonicalBytes} from '../../desktop/shared/activation-contract.ts';
 const sha=bytes=>createHash('sha256').update(bytes).digest('hex');
 const api=()=>import('../../desktop/electron/release/publication-manifest.ts');
@@ -29,7 +30,7 @@ test('WB05 publication manifest rejects unbound provenance, duplicate aliases, t
   {...manifest,counts:{entryCount:2,byteCount:6}},
   {...manifest,entries:[...manifest.entries,manifest.entries[0]]},
   {...manifest,entries:manifest.entries.map((entry,i)=>i===0?{...entry,path:'../outside.json'}:entry)},
-  {...manifest,entries:manifest.entries.map((entry,i)=>i===0?{...entry,byteSize:1048577}:entry)},
+  {...manifest,entries:manifest.entries.map((entry,i)=>i===0?{...entry,byteSize:PUBLISH_MAX_FILE_BYTES+1}:entry)},
   {...manifest,extra:true}
  ])assert.throws(()=>publicationManifestBytes(bad));
  for(const raw of [Buffer.from(JSON.stringify(manifest)),Buffer.concat([Buffer.from(publicationManifestBytes(manifest)),Buffer.from('\n')]),
@@ -38,8 +39,8 @@ test('WB05 publication manifest rejects unbound provenance, duplicate aliases, t
 
 test('WB05 publication manifest preserves scalar path order and refuses above the material capacity',async()=>{
  const {buildPublicationManifest}=await api(),input=data();
- const extras=Array.from({length:510},(_,i)=>({path:`assets/item-${String(i).padStart(4,'0')}.png`,byteSize:1048576,digest:'0'.repeat(64)}));
- const manifest=buildPublicationManifest({...input,entries:[...extras,...input.entries]});assert.equal(manifest.entries.length,512);
+ const extras=Array.from({length:PUBLISH_MAX_ENTRIES-2},(_,i)=>({path:`assets/item-${String(i).padStart(4,'0')}.png`,byteSize:1048576,digest:'0'.repeat(64)}));
+ const manifest=buildPublicationManifest({...input,entries:[...extras,...input.entries]});assert.equal(manifest.entries.length,PUBLISH_MAX_ENTRIES);
  assert.throws(()=>buildPublicationManifest({...input,entries:[...manifest.entries,{path:'assets/extra.png',byteSize:1,digest:'0'.repeat(64)}]}));
  assert.throws(()=>buildPublicationManifest({...input,entries:[...input.entries,{path:'SAFETY-REPORT.JSON',byteSize:2,digest:sha('{}')}]}));
 });

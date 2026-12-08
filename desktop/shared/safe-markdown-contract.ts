@@ -94,8 +94,8 @@ export function isInvisibleCodepoint(codepoint: number): boolean {
 }
 
 export const SAFE_MARKDOWN_MAX_DOCUMENTS = 64;
-export const SAFE_MARKDOWN_MAX_TEXT_CHARACTERS = 1_000_000;
-export const SAFE_MARKDOWN_MAX_FINDINGS = 20_000;
+export const SAFE_MARKDOWN_MAX_TEXT_CHARACTERS = 32 * 1024 * 1024;
+export const SAFE_MARKDOWN_MAX_FINDINGS = 100_000;
 export const SAFE_MARKDOWN_MAX_ROUNDS = 8;
 
 export const SAFE_MARKDOWN_RELEASE_ID_PATTERN =

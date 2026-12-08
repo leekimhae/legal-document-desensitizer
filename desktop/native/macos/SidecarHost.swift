@@ -4,7 +4,7 @@ import Darwin
 
 private typealias Object = [String: Any]
 private let limit = 1_048_576
-private let caseFrameLimit = 64 * 1024 * 1024
+private let caseFrameLimit = 96 * 1024 * 1024
 private let fm = FileManager.default
 private let registry = "/private/tmp/com.caseredactor.grants.\(getuid())"
 private let engine = URL(fileURLWithPath: CommandLine.arguments[0]).lastPathComponent == "MineruHost" ? "mineru" : "stdio"
@@ -540,7 +540,8 @@ private let stdioMethods: Set<String> = [
     "publish.publish","publish.plan","publish.prepare"
 ]
 private let mineruMethods: Set<String> = ["mineru.initialize","mineru.ocr"]
-private let largeCaseMethods: Set<String> = ["sensitive.scan","sensitive.resolve","sensitive.vault-seal","sensitive.manual","sensitive.region-plan","sensitive.region-final-plan","sensitive.region-render","sensitive.publish-safe-text"]
+private let largeCaseMethods: Set<String> = ["sensitive.scan","sensitive.resolve","sensitive.vault-seal","sensitive.manual","sensitive.region-plan","sensitive.region-final-plan","sensitive.region-render","sensitive.publish-safe-text","sensitive.signature",
+    "sensitive.recovery-session","sensitive.audit-verify","publish.inspect","publish.recover","publish.plan","publish.prepare","publish.publish"]
 
 private func validateResult(_ reply: Object, _ method: String, pdfOCR: Bool) throws {
     func hasDigest(_ key: String) -> Bool {

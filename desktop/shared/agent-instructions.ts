@@ -60,8 +60,10 @@ JSON 仅用于生成的指针、清单、安全报告和脱敏表格，不代表
 export function generatedAgentInstructionText(input: string): string | null {
   const text = input.replace(/\r\n/g, '\n');
   const current = renderAgentInstructions();
-  const legacy = current.replace(
+  const previous = current.replace(/\| (?:4194304|33554432) \|/gu, '| 1048576 |')
+    .replace(/(\| image\/png\s+)\| 1048576 \|/u, '$1| 8388608 |');
+  const legacy = previous.replace(
     '<release-id>、文书与表格的 <artifact-id> 均为小写 UUID v4；PNG 图片名称可为小写 UUID v4 或 64 位小写十六进制 SHA-256。路径、大小写及层级必须严格匹配，不使用原始文件名。',
     '<release-id> 和 <artifact-id> 均为小写 UUID v4；路径、大小写及层级必须严格匹配，不使用原始文件名。');
-  return text === current || text === legacy ? text : null;
+  return text === current || text === previous || text === legacy ? text : null;
 }

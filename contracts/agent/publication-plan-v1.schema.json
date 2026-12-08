@@ -18,7 +18,7 @@
     },
     "artifacts": {
       "minItems": 6,
-      "maxItems": 1024,
+      "maxItems": 4354,
       "type": "array",
       "items": {
         "anyOf": [
@@ -216,7 +216,7 @@
               "bytes": {
                 "type": "integer",
                 "exclusiveMinimum": 0,
-                "maximum": 1048576
+                "maximum": 4194304
               },
               "sha256": {
                 "type": "string",
@@ -289,7 +289,7 @@
               "bytes": {
                 "type": "integer",
                 "exclusiveMinimum": 0,
-                "maximum": 1048576
+                "maximum": 33554432
               },
               "sha256": {
                 "type": "string",
@@ -362,7 +362,7 @@
               "bytes": {
                 "type": "integer",
                 "exclusiveMinimum": 0,
-                "maximum": 1048576
+                "maximum": 33554432
               },
               "sha256": {
                 "type": "string",
@@ -435,7 +435,7 @@
               "bytes": {
                 "type": "integer",
                 "exclusiveMinimum": 0,
-                "maximum": 1048576
+                "maximum": 33554432
               },
               "sha256": {
                 "type": "string",
@@ -508,7 +508,7 @@
               "bytes": {
                 "type": "integer",
                 "exclusiveMinimum": 0,
-                "maximum": 1048576
+                "maximum": 33554432
               },
               "sha256": {
                 "type": "string",
@@ -581,7 +581,7 @@
               "bytes": {
                 "type": "integer",
                 "exclusiveMinimum": 0,
-                "maximum": 8388608
+                "maximum": 33554432
               },
               "sha256": {
                 "type": "string",

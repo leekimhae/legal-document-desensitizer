@@ -324,7 +324,7 @@ public static partial class Broker {
         foreach (string name in Children(path)) {
             // WB-03 can hold 64 materials x 20 source pages and the same number
             // of safe outputs under one job. Keep the bounded walk above both.
-            if (handles.Count >= 4096) Fail("PATH_LIMIT");
+            if (handles.Count >= 8192) Fail("PATH_LIMIT");
             string child = path + "\\" + name;
             PathLease item = Open(child, 0x80, 3, root.Path, Identity(root.Info)); handles.Add(item);
             if ((item.Info.Attributes & 0x10) != 0) ValidateTree(root, child, depth + 1, handles);
@@ -384,9 +384,8 @@ public static partial class Broker {
         if (identity == null || anchor == null || targetAnchor == null ||
             !Regex.IsMatch(expected,"^[a-f0-9]{64}$") ||
             !Regex.IsMatch(targetAnchorIdentity,"^[a-f0-9]{8}:[a-f0-9]{16}$")) Fail("PATH_PROTOCOL");
-        // The source OCR page is capped at 4 MiB by its caller; a painted safe
-        // page may re-encode to 8 MiB. This primitive enforces either bound.
-        long maximum = Number(input,"maxBytes",sourceImport ? MaxSourceFileBytes : 8*1024*1024);
+        // A verified OCR or painted page stays on native file handles.
+        long maximum = Number(input,"maxBytes",sourceImport ? MaxSourceFileBytes : MaxPublicationFile);
         using (PathLease source = Open(path,0x80000000u,3u,anchor,anchorIdentity)) {
             Expected(source,identity);
             long sourceBytes = Size(source.Info);
@@ -522,8 +521,15 @@ public static partial class Broker {
             string destination = Validate(Str(input,"destination"));
             // Only a same-parent insertion; never replace even an empty destination.
             if (!String.Equals(Parent(Validate(path)),Parent(destination),StringComparison.OrdinalIgnoreCase)) Fail("PATH_DENIED");
-            using (PathLease source = Open(path,0x10080,3,anchor,anchorIdentity)) {
-                Expected(source,identity); byte[] name = Encoding.Unicode.GetBytes(@"\\?\" + destination);
+            bool verifyBytes = input.ContainsKey("expectedBytes") || input.ContainsKey("expectedDigest");
+            using (PathLease source = Open(path,verifyBytes?0x80010080u:0x10080u,3u,anchor,anchorIdentity)) {
+                Expected(source,identity);
+                if (verifyBytes) {
+                    long bytes = Long(input,"expectedBytes");
+                    if (bytes > MaxPublicationFile || Size(source.Info) != bytes ||
+                        HeldDigest(source,bytes) != Str(input,"expectedDigest")) Fail("PATH_CHANGED");
+                }
+                byte[] name = Encoding.Unicode.GetBytes(@"\\?\" + destination);
                 int offset = 2 * IntPtr.Size + 4; byte[] data = new byte[offset + name.Length + 2];
                 Array.Copy(BitConverter.GetBytes(name.Length),0,data,2*IntPtr.Size,4); Array.Copy(name,0,data,offset,name.Length);
                 if (!SetFileInformationByHandle(source.Handle,3,data,(uint)data.Length)) NativeFailure();
@@ -585,15 +591,16 @@ public static partial class Broker {
     }
     public static int Main() {
         Console.InputEncoding = new UTF8Encoding(false,true); Console.OutputEncoding = new UTF8Encoding(false,true);
-        JavaScriptSerializer json = new JavaScriptSerializer { MaxJsonLength = 2097152, RecursionLimit = 12 };
+        JavaScriptSerializer json = new JavaScriptSerializer { MaxJsonLength = 12582912, RecursionLimit = 12 };
         try { while (true) {
             // Bound the frame before allocation; Console.ReadLine is unbounded.
             StringBuilder line = new StringBuilder(); int ch;
-            while ((ch = Console.Read()) != -1 && ch != '\n') { if (line.Length >= 2097152) return 2; line.Append((char)ch); }
+            while ((ch = Console.Read()) != -1 && ch != '\n') { if (line.Length >= 12582912) return 2; line.Append((char)ch); }
             if (ch == -1) return line.Length == 0 ? 0 : 2;
             string id = null; object result;
             try {
                 var request = json.Deserialize<Dictionary<string,object>>(line.ToString()); id = Str(request,"id"); Guid guid;
+                if (line.Length > 2097152 && Str(request,"op") != "commit-publication-held") Fail("PATH_LIMIT");
                 if (!Guid.TryParseExact(id,"D",out guid)) Fail("PATH_PROTOCOL");
                 result = new Dictionary<string,object> {{"id",id},{"ok",true},{"result",Execute(request)}};
             } catch (PathFailure error) { result = new Dictionary<string,object> {{"id",id},{"ok",false},{"code",error.Message}}; }

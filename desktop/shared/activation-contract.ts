@@ -1,4 +1,5 @@
 import { z } from 'zod';
+import { PUBLISH_MAX_ENTRIES, PUBLISH_MAX_FILE_BYTES } from './publication-limits.ts';
 import { publishReleaseIdRefusal } from './atomic-release-contract.ts';
 import { CASE_CONTAINER_MAX_BYTES } from './case-storage-limits.ts';
 
@@ -39,8 +40,8 @@ const objectSchema = z.discriminatedUnion('kind', [
   z.strictObject({ kind: z.literal('container'), generationId: id,
     bytes: z.number().int().min(0).max(CASE_CONTAINER_MAX_BYTES), sha256: digest, containerAction: action }),
   z.strictObject({ kind: z.literal('publication'), releaseId: z.string().refine(value => publishReleaseIdRefusal(value) === null),
-    manifestSha256: digest, contentDigest: digest, entryCount: z.number().int().min(0).max(512),
-    byteCount: z.number().int().min(0).max(512 * 1_048_576), sourcePlanDigest: digest }),
+    manifestSha256: digest, contentDigest: digest, entryCount: z.number().int().min(0).max(PUBLISH_MAX_ENTRIES),
+    byteCount: z.number().int().min(0).max(PUBLISH_MAX_ENTRIES * PUBLISH_MAX_FILE_BYTES), sourcePlanDigest: digest }),
 ]);
 export const activationRecordSchema = z.strictObject({
   schemaVersion: z.literal(2), protocol: z.literal(ACTIVATION_PROTOCOL), workspaceId: id, epochId: id,

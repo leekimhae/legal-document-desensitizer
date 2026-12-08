@@ -2,7 +2,7 @@ import { prepareWordFile, prepareWordText, renderWord, saveWord } from './word.t
 import { app, dialog, type BrowserWindow } from 'electron';
 import { basename, dirname, extname } from 'node:path';
 import { correlationId } from '../../shared/ipc-contract.ts';
-import { artifactBatchLimit, artifactRestoreChannel, artifactRestoreRequestSchema, restoreFailure,
+import { artifactBatchLimit, artifactRestoreChannel, artifactRestoreRequestSchema, restoreFailure, restoreRequestFailure,
   type ArtifactRestoreResponse } from '../../shared/artifact-restore-contract.ts';
 import type { CaseChannel } from '../case/register.ts';
 import type { WorkspaceStore } from '../workspace/workspace-store.ts';
@@ -30,7 +30,7 @@ export function installArtifactRestoreIpc(window: BrowserWindow, trustedUrl: str
     const id = correlationId(raw);
     if (!isTrustedSender(event, contents, trustedUrl)) return restoreFailure(id, 'CASE_CHANGED');
     const request = artifactRestoreRequestSchema.safeParse(raw);
-    if (!request.success) return restoreFailure(id, 'INVALID_REQUEST');
+    if (!request.success) return restoreRequestFailure(id, request.error);
     if (busy) return restoreFailure(id, 'BUSY');
     const input = request.data, start = channel.session.snapshot(), navigation = generation;
     const check = () => {

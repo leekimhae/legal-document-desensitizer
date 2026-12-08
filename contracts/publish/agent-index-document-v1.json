@@ -15,7 +15,7 @@
       "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"
     },
     "entries": {
-      "maxItems": 512,
+      "maxItems": 4352,
       "type": "array",
       "items": {
         "type": "object",
@@ -36,7 +36,7 @@
           "byteSize": {
             "type": "integer",
             "minimum": 0,
-            "maximum": 1048576
+            "maximum": 33554432
           },
           "digest": {
             "type": "string",
@@ -53,7 +53,7 @@
       }
     },
     "excluded": {
-      "maxItems": 512,
+      "maxItems": 4352,
       "type": "array",
       "items": {
         "type": "object",
@@ -107,7 +107,7 @@
       }
     },
     "aliasGroups": {
-      "maxItems": 512,
+      "maxItems": 4352,
       "type": "array",
       "items": {
         "type": "object",
@@ -118,7 +118,7 @@
           },
           "paths": {
             "minItems": 2,
-            "maxItems": 512,
+            "maxItems": 4352,
             "type": "array",
             "items": {
               "type": "string",
@@ -140,42 +140,42 @@
         "entryCount": {
           "type": "integer",
           "minimum": 0,
-          "maximum": 512
+          "maximum": 4352
         },
         "documentCount": {
           "type": "integer",
           "minimum": 0,
-          "maximum": 512
+          "maximum": 4352
         },
         "tableCount": {
           "type": "integer",
           "minimum": 0,
-          "maximum": 512
+          "maximum": 4352
         },
         "assetCount": {
           "type": "integer",
           "minimum": 0,
-          "maximum": 512
+          "maximum": 4352
         },
         "excludedCount": {
           "type": "integer",
           "minimum": 0,
-          "maximum": 512
+          "maximum": 4352
         },
         "byteCount": {
           "type": "integer",
           "minimum": 0,
-          "maximum": 536870912
+          "maximum": 146028888064
         },
         "distinctDigestCount": {
           "type": "integer",
           "minimum": 0,
-          "maximum": 512
+          "maximum": 4352
         },
         "aliasGroupCount": {
           "type": "integer",
           "minimum": 0,
-          "maximum": 512
+          "maximum": 4352
         },
         "longestPathLength": {
           "type": "integer",

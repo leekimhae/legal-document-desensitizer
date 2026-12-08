@@ -135,8 +135,7 @@ FACT_KEYS = FACT_VALUE_KEYS + FACT_LIST_KEYS
 FACTS_OPEN = '--- facts ---'
 FACTS_CLOSE = '--- end facts ---'
 
-MAX_ENTRIES = 512
-MAX_FILE_BYTES = 1_048_576
+from ..publication_limits import MAX_ENTRIES, MAX_FILE_BYTES
 DIGEST_LENGTH = 64
 
 class AgentIndexError(Exception):

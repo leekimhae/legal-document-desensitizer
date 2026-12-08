@@ -29,7 +29,8 @@
 // anything at all.
 import { z } from 'zod';
 import { PDF_OCR_MAX_PAGES, PDF_OCR_MAX_TOTAL_BYTES } from './pdf-ocr-limits.ts';
-import { SENSITIVE_RESOLUTION_VERSION, sensitiveCategoryIdSchema } from './sensitive-contract.ts';
+import { SENSITIVE_MAX_CASE_FINDINGS, SENSITIVE_MAX_TEXT_CHARS,
+  SENSITIVE_RESOLUTION_VERSION, sensitiveCategoryIdSchema } from './sensitive-contract.ts';
 import { SENSITIVE_REVIEW_RISKS, SENSITIVE_REVIEW_VERSION } from './review-contract.ts';
 
 export const SENSITIVE_REGIONS_VERSION = 'sensitive-regions-v1';
@@ -45,15 +46,17 @@ export const SENSITIVE_REGION_MAX_SIDE = 2400;
 export const SENSITIVE_REGION_MAX_PIXELS = 1_000_000;
 export const SENSITIVE_REGION_MAX_BLOCKS_PER_PAGE = 2000;
 export const SENSITIVE_REGION_MAX_DOCUMENTS = 64;
-export const SENSITIVE_REGION_MAX_IMAGE_BYTES = 4 * 1024 * 1024;
-export const SENSITIVE_REGION_MAX_TEXT = 1_000_000;
+export const SENSITIVE_REGION_MAX_IMAGE_BYTES = 32 * 1024 * 1024;
+export const SENSITIVE_REGION_MAX_TEXT = SENSITIVE_MAX_TEXT_CHARS;
+export const SENSITIVE_REGION_MAX_CASE_PAGES = 4096;
+export const SENSITIVE_REGION_MAX_RECEIPT_BYTES = 8 * 1024 * 1024;
 // The reader is bounded by `MAX_IMAGE_BYTES`, but the writer's output is not the
 // input: it re-encodes.  That ceiling is *derived* rather than measured - the
 // writer emits filter 0 and deflate, so its output cannot exceed the raw scanline
 // bytes plus a fixed per-block overhead, and the raw bytes are at most
 // `MAX_PIXELS` four-byte pixels plus one filter byte per row.
-export const SENSITIVE_REGION_MAX_OUTPUT_BYTES = 8 * 1024 * 1024;
-export const SENSITIVE_REGION_MAX_INDEX_BYTES = 32 * 1024 * 1024;
+export const SENSITIVE_REGION_MAX_OUTPUT_BYTES = SENSITIVE_REGION_MAX_IMAGE_BYTES;
+export const SENSITIVE_REGION_MAX_INDEX_BYTES = 128 * 1024 * 1024;
 export const SENSITIVE_REGION_MAX_JOB_INPUT_BYTES = PDF_OCR_MAX_TOTAL_BYTES;
 export const SENSITIVE_REGION_MAX_JOB_OUTPUT_BYTES = PDF_OCR_MAX_TOTAL_BYTES;
 // The engine's own pattern is Python's (`\Z`), and it is pinned as that literal
@@ -91,10 +94,10 @@ export const sensitiveRegionMessages = Object.freeze({
   SENSITIVE_REGION_INPUT_INVALID:
     '图片区域输入无效（材料、页面、区块或图片不符合契约），未给出坐标。',
   SENSITIVE_REGION_DOCUMENT_UNKNOWN: '输入指向本案不存在的材料，拒绝按残缺的材料作答。',
-  SENSITIVE_REGION_TEXT_MISMATCH: '识别文本与区块不一致，坐标会落在错误的位置，拒绝作答。',
+  SENSITIVE_REGION_TEXT_MISMATCH: '识别文本与区块不一致，或无文字页的图片无法确认为空白。请检查原页并重新解析。',
   SENSITIVE_REGION_SPAN_SPLIT: '发现跨过了两个识别区块，一个矩形无法同时盖住两处，拒绝作答。',
   SENSITIVE_REGION_KEEP_MASK_CONFLICT:
-    '同一识别区块既有明确保留的文字又有需要遮挡的内容；缺少词级坐标，拒绝遮住保留像素。',
+    '遮挡区域与明确保留的文字重叠，无法同时保留和遮挡。请检查该处的复核决定。',
   SENSITIVE_REGION_REGION_STALE: '遮框计划与当前图片或回执不符，拒绝按旧计划涂改这张图片。',
   SENSITIVE_REGION_AGENT_UNPUBLISHABLE:
     '本案仍有未定论的发现，发布稿会保留原文，因此不产出任何输出图片。',
@@ -153,9 +156,9 @@ const imageBase64Schema = z.string()
 export const sensitiveRegionBlockSchema = z.strictObject({
   blockId: blockIdSchema,
   bbox: bboxSchema,
-  text: z.string().min(1).max(SENSITIVE_REGION_MAX_TEXT),
+  text: z.string().max(SENSITIVE_REGION_MAX_TEXT),
   textStart: offsetSchema,
-  rowIds: z.array(sensitiveRegionRowIdSchema).max(SENSITIVE_REGION_MAX_BLOCKS_PER_PAGE),
+  rowIds: z.array(sensitiveRegionRowIdSchema).max(SENSITIVE_MAX_CASE_FINDINGS),
 }).superRefine((block, ctx) => {
   if (degenerate(block.bbox))
     ctx.addIssue({ code: 'custom', message: 'A degenerate block describes no pixels' });
@@ -167,7 +170,7 @@ export const sensitiveRegionBoxSchema = z.strictObject({
   page: z.number().int().min(1).max(SENSITIVE_REGION_MAX_PAGES),
   bbox: bboxSchema,
   fill: sensitiveRegionFillSchema,
-  rowIds: z.array(sensitiveRegionRowIdSchema).min(1).max(SENSITIVE_REGION_MAX_BLOCKS_PER_PAGE),
+  rowIds: z.array(sensitiveRegionRowIdSchema).min(1).max(SENSITIVE_MAX_CASE_FINDINGS),
 }).superRefine((box, ctx) => {
   if (degenerate(box.bbox))
     ctx.addIssue({ code: 'custom', message: 'A degenerate box describes no pixels' });
@@ -224,9 +227,9 @@ export const sensitiveRegionPageSchema = z.strictObject({
   // one is the narrowest.
   channels: z.union([z.literal(3), z.literal(4)]),
   imageSha256: sha,
-  blocks: z.array(sensitiveRegionBlockSchema).min(1).max(SENSITIVE_REGION_MAX_BLOCKS_PER_PAGE),
+  blocks: z.array(sensitiveRegionBlockSchema).max(SENSITIVE_REGION_MAX_BLOCKS_PER_PAGE),
   boxes: z.array(sensitiveRegionBoxSchema).max(SENSITIVE_REGION_MAX_BLOCKS_PER_PAGE),
-  occurrences: z.array(sensitiveRegionOccurrenceSchema).max(SENSITIVE_REGION_MAX_BLOCKS_PER_PAGE),
+  occurrences: z.array(sensitiveRegionOccurrenceSchema).max(SENSITIVE_MAX_CASE_FINDINGS),
   output: sensitiveRegionOutputSchema.nullable(),
   refusalCode: sensitiveRegionCodeSchema.nullable(),
 });
@@ -234,7 +237,7 @@ export type SensitiveRegionPage = z.infer<typeof sensitiveRegionPageSchema>;
 
 export const sensitiveRegionMaterialSchema = z.strictObject({
   documentId: sensitiveRegionDocumentIdSchema,
-  text: z.string().min(1).max(SENSITIVE_REGION_MAX_TEXT),
+  text: z.string().max(SENSITIVE_REGION_MAX_TEXT),
   pages: z.array(sensitiveRegionPageSchema).min(1).max(SENSITIVE_REGION_MAX_PAGES),
 });
 export type SensitiveRegionMaterial = z.infer<typeof sensitiveRegionMaterialSchema>;
@@ -247,21 +250,21 @@ function regionCounts(minimum: number) {
   };
 }
 export const sensitiveRegionStatsSchema = z.strictObject({
-  ...regionCounts(1),
-  occurrenceCount: z.number().int().min(0).max(20_000),
-  placedOccurrenceCount: z.number().int().min(0).max(20_000),
-  blockingCount: z.number().int().min(0).max(20_000),
+  ...regionCounts(0),
+  occurrenceCount: z.number().int().min(0).max(SENSITIVE_MAX_CASE_FINDINGS),
+  placedOccurrenceCount: z.number().int().min(0).max(SENSITIVE_MAX_CASE_FINDINGS),
+  blockingCount: z.number().int().min(0).max(SENSITIVE_MAX_CASE_FINDINGS),
   boxCount: z.number().int().min(0).max(SENSITIVE_REGION_MAX_DOCUMENTS * SENSITIVE_REGION_MAX_PAGES * SENSITIVE_REGION_MAX_BLOCKS_PER_PAGE),
-  coveredOccurrenceCount: z.number().int().min(0).max(20_000),
-  plannedBoxPixelCount: z.number().int().min(0).max(SENSITIVE_REGION_MAX_DOCUMENTS * SENSITIVE_REGION_MAX_PIXELS),
+  coveredOccurrenceCount: z.number().int().min(0).max(SENSITIVE_MAX_CASE_FINDINGS),
+  plannedBoxPixelCount: z.number().int().min(0).max(SENSITIVE_REGION_MAX_CASE_PAGES * SENSITIVE_REGION_MAX_SIDE ** 2),
   outputPageCount: z.number().int().min(0).max(SENSITIVE_REGION_MAX_DOCUMENTS * SENSITIVE_REGION_MAX_PAGES),
   paintedPageCount: z.number().int().min(0).max(SENSITIVE_REGION_MAX_DOCUMENTS * SENSITIVE_REGION_MAX_PAGES),
   unchangedPageCount: z.number().int().min(0).max(SENSITIVE_REGION_MAX_DOCUMENTS * SENSITIVE_REGION_MAX_PAGES),
   refusedPageCount: z.number().int().min(0).max(SENSITIVE_REGION_MAX_DOCUMENTS * SENSITIVE_REGION_MAX_PAGES),
-  boxPixelCount: z.number().int().min(0).max(SENSITIVE_REGION_MAX_DOCUMENTS * SENSITIVE_REGION_MAX_PIXELS),
-  changedPixelCount: z.number().int().min(0).max(SENSITIVE_REGION_MAX_DOCUMENTS * SENSITIVE_REGION_MAX_PIXELS),
-  filledPixelCount: z.number().int().min(0).max(SENSITIVE_REGION_MAX_DOCUMENTS * SENSITIVE_REGION_MAX_PIXELS),
-  outsideChangedPixelCount: z.number().int().min(0).max(SENSITIVE_REGION_MAX_DOCUMENTS * SENSITIVE_REGION_MAX_PIXELS),
+  boxPixelCount: z.number().int().min(0).max(SENSITIVE_REGION_MAX_CASE_PAGES * SENSITIVE_REGION_MAX_SIDE ** 2),
+  changedPixelCount: z.number().int().min(0).max(SENSITIVE_REGION_MAX_CASE_PAGES * SENSITIVE_REGION_MAX_SIDE ** 2),
+  filledPixelCount: z.number().int().min(0).max(SENSITIVE_REGION_MAX_CASE_PAGES * SENSITIVE_REGION_MAX_SIDE ** 2),
+  outsideChangedPixelCount: z.number().int().min(0).max(SENSITIVE_REGION_MAX_CASE_PAGES * SENSITIVE_REGION_MAX_SIDE ** 2),
 });
 
 // `region.plan` is coordinates only. The engine's plan intentionally has no
@@ -269,7 +272,7 @@ export const sensitiveRegionStatsSchema = z.strictObject({
 const regionPlanPageSchema = sensitiveRegionPageSchema.omit({ output: true, refusalCode: true });
 const regionPlanMaterialSchema = z.strictObject({
   documentId: sensitiveRegionDocumentIdSchema,
-  text: z.string().min(1).max(SENSITIVE_REGION_MAX_TEXT),
+  text: z.string().max(SENSITIVE_REGION_MAX_TEXT),
   pages: z.array(regionPlanPageSchema).min(1).max(SENSITIVE_REGION_MAX_PAGES),
 });
 const regionPlanStatsSchema = sensitiveRegionStatsSchema.pick({
@@ -284,7 +287,7 @@ export const sensitiveRegionPlanSchema = z.strictObject({
   fill: sensitiveRegionFillSchema,
   publishable: z.boolean(),
   refusalCode: sensitiveRegionCodeSchema.nullable(),
-  blockingRowIds: z.array(sensitiveRegionRowIdSchema).max(20_000),
+  blockingRowIds: z.array(sensitiveRegionRowIdSchema).max(SENSITIVE_MAX_CASE_FINDINGS),
   materials: z.array(regionPlanMaterialSchema).max(SENSITIVE_REGION_MAX_DOCUMENTS),
   regionDigest: sha,
   stats: regionPlanStatsSchema,
@@ -302,8 +305,8 @@ export const sensitiveRegionPlanSchema = z.strictObject({
     || plan.stats.placedOccurrenceCount !== occurrences.filter((row) => row.placed).length
     || plan.stats.blockingCount !== plan.blockingRowIds.length
     || plan.stats.coveredOccurrenceCount !== boxes.reduce((sum, box) => sum + box.rowIds.length, 0)
-    || plan.stats.plannedBoxPixelCount !== boxes.reduce((sum, box) => sum +
-      (box.bbox[2] - box.bbox[0]) * (box.bbox[3] - box.bbox[1]), 0))
+    || plan.stats.plannedBoxPixelCount !== pages.reduce((sum, page) =>
+      sum + regionBoxPixelCount(page.boxes), 0))
     invalid('The region counts must describe the boxes and occurrences returned');
   for (const page of pages) {
     const byId = new Map(page.blocks.map((block) => [block.blockId, block]));
@@ -316,14 +319,23 @@ export const sensitiveRegionPlanSchema = z.strictObject({
 });
 export type SensitiveRegionPlan = z.infer<typeof sensitiveRegionPlanSchema>;
 
-function bboxArea(bbox: readonly number[]): number {
-  return (bbox[2] - bbox[0]) * (bbox[3] - bbox[1]);
+export function regionBoxPixelCount(boxes: readonly { bbox: readonly number[] }[]): number {
+  const edges = [...new Set(boxes.flatMap(({ bbox }) => [bbox[1], bbox[3]]))].sort((a, b) => a - b);
+  let count = 0;
+  for (let i = 1; i < edges.length; i++) {
+    const top = edges[i - 1];
+    const intervals = boxes.filter(({ bbox }) => bbox[1] <= top && bbox[3] > top)
+      .map(({ bbox }) => [bbox[0], bbox[2]]).sort((a, b) => a[0] - b[0]);
+    let end = 0;
+    for (const [left, right] of intervals) {
+      count += Math.max(0, right - Math.max(left, end)) * (edges[i] - top);
+      end = Math.max(end, right);
+    }
+  }
+  return count;
 }
 function degenerate(bbox: readonly number[]): boolean {
   return bbox[0] >= bbox[2] || bbox[1] >= bbox[3];
-}
-function overlaps(left: readonly number[], right: readonly number[]): boolean {
-  return left[0] < right[2] && right[0] < left[2] && left[1] < right[3] && right[1] < left[3];
 }
 
 export const sensitiveRegionPreviewSchema = z.strictObject({
@@ -333,7 +345,7 @@ export const sensitiveRegionPreviewSchema = z.strictObject({
   fill: sensitiveRegionFillSchema,
   publishable: z.boolean(),
   refusalCode: sensitiveRegionCodeSchema.nullable(),
-  blockingRowIds: z.array(sensitiveRegionRowIdSchema).max(20_000),
+  blockingRowIds: z.array(sensitiveRegionRowIdSchema).max(SENSITIVE_MAX_CASE_FINDINGS),
   materials: z.array(sensitiveRegionMaterialSchema).min(1).max(SENSITIVE_REGION_MAX_DOCUMENTS),
   regionDigest: sha,
   stats: sensitiveRegionStatsSchema,
@@ -387,7 +399,7 @@ export const sensitiveRegionPreviewSchema = z.strictObject({
           invalid('A block is not the recognised text at the place it says it is');
         cursor += block.text.length + 1;
       }
-    if (cursor - 1 !== material.text.length)
+    if (Math.max(0, cursor - 1) !== material.text.length)
       invalid('The recognised text is not its blocks read in order');
     // Offsets are code points in the engine and UTF-16 code units here, so a text
     // that leaves the basic plane has no single index in both languages.  The
@@ -413,17 +425,12 @@ export const sensitiveRegionPreviewSchema = z.strictObject({
         blockIds.set(block.blockId, block.bbox);
         blocksById.set(block.blockId, block);
       }
-      for (const first of page.blocks)
-        for (const second of page.blocks)
-          if (first !== second && overlaps(first.bbox, second.bbox))
-            invalid('Overlapping blocks make the painted area depend on the order they were painted');
-      // The boxes: each is a recognised block, each is non-degenerate, and none
-      // overlaps another - which is what makes "outside the boxes" a well-defined
-      // complement and the painted area the sum of the box areas.
+      // Each box covers its recognised block. Overlaps count once in the painted area.
       const boxes = new Map<string, (typeof page.boxes)[number]>();
+      const coveredPixels = regionBoxPixelCount(page.boxes);
+      totals.plannedBoxPixelCount += coveredPixels;
       for (const box of page.boxes) {
         totals.boxCount += 1;
-        totals.plannedBoxPixelCount += bboxArea(box.bbox);
         if (box.page !== page.page) invalid('A box is filed on a page it is not on');
         if (boxes.has(box.blockId)) invalid('One block needs one box, not two');
         const blockBbox = blockIds.get(box.blockId);
@@ -439,10 +446,6 @@ export const sensitiveRegionPreviewSchema = z.strictObject({
           invalid('A box names an occurrence once');
         boxes.set(box.blockId, box);
       }
-      for (const first of page.boxes)
-        for (const second of page.boxes)
-          if (first !== second && overlaps(first.bbox, second.bbox))
-            invalid('Two boxes over the same pixels are not two redactions');
       // The occurrences: the offsets point at the value, the block holds it, and
       // every one of them is named by exactly one box.
       const named = new Map<string, string>();
@@ -517,8 +520,8 @@ export const sensitiveRegionPreviewSchema = z.strictObject({
           invalid('More pixels changed than there were pixels inside the boxes');
         if ((output.changedPixelCount > 0) !== (output.boxCount > 0))
           invalid('A box that changed no pixel is a value the picture still shows');
-        if (output.boxPixelCount !== page.boxes.reduce((sum, box) => sum + bboxArea(box.bbox), 0))
-          invalid('The painted area is the sum of the box areas');
+        if (output.boxPixelCount !== coveredPixels)
+          invalid('The painted area must equal the union of the boxes');
         if (output.outsideChangedPixelCount !== 0)
           invalid('A box may not be a licence to touch the pixels around it');
         totals.paintedPageCount += output.boxCount > 0 ? 1 : 0;
@@ -564,8 +567,7 @@ export const sensitiveRegionPreviewSchema = z.strictObject({
   // for a document that can be published: nothing is dropped between planning a
   // box and painting it.
   const wantedArea = preview.materials.reduce((sum, material) => sum
-    + material.pages.reduce((pageSum, page) => pageSum
-      + page.boxes.reduce((boxSum, box) => boxSum + bboxArea(box.bbox), 0), 0), 0);
+    + material.pages.reduce((pageSum, page) => pageSum + regionBoxPixelCount(page.boxes), 0), 0);
   if (stats.plannedBoxPixelCount !== wantedArea)
     invalid('The planned area is not the area of the boxes that were planned');
   if (stats.plannedBoxPixelCount < stats.boxPixelCount)
@@ -608,8 +610,8 @@ export function regionCoveragePermille(
       total += page.width * page.height;
       for (const box of page.boxes) {
         if (degenerate(box.bbox)) throw new SensitiveRegionError();
-        covered += bboxArea(box.bbox);
       }
+      covered += regionBoxPixelCount(page.boxes);
     }
   return total === 0 ? 0 : Math.round(1000 * covered / total);
 }

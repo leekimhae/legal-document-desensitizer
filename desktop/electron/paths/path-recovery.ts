@@ -2,7 +2,7 @@ import { basename, dirname, join } from 'node:path';
 import { lstat, opendir, readdir } from 'node:fs/promises';
 import { z } from 'zod';
 import { uuidSchema } from '../../shared/ipc-contract.ts';
-import { PUBLISH_MAX_ENTRIES, PUBLISH_MAX_SAFE_PAGES, PUBLISH_STAGING_PREFIX, releaseManifestSchema } from '../../shared/atomic-release-contract.ts';
+import { PUBLISH_MAX_ENTRIES, PUBLISH_MAX_FILE_BYTES, PUBLISH_MAX_SAFE_PAGES, PUBLISH_STAGING_PREFIX, releaseManifestSchema } from '../../shared/atomic-release-contract.ts';
 import { importReceiptSchema } from '../../shared/import-contract.ts';
 import { SALT_FILE_RELATIVE } from '../case/passphrase-record.ts';
 import { cleanAtomicTemps, digest, exists, readRecord, recoveryFailed, removeOwned } from '../workspace/recovery-io.ts';
@@ -29,11 +29,11 @@ const leaseV3=z.strictObject({schemaVersion:z.literal(3),role:z.literal('publish
   targets:z.array(z.strictObject({resource,access:z.enum(['anchor','output','publish-parent','publish-file','read'])})).min(2).max(9),
   // Only digest + file identity are journalled for each safe page. Absolute paths
   // are reconstructed under the fixed content-addressed page directory; this
-  // keeps the 1280-page ceiling within the journal's bounded read size.
+  // keeps the page references within the journal's bounded read size.
   safePages:z.array(z.strictObject({sha256:z.string().regex(/^[a-f0-9]{64}$/),identity}))
     .min(1).max(PUBLISH_MAX_SAFE_PAGES).optional()});
 const safePageRef=z.strictObject({sha256:z.string().regex(/^[a-f0-9]{64}$/),identity});
-const safeTextFileRef=z.strictObject({name:z.string().min(1).max(80),bytes:z.number().int().min(0).max(1048576),
+const safeTextFileRef=z.strictObject({name:z.string().min(1).max(80),bytes:z.number().int().min(0).max(PUBLISH_MAX_FILE_BYTES),
   sha256:z.string().regex(/^[a-f0-9]{64}$/),identity});
 const leaseV6=z.strictObject({schemaVersion:z.literal(6),role:z.literal('publisher-safe-text'),grantId:uuidSchema,
   binding:z.strictObject({owner:uuidSchema,workspaceId:uuidSchema,jobId:uuidSchema}),
@@ -86,14 +86,20 @@ const leaseSchema=z.union([leaseV2,leaseV3,leaseV4,leaseV5,leaseV6,leaseV7,lease
 // Match the Native broker's single-read ceiling. Reject oversized UTF-8 records
 // before a journal or an ACE exists; ordinary workspace records stay at 256 KiB.
 export const PATH_LEASE_MAX_BYTES=1024*1024;
+const PUBLISH_LEASE_MAX_BYTES=8*1024*1024;
+function pathLeaseMaxBytes(payload: unknown): number {
+  const version = (payload as { schemaVersion?: number } | null)?.schemaVersion;
+  return version !== undefined && [3, 4, 6, 7, 8, 9, 11, 12].includes(version)
+    ? PUBLISH_LEASE_MAX_BYTES : PATH_LEASE_MAX_BYTES;
+}
 export function serializePathLease(payload: unknown): string {
   const serialized=JSON.stringify({payload,sha256:digest(JSON.stringify(payload))})+'\n';
-  if(Buffer.byteLength(serialized,'utf8')>PATH_LEASE_MAX_BYTES)throw new PathError('PATH_LIMIT');
+  if(Buffer.byteLength(serialized,'utf8')>pathLeaseMaxBytes(payload))throw new PathError('PATH_LIMIT');
   return serialized;
 }
 const MAX_SAFE_PAGE_RECOVERY_SCAN=4096;
 const MAX_SAFE_TEXT_RECOVERY_SCAN=256;
-const MAX_AGENT_RECOVERY_SCAN=4096;
+const MAX_AGENT_RECOVERY_SCAN=PUBLISH_MAX_ENTRIES+8;
 
 type RecoveryReach={path:string;anchor:string;anchorIdentity:string;identity:string};
 
@@ -198,8 +204,10 @@ export async function recoverPathLease(broker:NativePathBroker,root:string,id:st
 async function recoverOnePathLease(broker:NativePathBroker,root:string,id:string,context:()=>Promise<{publishRoot:string;storage?:V2StorageContext}>,journal:string,grantId?:string):Promise<number>{
     await cleanAtomicTemps(broker,journal);if(!await exists(journal))return 0;
     const caseIdentity=(await broker.inspect(root)).identity;
-    const lease=await readRecord(journal,leaseSchema,path=>broker.read(path,
-      {anchor:root,anchorIdentity:caseIdentity,maxBytes:PATH_LEASE_MAX_BYTES}));
+    const raw=await broker.readBounded(journal,
+      {anchor:root,anchorIdentity:caseIdentity,maxBytes:PUBLISH_LEASE_MAX_BYTES});
+    const lease=await readRecord(journal,leaseSchema,async()=>raw);
+    if(raw.length>pathLeaseMaxBytes(lease))recoveryFailed();
     if(lease.binding.workspaceId!==id)recoveryFailed();
     if(grantId&&(lease.grantId!==grantId||lease.schemaVersion!==2||!lease.binding.jobId))recoveryFailed();
     if(lease.schemaVersion===10){
@@ -469,7 +477,7 @@ async function recoverOnePathLease(broker:NativePathBroker,root:string,id:string
       allowed.set(versions,{access:'anchor',anchor:versions,anchorIdentity:versionsInfo.identity});
       allowed.set(versionPath,{access:'anchor',anchor:versions,anchorIdentity:versionsInfo.identity});
       const manifestPath=join(versionPath,'manifest.json');
-      const manifestBytes=await broker.read(manifestPath,{anchor:versionPath,anchorIdentity:versionInfo.identity,maxBytes:1048576});
+      const manifestBytes=await broker.readBounded(manifestPath,{anchor:versionPath,anchorIdentity:versionInfo.identity,maxBytes:PUBLISH_MAX_FILE_BYTES});
       if(digest(manifestBytes)!==lease.manifestSha256)recoveryFailed();
       const manifest=releaseManifestSchema.parse(JSON.parse(new TextDecoder('utf-8',{fatal:true}).decode(manifestBytes)));
       if(manifest.releaseId!==lease.releaseId||manifest.entries.length>PUBLISH_MAX_ENTRIES)recoveryFailed();

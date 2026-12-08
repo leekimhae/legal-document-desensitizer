@@ -317,10 +317,10 @@ test('a picture is a picture, before and after', () => {
     const output = { ...page.output, image: bad };
     assert.equal(sensitiveRegionOutputSchema.safeParse(output).success, false, bad.slice(0, 12));
   }
-  // A block is named after the page it is on, and a block with no text is not a
-  // block - both are shapes rather than free text.
+  // OCR may keep geometry for a textless block on a verified page.
   assert.equal(sensitiveRegionBlockSchema.safeParse(page.blocks[0]).success, true);
-  for (const bad of [{ ...page.blocks[0], text: '' }, { ...page.blocks[0], blockId: 'b1' },
+  assert.equal(sensitiveRegionBlockSchema.safeParse({ ...page.blocks[0], text: '' }).success, true);
+  for (const bad of [{ ...page.blocks[0], blockId: 'b1' },
     { ...page.blocks[0], bbox: [8, 8, 8, 18] }, { ...page.blocks[0], rowIds: ['nonsense'] },
     // Where the block begins is a shape too, not free text: a negative or
     // fractional start would index nothing in either language.

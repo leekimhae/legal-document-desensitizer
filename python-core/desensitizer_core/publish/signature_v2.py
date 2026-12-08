@@ -1,5 +1,7 @@
 """Pure v2 attestation adapter. Legacy signature pins and disk writers stay v1."""
 import hashlib
+
+from ..publication_limits import MAX_ENTRIES
 import json
 import re
 import uuid
@@ -58,7 +60,7 @@ def checked_record(document):
             or set(document) != set(signature.RECORD_KEYS) | {'recordDigest'} | set(BINDING_KEYS):
         raise signature.SignatureError()
     context = _binding({key: document[key] for key in BINDING_KEYS})
-    if type(document['materialCount']) is not int or not 2 <= document['materialCount'] <= 512:
+    if type(document['materialCount']) is not int or not 2 <= document['materialCount'] <= MAX_ENTRIES:
         raise signature.SignatureError()
     legacy = {key: value for key, value in document.items() if key not in context}
     legacy.update(recordVersion=signature.RECORD_VERSION)
@@ -107,5 +109,5 @@ def contract():
     return {'schemaVersion': 2, 'recordVersion': RECORD_VERSION,
             'digestAlgorithm': 'sha256-first-32-hex',
             'recordFields': sorted(set(signature.RECORD_KEYS) | {'recordDigest'} | set(BINDING_KEYS)),
-            'bindingFields': sorted(BINDING_KEYS), 'maxMaterials': 512,
+            'bindingFields': sorted(BINDING_KEYS), 'maxMaterials': MAX_ENTRIES,
             'uniquenessFields': ['workspaceId', 'epochId', 'headDigest']}

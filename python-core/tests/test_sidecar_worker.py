@@ -25,7 +25,7 @@ SENTINEL = "SYNTHETIC_PRIVATE_SENTINEL_不要公开"
 # file imports it rather than spelling it a second time: a rename that left the
 # test asserting a path nothing writes would be a red test about a name, not
 # about the product.
-from desensitizer_core.sidecar_worker import ENVELOPE_PRODUCT_NAME  # noqa: E402
+from desensitizer_core.sidecar_worker import ENVELOPE_PRODUCT_NAME, MAX_CASE_FRAME_BYTES  # noqa: E402
 
 MAPPING_PATH = ("03_实体与映射", "mapping.json")
 
@@ -66,7 +66,7 @@ def messages(data):
         if len(data) < 4:
             raise AssertionError("partial header")
         length = struct.unpack(">I", data[:4])[0]
-        if not 0 < length <= 64 * 1024 * 1024 or len(data) < length + 4:
+        if not 0 < length <= MAX_CASE_FRAME_BYTES or len(data) < length + 4:
             raise AssertionError("invalid frame")
         result.append(json.loads(data[4:4 + length]))
         data = data[length + 4:]
@@ -662,11 +662,11 @@ class WorkerTests(unittest.TestCase):
         self.assertEqual(receipt['unclaimed'], [candidate])
         self.assertNotIn('manifestDigest', json.dumps(receipt))
 
-    def test_publish_inspect_refuses_more_than_512_versions(self):
+    def test_publish_inspect_refuses_more_than_the_version_limit(self):
         from desensitizer_core.publish import atomic_release
         root = self.case / 'versions' / '02_Agent脱敏材料'
         root.mkdir(parents=True)
-        for _ in range(513):
+        for _ in range(atomic_release.MAX_ENTRIES + 1):
             (root / 'versions' / str(uuid.uuid4())).mkdir(parents=True)
         _root, request = self.publish_request('publish.inspect', root=root)
         worker = self.worker()
@@ -825,7 +825,7 @@ class WorkerTests(unittest.TestCase):
         release_id = str(uuid.uuid4())
         self.complete_publish_version(root, release_id)
         siblings = [root.parent / (atomic_release._staging_prefix(str(root)) + str(i))
-                    for i in range(512)]
+                    for i in range(atomic_release.MAX_ENTRIES)]
         for sibling in siblings:
             sibling.write_bytes(b'')
         before = sorted(path.name for path in (root / 'versions').iterdir())

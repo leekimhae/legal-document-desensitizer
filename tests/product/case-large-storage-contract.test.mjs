@@ -80,6 +80,7 @@ test('macOS PathBroker retains small JSON envelopes and verified, bounded held c
   assert.match(source, /identity\(leaf\.parent\.status\(\)\) == identity\(transfer\.parent\.status\(\)\)/u);
   assert.match(source, /number\("chunkBytes", 1\.\.\.mib\)[^]*?item\.verifyIdentityAndSize\(\)/u);
   assert.match(source, /let frameLimit = 2 \* mib/u);
+  assert.match(source, /let publicationFrameLimit = 12 \* mib/u);
 });
 
 test('generation ledger reads mixed historical inline and current referenced receipts above one MiB', () => {

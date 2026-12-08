@@ -222,11 +222,11 @@ def materialize(case_id, keep_report=True):
         # Root level as well as `assets/`, so the bound is crossed wherever the
         # walk happens to be when it counts - the count is of the release, not of
         # one directory in it.
-        needed = case['flood']['count'] - len(written)
+        needed = ai.MAX_ENTRIES + 1 - len(written)
         for number in range(needed):
             (root / 'assets' / (case['flood']['pattern'].rsplit('/', 1)[-1] % number)).write_bytes(b'x')
     if 'oversize' in case:
-        (root / case['oversize']['path']).write_bytes(b'\x00' * case['oversize']['byteCount'])
+        (root / case['oversize']['path']).write_bytes(b'\x00' * (ai.MAX_FILE_BYTES + 1))
     if keep_report:
         (base / 'report.json').write_bytes(
             (json.dumps(report, ensure_ascii=False, sort_keys=True, indent=2) + '\n').encode('utf-8'))

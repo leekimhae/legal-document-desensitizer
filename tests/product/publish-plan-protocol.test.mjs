@@ -49,8 +49,8 @@ test('plan result binds digests and byte budgets without paths', () => {
     { ...receipt, manifestDigest: undefined },
     { ...receipt, manifestDigest: 'not-a-digest' },
     { ...receipt, materialByteSizes: [10, -1] },
-    { ...receipt, indexBytes: 1_048_577 },
-    { ...receipt, reportBytes: 1_048_577 }])
+    { ...receipt, indexBytes: 32 * 1024 * 1024 + 1 },
+    { ...receipt, reportBytes: 32 * 1024 * 1024 + 1 }])
     assert.equal(publishPlanReceiptSchema.safeParse(bad).success, false);
 });
 

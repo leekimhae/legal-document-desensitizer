@@ -207,7 +207,7 @@
                 "envelopeBase64": {
                   "type": "string",
                   "minLength": 1,
-                  "maxLength": 700000
+                  "maxLength": 100597760
                 },
                 "saltRecordBase64": {
                   "type": "string",
@@ -275,7 +275,7 @@
                             "pattern": "^[A-Za-z0-9_.-]{1,128}$"
                           },
                           "findings": {
-                            "maxItems": 20000,
+                            "maxItems": 100000,
                             "type": "array",
                             "items": {
                               "type": "object",
@@ -383,7 +383,7 @@
                 "envelopeBase64": {
                   "type": "string",
                   "minLength": 1,
-                  "maxLength": 700000
+                  "maxLength": 100597760
                 },
                 "saltRecordBase64": {
                   "type": "string",
@@ -463,7 +463,7 @@
                 "manifestBase64": {
                   "type": "string",
                   "minLength": 1,
-                  "maxLength": 1048576
+                  "maxLength": 5592408
                 },
                 "manifestSha256": {
                   "type": "string",
@@ -485,7 +485,7 @@
                 },
                 "materialReadings": {
                   "minItems": 1,
-                  "maxItems": 4096,
+                  "maxItems": 4352,
                   "type": "array",
                   "items": {
                     "type": "object",
@@ -498,7 +498,7 @@
                       "byteSize": {
                         "type": "integer",
                         "minimum": 0,
-                        "maximum": 1048576
+                        "maximum": 33554432
                       },
                       "digest": {
                         "type": "string",
@@ -1529,7 +1529,7 @@
                     "indexBytes": {
                       "type": "integer",
                       "minimum": 1,
-                      "maximum": 33554432
+                      "maximum": 134217728
                     },
                     "indexIdentity": {
                       "type": "string",
@@ -2062,7 +2062,7 @@
                           "bytes": {
                             "type": "integer",
                             "minimum": 0,
-                            "maximum": 8388608
+                            "maximum": 33554432
                           },
                           "sha256": {
                             "type": "string",
@@ -2092,7 +2092,7 @@
                   "additionalProperties": false
                 },
                 "safePages": {
-                  "maxItems": 1280,
+                  "maxItems": 4096,
                   "type": "array",
                   "items": {
                     "type": "object",
@@ -2104,7 +2104,7 @@
                       "bytes": {
                         "type": "integer",
                         "minimum": 1,
-                        "maximum": 8388608
+                        "maximum": 33554432
                       },
                       "identity": {
                         "type": "string",
@@ -2223,7 +2223,7 @@
                           "bytes": {
                             "type": "integer",
                             "minimum": 0,
-                            "maximum": 8388608
+                            "maximum": 33554432
                           },
                           "sha256": {
                             "type": "string",
@@ -2271,7 +2271,7 @@
                   "additionalProperties": false
                 },
                 "safePages": {
-                  "maxItems": 1280,
+                  "maxItems": 4096,
                   "type": "array",
                   "items": {
                     "type": "object",
@@ -2283,7 +2283,7 @@
                       "bytes": {
                         "type": "integer",
                         "minimum": 1,
-                        "maximum": 8388608
+                        "maximum": 33554432
                       },
                       "identity": {
                         "type": "string",
@@ -2403,7 +2403,7 @@
                     },
                     "files": {
                       "minItems": 3,
-                      "maxItems": 512,
+                      "maxItems": 4352,
                       "type": "array",
                       "items": {
                         "type": "object",
@@ -2470,7 +2470,7 @@
                           "bytes": {
                             "type": "integer",
                             "minimum": 0,
-                            "maximum": 8388608
+                            "maximum": 33554432
                           },
                           "sha256": {
                             "type": "string",
@@ -2500,7 +2500,7 @@
                   "additionalProperties": false
                 },
                 "safePages": {
-                  "maxItems": 1280,
+                  "maxItems": 4096,
                   "type": "array",
                   "items": {
                     "type": "object",
@@ -2512,7 +2512,7 @@
                       "bytes": {
                         "type": "integer",
                         "minimum": 1,
-                        "maximum": 8388608
+                        "maximum": 33554432
                       },
                       "identity": {
                         "type": "string",
@@ -3110,7 +3110,7 @@
                 "artifactBytes": {
                   "type": "integer",
                   "minimum": 1,
-                  "maximum": 1048576
+                  "maximum": 138412032
                 },
                 "recordCount": {
                   "type": "integer",
@@ -3737,7 +3737,7 @@
                           "bytes": {
                             "type": "integer",
                             "minimum": 0,
-                            "maximum": 1048576
+                            "maximum": 33554432
                           },
                           "sha256": {
                             "type": "string",
@@ -3855,7 +3855,7 @@
                           ]
                         },
                         "versions": {
-                          "maxItems": 512,
+                          "maxItems": 4352,
                           "type": "array",
                           "items": {
                             "type": "string",
@@ -3863,7 +3863,7 @@
                           }
                         },
                         "unclaimed": {
-                          "maxItems": 512,
+                          "maxItems": 4352,
                           "type": "array",
                           "items": {
                             "type": "string",
@@ -3871,7 +3871,7 @@
                           }
                         },
                         "issues": {
-                          "maxItems": 512,
+                          "maxItems": 4352,
                           "type": "array",
                           "items": {
                             "type": "string",
@@ -3950,7 +3950,7 @@
                           ]
                         },
                         "actions": {
-                          "maxItems": 512,
+                          "maxItems": 4352,
                           "type": "array",
                           "items": {
                             "type": "string",
@@ -3959,7 +3959,7 @@
                           }
                         },
                         "unreferenced": {
-                          "maxItems": 512,
+                          "maxItems": 4352,
                           "type": "array",
                           "items": {
                             "type": "string",
@@ -4180,23 +4180,23 @@
                           "pattern": "^[a-f0-9]{64}$"
                         },
                         "materialByteSizes": {
-                          "maxItems": 510,
+                          "maxItems": 4350,
                           "type": "array",
                           "items": {
                             "type": "integer",
                             "minimum": 0,
-                            "maximum": 1048576
+                            "maximum": 33554432
                           }
                         },
                         "reportBytes": {
                           "type": "integer",
                           "minimum": 1,
-                          "maximum": 1048576
+                          "maximum": 33554432
                         },
                         "indexBytes": {
                           "type": "integer",
                           "minimum": 1,
-                          "maximum": 1048576
+                          "maximum": 33554432
                         }
                       },
                       "required": [
@@ -4269,23 +4269,23 @@
                           "pattern": "^[a-f0-9]{64}$"
                         },
                         "materialByteSizes": {
-                          "maxItems": 510,
+                          "maxItems": 4350,
                           "type": "array",
                           "items": {
                             "type": "integer",
                             "minimum": 0,
-                            "maximum": 1048576
+                            "maximum": 33554432
                           }
                         },
                         "reportBytes": {
                           "type": "integer",
                           "minimum": 1,
-                          "maximum": 1048576
+                          "maximum": 33554432
                         },
                         "indexBytes": {
                           "type": "integer",
                           "minimum": 1,
-                          "maximum": 1048576
+                          "maximum": 33554432
                         }
                       },
                       "required": [

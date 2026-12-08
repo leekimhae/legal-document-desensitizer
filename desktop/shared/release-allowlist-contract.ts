@@ -21,6 +21,7 @@
 //   * a Chinese marker is a substring, because Chinese gives no word boundary to
 //     test against; the vocabulary is correspondingly narrow.
 import { z } from 'zod';
+import { PUBLISH_MAX_ENTRIES, PUBLISH_MAX_FILE_BYTES } from './publication-limits.ts';
 
 export const RELEASE_ALLOWLIST_VERSION = 'release-allowlist-v1';
 
@@ -120,8 +121,8 @@ export const RELEASE_RECORD_KEYS = [
   'targetEntryCount', 'targetDigest',
 ] as const;
 
-export const RELEASE_MAX_ENTRIES = 512;
-export const RELEASE_MAX_FILE_BYTES = 1_048_576;
+export const RELEASE_MAX_ENTRIES = PUBLISH_MAX_ENTRIES;
+export const RELEASE_MAX_FILE_BYTES = PUBLISH_MAX_FILE_BYTES;
 export const RELEASE_DIGEST_LENGTH = 64;
 
 // ---------------------------------------------------------------------------

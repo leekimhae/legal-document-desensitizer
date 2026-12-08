@@ -99,10 +99,12 @@ import hashlib
 import json
 import re
 import zlib
+from collections import Counter
 
 from . import categories
 from . import review
 from .manual import SCOPE_UNMARKED
+from .scan import MAX_TEXT_CHARS
 from .unicode_text import is_scalar_text
 from ..ocr_quality import MAX_BLOCKS_PER_PAGE, MAX_PAGES
 # Borrowed, not restated: a material whose document id the resolution layer would
@@ -122,9 +124,10 @@ OCCLUSION_FILL = (0, 0, 0, 255)
 MAX_SIDE = 2400
 MAX_PIXELS = 1_000_000
 MAX_STAGED_PAGE_PIXELS = MAX_SIDE * MAX_SIDE
-MAX_IMAGE_BYTES = 4 * 1024 * 1024
-MAX_OUTPUT_BYTES = 8 * 1024 * 1024
-MAX_TEXT = 1_000_000
+MAX_CASE_PAGES = 4096
+MAX_IMAGE_BYTES = 32 * 1024 * 1024
+MAX_OUTPUT_BYTES = MAX_IMAGE_BYTES
+MAX_TEXT = MAX_TEXT_CHARS
 
 _BLOCK_ID = re.compile(r'p\d{4}-b\d{4}\Z')
 _PNG_SIGNATURE = b'\x89PNG\r\n\x1a\n'
@@ -253,7 +256,7 @@ def decode_image(blob, *, max_pixels=MAX_PIXELS):
         raw = inflater.decompress(idat, expected + 1)
     except zlib.error:
         raise PngError('inflate') from None
-    if len(raw) != expected or not inflater.eof:
+    if len(raw) != expected or not inflater.eof or inflater.unused_data:
         raise PngError('inflated length')
     pixels = bytearray(height * stride)
     prior = bytearray(stride)
@@ -358,16 +361,17 @@ def _image(value):
 
 def _blocks(raw, width, height, number):
     """The page's recognised blocks, checked in the OCR contract's own terms."""
-    if type(raw) not in (list, tuple) or not raw or len(raw) > MAX_BLOCKS_PER_PAGE:
+    if type(raw) not in (list, tuple) or len(raw) > MAX_BLOCKS_PER_PAGE:
         raise RegionError()
     blocks = []
+    seen = set()
     for entry in raw:
         if type(entry) is not dict or frozenset(entry) != frozenset(('blockId', 'bbox', 'text')):
             raise RegionError()
         block_id, bbox, text = entry['blockId'], entry['bbox'], entry['text']
         if (type(block_id) is not str or not _BLOCK_ID.match(block_id)
                 or not block_id.startswith('p%04d-' % number)
-                or type(text) is not str or not text):
+                or block_id in seen or not is_scalar_text(text)):
             raise RegionError()
         if type(bbox) not in (list, tuple) or len(bbox) != 4 or not all(type(v) is int for v in bbox):
             raise RegionError()
@@ -377,16 +381,8 @@ def _blocks(raw, width, height, number):
         # statement about the empty set.
         if not 0 <= x0 < x1 <= width or not 0 <= y0 < y1 <= height:
             raise RegionError()
+        seen.add(block_id)
         blocks.append({'blockId': block_id, 'bbox': (x0, y0, x1, y1), 'text': text})
-    # Disjoint rectangles are what "outside the boxes" is measured against, and
-    # what makes the painted area the sum of the box areas rather than something
-    # that depends on which box was painted first.
-    for index, first in enumerate(blocks):
-        ax0, ay0, ax1, ay1 = first['bbox']
-        for second in blocks[index + 1:]:
-            bx0, by0, bx1, by1 = second['bbox']
-            if ax0 < bx1 and bx0 < ax1 and ay0 < by1 and by0 < ay1:
-                raise RegionError()
     return blocks
 
 
@@ -407,7 +403,7 @@ def _materials(raw, *, verified_images=False, allow_empty=False):
             raise RegionError()
         document_id, text, pages = entry['documentId'], entry['text'], entry['pages']
         if (type(document_id) is not str or not _DOCUMENT_ID.match(document_id)
-                or document_id in seen or not is_scalar_text(text) or not text
+                or document_id in seen or not is_scalar_text(text)
                 or len(text) > MAX_TEXT):
             raise RegionError()
         # OCR keeps its existing BMP-only image-block coordinate contract.
@@ -533,7 +529,7 @@ def _spans_of(pages, text):
             length = len(block['text'])
             spans.append((page, block, cursor, cursor + length))
             cursor += length + 1          # the '\n' the join inserted
-    if cursor - 1 != len(text):
+    if max(0, cursor - 1) != len(text):
         raise RegionError('SENSITIVE_REGION_TEXT_MISMATCH')
     return spans
 
@@ -642,20 +638,24 @@ def plan_regions(materials, receipt, *, verified_images=False, case_documents=No
         # single pass that placed the rows, and the contract re-checks it as a
         # property of the document rather than trusting it.
         text_start = {block['blockId']: start for _, block, start, _ in spans}
-        occurrences = []
+        occurrences = {}
         for entry in placed:
             row, page, block = entry['row'], entry['page'], entry['block']
-            occurrences.append({'rowId': row['rowId'], 'mentionId': row['mentionId'],
+            occurrences.setdefault(page['page'], []).append({'rowId': row['rowId'], 'mentionId': row['mentionId'],
                                 'categoryId': row['categoryId'], 'risk': row['risk'],
                                 'text': row['text'], 'token': row['suggestedToken'],
                                 'page': page['page'], 'blockId': block['blockId'],
                                 'ocrStart': entry['start'], 'ocrEnd': entry['end'],
                                 'bbox': list(block['bbox']),
                                 'placed': row['entityId'] is not None})
-        boxes = _boxes_of(placed)
+        by_page = {}
+        for box in _boxes_of(placed):
+            by_page.setdefault(box['page'], []).append(box)
         by_block = {}
-        for occurrence in occurrences:
+        for occurrence in (item for page_items in occurrences.values() for item in page_items):
             by_block.setdefault(occurrence['blockId'], []).append(occurrence['rowId'])
+            occurrence_total += 1
+            placed_total += occurrence['placed']
         out_pages = []
         for page in material['pages']:
             out_pages.append({
@@ -665,12 +665,9 @@ def plan_regions(materials, receipt, *, verified_images=False, case_documents=No
                             'text': block['text'], 'textStart': text_start[block['blockId']],
                             'rowIds': by_block.get(block['blockId'], [])}
                            for block in page['blocks']],
-                'occurrences': [occurrence for occurrence in occurrences
-                                if occurrence['page'] == page['page']],
-                'boxes': [box for box in boxes if box['page'] == page['page']],
+                'occurrences': occurrences.get(page['page'], []),
+                'boxes': by_page.get(page['page'], []),
             })
-        occurrence_total += len(occurrences)
-        placed_total += sum(1 for occurrence in occurrences if occurrence['placed'])
         out_materials.append({'documentId': material['documentId'], 'text': material['text'],
                               'pages': out_pages})
 
@@ -701,10 +698,45 @@ def plan_regions(materials, receipt, *, verified_images=False, case_documents=No
             # case that cannot be published this one is the plan's and that one is
             # zero, and a single word for both would make "nothing was painted"
             # indistinguishable from "nothing was planned".
-            'plannedBoxPixelCount': sum((box['bbox'][2] - box['bbox'][0])
-                                        * (box['bbox'][3] - box['bbox'][1]) for box in all_boxes),
+            'plannedBoxPixelCount': sum((right - left) * (bottom - top)
+                                        for material in out_materials for page in material['pages']
+                                        for left, top, right, bottom in _union_rectangles(page['boxes'])),
         },
     }
+
+
+def _union_rectangles(boxes):
+    """Disjoint horizontal bands covering exactly the boxes, including overlaps."""
+    edges = {}
+    for box in boxes:
+        left, top, right, bottom = box['bbox']
+        edges.setdefault(top, []).append((left, right, 1))
+        edges.setdefault(bottom, []).append((left, right, -1))
+    active = Counter()
+    previous = 0
+    for y in sorted(edges):
+        end = -1
+        for left, right in sorted(active):
+            if left > end:
+                if end >= 0:
+                    yield start, previous, end, y
+                start, end = left, right
+            else:
+                end = max(end, right)
+        if end >= 0:
+            yield start, previous, end, y
+        for left, right, change in edges[y]:
+            interval = (left, right)
+            active[interval] += change
+            if active[interval] == 0:
+                del active[interval]
+        previous = y
+
+
+def _intersects(bbox, other):
+    left, top, right, bottom = bbox
+    x, y, x2, y2 = other
+    return left < x2 and x < right and top < y2 and y < bottom
 
 
 def _fill_bytes(channels):
@@ -735,6 +767,13 @@ def _paint(page, boxes, *, max_pixels=MAX_PIXELS):
     blob = page['image']
     width, height, channels, pixels = _decode_or_refuse(blob, max_pixels)
     if not boxes:
+        if 'blocks' in page and not any(block['text'].strip() for block in page['blocks']):
+            # A recognition miss can also yield no text. Pass through only a
+            # raster whose pixels prove it is blank.
+            if (pixels != pixels[:channels] * (width * height)
+                    or not blob.endswith(b'\x00\x00\x00\x00IEND\xaeB`\x82')
+                    or any(kind not in (b'IHDR', b'IDAT', b'IEND') for kind, _ in _chunks(blob))):
+                raise RegionError('SENSITIVE_REGION_TEXT_MISMATCH')
         # Nothing to paint: hand back the caller's own bytes.  Re-encoding would
         # "change" a page this layer was never asked to touch, and the pixel digest
         # is still computed, so that "no box, no change" is measured on the same
@@ -750,7 +789,7 @@ def _paint(page, boxes, *, max_pixels=MAX_PIXELS):
     original = bytes(pixels)
     stride = width * channels
     fill = _fill_bytes(channels)
-    spans = [(box['bbox'][0], box['bbox'][1], box['bbox'][2], box['bbox'][3]) for box in boxes]
+    spans = list(_union_rectangles(boxes))
     for x0, y0, x1, y1 in spans:
         row_fill = fill * (x1 - x0)
         for row in range(y0, y1):
@@ -870,9 +909,9 @@ def plan_final_regions(materials, receipt, decision, manual_draft, *, verified_i
         raise RegionError('SENSITIVE_REGION_REGION_STALE')
     active_rules = {rule['ruleId']: rule for rule in manual_draft['rules']
                     if rule.get('inForce') is True}
+    rule_counts = Counter(hit['ruleId'] for hit in manual_draft['hits'])
     for rule_id, rule in active_rules.items():
-        count = sum(hit.get('ruleId') == rule_id for hit in manual_draft['hits'])
-        if type(rule.get('hitCount')) is not int or count != rule['hitCount']:
+        if type(rule.get('hitCount')) is not int or rule_counts[rule_id] != rule['hitCount']:
             raise RegionError('SENSITIVE_REGION_REGION_STALE')
     if any(hit.get('ruleId') not in active_rules for hit in manual_draft['hits']):
         raise RegionError('SENSITIVE_REGION_REGION_STALE')
@@ -907,14 +946,14 @@ def plan_final_regions(materials, receipt, decision, manual_draft, *, verified_i
         # OCR gives one rectangle per block, not per word. A mask on any part of
         # a block containing a kept span would erase pixels the lawyer kept.
         kept_ranges = sorted((row['start'], row['end']) for row in kept)
-        protected, keep_index = set(), 0
+        protected, keep_index = {}, 0
         for page, block, block_start, block_end in spans:
             while (keep_index < len(kept_ranges)
                    and kept_ranges[keep_index][1] <= block_start):
                 keep_index += 1
             if (keep_index < len(kept_ranges)
                     and kept_ranges[keep_index][0] < block_end):
-                protected.add((page['page'], block['blockId']))
+                protected.setdefault(page['page'], []).append(block['bbox'])
         manual_rows = []
         for hit in manual_draft['hits']:
             if hit.get('documentId') != document_id:
@@ -928,10 +967,11 @@ def plan_final_regions(materials, receipt, decision, manual_draft, *, verified_i
                             [(item, 'manual') for item in placed_manual]:
             page_number = item['page']['page']
             block = item['block']
-            key = (page_number, block['blockId'])
-            if key in protected:
+            if any(_intersects(block['bbox'], kept_bbox)
+                   for kept_bbox in protected.get(page_number, ())):
                 raise RegionError('SENSITIVE_REGION_KEEP_MASK_CONFLICT')
-            box = by_page.setdefault(key, {'blockId': block['blockId'], 'page': page_number,
+            box = by_page.setdefault(page_number, {}).setdefault(block['blockId'], {
+                                           'blockId': block['blockId'], 'page': page_number,
                                            'bbox': list(block['bbox']),
                                            'fill': list(OCCLUSION_FILL),
                                            'rowIds': [], 'ruleIds': []})
@@ -940,7 +980,7 @@ def plan_final_regions(materials, receipt, decision, manual_draft, *, verified_i
                 origins.append(item['row']['rowId'])
         pages = []
         for page in material['pages']:
-            boxes = [box for (number, _), box in by_page.items() if number == page['page']]
+            boxes = list(by_page.get(page['page'], {}).values())
             pages.append({'page': page['page'], 'width': page['width'],
                           'height': page['height'], 'imageSha256': page['imageSha256'],
                           'boxes': boxes})

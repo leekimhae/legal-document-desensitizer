@@ -1,10 +1,13 @@
 import { spawn, type ChildProcessWithoutNullStreams } from 'node:child_process';
 import { createHash, randomUUID } from 'node:crypto';
 import { z } from 'zod';
+import { PUBLISH_MAX_ENTRIES, PUBLISH_MAX_MANIFEST_BYTES } from '../../shared/publication-limits.ts';
 import { importLimits } from '../../shared/import-contract.ts';
 import { CASE_CONTAINER_MAX_BYTES } from '../../shared/case-storage-limits.ts';
 import { isSupportedPlatform, isWindows, resolveMinimalChildEnv, resolveNativeBinaryFromModule } from '../platform.ts';
 
+const ordinaryFrameBytes = 2 * 1024 * 1024;
+const brokerFrameBytes = 12 * 1024 * 1024;
 const ordinaryReadBytes = 32 * 1024 * 1024;
 const chunkBytes = 1024 * 1024;
 const boundedDataSchema = z.strictObject({ data: z.string().max(1398104).regex(/^[A-Za-z0-9+/]*={0,2}$/u) });
@@ -21,9 +24,9 @@ export const nativeInfoSchema = z.strictObject({ identity: z.string().regex(/^[0
 export type NativeInfo = z.infer<typeof nativeInfoSchema>;
 export interface PathCheck { identity?: string; anchor?: string; anchorIdentity?: string; maxBytes?: number }
 const heldFileSchema = z.strictObject({ leaseId: z.uuid(), identity: nativeInfoSchema.shape.identity,
-  bytes: z.number().int().min(0).max(1048576), sha256: z.string().regex(/^[a-f0-9]{64}$/) });
+  bytes: z.number().int().min(0).max(CASE_CONTAINER_MAX_BYTES), sha256: z.string().regex(/^[a-f0-9]{64}$/) });
 export type HeldFile = z.infer<typeof heldFileSchema>;
-const heldStatsSchema=z.strictObject({leases:z.number().int().min(0).max(6144),handles:z.number().int().nonnegative(),
+const heldStatsSchema=z.strictObject({leases:z.number().int().min(0).max(20480),handles:z.number().int().nonnegative(),
   privateBytes:z.number().int().nonnegative(),workingSet:z.number().int().nonnegative(),peakWorkingSet:z.number().int().nonnegative()});
 export interface PublicationCopyCheck extends RootCheck {
   sourceAnchor: string; sourceAnchorIdentity: string;
@@ -68,7 +71,7 @@ export class NativePathBroker {
     const env = isWindows() ? { SystemRoot: process.env.SystemRoot, WINDIR: process.env.WINDIR } : resolveMinimalChildEnv();
     const child = spawn(binaryPath(), [], { windowsHide: true, stdio: 'pipe', env }); this.child = child;
     child.stdout.setEncoding('utf8'); child.stdout.on('data', (chunk: string) => {
-      this.buffer += chunk; if (this.buffer.length > 2 * 1024 * 1024) { this.fail(); return; }
+      this.buffer += chunk; if (this.buffer.length > brokerFrameBytes) { this.fail(); return; }
       let end: number; while ((end = this.buffer.indexOf('\n')) >= 0) {
         const line = this.buffer.slice(0,end); this.buffer = this.buffer.slice(end + 1);
         try {
@@ -88,7 +91,7 @@ export class NativePathBroker {
   }
   private async request(op: string, path: string, options: Record<string, unknown> = {}, timeoutMs = 15000): Promise<unknown> {
     if (this.closed) throw new PathError('PATH_IO'); if (this.pending.size >= 32) throw new PathError('PATH_LIMIT'); this.start();
-    const id = randomUUID(); const data = JSON.stringify({ id, op, path, ...options }) + '\n'; if (Buffer.byteLength(data) > 2 * 1024 * 1024) throw new PathError('PATH_LIMIT');
+    const id = randomUUID(); const data = JSON.stringify({ id, op, path, ...options }) + '\n'; if (Buffer.byteLength(data) > (op === 'commit-publication-held' ? brokerFrameBytes : ordinaryFrameBytes)) throw new PathError('PATH_LIMIT');
     return new Promise((resolve, reject) => { const timer = setTimeout(() => this.fail(), timeoutMs); this.pending.set(id, { resolve, reject, timer }); this.child!.stdin.write(data, (error) => { if (error) this.fail(); }); });
   }
   async inspect(path: string, check: PathCheck = {}): Promise<NativeInfo> { return nativeInfoSchema.parse(await this.request('inspect', path, { ...check })); }
@@ -110,6 +113,24 @@ export class NativePathBroker {
       .parse(await this.request('read-chunk', path, { ...check, offset, chunkBytes }));
     const bytes = Buffer.from(result.data, 'base64');
     if (bytes.length !== chunkBytes) throw new PathError('PATH_PROTOCOL');
+    return bytes;
+  }
+  async readBounded(path: string, check: PathCheck & { maxBytes: number }): Promise<Buffer> {
+    const info = await this.inspect(path, check);
+    if (info.directory || info.bytes > check.maxBytes) throw new PathError('PATH_LIMIT');
+    const binding = { ...check, identity: info.identity };
+    if (info.bytes <= chunkBytes) {
+      const bytes = await this.read(path, { ...binding, maxBytes: Math.min(check.maxBytes, chunkBytes) });
+      if (bytes.length !== info.bytes) throw new PathError('PATH_CHANGED');
+      return bytes;
+    }
+    const bytes = Buffer.alloc(info.bytes);
+    for (let offset = 0; offset < bytes.length; offset += chunkBytes) {
+      const part = await this.readChunk(path, offset, Math.min(chunkBytes, bytes.length - offset), binding);
+      part.copy(bytes, offset);
+    }
+    if (await this.hash(path, binding) !== createHash('sha256').update(bytes).digest('hex'))
+      throw new PathError('PATH_CHANGED');
     return bytes;
   }
   async readPrefix(path: string, bytes: number, check: PathCheck = {}): Promise<Buffer> {
@@ -175,18 +196,7 @@ export class NativePathBroker {
       if (!opened.present) return opened;
       const { file } = opened;
       try {
-        const bytes = Buffer.alloc(file.bytes);
-        const digest = createHash('sha256');
-        for (let offset = 0; offset < file.bytes; offset += chunkBytes) {
-          const count = Math.min(chunkBytes, file.bytes - offset);
-          const { data } = boundedDataSchema.parse(await this.request('read-held-chunk', '',
-            { leaseId: file.leaseId, offset, chunkBytes: count }));
-          const part = Buffer.from(data, 'base64');
-          if (part.length !== count || part.toString('base64') !== data) throw new PathError('PATH_PROTOCOL');
-          part.copy(bytes, offset); digest.update(part);
-        }
-        if (digest.digest('hex') !== file.sha256) throw new PathError('PATH_CHANGED');
-        return { present: true, file, data: bytes };
+        return { present: true, file, data: await this.readHeldChunks(file) };
       } catch (error) {
         await this.releaseHeld(file.leaseId);
         throw error;
@@ -229,7 +239,24 @@ export class NativePathBroker {
   async holdOwnedFile(path:string,check:RootCheck&{identity:string;expectedBytes:number;expectedSha256:string}):Promise<HeldFile>{
     return heldFileSchema.parse(await this.request('hold-owned-file',path,{...check}));
   }
-  async readHeldFile(leaseId:string):Promise<Buffer>{
+  private async readHeldChunks(file: HeldFile): Promise<Buffer> {
+    const bytes = Buffer.alloc(file.bytes);
+    const digest = createHash('sha256');
+    for (let offset = 0; offset < file.bytes; offset += chunkBytes) {
+      const count = Math.min(chunkBytes, file.bytes - offset);
+      const { data } = boundedDataSchema.parse(await this.request('read-held-chunk', '',
+        { leaseId: file.leaseId, offset, chunkBytes: count }));
+      const part = Buffer.from(data, 'base64');
+      if (part.length !== count || part.toString('base64') !== data) throw new PathError('PATH_PROTOCOL');
+      part.copy(bytes, offset);
+      digest.update(part);
+    }
+    if (digest.digest('hex') !== file.sha256) throw new PathError('PATH_CHANGED');
+    return bytes;
+  }
+  async readHeldFile(leaseId:string, file?: HeldFile):Promise<Buffer>{
+    if (file && file.leaseId !== leaseId) throw new PathError('PATH_CHANGED');
+    if (file && file.bytes > chunkBytes) return this.readHeldChunks(file);
     const result=z.strictObject({data:z.string().max(1398104).regex(/^(?:[A-Za-z0-9+/]{4})*(?:[A-Za-z0-9+/]{2}==|[A-Za-z0-9+/]{3}=)?$/u)})
       .parse(await this.request('read-held-bytes','',{leaseId}));return Buffer.from(result.data,'base64');
   }
@@ -238,14 +265,14 @@ export class NativePathBroker {
     manifest: HeldFile; activation: HeldFile; ownership: HeldFile;
     resources:z.infer<typeof heldStatsSchema>;
   }> {
-    if(check.files.length<1||check.files.length>512||check.manifest.length>1048576||
+    if(check.files.length<1||check.files.length>PUBLISH_MAX_ENTRIES||check.manifest.length>PUBLISH_MAX_MANIFEST_BYTES||
       check.activation.length<1||check.activation.length>4096)throw new PathError('PATH_LIMIT');
     const {manifest,activation,...options}=check;
-    return z.strictObject({leases:z.array(z.uuid()).max(1028),
-      materials:z.array(heldFileSchema.extend({relative:z.string()})).max(512),
+    return z.strictObject({leases:z.array(z.uuid()).max(2 * PUBLISH_MAX_ENTRIES + 4),
+      materials:z.array(heldFileSchema.extend({relative:z.string()})).max(PUBLISH_MAX_ENTRIES),
       manifest:heldFileSchema,activation:heldFileSchema,ownership:heldFileSchema,resources:heldStatsSchema}).parse(
         await this.request('commit-publication-held',path,{...options,
-          manifestData:manifest.toString('base64'),activationData:activation.toString('base64')},120000));
+          manifestData:manifest.toString('base64'),activationData:activation.toString('base64')}, sourceIoTimeout(check.files.reduce((sum, file) => sum + file.bytes, 0), 8) + 120000));
   }
   /** Atomic publication through a pinned parent, after checking the previous target. */
   async atomicWrite(path: string, bytes: Buffer, check: Pick<PathCheck, 'anchor' | 'anchorIdentity'> & (
@@ -297,7 +324,7 @@ export class NativePathBroker {
   async lock(path: string, scope: 'workspace' | 'creation' | 'acl', release = false): Promise<void> {
     z.strictObject({ applied: z.literal(true) }).parse(await this.request(release ? 'unlock' : 'lock',path,{access:scope}));
   }
-  async moveNew(path: string, destination: string, check: PathCheck = {}): Promise<void> {
+  async moveNew(path: string, destination: string, check: PathCheck | AppendCheck = {}): Promise<void> {
     z.strictObject({ applied: z.literal(true) }).parse(await this.request('move-new',path,{...check,destination}));
   }
   async remove(path: string, check: Required<Pick<PathCheck,'identity'|'anchor'|'anchorIdentity'>>, emptyOnly=false): Promise<void> {

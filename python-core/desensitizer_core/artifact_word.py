@@ -17,7 +17,9 @@ from desensitizer_core.document_sources import _load_xml, _validate_archive
 from desensitizer_core.docx_ooxml import W, W_NS, _bool_prop, _parse_styles, _heading_level
 
 E.register_namespace('w', W_NS)
-LIMIT = 1024**2
+LIMIT = 32 * 1024**2
+WIRE_LIMIT = 256 * 1024**2
+DOCUMENT_XML_LIMIT = 128 * 1024**2
 TOKEN = re.compile(r'【[^【】\n\u2028\u2029]{1,26}】')
 PROPS = set(('pPr rPr pStyle rStyle numPr ilvl numId jc spacing ind keepNext keepLines '
              'pageBreakBefore outlineLvl b bCs i iCs u strike color sz szCs rFonts vertAlign '
@@ -133,7 +135,7 @@ def markdown_body(text, plain=False):
 
 def safe_body(data):
     with zipfile.ZipFile(io.BytesIO(data)) as archive:
-        _validate_archive(archive)
+        _validate_archive(archive, main_xml_limit=DOCUMENT_XML_LIMIT)
         root = _load_xml(archive, 'word/document.xml')
         if root is None:
             raise ValueError('INPUT_FORMAT')
@@ -221,13 +223,20 @@ def visible(body):
 def prepare(kind, source):
     if kind == 'docx':
         try:
-            body, numbering, styles = safe_body(base64.b64decode(source, validate=True))
+            data = base64.b64decode(source, validate=True)
+            if len(data) > LIMIT:
+                raise OverflowError('FILE_LIMIT')
+            body, numbering, styles = safe_body(data)
         except ValueError as error:
             if error.args == ('DOCUMENT_LIMIT_EXCEEDED',):
                 raise OverflowError('FILE_LIMIT') from None
             raise
-    else:
+    elif kind in ('md', 'txt'):
+        if len(source.encode()) > LIMIT:
+            raise OverflowError('FILE_LIMIT')
         body, numbering, styles = markdown_body(source, kind == 'txt'), '', []
+    else:
+        raise ValueError('INPUT_FORMAT')
     text = visible(body)
     if not text.strip():
         raise ValueError('INPUT_FORMAT')
@@ -237,6 +246,8 @@ def prepare(kind, source):
 
 
 def render(model, replacements, expected):
+    if len(expected.encode()) > LIMIT:
+        raise OverflowError('FILE_LIMIT')
     body = E.fromstring(model['xml'])
     for p in body.iter(W + 'p'):
         nodes = text_nodes(p)
@@ -246,17 +257,32 @@ def render(model, replacements, expected):
             value = node_text(n)
             spans.append((n, pos, pos + len(value)))
             pos += len(value)
-        for match in reversed(list(TOKEN.finditer(source))):
+        edits = {}
+        index = 0
+        for match in TOKEN.finditer(source):
             replacement = replacements.get(match[0])
             if replacement is None:
                 continue
-            for n, start, end in reversed(spans):
-                if end <= match.start() or start >= match.end():
-                    continue
+            while spans[index][2] <= match.start():
+                index += 1
+            for position in range(index, len(spans)):
+                n, start, end = spans[position]
+                if start >= match.end():
+                    break
                 if n.tag != W + 't':
                     raise ValueError('INPUT_FORMAT')
                 a, b = max(0, match.start() - start), min(end - start, match.end() - start)
-                n.text = (n.text or '')[:a] + (replacement if start <= match.start() else '') + (n.text or '')[b:]
+                edits.setdefault(n, []).append((a, b, replacement if start <= match.start() else ''))
+                if end >= match.end():
+                    break
+        for node, changes in edits.items():
+            text = node.text or ''
+            parts, cursor = [], 0
+            for start, end, value in changes:
+                parts.extend((text[cursor:start], value))
+                cursor = end
+            parts.append(text[cursor:])
+            node.text = ''.join(parts)
     if visible(body) != expected:
         raise ValueError('OUTPUT_MISMATCH')
     document = el('document'); document.append(body)
@@ -289,11 +315,16 @@ def render(model, replacements, expected):
     rels = f'<Relationships xmlns="{relns}">' + ''.join(f'<Relationship Id="rId{i}" Type="{office}{part}" Target="{part}.xml"/>' for i, part in enumerate(('styles', 'numbering'), 1)) + '</Relationships>'
     # XML 1.0 cannot represent arbitrary control characters from plain text.
     # Reject before the atomic writer sees bytes, never emit an invalid DOCX.
-    E.fromstring(xml(document))
+    document_xml = xml(document)
+    if len(document_xml.encode()) > DOCUMENT_XML_LIMIT:
+        raise OverflowError('FILE_LIMIT')
+    E.fromstring(document_xml)
     output = io.BytesIO()
     with zipfile.ZipFile(output, 'w', zipfile.ZIP_DEFLATED) as archive:
-        for path, content in [('[Content_Types].xml', ct), ('_rels/.rels', rootrels), ('word/document.xml', xml(document)), ('word/styles.xml', xml(styles)), ('word/numbering.xml', numbering), ('word/_rels/document.xml.rels', rels)]:
+        for path, content in [('[Content_Types].xml', ct), ('_rels/.rels', rootrels), ('word/document.xml', document_xml), ('word/styles.xml', xml(styles)), ('word/numbering.xml', numbering), ('word/_rels/document.xml.rels', rels)]:
             archive.writestr(path, content.encode())
+    if output.tell() > LIMIT:
+        raise OverflowError('FILE_LIMIT')
     return output.getvalue()
 
 
@@ -311,14 +342,16 @@ def default_numbering():
 
 if __name__ == '__main__':
     try:
-        data = sys.stdin.buffer.read(48 * 1024**2 + 1)
-        if len(data) > 48 * 1024**2:
+        data = sys.stdin.buffer.read(WIRE_LIMIT + 1)
+        if len(data) > WIRE_LIMIT:
             raise OverflowError('FILE_LIMIT')
         request = json.loads(data)
         if request['action'] == 'prepare':
             result = json.dumps(prepare(request['kind'], request['source']), ensure_ascii=False).encode()
         else:
             result = render(request['model'], request['replacements'], request['expected'])
+        if len(result) > WIRE_LIMIT:
+            raise OverflowError('FILE_LIMIT')
         sys.stdout.buffer.write(result)
     except OverflowError:
         sys.exit(2)

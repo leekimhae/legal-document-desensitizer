@@ -19,12 +19,12 @@
 |---|---|---|
 | `AGENTS.md` | text/markdown | 1048576 |
 | `current.json` | application/json | 1048576 |
-| `versions/<release-id>/manifest.json` | application/json | 1048576 |
-| `versions/<release-id>/safety-report.json` | application/json | 1048576 |
-| `versions/<release-id>/案件材料索引.md` | text/markdown | 1048576 |
-| `versions/<release-id>/documents/<artifact-id>.md` | text/markdown | 1048576 |
-| `versions/<release-id>/tables/<artifact-id>.json` | application/json | 1048576 |
-| `versions/<release-id>/assets/<artifact-id>.png` | image/png | 8388608 |
+| `versions/<release-id>/manifest.json` | application/json | 4194304 |
+| `versions/<release-id>/safety-report.json` | application/json | 33554432 |
+| `versions/<release-id>/案件材料索引.md` | text/markdown | 33554432 |
+| `versions/<release-id>/documents/<artifact-id>.md` | text/markdown | 33554432 |
+| `versions/<release-id>/tables/<artifact-id>.json` | application/json | 33554432 |
+| `versions/<release-id>/assets/<artifact-id>.png` | image/png | 33554432 |
 | `versions/<release-id>/assets/<artifact-id>.jpg` | image/jpeg | 8388608 |
 
 JSON 仅用于生成的指针、清单、安全报告和脱敏表格，不代表任意 JSON 都获准。Markdown 必须经过脱敏、律师批准及敏感信息/元数据/链接检查。PNG/JPG 必须经过脱敏、元数据清除及律师单独批准；不得使用原始扫描图片或自行生成替代文件。不得执行嵌入的脚本、宏、命令或 HTML。

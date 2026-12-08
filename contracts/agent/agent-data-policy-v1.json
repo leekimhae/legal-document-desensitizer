@@ -6,8 +6,8 @@
   "rootName": "02_Agent脱敏材料",
   "access": "read-only",
   "versionSelection": "current-pointer-only",
-  "maxArtifacts": 1024,
-  "maxTotalBytes": 268435456,
+  "maxArtifacts": 4354,
+  "maxTotalBytes": 8589934592,
   "forbiddenData": [
     "original-documents",
     "raw-ocr",
@@ -62,7 +62,7 @@
       "classification": "public-control",
       "origin": "main-generated",
       "required": true,
-      "maxBytes": 1048576,
+      "maxBytes": 4194304,
       "imageApproval": false
     },
     {
@@ -74,7 +74,7 @@
       "classification": "public-control",
       "origin": "main-generated",
       "required": true,
-      "maxBytes": 1048576,
+      "maxBytes": 33554432,
       "imageApproval": false
     },
     {
@@ -86,7 +86,7 @@
       "classification": "deidentified",
       "origin": "main-generated",
       "required": true,
-      "maxBytes": 1048576,
+      "maxBytes": 33554432,
       "imageApproval": false
     },
     {
@@ -98,7 +98,7 @@
       "classification": "deidentified",
       "origin": "redaction-pipeline",
       "required": false,
-      "maxBytes": 1048576,
+      "maxBytes": 33554432,
       "imageApproval": false
     },
     {
@@ -110,7 +110,7 @@
       "classification": "deidentified",
       "origin": "redaction-pipeline",
       "required": false,
-      "maxBytes": 1048576,
+      "maxBytes": 33554432,
       "imageApproval": false
     },
     {
@@ -122,7 +122,7 @@
       "classification": "deidentified",
       "origin": "redaction-pipeline",
       "required": false,
-      "maxBytes": 8388608,
+      "maxBytes": 33554432,
       "imageApproval": true
     },
     {

@@ -1,3 +1,4 @@
+import { CASE_CONTAINER_MAX_BYTES } from '../../shared/case-storage-limits.ts';
 import { randomUUID } from 'node:crypto';
 import { z } from 'zod';
 import { uuidSchema } from '../../shared/ipc-contract.ts';
@@ -53,8 +54,8 @@ export function verifyRecoveryContainer(raw: Buffer, workspaceId?: string) {
 async function artifact(broker: NativePathBroker, root: string, path: string): Promise<ArtifactObservation> {
   if (!await exists(path)) return { kind: 'absent' };
   const anchor = await broker.inspect(root);
-  return { kind: 'bytes', bytes: await broker.read(path, { anchor: root,
-    anchorIdentity: anchor.identity, maxBytes: 1_048_576 }) };
+  return { kind: 'bytes', bytes: await broker.readBounded(path, { anchor: root,
+    anchorIdentity: anchor.identity, maxBytes: CASE_CONTAINER_MAX_BYTES }) };
 }
 async function rowsInLock(broker: NativePathBroker, root: string): Promise<LedgerRow[]> {
   const ledger = await readLedger(broker, root);

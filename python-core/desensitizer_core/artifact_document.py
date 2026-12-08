@@ -16,7 +16,7 @@ class ArtifactDocumentLimit(ValueError):
 
 def artifact_markdown(data):
     try:
-        markdown, _, _ = structured_text(data, 'docx')
+        markdown, _, _ = structured_text(data, 'docx', main_xml_limit=128 * 1024**2)
     except OcrError as error:
         if error.code == 'DOCUMENT_LIMIT_EXCEEDED':
             raise ArtifactDocumentLimit('FILE_LIMIT') from None
@@ -32,7 +32,7 @@ if __name__ == '__main__':
         if len(source) > 32 * 1024**2:
             sys.exit(2)
         result = artifact_markdown(source).encode('utf-8')
-        if len(result) > 1024**2:
+        if len(result) > 32 * 1024**2:
             sys.exit(2)
         sys.stdout.buffer.write(result)
     except ArtifactDocumentLimit:

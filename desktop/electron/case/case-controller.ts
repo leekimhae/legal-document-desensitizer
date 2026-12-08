@@ -1416,7 +1416,9 @@ export function createCaseController(deps: CaseControllerDeps) {
         const plan = await finalPlanInLock(broker, caseRoot, input.workspaceId, region);
         if (plan.planDigest !== input.planDigest) throw new CaseRefusal('SENSITIVE_REGION_STALE');
         if (!plan.publishable) throw new CaseRefusal('SENSITIVE_REGION_AGENT_UNPUBLISHABLE');
-        const engine = await runCaseJob(engineDeps(deps.scanTimeoutMs), {
+        const pages = region.sources.length;
+        const timeoutMs = Math.min(840_000, Math.max(deps.scanTimeoutMs, 30_000 + pages * 1_200));
+        const engine = await runCaseJob(engineDeps(timeoutMs), {
           action: 'region.render', caseRoot, caseId: input.workspaceId, input: {},
           regionStage: { ...region, planDigest: input.planDigest },
           sourceSha256: sha256(canonical(region.payload)), secret: null,

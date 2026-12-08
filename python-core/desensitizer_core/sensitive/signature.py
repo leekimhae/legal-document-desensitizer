@@ -158,8 +158,7 @@ REPORT_STATS_KEYS = ('documentCount', 'converged', 'refusedReferenceCount')
 # is a file the publisher could not have produced.
 MAX_REVIEWER_CHARS = 64
 MAX_CORRELATION_CHARS = 64
-MAX_MATERIALS = 4096
-MAX_MATERIAL_BYTES = 1_048_576
+from ..publication_limits import MAX_ENTRIES as MAX_MATERIALS, MAX_FILE_BYTES as MAX_MATERIAL_BYTES
 DIGEST_LENGTH = 64
 
 # The clock is passed in, as everywhere else in this engine: evidence carrying a

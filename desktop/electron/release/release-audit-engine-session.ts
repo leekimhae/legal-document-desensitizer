@@ -1,3 +1,4 @@
+import { MAX_CASE_FRAME_BYTES, MAX_FRAME_BYTES } from '../../shared/sidecar-contract.ts';
 import { randomUUID } from 'node:crypto';
 import { mkdir } from 'node:fs/promises';
 import { join } from 'node:path';
@@ -101,7 +102,8 @@ export async function runAuditCalculation(deps: ReleaseAuditEngineDeps, workspac
   const jobId = randomUUID();
   const frame = sidecarRequestSchema.parse({ protocolVersion: 1, type: 'request', requestId: randomUUID(), jobId,
     caseId: workspaceId, method, params, timeoutMs: 60_000 });
-  if (Buffer.byteLength(JSON.stringify(frame)) > 1_048_576) fail('RESOURCE_LIMIT');
+  if (Buffer.byteLength(JSON.stringify(frame)) > (method === 'sensitive.audit-verify' ? MAX_CASE_FRAME_BYTES : MAX_FRAME_BYTES))
+    fail('RESOURCE_LIMIT');
   await mkdir(deps.recoveryRoot, { recursive: true });
   const host = new NativeHostTransport(deps.installRoot);
   deps.onStage?.('preparing');

@@ -2,7 +2,7 @@ import { createHash } from 'node:crypto';
 import { lstat, readdir } from 'node:fs/promises';
 import { join } from 'node:path';
 import {
-  SENSITIVE_REGION_MAX_DOCUMENTS, SENSITIVE_REGION_MAX_IMAGE_BYTES,
+  SENSITIVE_REGION_MAX_CASE_PAGES, SENSITIVE_REGION_MAX_DOCUMENTS, SENSITIVE_REGION_MAX_IMAGE_BYTES,
   SENSITIVE_REGION_MAX_INDEX_BYTES, SENSITIVE_REGION_MAX_JOB_INPUT_BYTES,
   SENSITIVE_REGION_MAX_PAGES,
 } from '../../shared/region-contract.ts';
@@ -51,11 +51,13 @@ async function writeIndex(broker: NativePathBroker, directory: string, identity:
   const path = join(directory, 'index.json');
   await broker.writeNew(path, body.subarray(0, CHUNK), { anchor: directory, anchorIdentity: identity });
   let info = await broker.inspect(path, { anchor: directory, anchorIdentity: identity });
+  const prefix = createHash('sha256').update(body.subarray(0, CHUNK));
   for (let offset = CHUNK; offset < body.length; offset += CHUNK) {
     info = await broker.append(path, body.subarray(offset, offset + CHUNK), {
       anchor: directory, anchorIdentity: identity, identity: info.identity,
-      expectedBytes: offset, expectedDigest: sha(body.subarray(0, offset)),
+      expectedBytes: offset, expectedDigest: prefix.copy().digest('hex'),
     });
+    prefix.update(body.subarray(offset, offset + CHUNK));
   }
   if (info.bytes !== body.length || await broker.hash(path,
     { anchor: directory, anchorIdentity: identity, identity: info.identity,
@@ -140,6 +142,7 @@ export async function stageRegionInput(broker: NativePathBroker, outputDirectory
     return material.pages.map((page, pageIndex) => ({ material, materialIndex,
       page, pageIndex }));
   });
+  if (expected.length > SENSITIVE_REGION_MAX_CASE_PAGES) throw new RegionStageError('RESOURCE_LIMIT');
   if (expected.length !== sources.length) throw new RegionStageError('SENSITIVE_REGION_SOURCE_UNAVAILABLE');
   const directory = join(outputDirectory, 'region-input');
   let created = false;

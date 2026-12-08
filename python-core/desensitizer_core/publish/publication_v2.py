@@ -1,5 +1,7 @@
 """Strict passive codecs for Main-bound v2 snapshots. No filesystem election."""
 import hashlib
+
+from ..publication_limits import MAX_ENTRIES, MAX_FILE_BYTES, MAX_MANIFEST_BYTES
 import json
 import re
 import uuid
@@ -129,7 +131,7 @@ def parse_activation(raw):
         _keys(obj, ('kind', 'releaseId', 'manifestSha256', 'contentDigest', 'entryCount', 'byteCount', 'sourcePlanDigest'))
         if value['resourceKey'] != 'publication':
             _refuse()
-        _release(obj['releaseId']); _number(obj['entryCount'], 512); _number(obj['byteCount'], 512 * 1048576)
+        _release(obj['releaseId']); _number(obj['entryCount'], MAX_ENTRIES); _number(obj['byteCount'], MAX_ENTRIES * MAX_FILE_BYTES)
         for key in ('manifestSha256', 'contentDigest', 'sourcePlanDigest'):
             _digest(obj[key])
     elif obj.get('kind') == 'container':
@@ -143,19 +145,19 @@ def parse_activation(raw):
 
 
 def parse_manifest(raw):
-    value = _load(raw, 1048576)
+    value = _load(raw, MAX_MANIFEST_BYTES)
     _keys(value, ('schemaVersion', 'releaseVersion', 'workspaceId', 'epochId', 'releaseId',
                   'entries', 'counts', 'contentDigest', 'provenance'))
     if type(value['schemaVersion']) is not int or value['schemaVersion'] != 2 or value['releaseVersion'] != PUBLICATION_VERSION:
         _refuse()
     _id(value['workspaceId']); _id(value['epochId']); _release(value['releaseId'])
     entries = value['entries']
-    if type(entries) is not list or not 2 <= len(entries) <= 512:
+    if type(entries) is not list or not 2 <= len(entries) <= MAX_ENTRIES:
         _refuse()
     paths, aliases, total = [], set(), 0
     for entry in entries:
         _keys(entry, ('path', 'byteSize', 'digest'))
-        _number(entry['byteSize'], 1048576); _digest(entry['digest']); total += entry['byteSize']
+        _number(entry['byteSize'], MAX_FILE_BYTES); _digest(entry['digest']); total += entry['byteSize']
         path = entry['path']
         if type(path) is not str:
             _refuse()
@@ -178,7 +180,7 @@ def parse_manifest(raw):
     if paths != sorted(paths, key=lambda path: path.encode('utf-8')) or not {'案件材料索引.md', 'safety-report.json'}.issubset(paths):
         _refuse()
     _keys(value['counts'], ('entryCount', 'byteCount'))
-    _number(value['counts']['entryCount'], 512); _number(value['counts']['byteCount'], 512 * 1048576)
+    _number(value['counts']['entryCount'], MAX_ENTRIES); _number(value['counts']['byteCount'], MAX_ENTRIES * MAX_FILE_BYTES)
     if value['counts'] != {'entryCount': len(entries), 'byteCount': total}:
         _refuse()
     _digest(value['contentDigest'])

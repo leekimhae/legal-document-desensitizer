@@ -1,4 +1,5 @@
 import {createHash} from 'node:crypto';
+import { PUBLISH_MAX_FILE_BYTES } from '../../shared/publication-limits.ts';
 import {join} from 'node:path';
 import type {NativePathBroker} from '../paths/native-broker.ts';
 import type {V2StorageContext} from '../workspace/v2-workspace.ts';
@@ -25,7 +26,7 @@ export async function verifyPreparedPublication(broker:NativePathBroker,context:
   const entries=[...input.safeText.files.map(file=>({path:file.name,byteSize:file.bytes,digest:file.sha256})),
     ...input.safePages.map(page=>({path:`assets/${page.sha256}.png`,byteSize:page.bytes,digest:page.sha256}))];
   const indexPath=join(prepared.candidate.path,'案件材料索引.md'),indexInfo=await broker.inspect(indexPath,check);
-  const indexDigest=await broker.hash(indexPath,{...check,identity:indexInfo.identity,maxBytes:1048576});
+  const indexDigest=await broker.hash(indexPath,{...check,identity:indexInfo.identity,maxBytes:PUBLISH_MAX_FILE_BYTES});
   const index=await broker.holdFile(indexPath,{...check,identity:indexInfo.identity,expectedBytes:indexInfo.bytes,expectedSha256:indexDigest});
   try{if(index.bytes!==receipt.indexBytes)throw new SidecarError('SENSITIVE_PUBLISH_CANDIDATE_DRIFT');
     entries.push({path:'案件材料索引.md',byteSize:index.bytes,digest:index.sha256});

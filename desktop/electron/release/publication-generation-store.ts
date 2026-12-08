@@ -1,4 +1,5 @@
 import {createHash,randomUUID} from 'node:crypto';
+import { PUBLISH_MAX_MANIFEST_BYTES, PUBLISH_MAX_OWNERSHIP_BYTES } from '../../shared/publication-limits.ts';
 import {join,relative,isAbsolute} from 'node:path';
 import {z} from 'zod';
 import {NativePathBroker,type HeldFile} from '../paths/native-broker.ts';
@@ -45,7 +46,7 @@ export class PublicationGenerationStore{
   async releaseHead(id:string){const head=this.heads.get(id);if(!head)return;this.heads.delete(id);await this.release(head.held);}
   private async material(record:ActivationRecord,held:string[]):Promise<{manifest:PublicationManifest;materials:PublicationMaterials}>{
     if(record.object.kind!=='publication')throw new ActivationError('ACTIVATION_INVALID');const object=record.object;
-    const root=join(this.context.publishRoot,'versions',object.releaseId),file=await this.broker.tryReadHeldFile(join(root,'manifest.json'),this.check());
+    const root=join(this.context.publishRoot,'versions',object.releaseId),file=await this.broker.tryReadHeldFile(join(root,'manifest.json'),{...this.check(),maxBytes:PUBLISH_MAX_MANIFEST_BYTES});
     if(!file.present)throw new ActivationError('OBJECT_INCOMPLETE');held.push(file.file.leaseId);
     const manifest=parsePublicationManifest(file.data);
     if(file.file.sha256!==object.manifestSha256||sha(file.data)!==object.manifestSha256||manifest.workspaceId!==this.context.workspaceId||
@@ -58,7 +59,7 @@ export class PublicationGenerationStore{
     const names=await this.broker.listNames(this.operations(),this.check());
     for(const name of names){
       if(!/^[a-f0-9-]{36}\.jsonl$/u.test(name)&&! /^(rollback|adoption)-[a-f0-9-]{36}\.json$/u.test(name))throw new ActivationError('OUTCOME_UNCERTAIN');
-      const read=await this.broker.tryReadHeldFile(join(this.operations(),name),this.check());
+      const read=await this.broker.tryReadHeldFile(join(this.operations(),name),{...this.check(),maxBytes:PUBLISH_MAX_OWNERSHIP_BYTES});
       if(!read.present)throw new ActivationError('OUTCOME_UNCERTAIN');
       try{
       if(sha(read.data)!==read.file.sha256)throw new ActivationError('OUTCOME_UNCERTAIN');
@@ -95,7 +96,7 @@ export class PublicationGenerationStore{
     }catch(error){await this.release(held);throw error;}
   }
   async read(leaseId:string,path:string):Promise<Buffer>{const state=this.heads.get(leaseId),file=state?.materials?.files.get(path);
-    if(!file)throw new ActivationError('OBJECT_INCOMPLETE');const bytes=await this.broker.readHeldFile(file.leaseId);
+    if(!file)throw new ActivationError('OBJECT_INCOMPLETE');const bytes=await this.broker.readHeldFile(file.leaseId,file);
     if(bytes.length!==file.bytes||sha(bytes)!==file.sha256)throw new ActivationError('OBJECT_INCOMPLETE');return bytes;}
   private record(state:State,object:PublicationObject,metadata:Metadata){
     if(state.sequence>=ACTIVATION_MAX_CHAIN)throw new ActivationError('CHAIN_LIMIT');
@@ -139,7 +140,7 @@ export class PublicationGenerationStore{
   async recoverCandidate(leaseId:string,binding:PublicationCandidateBinding):Promise<{state:'committed'|'cleaned'|'absent'|'superseded';headDigest?:string}>{
     const state=this.heads.get(leaseId);if(!state)throw new ActivationError('STATE_CONFLICT');
     binding=candidateSchema.parse(binding);const target=join(this.context.publishRoot,'versions',binding.releaseId);
-    const path=join(this.operations(),binding.operationId+'.jsonl'),read=await this.broker.tryReadHeldFile(path,this.check());
+    const path=join(this.operations(),binding.operationId+'.jsonl'),read=await this.broker.tryReadHeldFile(path,{...this.check(),maxBytes:PUBLISH_MAX_OWNERSHIP_BYTES});
     if(!read.present){if(!await exists(target))return {state:'absent'};throw new ActivationError('OUTCOME_UNCERTAIN');}
     const held=[read.file.leaseId];
     try{
@@ -153,8 +154,8 @@ export class PublicationGenerationStore{
       if(owner.activated)throw new ActivationError('ACTIVATION_INVALID');
       const directoryMap=new Map(owner.directories.map(row=>[row.path,row.identity]));
       for(const row of owner.directories)await this.broker.inspect(row.path,{...this.check(),identity:row.identity});
-      for(const row of owner.files){const file=await this.broker.tryReadHeldFile(row.path,this.check());if(!file.present)throw new ActivationError('OUTCOME_UNCERTAIN');
-        held.push(file.file.leaseId);if(file.file.identity!==row.identity||file.file.bytes!==row.bytes||file.file.sha256!==row.sha256||sha(file.data)!==row.sha256)throw new ActivationError('OUTCOME_UNCERTAIN');}
+      for(const row of owner.files){const file=await this.broker.tryOpenHeldFile(row.path,{...this.check(),maxBytes:Math.max(1,row.bytes)});if(!file.present)throw new ActivationError('OUTCOME_UNCERTAIN');
+        held.push(file.file.leaseId);if(file.file.identity!==row.identity||file.file.bytes!==row.bytes||file.file.sha256!==row.sha256)throw new ActivationError('OUTCOME_UNCERTAIN');}
       const expected=new Map<string,Set<string>>();for(const row of owner.directories)expected.set(row.path,new Set());
       for(const row of [...owner.directories.slice(1),...owner.files]){const parent=join(row.path,'..');if(!directoryMap.has(parent))throw new ActivationError('OUTCOME_UNCERTAIN');expected.get(parent)!.add(relative(parent,row.path));}
       for(const [directory,names] of expected){const actual=await this.broker.listNames(directory,{...this.check(),identity:directoryMap.get(directory)});
@@ -171,17 +172,21 @@ export class PublicationGenerationStore{
     if(state.history.some(item=>item.record.object.kind==='publication'&&item.record.object.releaseId===binding.releaseId))throw new ActivationError('STATE_CONFLICT');
     const target=join(this.context.publishRoot,'versions',binding.releaseId),held:string[]=[];
     try{
-      const read=await this.broker.tryReadHeldFile(join(this.operations(),binding.operationId+'.jsonl'),this.check());
+      const read=await this.broker.tryReadHeldFile(join(this.operations(),binding.operationId+'.jsonl'),{...this.check(),maxBytes:PUBLISH_MAX_OWNERSHIP_BYTES});
       if(!read.present)throw new ActivationError('OUTCOME_UNCERTAIN');held.push(read.file.leaseId);
       const owner=parsePublicationOwnership(read.data,this.context.publishRoot,this.context.publication.rootIdentity),intent=owner.intent;
       if(owner.activated||intent.target!==target||intent.activationPath!==join(this.successors(),`next-${binding.predecessorDigest}.json`)||
         intent.activationSha256!==binding.activationSha256||intent.manifestSha256!==binding.manifestSha256)throw new ActivationError('OUTCOME_UNCERTAIN');
       for(const row of owner.directories)await this.broker.inspect(row.path,{...this.check(),identity:row.identity});
       let manifest:PublicationManifest|undefined;const files=new Map<string,{bytes:number;sha256:string}>();
-      for(const row of owner.files){const file=await this.broker.tryReadHeldFile(row.path,this.check());if(!file.present)throw new ActivationError('OUTCOME_UNCERTAIN');held.push(file.file.leaseId);
-        if(file.file.identity!==row.identity||file.file.bytes!==row.bytes||file.file.sha256!==row.sha256||sha(file.data)!==row.sha256)throw new ActivationError('OUTCOME_UNCERTAIN');
+      for(const row of owner.files){const file=await this.broker.tryOpenHeldFile(row.path,{...this.check(),maxBytes:Math.max(1,row.bytes)});if(!file.present)throw new ActivationError('OUTCOME_UNCERTAIN');held.push(file.file.leaseId);
+        if(file.file.identity!==row.identity||file.file.bytes!==row.bytes||file.file.sha256!==row.sha256)throw new ActivationError('OUTCOME_UNCERTAIN');
         const name=relative(target,row.path).replaceAll('\\','/');files.set(name,file.file);
-        if(name==='manifest.json'){manifest=parsePublicationManifest(file.data);if(row.sha256!==binding.manifestSha256)throw new ActivationError('OBJECT_INCOMPLETE');}}
+        if(name==='manifest.json'){
+          const raw=await this.broker.readBounded(row.path,{...this.check(),identity:row.identity,maxBytes:PUBLISH_MAX_MANIFEST_BYTES});
+          manifest=parsePublicationManifest(raw);
+          if(sha(raw)!==row.sha256||row.sha256!==binding.manifestSha256)throw new ActivationError('OBJECT_INCOMPLETE');
+        }}
       if(!manifest||manifest.workspaceId!==this.context.workspaceId||manifest.epochId!==state.epochId||manifest.releaseId!==binding.releaseId||
         files.size!==manifest.entries.length+1||manifest.entries.some(entry=>{const file=files.get(entry.path);return !file||file.bytes!==entry.byteSize||file.sha256!==entry.digest;}))throw new ActivationError('OBJECT_INCOMPLETE');
       await verifyPublicationNames(this.broker,target,[...manifest.entries.map(entry=>entry.path),'manifest.json'],this.check());

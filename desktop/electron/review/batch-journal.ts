@@ -19,7 +19,8 @@
 // is true even though the act changed only rows its author selected.
 import { createHash } from 'node:crypto';
 import {
-  SENSITIVE_BATCH_AXES, SENSITIVE_BATCH_MERGE_KIND, SENSITIVE_BATCH_RECORD_KEYS,
+  SENSITIVE_BATCH_AXES, SENSITIVE_BATCH_MAX_BATCHES, SENSITIVE_BATCH_MAX_VALUES,
+  SENSITIVE_BATCH_MAX_VALUE_LENGTH, SENSITIVE_BATCH_MERGE_KIND, SENSITIVE_BATCH_RECORD_KEYS,
   SENSITIVE_BATCH_REQUEST_KEYS, SENSITIVE_BATCH_VERSION, SensitiveBatchError,
   sensitiveBatchAtSchema, sensitiveBatchActorSchema, sensitiveBatchJournalSchema,
   sensitiveBatchPlanSchema,
@@ -87,8 +88,8 @@ export function newBatchJournal(resolutionVersion: unknown, salt: unknown): Sens
 // what makes "the two sides refuse the same input by the same name" a claim the
 // acceptance can compare instead of a list of codes both sides happen to know
 // (`values: []` and a repeated value are both `INPUT_INVALID`, not two codes).
-const MAX_VALUES = 64;
-const MAX_VALUE_LENGTH = 128;
+const MAX_VALUES = SENSITIVE_BATCH_MAX_VALUES;
+const MAX_VALUE_LENGTH = SENSITIVE_BATCH_MAX_VALUE_LENGTH;
 
 function requestOf(raw: unknown): SensitiveBatchRequest {
   if (typeof raw !== 'object' || raw === null || Array.isArray(raw)) throw new SensitiveBatchError();
@@ -357,7 +358,7 @@ export function confirmBatch(listing: unknown, decisionJournal: unknown, batchJo
     plan.affected.map(item => ({ rowId: item.rowId, kind: item.nextKind,
       token: item.nextKind === 'edit' ? item.nextToken : null, revokes: null })), input.actor, input.at);
   const seq = current.records.length + 1;
-  if (seq > 20000) throw new SensitiveBatchError();
+  if (seq > SENSITIVE_BATCH_MAX_BATCHES) throw new SensitiveBatchError();
   const record: Record<string, unknown> = {
     seq, batchId: `batch-${String(seq).padStart(6, '0')}`, kind: plan.kind, method: plan.method,
     axis: plan.axis, values: [...plan.values], actor: input.actor, at: input.at,

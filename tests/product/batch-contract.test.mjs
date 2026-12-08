@@ -418,3 +418,39 @@ test('an act nobody took writes nothing, and an act the case cannot hold is refu
   assert.equal(result.decisions.records[0].at, batchLater);
   assert.equal(result.batches.records[0].at, batchLater);
 });
+
+test('a single row-scoped batch confirms more than 64 suggestions without hitting the old cap', () => {
+  const baseRow = listing.rows.find((item) => item.suggestedToken !== null);
+  assert.ok(baseRow);
+  const spanLen = baseRow.end - baseRow.start;
+  const rows = Array.from({ length: 250 }, (_, index) => ({
+    ...baseRow,
+    rowId: `${baseRow.documentId}#${baseRow.categoryId}:${index * 20}`,
+    mentionId: `${baseRow.documentId}:${index * 20}`,
+    start: index * 20,
+    end: index * 20 + spanLen,
+  }));
+  const largeListing = {
+    ...listing,
+    documents: listing.documents.map((doc) => doc.documentId === baseRow.documentId
+      ? { ...doc, textLength: 250 * 20 + spanLen } : doc),
+    rows,
+    stats: {
+      rowCount: 250, placedCount: 250, unplacedCount: 0,
+      byCategory: { [baseRow.categoryId]: 250 },
+      byRisk: { [baseRow.risk]: 250 },
+      byDocument: { [baseRow.documentId]: 250 },
+      conflictRowCount: 0,
+    },
+  };
+  const decisions = newDecisionJournal(largeListing.resolutionVersion, batchSalt);
+  const ledger = newBatchJournal(largeListing.resolutionVersion, batchSalt);
+  const request = { kind: 'replace', method: 'confirm', axis: 'row', values: rows.map((r) => r.rowId), token: null };
+  const plan = planBatch(largeListing, decisions, ledger, request, batchSalt);
+  assert.equal(plan.affectedCount, 250);
+  const result = confirmBatch(largeListing, decisions, ledger, request, plan.scopeDigest,
+    { actor: batchActor, at: batchAt }, batchSalt);
+  const view = replayDecisions(result.decisions, largeListing, batchSalt);
+  assert.equal(view.stats.undecidedCount, 0);
+  assert.equal(view.stats.settledCount, 250);
+});

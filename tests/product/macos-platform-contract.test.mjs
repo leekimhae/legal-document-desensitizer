@@ -298,19 +298,19 @@ test('both native brokers bound source copies and leases at 1 GiB and stream the
   const swift = source('desktop/native/macos/PathBroker.swift');
   assert.match(swift, /let mib = 1 << 20/u);
   assert.match(swift, /let maxSourceFileBytes = 1024 \* mib/u);
-  assert.match(swift, /sourceImport \? maxSourceFileBytes : 8 \* mib/u);
-  assert.match(swift, /"hold-source-file" \? maxSourceFileBytes : mib/u);
+  assert.match(swift, /sourceImport \? maxSourceFileBytes : maxPublicationFile/u);
+  assert.match(swift, /"hold-source-file" \? maxSourceFileBytes : \(observed \? mib : maxPublicationFile\)/u);
   assert.match(swift, /"hash" \? maxSourceFileBytes : 32 \* mib/u);
   assert.match(swift, /fileDigest\(source, count: count, copyingTo: target\)/u);
   assert.match(swift, /min\(64 \* 1024, length - offset\)/u);
-  assert.match(swift, /private func readPart\([^{}]+\{\s*guard \(0\.\.\.mib\)\.contains\(count\) else \{ throw Failure.limit \}\s*var result = Data\(count: count\)/u);
+  assert.match(swift, /private func readPart\([^{}]*limit: Int = mib\)[^{}]*\{\s*guard \(0\.\.\.limit\)\.contains\(count\) else \{ throw Failure.limit \}\s*var result = Data\(count: count\)/u);
   const cs = source('desktop/native/PathBroker.cs');
   assert.match(cs, /MaxSourceFileBytes = 1024 \* 1024 \* 1024/u);
-  assert.match(cs, /sourceImport \? MaxSourceFileBytes : 8\*1024\*1024/u);
+  assert.match(cs, /sourceImport \? MaxSourceFileBytes : MaxPublicationFile/u);
   assert.match(cs, /"hash" \? MaxSourceFileBytes/u);
   const leases = source('desktop/native/GenerationLeases.cs');
-  assert.match(leases, /"hold-source-file" \? MaxSourceFileBytes : 1048576/u);
-  assert.match(leases, /ReadHeldBytes\(PathLease lease, int length\) \{\s*if \(length < 0 \|\| length > 1048576\) Fail\("PATH_LIMIT"\);[^{}]+new byte\[length\]/u);
+  assert.match(leases, /"hold-source-file" \? MaxSourceFileBytes : MaxPublicationFile/u);
+  assert.match(leases, /ReadHeldBytes\(PathLease lease, int length, long position = 0\) \{\s*if \(length < 0 \|\| length > HeldChunkBytes\) Fail\("PATH_LIMIT"\);[^{}]+new byte\[length\]/u);
 });
 
 test('host uses bounded binary secret frames and process-group cleanup; prompt outputs metadata only', () => {

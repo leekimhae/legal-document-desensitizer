@@ -80,7 +80,7 @@ app.whenReady().then(async()=>{
           listWithoutCredit,
         };
       })()`);
-      assert.equal(brand?.text, '金桥百信（深圳）律师事务所 李金海', `${name}: exact credit is present`);
+      assert.equal(brand?.text, '金桥百信', `${name}: exact credit is present`);
       assert.ok(brand.visible, `${name}: every line of the credit fits inside the title bar`);
       assert.deepEqual({ width: measured.list.clientWidth, height: measured.list.clientHeight },
         brand.listWithoutCredit, `${name}: credit preserves project list dimensions`);

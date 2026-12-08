@@ -1374,7 +1374,7 @@ export function createCaseController(deps: CaseControllerDeps) {
     const sourceSha256 = sha256(canonical(region.payload));
     const hit = planCache?.get(sourceSha256);
     if (hit) return hit;
-    const engine = await runCaseJob(engineDeps(deps.scanTimeoutMs), {
+    const engine = await runCaseJob(engineDeps(Math.min(840_000, Math.max(deps.scanTimeoutMs, 120_000))), {
       action: 'region.final-plan', caseRoot, caseId: workspaceId, input: {},
       regionStage: region, sourceSha256, secret: null,
     });
@@ -1417,7 +1417,7 @@ export function createCaseController(deps: CaseControllerDeps) {
         if (plan.planDigest !== input.planDigest) throw new CaseRefusal('SENSITIVE_REGION_STALE');
         if (!plan.publishable) throw new CaseRefusal('SENSITIVE_REGION_AGENT_UNPUBLISHABLE');
         const pages = region.sources.length;
-        const timeoutMs = Math.min(840_000, Math.max(deps.scanTimeoutMs, 30_000 + pages * 1_200));
+        const timeoutMs = Math.min(840_000, Math.max(deps.scanTimeoutMs, 60_000 + pages * 4_000));
         const engine = await runCaseJob(engineDeps(timeoutMs), {
           action: 'region.render', caseRoot, caseId: input.workspaceId, input: {},
           regionStage: { ...region, planDigest: input.planDigest },

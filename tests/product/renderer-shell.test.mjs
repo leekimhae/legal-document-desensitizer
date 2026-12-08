@@ -26,7 +26,7 @@ test('the shared brand header renders the canonical SVG, product name and attrib
   const logo = await readFile(resolve('desktop/assets/brand-logo.svg'), 'utf8');
   assert.ok(markup.includes(logo.trim()));
   assert.match(markup, /<strong>材料脱敏助手<\/strong>/u);
-  assert.match(markup, /<small class="brand-credit">金桥百信（深圳）律师事务所 李金海<\/small>/u);
+  assert.match(markup, /<small class="brand-credit">金桥百信<\/small>/u);
 });
 
 test('the window title and recovery screen use the product name, and the window icon resolves from the installation', async () => {

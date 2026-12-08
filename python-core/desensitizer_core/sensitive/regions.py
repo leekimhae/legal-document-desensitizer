@@ -259,7 +259,10 @@ def decode_image(blob, *, max_pixels=MAX_PIXELS):
     if len(raw) != expected or not inflater.eof or inflater.unused_data:
         raise PngError('inflated length')
     pixels = bytearray(height * stride)
-    prior = bytearray(stride)
+    prior = bytes(stride)
+    zeros = bytes(stride)
+    mask7f = int.from_bytes(b'\x7f' * stride, 'little')
+    mask80 = int.from_bytes(b'\x80' * stride, 'little')
     position = 0
     for row in range(height):
         method = raw[position]
@@ -267,25 +270,37 @@ def decode_image(blob, *, max_pixels=MAX_PIXELS):
         line = raw[position:position + stride]
         position += stride
         if method == 0:
+            out = line
+        elif method == 2:
+            if line == zeros:
+                out = prior
+            else:
+                ia = int.from_bytes(line, 'little')
+                ib = int.from_bytes(prior, 'little')
+                out = (((ia & mask7f) + (ib & mask7f)) ^ ((ia ^ ib) & mask80)).to_bytes(stride, 'little')
+        elif method == 1:
             out = bytearray(line)
-        elif method in (1, 2, 3, 4):
+            for index in range(channels, stride):
+                out[index] = (out[index] + out[index - channels]) & 0xFF
+        elif method == 3:
             out = bytearray(stride)
-            for index in range(stride):
-                left = out[index - channels] if index >= channels else 0
+            for index in range(channels):
+                out[index] = (line[index] + (prior[index] >> 1)) & 0xFF
+            for index in range(channels, stride):
+                out[index] = (line[index] + ((out[index - channels] + prior[index]) >> 1)) & 0xFF
+        elif method == 4:
+            out = bytearray(stride)
+            for index in range(channels):
+                out[index] = (line[index] + prior[index]) & 0xFF
+            for index in range(channels, stride):
+                left = out[index - channels]
                 up = prior[index]
-                corner = prior[index - channels] if index >= channels else 0
-                if method == 1:
-                    predict = left
-                elif method == 2:
-                    predict = up
-                elif method == 3:
-                    predict = (left + up) >> 1
-                else:
-                    estimate = left + up - corner
-                    da = abs(estimate - left)
-                    db = abs(estimate - up)
-                    dc = abs(estimate - corner)
-                    predict = left if da <= db and da <= dc else (up if db <= dc else corner)
+                corner = prior[index - channels]
+                estimate = left + up - corner
+                da = estimate - left if estimate >= left else left - estimate
+                db = estimate - up if estimate >= up else up - estimate
+                dc = estimate - corner if estimate >= corner else corner - estimate
+                predict = left if da <= db and da <= dc else (up if db <= dc else corner)
                 out[index] = (line[index] + predict) & 0xFF
         else:
             raise PngError('unknown filter')
@@ -310,7 +325,7 @@ def encode_image(width, height, channels, pixels):
     for row in range(height):
         base = row * (stride + 1)
         raw[base + 1:base + 1 + stride] = pixels[row * stride:(row + 1) * stride]
-    body = zlib.compress(bytes(raw), 9)
+    body = zlib.compress(bytes(raw), 6)
 
     def chunk(kind, payload):
         return (len(payload).to_bytes(4, 'big') + kind + payload

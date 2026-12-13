@@ -7,7 +7,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import test from 'node:test';
 import { fileURLToPath } from 'node:url';
-import { watchExercise } from '../../tools/installer/verify-windows-e2e-ci.mjs';
+import { checkReleasePayload, watchExercise } from '../../tools/installer/verify-windows-e2e-ci.mjs';
 
 const root = fileURLToPath(new URL('../../', import.meta.url));
 const workflow = '.github/workflows/verify-windows-e2e.yml';
@@ -34,19 +34,32 @@ test('Windows 验收工作流与验证脚本使用无 BOM、无 TAB 的 UTF-8', 
   }
 });
 
-test('工作流仅监听验收推送分支，手工运行默认锁定指定 Release 和摘要', () => {
+test('手动验收必须指定同一构建的标签、摘要和条目数，保留历史验收分支的独立绑定', () => {
   const source = workflowSource();
   assert.match(source, /^name: *Verify Windows Installer E2E *$/mu);
   assert.match(source, /^ +workflow_dispatch: *\n +inputs:/mu);
-  for (const [field, expected] of [['release_tag', 'v0.1.0-windows'], ['expected_sha256', releaseDigest]]) {
+  for (const field of ['release_tag', 'expected_sha256', 'expected_entries']) {
     const input = source.match(new RegExp('^      ' + field + ': *\n((?:        [^\n]*\n)+)', 'mu'));
     assert.ok(input, field);
-    assert.equal(input[1].match(/^ +default: *['"]?([^'"\s]+)['"]? *$/mu)?.[1], expected, field);
+    assert.match(input[1], /^ +required: true$/mu);
+    assert.doesNotMatch(input[1], /^ +default:/mu);
   }
+  assert.ok(source.includes(releaseDigest));
   const branches = source.match(/^ +push: *\n +branches: *(\[[^\n]*\]|(?:\n +- [^\n]+)+)/mu);
   assert.ok(branches);
   const names = branches[1].replace(/[[\]'"]/gu, '').split(/ *\n +- | *, */u).map(name => name.trim()).filter(Boolean);
   assert.deepEqual(names, ['verify/windows-e2e']);
+});
+
+test('按对应构建记录核对包内版本与文件数，拒绝旧数字、错误平台和缺失输入', () => {
+  const check = checkReleasePayload;
+  const current = { appVersion: '0.1.2', payloadEntries: 16544 };
+  assert.equal(check(current, 'v0.1.2-windows', '16544'), 16544);
+  assert.equal(check({ appVersion: '0.1.0', payloadEntries: 16543 }, 'v0.1.0-windows', '16543'), 16543);
+  for (const n of ['16543', '0', '16544.0', '16544abc', '', undefined])
+    assert.throws(() => check(current, 'v0.1.2-windows', n));
+  for (const tag of ['v0.1.0-windows', 'v0.1.2-macos', undefined])
+    assert.throws(() => check(current, tag, '16544'));
 });
 
 test('Windows 作业仅在指定仓库运行，下载 EXE 后即使验收失败也保留证据', () => {
@@ -69,7 +82,8 @@ test('Windows 作业仅在指定仓库运行，下载 EXE 后即使验收失败�
   assert.match(steps[downloadIndex], /--pattern\s+["']\*\.exe["']/iu);
   const verificationIndex = steps.findIndex(step => step.includes('node ' + script));
   assert.ok(verificationIndex >= downloadIndex);
-  for (const arg of ['--installer', '--report-dir', '--expected-sha256']) assert.ok(steps[verificationIndex].includes(arg), arg);
+  for (const arg of ['--installer', '--report-dir', '--expected-sha256', '--expected-entries', '--release-tag'])
+    assert.ok(steps[verificationIndex].includes(arg), arg);
   assert.ok(steps.slice(verificationIndex).some(step => step.includes('GITHUB_STEP_SUMMARY') && step.includes('summary.md')));
   const always = /if:\s*(?:\$\{\{\s*)?always\(\)/u;
   const upload = steps.find(step => step.includes('actions/upload-artifact@v4'));

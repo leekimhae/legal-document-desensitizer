@@ -4,15 +4,17 @@ on:
   workflow_dispatch:
     inputs:
       release_tag:
-        description: 私有 Windows Release 标签
+        description: Windows Release 标签，例如 v0.1.2-windows
         type: string
         required: true
-        default: 'v0.1.0-windows'
       expected_sha256:
         description: 预期安装包 SHA-256
         type: string
         required: true
-        default: '6cc40722007eb1d29ebe2ec13b03d4ed71171964b052513c3fc2892b3ab8fd75'
+      expected_entries:
+        description: 对应 Windows 构建验收记录中的 payloadEntries
+        type: string
+        required: true
   push:
     branches:
       - verify/windows-e2e
@@ -30,8 +32,10 @@ jobs:
       run:
         shell: pwsh
     env:
-      TAG: ${{ inputs.release_tag || 'v0.1.0-windows' }}
-      EXPECTED_SHA256: ${{ inputs.expected_sha256 || '6cc40722007eb1d29ebe2ec13b03d4ed71171964b052513c3fc2892b3ab8fd75' }}
+      # Only the historical push branch replays the original 0.1.0 acceptance.
+      TAG: ${{ github.event_name == 'push' && 'v0.1.0-windows' || inputs.release_tag }}
+      EXPECTED_SHA256: ${{ github.event_name == 'push' && '6cc40722007eb1d29ebe2ec13b03d4ed71171964b052513c3fc2892b3ab8fd75' || inputs.expected_sha256 }}
+      EXPECTED_ENTRIES: ${{ github.event_name == 'push' && '16543' || inputs.expected_entries }}
     steps:
       - uses: actions/checkout@v4
         id: source
@@ -52,15 +56,15 @@ jobs:
         with:
           node-version: '24'
 
-      - name: 下载私有 Release 中唯一的 EXE
+      - name: 下载指定 Release 中唯一的 EXE
         id: download
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           $PSNativeCommandUseErrorActionPreference = $true
           $TAG = $env:TAG
-          if ($TAG.StartsWith('-') -or $env:EXPECTED_SHA256 -notmatch '^[a-fA-F0-9]{64}$') {
-            throw 'Release 标签或预期 SHA-256 无效'
+          if ($TAG -cnotmatch '^v[0-9]+\.[0-9]+\.[0-9]+-windows\z' -or $env:EXPECTED_SHA256 -notmatch '^[a-fA-F0-9]{64}\z' -or $env:EXPECTED_ENTRIES -notmatch '^[1-9][0-9]{0,9}\z') {
+            throw 'Release 标签、预期 SHA-256 或文件数无效'
           }
           git check-ref-format "refs/tags/$TAG"
           gh release download "$TAG" --pattern "*.exe" --dir "$env:RUNNER_TEMP\win-release" --repo "$env:GITHUB_REPOSITORY"
@@ -85,7 +89,7 @@ jobs:
             }
             $exe = (Get-ChildItem -LiteralPath "$env:RUNNER_TEMP\win-release" -Filter '*.exe' -File).FullName
             $EXPECTED_SHA256 = $env:EXPECTED_SHA256
-            node tools/installer/verify-windows-e2e-ci.mjs --installer "$exe" --expected-sha256 "$EXPECTED_SHA256" --report-dir "$env:RUNNER_TEMP\win-e2e-report"
+            node tools/installer/verify-windows-e2e-ci.mjs --installer "$exe" --expected-sha256 "$EXPECTED_SHA256" --release-tag "$env:TAG" --expected-entries "$env:EXPECTED_ENTRIES" --report-dir "$env:RUNNER_TEMP\win-e2e-report"
             $result = $LASTEXITCODE
           } finally {
             $report = Join-Path $reportDir 'report.json'
@@ -112,7 +116,7 @@ jobs:
           }
           exit $result
 
-      - name: 保存私有验收报告
+      - name: 保存验收报告
         if: always()
         uses: actions/upload-artifact@v4
         with:
@@ -121,7 +125,7 @@ jobs:
           if-no-files-found: error
           retention-days: 14
 
-      - name: 将两份报告存入私有证据分支
+      - name: 将两份报告存入证据分支
         if: always()
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
@@ -171,4 +175,4 @@ jobs:
             if ($pushed) { exit 0 }
             Start-Sleep -Seconds $attempt
           }
-          throw '五次尝试后，验收报告仍未写入私有证据分支'
+          throw '五次尝试后，验收报告仍未写入证据分支'

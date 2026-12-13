@@ -16,7 +16,13 @@ import { PS_SHORTCUT_HELPER } from './shortcut-io.mjs';
 
 const product = '材料脱敏助手';
 const publisher = '金桥百信（深圳）律师事务所 李金海';
-const payloadEntries = 16543;
+export function checkReleasePayload(metadata, tag, entries) {
+  assert.match(tag, /^v[0-9]+\.[0-9]+\.[0-9]+-windows$/u, '需要 Windows 发布标签');
+  assert.equal(tag, 'v' + metadata.appVersion + '-windows', '安装包内版本与发布标签不符');
+  assert.match(entries, /^[1-9][0-9]{0,9}$/u, '需要构建验收记录中的文件数');
+  assert.equal(metadata.payloadEntries, Number(entries), '载荷文件数与构建验收记录不符');
+  return Number(entries);
+}
 const stageNames = [
   '安装包摘要、PE64 结构与署名', '静默安装、快捷方式、注册表、自检与生产启动建案',
   '离线 OCR、四类敏感信息复核、导出与步骤 05 Word 复敏', '取消封印、双次确认与同口令重开',
@@ -309,7 +315,7 @@ async function verifyLifecycle(ctx, evidence) {
   assert.equal(digestFile(ctx.installer), ctx.sha256, '重装文件 SHA-256 改变');
   const reinstall = await install(ctx, 'reinstall', evidence);
   assert.equal(reinstall.upgraded, false);
-  assert.equal(reinstall.extractedFiles, payloadEntries);
+  assert.equal(reinstall.extractedFiles, ctx.payloadEntries);
   const reopened = await runInstalledBusiness('snapshot', ctx, evidence);
   evidence('重装后重开原案', reopened);
   assert.deepEqual(reopened, snapshot, '重装后案件快照不符');
@@ -329,8 +335,9 @@ function markdown(report) {
 
 async function verifyWindowsMain() {
   const { values } = parseArgs({ options: { installer: { type: 'string' }, 'expected-sha256': { type: 'string' },
+    'expected-entries': { type: 'string' }, 'release-tag': { type: 'string' },
     'report-dir': { type: 'string' } } });
-  assert.ok(values.installer && values['report-dir'], '需要 --installer、--expected-sha256 和 --report-dir');
+  assert.ok(values.installer && values['report-dir'], '需要 --installer、--expected-sha256、--release-tag、--expected-entries 和 --report-dir');
   const installer = path.resolve(values.installer);
   const dir = path.resolve(values['report-dir']);
   const expected = values['expected-sha256']?.toLowerCase();
@@ -372,11 +379,12 @@ async function verifyWindowsMain() {
       evidence('CRSETUP1', { footerVersion, metadata });
       assert.equal(metadata.productName, product);
       assert.equal(metadata.publisher, publisher);
-      assert.equal(metadata.payloadEntries, payloadEntries);
+      const payloadEntries = checkReleasePayload(metadata, values['release-tag'], values['expected-entries']);
+      evidence('发布与构建记录', { tag: values['release-tag'], expectedEntries: payloadEntries });
       assert.equal(metadata.archiveRoot, 'CaseRedactor-Paddle');
       assert.equal(process.platform, 'win32', '原生验收需要 Windows');
       scratch = realpathSync.native(await fs.mkdtemp(path.join(realpathSync.native(os.tmpdir()), 'cr-e2e-')));
-      ctx = { ...isolatedPaths(scratch), installer, sha256: expected };
+      ctx = { ...isolatedPaths(scratch), installer, sha256: expected, payloadEntries };
       for (const folder of [ctx.env.TEMP, ctx.env.LOCALAPPDATA, ctx.env.APPDATA, ctx.desktop, ctx.startMenu]) {
         await fs.mkdir(folder, { recursive: true });
       }
@@ -385,11 +393,11 @@ async function verifyWindowsMain() {
       const verified = await runNative(ctx, 'verify', installer, ['--verify-only', ...ctx.scope], evidence);
       assert.equal(verified.payloadSha256, metadata.payloadSha256);
       assert.equal(verified.mode, 'verify-only');
-      return 'EXE 摘要、PE64、发布者、产品名和 16,543 个载荷条目均匹配，安装器完整性校验成功。';
+      return 'EXE 摘要、PE64、发布者、版本、产品名和 ' + payloadEntries + ' 个载荷条目均匹配，安装器完整性校验成功。';
     });
     await stage(2, [1], async evidence => {
       const result = await install(ctx, 'install', evidence);
-      assert.equal(result.extractedFiles, payloadEntries, '实际解压条目不符');
+      assert.equal(result.extractedFiles, ctx.payloadEntries, '实际解压条目不符');
       assert.equal(result.upgraded, false);
       samePath(result.appDir, ctx.appRoot);
       const links = readLinks(ctx);
@@ -404,7 +412,7 @@ async function verifyWindowsMain() {
       const created = await runInstalledBusiness('create', ctx, evidence);
       assert.match(created.workspaceId, /^[\da-f-]{36}$/iu);
       ctx.workspaceId = created.workspaceId;
-      return '实际解压 16,543 个文件，三个快捷方式和 HKCU 署名通过，自检通过，生产窗口就绪并已建案 ' + ctx.workspaceId;
+      return '实际解压 ' + result.extractedFiles + ' 个文件，三个快捷方式和 HKCU 署名通过，自检通过，生产窗口就绪并已建案 ' + ctx.workspaceId;
     });
     await stage(3, [2], async evidence => {
       const result = await runInstalledBusiness('exercise', ctx, evidence);

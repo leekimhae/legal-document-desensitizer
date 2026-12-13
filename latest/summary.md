@@ -2,13 +2,13 @@
 
 Mac 芯片 Apple M1 (Virtual)（arm64）
 
-macOS ProductName:		macOS<br>ProductVersion:		15.8.2<br>BuildVersion:		24H232
+macOS ProductName:		macOS<br>ProductVersion:		15.8.3<br>BuildVersion:		24H241
 
-DMG 实测 SHA-256 3f85f1fd1fb93dc5030c2238b806cbd7a0d139db7894da878ebc043b1000d5c7
+DMG 实测 SHA-256 31e3f8413e3f858da30fc10a39151bacae215d4b7adf15dd55a6b260c39e73ec
 
-DMG 预期 SHA-256 3f85f1fd1fb93dc5030c2238b806cbd7a0d139db7894da878ebc043b1000d5c7，文件大小 522158977 字节。
+DMG 预期 SHA-256 31e3f8413e3f858da30fc10a39151bacae215d4b7adf15dd55a6b260c39e73ec，文件大小 520289809 字节。
 
-构建 run 47982836237，artifact 16134002083，验收 run 47982836237。
+构建 run 49136465131，artifact 16686370104，验收 run 49136465131。
 
 签名验收模式 adhoc。
 
@@ -20,7 +20,7 @@ DMG 预期 SHA-256 3f85f1fd1fb93dc5030c2238b806cbd7a0d139db7894da878ebc043b1000d
 | 2. 挂载安装、系统评估与启动建案 | 通过 | 安装、启动及建案通过（DMG 挂载、复制、弹出、清单、外层入口及中文窗口均已验证）。外层应用严格验签 通过。外层应用 ad-hoc 签名类型 通过。包内 Electron严格验签 通过。包内 Electron ad-hoc 签名类型 通过。应用 Gatekeeper 拒绝（/Applications/材料脱敏助手.app: rejected）。ad-hoc 内测签名通过，未做 Apple Developer ID 商业签名/公证（正式对外发布待配置证书） | report.json 第 2 项（31 条） |
 | 3. 离线 OCR、敏感复核、导出与权限 | 通过 | 已核对离线 OCR 文本、真实扫描复核、发布文书中的逐项替换及 POSIX 权限。 | report.json 第 3 项（57 条） |
 | 4. 图形口令弹窗与内存口令验证 | 通过 | 图形弹窗 通过（已点击取消和确定。取消未发送秘密字节，确认返回的 fd 3 帧与输入一致。）。内存采集器 通过（合成扫描案件取消返回缺钥错误。双次确认完成封印，重开同一案件后，同口令通过令牌、密文与案件绑定校验。） | report.json 第 4 项（16 条） |
-| 5. 卸载保留数据、重装并重开原案 | 通过 | 已重开原案 29d3c809-a46d-4ffa-a023-2d48a6e3358f，材料 1 份；复核状态为「已有复核结果」。卸载和重装均保留了工作区目录树 SHA-256。 复核快照摘要及决定统计一致。 | report.json 第 5 项（21 条） |
+| 5. 卸载保留数据、重装并重开原案 | 通过 | 已重开原案 c127f1bd-0747-49b8-ac60-37b16bb2ced9，材料 1 份；复核状态为「已有复核结果」。卸载和重装均保留了工作区目录树 SHA-256。 复核快照摘要及决定统计一致。 | report.json 第 5 项（21 条） |
 
 ### 1. DMG 摘要校验
 
@@ -59,15 +59,15 @@ macOS
   ],
   "exit": 0,
   "signal": null,
-  "stdout": "ProductName:\t\tmacOS\nProductVersion:\t\t15.8.2\nBuildVersion:\t\t24H232\n",
+  "stdout": "ProductName:\t\tmacOS\nProductVersion:\t\t15.8.3\nBuildVersion:\t\t24H241\n",
   "stderr": ""
 }
 
 DMG 字节计量
 {
-  "expectedSha256": "3f85f1fd1fb93dc5030c2238b806cbd7a0d139db7894da878ebc043b1000d5c7",
-  "sha256": "3f85f1fd1fb93dc5030c2238b806cbd7a0d139db7894da878ebc043b1000d5c7",
-  "bytes": 522158977
+  "expectedSha256": "31e3f8413e3f858da30fc10a39151bacae215d4b7adf15dd55a6b260c39e73ec",
+  "sha256": "31e3f8413e3f858da30fc10a39151bacae215d4b7adf15dd55a6b260c39e73ec",
+  "bytes": 520289809
 }
 
 </pre>
@@ -86,13 +86,13 @@ hdiutil
     "attach",
     "-nobrowse",
     "-readonly",
-    "/Users/runner/work/_temp/dmg-artifact/材料脱敏助手-0.1.1-macOS-arm64.dmg",
+    "/Users/runner/work/_temp/dmg-artifact/材料脱敏助手-0.1.2-macOS-arm64.dmg",
     "-mountpoint",
-    "/private/var/folders/9d/l02zfgrs7c16twd3wbpdmhkc0000gn/T/dmg-accept-6XtLB2/volume-FFttN3"
+    "/private/var/folders/h1/3fttc54x7z3g2knkcdc1ckch0000gn/T/dmg-accept-qrozaH/volume-vDmXwI"
   ],
   "exit": 0,
   "signal": null,
-  "stdout": "Checksumming Protective Master Boot Record (MBR : 0)…\nProtective Master Boot Record (MBR :: verified   CRC32 $F0F36258\nChecksumming GPT Header (Primary GPT Header : 1)…\n GPT Header (Primary GPT Header : 1): verified   CRC32 $5E16D776\nChecksumming GPT Partition Data (Primary GPT Table : 2)…\nGPT Partition Data (Primary GPT Tabl: verified   CRC32 $169B547F\nChecksumming  (Apple_Free : 3)…\n                    (Apple_Free : 3): verified   CRC32 $00000000\nChecksumming disk image (Apple_HFS : 4)…\n          disk image (Apple_HFS : 4): verified   CRC32 $4F7F0BC5\nChecksumming  (Apple_Free : 5)…\n                    (Apple_Free : 5): verified   CRC32 $00000000\nChecksumming GPT Partition Data (Backup GPT Table : 6)…\nGPT Partition Data (Backup GPT Table: verified   CRC32 $169B547F\nChecksumming GPT Header (Backup GPT Header : 7)…\n  GPT Header (Backup GPT Header : 7): verified   CRC32 $DC7F13F1\nverified   CRC32 $A3FFB765\n/dev/disk5          \tGUID_partition_scheme          \t\n/dev/disk5s1        \tApple_HFS                      \t/private/var/folders/9d/l02zfgrs7c16twd3wbpdmhkc0000gn/T/dmg-accept-6XtLB2/volume-FFttN3\n",
+  "stdout": "Checksumming Protective Master Boot Record (MBR : 0)…\nProtective Master Boot Record (MBR :: verified   CRC32 $155313F7\nChecksumming GPT Header (Primary GPT Header : 1)…\n GPT Header (Primary GPT Header : 1): verified   CRC32 $D24B26A6\nChecksumming GPT Partition Data (Primary GPT Table : 2)…\nGPT Partition Data (Primary GPT Tabl: verified   CRC32 $4858FC22\nChecksumming  (Apple_Free : 3)…\n                    (Apple_Free : 3): verified   CRC32 $00000000\nChecksumming disk image (Apple_HFS : 4)…\n          disk image (Apple_HFS : 4): verified   CRC32 $FE06790E\nChecksumming  (Apple_Free : 5)…\n                    (Apple_Free : 5): verified   CRC32 $00000000\nChecksumming GPT Partition Data (Backup GPT Table : 6)…\nGPT Partition Data (Backup GPT Table: verified   CRC32 $4858FC22\nChecksumming GPT Header (Backup GPT Header : 7)…\n  GPT Header (Backup GPT Header : 7): verified   CRC32 $12BF7B27\nverified   CRC32 $524043D4\n/dev/disk5          \tGUID_partition_scheme          \t\n/dev/disk5s1        \tApple_HFS                      \t/private/var/folders/h1/3fttc54x7z3g2knkcdc1ckch0000gn/T/dmg-accept-qrozaH/volume-vDmXwI\n",
   "stderr": ""
 }
 
@@ -104,20 +104,20 @@ hdiutil
 
 挂载后 macos-manifest.json 重新计量
 {
-  "appBundle": "/private/var/folders/9d/l02zfgrs7c16twd3wbpdmhkc0000gn/T/dmg-accept-6XtLB2/volume-FFttN3/材料脱敏助手.app",
+  "appBundle": "/private/var/folders/h1/3fttc54x7z3g2knkcdc1ckch0000gn/T/dmg-accept-qrozaH/volume-vDmXwI/材料脱敏助手.app",
   "schemaVersion": 2,
   "arch": "arm64",
-  "appVersion": "0.1.1",
+  "appVersion": "0.1.2",
   "synthetic": false,
-  "fileCount": 22158,
-  "totalBytes": 1387850773
+  "fileCount": 22234,
+  "totalBytes": 1388811829
 }
 
 ditto
 {
   "command": [
     "/usr/bin/ditto",
-    "/private/var/folders/9d/l02zfgrs7c16twd3wbpdmhkc0000gn/T/dmg-accept-6XtLB2/volume-FFttN3/材料脱敏助手.app",
+    "/private/var/folders/h1/3fttc54x7z3g2knkcdc1ckch0000gn/T/dmg-accept-qrozaH/volume-vDmXwI/材料脱敏助手.app",
     "/Applications/材料脱敏助手.app"
   ],
   "exit": 0,
@@ -131,10 +131,10 @@ ditto
   "appBundle": "/Applications/材料脱敏助手.app",
   "schemaVersion": 2,
   "arch": "arm64",
-  "appVersion": "0.1.1",
+  "appVersion": "0.1.2",
   "synthetic": false,
-  "fileCount": 22158,
-  "totalBytes": 1387850773
+  "fileCount": 22234,
+  "totalBytes": 1388811829
 }
 
 hdiutil detach
@@ -142,7 +142,7 @@ hdiutil detach
   "command": [
     "/usr/bin/hdiutil",
     "detach",
-    "/private/var/folders/9d/l02zfgrs7c16twd3wbpdmhkc0000gn/T/dmg-accept-6XtLB2/volume-FFttN3"
+    "/private/var/folders/h1/3fttc54x7z3g2knkcdc1ckch0000gn/T/dmg-accept-qrozaH/volume-vDmXwI"
   ],
   "exit": 0,
   "signal": null,
@@ -158,7 +158,7 @@ hdiutil detach
 
 外层启动器的可见窗口
 {
-  "pid": 3560,
+  "pid": 2716,
   "windows": [
     24
   ]
@@ -168,7 +168,7 @@ hdiutil detach
 {
   "code": 0,
   "signal": null,
-  "stderr": "2026-12-08 04:06:25.675 Electron Helper[3576:15237] XPC error for connection com.apple.backupd.sandbox.xpc: Connection invalid\n2026-12-08 04:06:25.675 Electron Helper[3576:15235] XPC error for connection com.apple.backupd.sandbox.xpc: Connection invalid\n2026-12-08 04:06:25.693 Electron Helper[3576:15237] XPC error for connection com.apple.backupd.sandbox.xpc: Connection invalid\n"
+  "stderr": "2026-12-13 16:59:09.101 Electron Helper[2727:11945] XPC error for connection com.apple.backupd.sandbox.xpc: Connection invalid\n2026-12-13 16:59:09.101 Electron Helper[2727:11940] XPC error for connection com.apple.backupd.sandbox.xpc: Connection invalid\n2026-12-13 16:59:09.105 Electron Helper[2727:11945] XPC error for connection com.apple.backupd.sandbox.xpc: Connection invalid\n"
 }
 
 外层入口
@@ -243,7 +243,7 @@ Electron 已就绪
 
 新建合成案件
 {
-  "workspaceId": "29d3c809-a46d-4ffa-a023-2d48a6e3358f",
+  "workspaceId": "c127f1bd-0747-49b8-ac60-37b16bb2ced9",
   "storageFormat": "activation-v2"
 }
 
@@ -255,7 +255,7 @@ Electron 已就绪
 
 新建案件
 {
-  "workspaceId": "29d3c809-a46d-4ffa-a023-2d48a6e3358f"
+  "workspaceId": "c127f1bd-0747-49b8-ac60-37b16bb2ced9"
 }
 
 创建合成案件
@@ -289,7 +289,7 @@ Electron 已就绪
   "exit": 0,
   "signal": null,
   "stdout": "",
-  "stderr": "Executable=/Applications/材料脱敏助手.app/Contents/MacOS/材料脱敏助手\nIdentifier=com.caseredactor.legal-desensitizer\nFormat=app bundle with Mach-O thin (arm64)\nCodeDirectory v=20400 size=508 flags=0x2(adhoc) hashes=9+3 location=embedded\nVersionPlatform=1\nVersionMin=851968\nVersionSDK=984320\nHash type=sha256 size=32\nCandidateCDHash sha256=845323179cb23901d7ccb1ef6df45a4bd68d9b11\nCandidateCDHashFull sha256=845323179cb23901d7ccb1ef6df45a4bd68d9b1151f7e8267fc4d0b867ac3507\nHash choices=sha256\nCMSDigest=845323179cb23901d7ccb1ef6df45a4bd68d9b1151f7e8267fc4d0b867ac3507\nCMSDigestType=2\nExecutable Segment base=0\nExecutable Segment limit=16384\nExecutable Segment flags=0x1\nPage size=4096\nCDHash=845323179cb23901d7ccb1ef6df45a4bd68d9b11\nSignature=adhoc\nInfo.plist entries=15\nTeamIdentifier=not set\nSealed Resources version=2 rules=13 files=21880\nInternal requirements count=0 size=12\n"
+  "stderr": "Executable=/Applications/材料脱敏助手.app/Contents/MacOS/材料脱敏助手\nIdentifier=com.caseredactor.legal-desensitizer\nFormat=app bundle with Mach-O thin (arm64)\nCodeDirectory v=20400 size=508 flags=0x2(adhoc) hashes=9+3 location=embedded\nVersionPlatform=1\nVersionMin=851968\nVersionSDK=984320\nHash type=sha256 size=32\nCandidateCDHash sha256=730c7440a517a4708e53df607dbbebc90ca229a5\nCandidateCDHashFull sha256=730c7440a517a4708e53df607dbbebc90ca229a59c2714b79e98a775765dbf0e\nHash choices=sha256\nCMSDigest=730c7440a517a4708e53df607dbbebc90ca229a59c2714b79e98a775765dbf0e\nCMSDigestType=2\nExecutable Segment base=0\nExecutable Segment limit=16384\nExecutable Segment flags=0x1\nPage size=4096\nCDHash=730c7440a517a4708e53df607dbbebc90ca229a5\nSignature=adhoc\nInfo.plist entries=15\nTeamIdentifier=not set\nSealed Resources version=2 rules=13 files=21956\nInternal requirements count=0 size=12\n"
 }
 
 包内 Electron严格验签
@@ -377,12 +377,12 @@ Electron 已就绪
   "textCharacters": 0,
   "imageObjects": 1,
   "font": "STHeiti Medium.ttc",
-  "sha256": "78fb4eb6ac0e4791f6de0ed0e367aeda0962da2d3e5e14f583bbfb89e2e8d4cd"
+  "sha256": "313893f730dbf956c0d5f95f286645943de998472f70845b900ab140861b3f01"
 }
 
 安全导入
 {
-  "workspaceId": "29d3c809-a46d-4ffa-a023-2d48a6e3358f",
+  "workspaceId": "c127f1bd-0747-49b8-ac60-37b16bb2ced9",
   "count": 1,
   "rejected": []
 }
@@ -405,13 +405,13 @@ Electron 已就绪
 
 PathBroker
 {
-  "workspaceId": "29d3c809-a46d-4ffa-a023-2d48a6e3358f",
+  "workspaceId": "c127f1bd-0747-49b8-ac60-37b16bb2ced9",
   "directory": true
 }
 
 开始 mineru.initialize
 {
-  "materialId": "494616c1-4b19-4d19-aab4-f3e9ce8b2197"
+  "materialId": "2a06d944-f4fc-4ba1-a5d2-a17dc24a580d"
 }
 
 mineru.initialize / worker 诊断
@@ -420,7 +420,7 @@ mineru.initialize / worker 诊断
   "phase": "prepared",
   "outcome": "passed",
   "code": null,
-  "elapsedMs": 8,
+  "elapsedMs": 7,
   "pid": null,
   "exitCode": null,
   "stderrBytes": null,
@@ -436,7 +436,7 @@ mineru.initialize / worker 诊断
   "phase": "grant-applied",
   "outcome": "passed",
   "code": null,
-  "elapsedMs": 8,
+  "elapsedMs": 7,
   "pid": null,
   "exitCode": null,
   "stderrBytes": null,
@@ -452,7 +452,7 @@ mineru.initialize / worker 诊断
   "phase": "run-sent",
   "outcome": "started",
   "code": null,
-  "elapsedMs": 9,
+  "elapsedMs": 8,
   "pid": null,
   "exitCode": null,
   "stderrBytes": null,
@@ -468,8 +468,8 @@ mineru.initialize / worker 诊断
   "phase": "started",
   "outcome": "passed",
   "code": null,
-  "elapsedMs": 14,
-  "pid": 3950,
+  "elapsedMs": 12,
+  "pid": 3006,
   "exitCode": null,
   "stderrBytes": null,
   "terminalState": "none",
@@ -481,7 +481,7 @@ mineru.initialize / worker 诊断
 实测 worker.sb
 {
   "host": "MineruHost",
-  "sha256": "91175a9f6a04457469799ae7a97141fd53d612ff909d74e8d7c89e37c201a148",
+  "sha256": "611be34267ef8e3e3d864632e3c3942be6c147be44c506223cb99b13ec7016c8",
   "networkDenied": true
 }
 
@@ -507,7 +507,7 @@ mineru.initialize / worker 诊断
   "phase": "worker-progress",
   "outcome": "observed",
   "code": null,
-  "elapsedMs": 158,
+  "elapsedMs": 165,
   "pid": null,
   "exitCode": null,
   "stderrBytes": null,
@@ -523,7 +523,7 @@ mineru.initialize / worker 诊断
   "phase": "worker-progress",
   "outcome": "observed",
   "code": null,
-  "elapsedMs": 652,
+  "elapsedMs": 424,
   "pid": null,
   "exitCode": null,
   "stderrBytes": null,
@@ -539,7 +539,7 @@ mineru.initialize / worker 诊断
   "phase": "worker-progress",
   "outcome": "observed",
   "code": null,
-  "elapsedMs": 11609,
+  "elapsedMs": 13035,
   "pid": null,
   "exitCode": null,
   "stderrBytes": null,
@@ -555,8 +555,8 @@ mineru.initialize / worker 诊断
   "phase": "exited",
   "outcome": "passed",
   "code": null,
-  "elapsedMs": 11645,
-  "pid": 3950,
+  "elapsedMs": 13086,
+  "pid": 3006,
   "exitCode": 0,
   "stderrBytes": 0,
   "terminalState": "result",
@@ -571,7 +571,7 @@ mineru.initialize / worker 诊断
   "phase": "cleaned",
   "outcome": "passed",
   "code": null,
-  "elapsedMs": 11649,
+  "elapsedMs": 13088,
   "pid": null,
   "exitCode": null,
   "stderrBytes": null,
@@ -587,7 +587,7 @@ mineru.initialize / worker 诊断
   "phase": "host-close",
   "outcome": "passed",
   "code": null,
-  "elapsedMs": 11650,
+  "elapsedMs": 13089,
   "pid": null,
   "exitCode": null,
   "stderrBytes": null,
@@ -603,7 +603,7 @@ mineru.initialize / worker 诊断
   "phase": "final",
   "outcome": "passed",
   "code": null,
-  "elapsedMs": 11650,
+  "elapsedMs": 13090,
   "pid": null,
   "exitCode": null,
   "stderrBytes": null,
@@ -631,13 +631,13 @@ mineru.initialize
 
 开始 mineru.ocr
 {
-  "materialId": "494616c1-4b19-4d19-aab4-f3e9ce8b2197"
+  "materialId": "2a06d944-f4fc-4ba1-a5d2-a17dc24a580d"
 }
 
 实测 worker.sb
 {
   "host": "MineruHost",
-  "sha256": "615c9e521ff98fbe7ee41d59970e851b73b57f1e3b6a76eef6b4d62648766b02",
+  "sha256": "ec4529d7de77bec2661fd7c3ccc77cf244395d5e89de30c78d519432345dd6ff",
   "networkDenied": true
 }
 
@@ -655,23 +655,23 @@ mineru.ocr 路由结果
     {
       "engine": "mineru",
       "engineVersion": "paddleocr-3.7.0",
-      "durationMs": 19587,
+      "durationMs": 18095,
       "status": "succeeded",
-      "jobId": "879455d4-ea87-464e-83aa-71ba008b8e74"
+      "jobId": "6c72801d-5b34-4c7c-bc3b-e3ce014e9fa0"
     }
   ]
 }
 
 已核验的合成 OCR 文本
 {
-  "jobId": "879455d4-ea87-464e-83aa-71ba008b8e74",
+  "jobId": "6c72801d-5b34-4c7c-bc3b-e3ce014e9fa0",
   "characters": 70,
   "sha256": "684ceef5e817130dc6182d36b508a573761cf082482691267316a885830788df"
 }
 
 开始 sensitive.scan
 {
-  "materialId": "494616c1-4b19-4d19-aab4-f3e9ce8b2197"
+  "materialId": "2a06d944-f4fc-4ba1-a5d2-a17dc24a580d"
 }
 
 sensitive.scan / worker 诊断
@@ -696,7 +696,7 @@ sensitive.scan / worker 诊断
   "phase": "main-scan-input",
   "outcome": "passed",
   "code": null,
-  "elapsedMs": 239,
+  "elapsedMs": 198,
   "pid": null,
   "exitCode": null,
   "stderrBytes": null,
@@ -728,7 +728,7 @@ sensitive.scan / worker 诊断
   "phase": "main-grant",
   "outcome": "passed",
   "code": null,
-  "elapsedMs": 132,
+  "elapsedMs": 180,
   "pid": null,
   "exitCode": null,
   "stderrBytes": null,
@@ -760,7 +760,7 @@ sensitive.scan / worker 诊断
   "phase": "main-bind-output",
   "outcome": "passed",
   "code": null,
-  "elapsedMs": 7,
+  "elapsedMs": 12,
   "pid": null,
   "exitCode": null,
   "stderrBytes": null,
@@ -776,7 +776,7 @@ sensitive.scan / worker 诊断
   "phase": "prepared",
   "outcome": "passed",
   "code": null,
-  "elapsedMs": 7,
+  "elapsedMs": 12,
   "pid": null,
   "exitCode": null,
   "stderrBytes": null,
@@ -792,7 +792,7 @@ sensitive.scan / worker 诊断
   "phase": "grant-applied",
   "outcome": "passed",
   "code": null,
-  "elapsedMs": 18,
+  "elapsedMs": 32,
   "pid": null,
   "exitCode": null,
   "stderrBytes": null,
@@ -808,7 +808,7 @@ sensitive.scan / worker 诊断
   "phase": "run-sent",
   "outcome": "started",
   "code": null,
-  "elapsedMs": 18,
+  "elapsedMs": 32,
   "pid": null,
   "exitCode": null,
   "stderrBytes": null,
@@ -824,8 +824,8 @@ sensitive.scan / worker 诊断
   "phase": "started",
   "outcome": "passed",
   "code": null,
-  "elapsedMs": 23,
-  "pid": 4700,
+  "elapsedMs": 36,
+  "pid": 3554,
   "exitCode": null,
   "stderrBytes": null,
   "terminalState": "none",
@@ -837,7 +837,7 @@ sensitive.scan / worker 诊断
 实测 worker.sb
 {
   "host": "SidecarHost",
-  "sha256": "ff2e92d87b4746f1603e15f97c4b1e8fdbb391897ac0dfd4bbf52f574ff6451b",
+  "sha256": "1a371f0e5a11ff8f4a5880c9b2e64c57b856e6544db1a55f12b180902b9fbbf2",
   "networkDenied": true
 }
 
@@ -847,7 +847,7 @@ sensitive.scan / worker 诊断
   "phase": "worker-progress",
   "outcome": "observed",
   "code": null,
-  "elapsedMs": 200,
+  "elapsedMs": 247,
   "pid": null,
   "exitCode": null,
   "stderrBytes": null,
@@ -863,7 +863,7 @@ sensitive.scan / worker 诊断
   "phase": "worker-progress",
   "outcome": "observed",
   "code": null,
-  "elapsedMs": 200,
+  "elapsedMs": 247,
   "pid": null,
   "exitCode": null,
   "stderrBytes": null,
@@ -879,8 +879,8 @@ sensitive.scan / worker 诊断
   "phase": "exited",
   "outcome": "passed",
   "code": null,
-  "elapsedMs": 317,
-  "pid": 4700,
+  "elapsedMs": 361,
+  "pid": 3554,
   "exitCode": 0,
   "stderrBytes": 0,
   "terminalState": "result",
@@ -895,7 +895,7 @@ sensitive.scan / worker 诊断
   "phase": "cleaned",
   "outcome": "passed",
   "code": null,
-  "elapsedMs": 322,
+  "elapsedMs": 366,
   "pid": null,
   "exitCode": null,
   "stderrBytes": null,
@@ -911,7 +911,7 @@ sensitive.scan / worker 诊断
   "phase": "host-close",
   "outcome": "passed",
   "code": null,
-  "elapsedMs": 322,
+  "elapsedMs": 366,
   "pid": null,
   "exitCode": null,
   "stderrBytes": null,
@@ -927,7 +927,7 @@ sensitive.scan / worker 诊断
   "phase": "final",
   "outcome": "passed",
   "code": null,
-  "elapsedMs": 322,
+  "elapsedMs": 366,
   "pid": null,
   "exitCode": null,
   "stderrBytes": null,
@@ -946,7 +946,7 @@ sensitive.scan / 网络隔离取证
 
 sensitive.scan 已提交
 {
-  "scanDigest": "53a56f3c11ef470f8c973f9adb918de6998008f9628abbb95217aad655516256",
+  "scanDigest": "a870dd37668b72da2826be4160e8427670164bc62e591493c0133380d7a7cdef",
   "enabledCategories": [
     "id_card",
     "phone",
@@ -1020,7 +1020,7 @@ sensitive.scan 已提交
 {
   "publishable": true,
   "blockers": [],
-  "releaseId": "2c0d7bf7-0547-41e5-959b-5ec9fb3d1cf9"
+  "releaseId": "a11ec641-8946-4346-97b0-da7acabd58c3"
 }
 
 发布扫描页回读
@@ -1065,7 +1065,7 @@ sensitive.scan 已提交
 
 导出逐项回读
 {
-  "path": "documents/ee27f2ac-5b73-437a-9d54-23039654e422.md",
+  "path": "documents/fe3edf33-8afb-4dca-a28d-6d638e6f727c.md",
   "sha256": "3d9ed819d810f1eff5ff10bd9b565748e2bc91671f94221fbc0b4d72f408b55c",
   "checks": [
     {
@@ -1107,8 +1107,8 @@ sensitive.scan 已提交
 
 合成材料实测
 {
-  "workspaceId": "29d3c809-a46d-4ffa-a023-2d48a6e3358f",
-  "materialId": "494616c1-4b19-4d19-aab4-f3e9ce8b2197",
+  "workspaceId": "c127f1bd-0747-49b8-ac60-37b16bb2ced9",
+  "materialId": "2a06d944-f4fc-4ba1-a5d2-a17dc24a580d",
   "findings": 4,
   "exportedDocumentSha256": "3d9ed819d810f1eff5ff10bd9b565748e2bc91671f94221fbc0b4d72f408b55c"
 }
@@ -1158,7 +1158,7 @@ SecretPrompt.cancel
 {
   "exit": 3,
   "signal": null,
-  "pid": 6170,
+  "pid": 4732,
   "stderr": "",
   "driver": {
     "exit": 0,
@@ -1180,7 +1180,7 @@ SecretPrompt.confirm
 {
   "exit": 0,
   "signal": null,
-  "pid": 6186,
+  "pid": 4741,
   "stderr": "",
   "driver": {
     "exit": 0,
@@ -1213,10 +1213,10 @@ SecretPrompt.confirm.protocol
 
 vault.status.初始
 {
-  "workspaceId": "29d3c809-a46d-4ffa-a023-2d48a6e3358f",
+  "workspaceId": "c127f1bd-0747-49b8-ac60-37b16bb2ced9",
   "initial": {
     "state": "missing",
-    "resolutionDigest": "857c4970ddc6476b8006df687229443fe0b48a9546a9850dd37d4be35257c4c3"
+    "resolutionDigest": "3b04142ce03d30949c26fade40f92989a28956b80a4d6de76272af767352f8b4"
   }
 }
 
@@ -1226,7 +1226,7 @@ vault.seal.内存取消
   "collectorCalls": 1,
   "afterCancel": {
     "state": "missing",
-    "resolutionDigest": "857c4970ddc6476b8006df687229443fe0b48a9546a9850dd37d4be35257c4c3"
+    "resolutionDigest": "3b04142ce03d30949c26fade40f92989a28956b80a4d6de76272af767352f8b4"
   }
 }
 
@@ -1234,9 +1234,9 @@ vault.seal.内存确认
 {
   "collectorCalls": 2,
   "state": "ready",
-  "caseId": "29d3c809-a46d-4ffa-a023-2d48a6e3358f",
+  "caseId": "c127f1bd-0747-49b8-ac60-37b16bb2ced9",
   "recordCount": 4,
-  "envelopeSha256": "2759e5c855a867e9fbce8f628b8ee98e4e7f838f768f4f33e275c045f2edc023"
+  "envelopeSha256": "55c453d7f2ab35af512f802fe9ff5de633ffd727865fb908b66ce435edf68bfc"
 }
 
 安装包白盒接线
@@ -1248,7 +1248,7 @@ vault.seal.内存确认
 
 audit.verify.同口令重开
 {
-  "workspaceId": "29d3c809-a46d-4ffa-a023-2d48a6e3358f",
+  "workspaceId": "c127f1bd-0747-49b8-ac60-37b16bb2ced9",
   "state": "ready",
   "collectorCalls": 1,
   "ok": true,
@@ -1305,17 +1305,17 @@ audit.verify.同口令重开
 
 卸载前原案
 {
-  "workspaceId": "29d3c809-a46d-4ffa-a023-2d48a6e3358f",
+  "workspaceId": "c127f1bd-0747-49b8-ac60-37b16bb2ced9",
   "materialCount": 1,
   "materials": [
     {
-      "materialId": "494616c1-4b19-4d19-aab4-f3e9ce8b2197",
-      "sha256": "78fb4eb6ac0e4791f6de0ed0e367aeda0962da2d3e5e14f583bbfb89e2e8d4cd"
+      "materialId": "2a06d944-f4fc-4ba1-a5d2-a17dc24a580d",
+      "sha256": "313893f730dbf956c0d5f95f286645943de998472f70845b900ab140861b3f01"
     }
   ],
   "review": {
     "state": "已有复核结果",
-    "sha256": "df2ed56cc2d5ca8cc1034423e43570e97589052186de951e861b15277ea1d9ab",
+    "sha256": "ce0c5f2f493f3634f1025ee0e7983ae95aed9a6f1dcbe782806d9ef435665051",
     "hits": 4,
     "decisions": {
       "rowCount": 4,
@@ -1342,7 +1342,7 @@ audit.verify.同口令重开
 
 卸载前工作区树
 {
-  "sha256": "c27f54e454d804df9a5f16f11d8127fff6340141e6e81a167df62a8b9fd08c93",
+  "sha256": "c8b0ac162892d367dbdbd08eb32409202f27a468563bf0cbf1f35c0347c3bb1b",
   "files": 57,
   "directories": 88
 }
@@ -1352,10 +1352,10 @@ audit.verify.同口令重开
   "appBundle": "/Applications/材料脱敏助手.app",
   "schemaVersion": 2,
   "arch": "arm64",
-  "appVersion": "0.1.1",
+  "appVersion": "0.1.2",
   "synthetic": false,
-  "fileCount": 22158,
-  "totalBytes": 1387850773
+  "fileCount": 22234,
+  "totalBytes": 1388811829
 }
 
 codesign
@@ -1377,7 +1377,7 @@ codesign
 {
   "appAbsent": true,
   "workspaces": {
-    "sha256": "c27f54e454d804df9a5f16f11d8127fff6340141e6e81a167df62a8b9fd08c93",
+    "sha256": "c8b0ac162892d367dbdbd08eb32409202f27a468563bf0cbf1f35c0347c3bb1b",
     "files": 57,
     "directories": 88
   }
@@ -1385,7 +1385,7 @@ codesign
 
 重装前再次读取同一 DMG
 {
-  "sha256": "3f85f1fd1fb93dc5030c2238b806cbd7a0d139db7894da878ebc043b1000d5c7"
+  "sha256": "31e3f8413e3f858da30fc10a39151bacae215d4b7adf15dd55a6b260c39e73ec"
 }
 
 hdiutil
@@ -1395,13 +1395,13 @@ hdiutil
     "attach",
     "-nobrowse",
     "-readonly",
-    "/Users/runner/work/_temp/dmg-artifact/材料脱敏助手-0.1.1-macOS-arm64.dmg",
+    "/Users/runner/work/_temp/dmg-artifact/材料脱敏助手-0.1.2-macOS-arm64.dmg",
     "-mountpoint",
-    "/private/var/folders/9d/l02zfgrs7c16twd3wbpdmhkc0000gn/T/dmg-accept-6XtLB2/volume-9m6O7u"
+    "/private/var/folders/h1/3fttc54x7z3g2knkcdc1ckch0000gn/T/dmg-accept-qrozaH/volume-enw9AR"
   ],
   "exit": 0,
   "signal": null,
-  "stdout": "expected   CRC32 $A3FFB765\n/dev/disk5          \tGUID_partition_scheme          \t\n/dev/disk5s1        \tApple_HFS                      \t/private/var/folders/9d/l02zfgrs7c16twd3wbpdmhkc0000gn/T/dmg-accept-6XtLB2/volume-9m6O7u\n",
+  "stdout": "expected   CRC32 $524043D4\n/dev/disk5          \tGUID_partition_scheme          \t\n/dev/disk5s1        \tApple_HFS                      \t/private/var/folders/h1/3fttc54x7z3g2knkcdc1ckch0000gn/T/dmg-accept-qrozaH/volume-enw9AR\n",
   "stderr": ""
 }
 
@@ -1413,20 +1413,20 @@ hdiutil
 
 挂载后 macos-manifest.json 重新计量
 {
-  "appBundle": "/private/var/folders/9d/l02zfgrs7c16twd3wbpdmhkc0000gn/T/dmg-accept-6XtLB2/volume-9m6O7u/材料脱敏助手.app",
+  "appBundle": "/private/var/folders/h1/3fttc54x7z3g2knkcdc1ckch0000gn/T/dmg-accept-qrozaH/volume-enw9AR/材料脱敏助手.app",
   "schemaVersion": 2,
   "arch": "arm64",
-  "appVersion": "0.1.1",
+  "appVersion": "0.1.2",
   "synthetic": false,
-  "fileCount": 22158,
-  "totalBytes": 1387850773
+  "fileCount": 22234,
+  "totalBytes": 1388811829
 }
 
 ditto
 {
   "command": [
     "/usr/bin/ditto",
-    "/private/var/folders/9d/l02zfgrs7c16twd3wbpdmhkc0000gn/T/dmg-accept-6XtLB2/volume-9m6O7u/材料脱敏助手.app",
+    "/private/var/folders/h1/3fttc54x7z3g2knkcdc1ckch0000gn/T/dmg-accept-qrozaH/volume-enw9AR/材料脱敏助手.app",
     "/Applications/材料脱敏助手.app"
   ],
   "exit": 0,
@@ -1440,10 +1440,10 @@ ditto
   "appBundle": "/Applications/材料脱敏助手.app",
   "schemaVersion": 2,
   "arch": "arm64",
-  "appVersion": "0.1.1",
+  "appVersion": "0.1.2",
   "synthetic": false,
-  "fileCount": 22158,
-  "totalBytes": 1387850773
+  "fileCount": 22234,
+  "totalBytes": 1388811829
 }
 
 hdiutil detach
@@ -1451,7 +1451,7 @@ hdiutil detach
   "command": [
     "/usr/bin/hdiutil",
     "detach",
-    "/private/var/folders/9d/l02zfgrs7c16twd3wbpdmhkc0000gn/T/dmg-accept-6XtLB2/volume-9m6O7u"
+    "/private/var/folders/h1/3fttc54x7z3g2knkcdc1ckch0000gn/T/dmg-accept-qrozaH/volume-enw9AR"
   ],
   "exit": 0,
   "signal": null,
@@ -1461,7 +1461,7 @@ hdiutil detach
 
 重装后、重开前工作区树
 {
-  "sha256": "c27f54e454d804df9a5f16f11d8127fff6340141e6e81a167df62a8b9fd08c93",
+  "sha256": "c8b0ac162892d367dbdbd08eb32409202f27a468563bf0cbf1f35c0347c3bb1b",
   "files": 57,
   "directories": 88
 }
@@ -1489,17 +1489,17 @@ hdiutil detach
 
 从重装应用重开后的原案
 {
-  "workspaceId": "29d3c809-a46d-4ffa-a023-2d48a6e3358f",
+  "workspaceId": "c127f1bd-0747-49b8-ac60-37b16bb2ced9",
   "materialCount": 1,
   "materials": [
     {
-      "materialId": "494616c1-4b19-4d19-aab4-f3e9ce8b2197",
-      "sha256": "78fb4eb6ac0e4791f6de0ed0e367aeda0962da2d3e5e14f583bbfb89e2e8d4cd"
+      "materialId": "2a06d944-f4fc-4ba1-a5d2-a17dc24a580d",
+      "sha256": "313893f730dbf956c0d5f95f286645943de998472f70845b900ab140861b3f01"
     }
   ],
   "review": {
     "state": "已有复核结果",
-    "sha256": "df2ed56cc2d5ca8cc1034423e43570e97589052186de951e861b15277ea1d9ab",
+    "sha256": "ce0c5f2f493f3634f1025ee0e7983ae95aed9a6f1dcbe782806d9ef435665051",
     "hits": 4,
     "decisions": {
       "rowCount": 4,

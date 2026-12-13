@@ -61,12 +61,50 @@ namespace CaseRedactor.Installer {
             public string payloadSha256, desktopShortcut, startMenuShortcut, registrySubkey;
             public int exitCode = InstallerConstants.ExitCancelled;
             public int extractedFiles;
+            public string stage = "读取安装参数", recovery = "not-needed";
+            public string appVersion, exceptionType, hresult;
+            public int? win32Error;
+            internal string RecoveryWarning;
 
             internal void Fail(Exception ex) {
                 Failure failure = ex as Failure;
                 exitCode = failure == null ? InstallerConstants.ExitError : failure.Code;
-                error = ex.Message;
+                error = ex.Message + RecoveryWarning;
+                exceptionType = ex.GetType().Name;
+                hresult = "0x" + ex.HResult.ToString("X8");
+                if ((unchecked((uint)ex.HResult) >> 16) == 0x8007) win32Error = ex.HResult & 0xffff;
+                var native = ex as System.ComponentModel.Win32Exception;
+                if (native != null) win32Error = native.NativeErrorCode;
                 ok = false;
+            }
+
+            internal string SaveFailureSummary() {
+                // Only the explicitly requested --log may include paths and the full exception message.
+                try {
+                    string local = Environment.GetEnvironmentVariable("LOCALAPPDATA");
+                    if (string.IsNullOrEmpty(local) || local.Length < 3 || local[1] != ':' || local[2] != '\\' ||
+                        new DriveInfo(local.Substring(0, 3)).DriveType != DriveType.Fixed) return null;
+                    string dir = Path.Combine(local, "CaseRedactor-SetupLogs");
+                    if (LongPathIO.HasReparsePointInPath(dir)) return null;
+                    Directory.CreateDirectory(dir);
+                    if (LongPathIO.HasReparsePointInPath(dir)) return null;
+                    string path = Path.Combine(dir, "setup-" + Guid.NewGuid().ToString("N") + ".json");
+                    string json = new JavaScriptSerializer().Serialize(new {
+                        appVersion, stage, exitCode, extractedFiles, exceptionType, hresult, win32Error, recovery
+                    });
+                    using (var output = new FileStream(path, FileMode.CreateNew, FileAccess.Write, FileShare.None))
+                    using (var writer = new StreamWriter(output, new UTF8Encoding(false))) writer.WriteLine(json);
+                    return path;
+                } catch (Exception) {
+                    return null; // Diagnostics must not hide the installation error or change the exit code.
+                }
+            }
+
+            internal string FailureMessage() {
+                string path = SaveFailureSummary();
+                return "安装未完成，出错步骤为“" + stage + "”。\n" + error +
+                    "\n\n退出码 " + exitCode + "，已解压 " + extractedFiles + " 个文件。" +
+                    (path == null ? "\n无法保存诊断摘要，请记下错误提示。" : "\n诊断摘要已保存到\n" + path);
             }
         }
 
@@ -88,6 +126,7 @@ namespace CaseRedactor.Installer {
             try {
                 options.Parse(args);
                 result.registrySubkey = options.Registry;
+                result.stage = "读取安装包";
                 string self = Process.GetCurrentProcess().MainModule.FileName;
                 using (FileStream source = LongPathIO.OpenRead(self)) {
                     TrailerInfo trailer;
@@ -96,6 +135,8 @@ namespace CaseRedactor.Installer {
                     } catch (Exception ex) {
                         throw new Failure(InstallerConstants.ExitIntegrityFailed, "安装包尾部校验失败：" + ex.Message);
                     }
+                    Version version;
+                    if (Version.TryParse(trailer.Metadata.appVersion, out version)) result.appVersion = version.ToString();
                     result.payloadSha256 = trailer.Metadata.payloadSha256;
                     if (options.Verify || options.Silent) {
                         Run(options, result, source, trailer, delegate { });
@@ -107,7 +148,8 @@ namespace CaseRedactor.Installer {
                 }
             } catch (Exception ex) {
                 result.Fail(ex);
-                if (!options.Silent && !options.Verify) MessageBox.Show(result.error, Product, MessageBoxButtons.OK, MessageBoxIcon.Error);
+                if (!options.Silent && !options.Verify) MessageBox.Show(result.FailureMessage(), Product, MessageBoxButtons.OK, MessageBoxIcon.Error);
+                else if (!options.Verify && string.IsNullOrEmpty(options.Log)) result.SaveFailureSummary();
             }
             try { InstallerHelper.WriteJsonLog(options.Log, result); }
             catch { return InstallerConstants.ExitError; }
@@ -116,6 +158,7 @@ namespace CaseRedactor.Installer {
 
         private static void Run(Options o, Result r, FileStream source, TrailerInfo trailer, Action<int, string> progress) {
             if (!o.Verify) {
+                r.stage = "检查安装路径";
                 r.installDir = o.Dir;
                 string error = InstallerHelper.ValidateInstallDirectory(o.Dir);
                 if (error != null) throw new Failure(InstallerConstants.ExitUnsafePath, error);
@@ -126,6 +169,7 @@ namespace CaseRedactor.Installer {
                 error = InstallerHelper.ValidateInstallDirectory(r.appDir);
                 if (error != null) throw new Failure(InstallerConstants.ExitUnsafePath, error);
             }
+            r.stage = "校验安装包完整性";
             progress(0, "正在校验安装包完整性…");
             string uninstallerHash = InstallerHelper.Sha256Stream(source, trailer.UninstallerOffset, trailer.UninstallerLength, null);
             int last = -1;
@@ -136,8 +180,10 @@ namespace CaseRedactor.Installer {
             if (!Equal(uninstallerHash, trailer.Metadata.uninstallerSha256) || !Equal(payloadHash, trailer.Metadata.payloadSha256))
                 throw new Failure(InstallerConstants.ExitIntegrityFailed, "安装包 SHA-256 校验失败，文件可能损坏。");
             if (!o.Verify) {
+                r.stage = "获取安装锁";
                 using (InstallerHelper.AcquireMaintenanceLock(r.installDir)) Install(o, r, source, trailer, progress);
             }
+            r.stage = o.Verify ? "校验完成" : "安装完成";
             r.exitCode = InstallerConstants.ExitOk;
             r.ok = true;
         }
@@ -153,6 +199,7 @@ namespace CaseRedactor.Installer {
 
         private static void Extract(FileStream source, TrailerInfo trailer, string staging, Result result, Action<int, string> progress) {
             string root = trailer.Metadata.archiveRoot;
+            result.stage = "解压程序文件";
             progress(20, "正在解压程序文件…");
             using (SubStream slice = new SubStream(source, trailer.PayloadOffset, trailer.PayloadLength))
             using (ZipArchive zip = new ZipArchive(slice, ZipArchiveMode.Read, false, Encoding.UTF8)) {
@@ -180,6 +227,7 @@ namespace CaseRedactor.Installer {
                     if (percent != last) { last = percent; progress(percent, "正在解压程序文件…"); }
                 }
             }
+            result.stage = "检查启动程序与便携清单";
             string app = Path.Combine(staging, root);
             if (!LongPathIO.FileExists(Path.Combine(app, InstallerConstants.LauncherExeName)) ||
                 !LongPathIO.FileExists(Path.Combine(app, InstallerConstants.PortableManifestName)))
@@ -277,7 +325,9 @@ namespace CaseRedactor.Installer {
         }
 
         private static void Install(Options o, Result r, FileStream source, TrailerInfo trailer, Action<int, string> progress) {
+            r.stage = "检查运行中的程序";
             CheckRunning(r.appDir);
+            r.stage = "检查安装清单与快捷方式目录";
             InstallManifest manifest = MakeManifest(o, r, trailer.Metadata);
             string manifestPath = Path.Combine(r.installDir, InstallerConstants.InstallManifestName);
             InstallManifest previous = null;
@@ -287,15 +337,17 @@ namespace CaseRedactor.Installer {
                 if (previous == null || !Equal(previous.installDir, r.installDir) || !Equal(previous.appDir, r.appDir))
                     throw new Failure(InstallerConstants.ExitUnsafePath, "已有安装清单与目标目录不一致。");
             }
+            r.stage = "准备安装临时目录";
             string tag = Guid.NewGuid().ToString("N").Substring(0, 8);
             string staging = Path.Combine(r.installDir, ".staging-" + tag);
             string backup = Path.Combine(r.installDir, ".backup-" + tag);
             if (LongPathIO.Exists(staging) || LongPathIO.Exists(backup)) throw new IOException("安装临时目录已存在，请重试。");
             LongPathIO.EnsureDirectory(staging);
             FileChanges files = new FileChanges(staging);
-            bool saved = false, switched = false, keepRecovery = false;
+            bool saved = false, switched = false;
             try {
                 Extract(source, trailer, staging, r, progress);
+                r.stage = "切换安装目录";
                 progress(86, "正在切换安装目录…");
                 CheckRunning(r.appDir);
                 RetirePreviousLinks(files, previous, manifest);
@@ -305,31 +357,40 @@ namespace CaseRedactor.Installer {
                 }
                 LongPathIO.MovePath(Path.Combine(staging, manifest.archiveRoot), r.appDir, false);
                 switched = true;
+                r.stage = "写入卸载程序";
                 files.Change(r.uninstallerExe, delegate(string temp) {
                     using (SubStream bytes = new SubStream(source, trailer.UninstallerOffset, trailer.UninstallerLength))
                     using (Stream output = LongPathIO.OpenWrite(temp)) bytes.CopyTo(output);
                 });
                 progress(93, "正在创建快捷方式与卸载项…");
+                r.stage = "创建桌面快捷方式";
                 CreateLink(files, manifest.desktopShortcut, r.launcherExe, r.appDir, r.launcherExe);
+                r.stage = "创建开始菜单快捷方式";
                 CreateLink(files, manifest.startMenuShortcut, r.launcherExe, r.appDir, r.launcherExe);
+                r.stage = "创建卸载快捷方式";
                 CreateLink(files, manifest.startMenuUninstallShortcut, r.uninstallerExe, r.installDir, r.uninstallerExe);
+                r.stage = "写入安装清单";
                 files.Change(manifestPath, delegate(string temp) { InstallerHelper.WriteJsonLog(temp, manifest); });
+                r.stage = "注册卸载项";
                 InstallerHelper.WriteUninstallRegistry(manifest, trailer.Metadata.unpackedBytes);
-            } catch (Exception failure) {
+            } catch (Exception) {
                 List<Exception> errors = new List<Exception>();
                 try { files.Rollback(); } catch (Exception ex) { errors.Add(ex); }
                 try {
                     if (switched) LongPathIO.MovePath(r.appDir, Path.Combine(staging, manifest.archiveRoot), false);
                     if (saved) LongPathIO.MovePath(backup, r.appDir, false);
                 } catch (Exception ex) { errors.Add(ex); }
-                if (errors.Count > 0) {
-                    keepRecovery = true;
-                    throw new IOException(failure.Message + " 恢复未完成，已保留临时目录：" + staging + "；" + errors[0].Message, failure);
+                if (errors.Count == 0) {
+                    try { LongPathIO.DeleteTree(staging); } catch (Exception ex) { errors.Add(ex); }
                 }
+                // Preserve the failing operation and its error even when cleanup also fails.
+                r.recovery = errors.Count == 0 ? "rolled-back" : "incomplete";
+                if (errors.Count > 0)
+                    r.RecoveryWarning = " 恢复或清理未完成，请保留临时目录 " + staging + "。 " + errors[0].Message;
                 throw;
-            } finally {
-                if (!keepRecovery) LongPathIO.DeleteTree(staging);
             }
+            r.stage = "清理安装临时目录";
+            LongPathIO.DeleteTree(staging);
             if (saved) LongPathIO.DeleteTree(backup);
             r.upgraded = saved || previous != null;
             progress(100, "安装完成。");
@@ -414,7 +475,7 @@ namespace CaseRedactor.Installer {
                         launch.Visible = result.ok; launch.Checked = result.ok && !options.NoLaunch; launch.Enabled = !options.NoLaunch;
                         if (!result.ok) {
                             stage.Text = "安装未完成。";
-                            MessageBox.Show(this, result.error, Text, MessageBoxButtons.OK, MessageBoxIcon.Error);
+                            MessageBox.Show(this, result.FailureMessage(), Text, MessageBoxButtons.OK, MessageBoxIcon.Error);
                         }
                     }));
                 }));

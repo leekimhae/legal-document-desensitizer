@@ -41,7 +41,7 @@ async function checkout(t, convert) {
   const author = '金桥百信（深圳）律师事务所 李金海';
   await put(directory, 'package.json', JSON.stringify({ author }));
   await put(directory, 'desktop/renderer/src/shell-model.ts', convert("export const stages = [{ id: 'import', label: '添加材料' }];\n"));
-  await put(directory, 'README.md', convert(`# 材料脱敏助手\n\n署名：${author}\n\n` +
+  await put(directory, 'README.md', convert('# 材料脱敏助手\n\n署名：金桥百信深圳办公室 LEEKIMHAE\n\n' +
     '1. **添加材料** 选择文件。\n> 当前阶段：P00\n[nav](docs/项目导航.md)\nWB-03 状态：部分完成\n'));
   await put(directory, 'docs/项目导航.md', convert('[rules](../agents.md)\n'));
   for (const page of ['docs/记录索引.md', 'docs/模块索引.md'])

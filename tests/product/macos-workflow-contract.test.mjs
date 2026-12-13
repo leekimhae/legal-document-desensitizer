@@ -81,17 +81,24 @@ test('Release publication requires an explicit manual dispatch, successful accep
   assert.ok(job.includes("SIGNING_MODE: ${{ inputs.signing_mode || 'adhoc' }}"), 'missing SIGNING_MODE env in publish-macos-release');
 });
 
-test('Release publication requires an explicit nonempty valid tag ref', () => {
+test('macOS publication binds the tag and verified DMG to the package version', () => {
   const job = publicationJob();
   assert.ok(job.includes('RELEASE_TAG: ${{ inputs.release_tag }}'));
-  const guard = job.match(/^          set -euo pipefail\n[\s\S]*?\btag="\$RELEASE_TAG"\n([\s\S]*?)(?=^          dmg_name=)/mu);
+  const guard = job.match(/^          set -euo pipefail\n[\s\S]*?\btag="\$RELEASE_TAG"\n([\s\S]*?)(?=^          dmg_path=)/mu);
   assert.ok(guard && guard[1].includes('git check-ref-format'), 'missing tag preflight');
   const shell = testShell();
-  for (const [tag, valid] of [['v0.2.0-rc.1', true], ['-option', false], ['v1..2', false], ['', false]]) {
-    const result = spawnSync(shell, ['-s'], { input: guard[0], env: { ...process.env, RELEASE_TAG: tag }, encoding: 'utf8' });
+  for (const [tag, version, valid] of [
+    ['v3.14.7-macos', '3.14.7', true], ['v3.14.6-macos', '3.14.7', false],
+    ['v3.14.7-windows', '3.14.7', false], ['v3.14.7-macos', '3.14.6', false],
+    ['-option', '3.14.7', false], ['v1..2', '3.14.7', false], ['', '3.14.7', false],
+  ]) {
+    const env = { ...process.env, RELEASE_TAG: tag, APP_VERSION: '3.14.7', DMG_NAME: '材料脱敏助手-' + version + '-macOS-arm64.dmg' };
+    const result = spawnSync(shell, ['-s'], { input: guard[0], env, encoding: 'utf8' });
     assert.ifError(result.error);
     assert.equal(result.status === 0, valid, "unexpected tag preflight result for " + JSON.stringify(tag) + ': ' + result.stderr);
   }
+  assert.ok(job.includes('APP_VERSION: ${{ needs.build-macos.outputs.app_version }}'));
+  assert.ok(job.includes('title="材料脱敏助手 ${APP_VERSION} (macOS arm64)"'));
 });
 
 test('Release publication creates a new source-bound draft, verifies both asset digests, then publishes', () => {

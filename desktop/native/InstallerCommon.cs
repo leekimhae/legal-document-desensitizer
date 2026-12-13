@@ -256,7 +256,7 @@ namespace CaseRedactor.Installer {
                     int err = Marshal.GetLastWin32Error();
                     // A directory may grant traversal without listing. Verify the resolved child by handle.
                     if (err == 5 && nearest != null) return IsRedirected(nearest);
-                    if (err != 2 && err != 3) throw new IOException("无法检查路径：" + full + " (Win32=" + err + ")");
+                    if (err != 2 && err != 3) throw FileError("无法检查路径：" + full, err);
                 } else if ((attrs & FILE_ATTRIBUTE_REPARSE_POINT) != 0) return true;
                 else if (nearest == null) nearest = full;
                 full = ParentDirectory(full);
@@ -311,6 +311,11 @@ namespace CaseRedactor.Installer {
             return attrs != INVALID_FILE_ATTRIBUTES && (attrs & FILE_ATTRIBUTE_DIRECTORY) != 0;
         }
 
+        // Keep the numeric cause available without parsing localized messages or recording paths.
+        private static IOException FileError(string message, int code) {
+            return new IOException(message + " (Win32=" + code + ")", unchecked((int)0x80070000) | (code & 0xffff));
+        }
+
         public static void EnsureDirectory(string path) {
             string full = FullPath(path);
             if (DirectoryExists(full)) return;
@@ -323,7 +328,7 @@ namespace CaseRedactor.Installer {
             foreach (string dir in missing) {
                 if (CreateDirectoryW(ToLongPath(dir), IntPtr.Zero)) continue;
                 int err = Marshal.GetLastWin32Error();
-                if (err != ERROR_ALREADY_EXISTS || !DirectoryExists(dir)) throw new IOException("无法创建目录: " + dir + " (Win32=" + err + ")");
+                if (err != ERROR_ALREADY_EXISTS || !DirectoryExists(dir)) throw FileError("无法创建目录: " + dir, err);
             }
         }
 
@@ -340,7 +345,7 @@ namespace CaseRedactor.Installer {
             SafeFileHandle handle = CreateFileW(lp, GENERIC_WRITE, 0, IntPtr.Zero, CREATE_ALWAYS, FILE_ATTRIBUTE_NORMAL, IntPtr.Zero);
             if (handle.IsInvalid) {
                 int err = Marshal.GetLastWin32Error();
-                throw new IOException("无法写入文件: " + path + " (Win32=" + err + ")");
+                throw FileError("无法写入文件: " + path, err);
             }
             return new FileStream(handle, FileAccess.Write, 65536);
         }
@@ -350,7 +355,7 @@ namespace CaseRedactor.Installer {
             SafeFileHandle handle = CreateFileW(lp, GENERIC_READ, FILE_SHARE_READ, IntPtr.Zero, OPEN_EXISTING, FILE_ATTRIBUTE_NORMAL, IntPtr.Zero);
             if (handle.IsInvalid) {
                 int err = Marshal.GetLastWin32Error();
-                throw new IOException("无法读取文件: " + path + " (Win32=" + err + ")");
+                throw FileError("无法读取文件: " + path, err);
             }
             return new FileStream(handle, FileAccess.Read, 65536);
         }
@@ -364,7 +369,7 @@ namespace CaseRedactor.Installer {
             }
             if (!DeleteFileW(lp)) {
                 int err = Marshal.GetLastWin32Error();
-                throw new IOException("无法删除文件: " + path + " (Win32=" + err + ")");
+                throw FileError("无法删除文件: " + path, err);
             }
         }
 
@@ -372,7 +377,7 @@ namespace CaseRedactor.Installer {
             uint flags = replaceExisting ? MOVEFILE_REPLACE_EXISTING : 0;
             if (!MoveFileExW(ToLongPath(source), ToLongPath(destination), flags)) {
                 int err = Marshal.GetLastWin32Error();
-                throw new IOException("无法移动路径: " + source + " -> " + destination + " (Win32=" + err + ")");
+                throw FileError("无法移动路径: " + source + " -> " + destination, err);
             }
         }
 
@@ -386,7 +391,7 @@ namespace CaseRedactor.Installer {
             if (dirAttrs == INVALID_FILE_ATTRIBUTES) return;
             // Never traverse into reparse points / junctions; just remove the directory entry itself.
             if ((dirAttrs & FILE_ATTRIBUTE_REPARSE_POINT) != 0) {
-                if (!RemoveDirectoryW(lpDir)) throw new IOException("无法移除目录链接：" + lpDir + " (Win32=" + Marshal.GetLastWin32Error() + ")");
+                if (!RemoveDirectoryW(lpDir)) throw FileError("无法移除目录链接：" + lpDir, Marshal.GetLastWin32Error());
                 return;
             }
             string search = lpDir.EndsWith("\\", StringComparison.Ordinal) ? (lpDir + "*") : (lpDir + "\\*");
@@ -406,7 +411,7 @@ namespace CaseRedactor.Installer {
                             }
                             if (!DeleteFileW(child)) {
                                 int err = Marshal.GetLastWin32Error();
-                                throw new IOException("无法删除文件: " + child + " (Win32=" + err + ")");
+                                throw FileError("无法删除文件: " + child, err);
                             }
                         }
                     } while (FindNextFileW(hFind, out data));
@@ -419,7 +424,7 @@ namespace CaseRedactor.Installer {
             }
             if (!RemoveDirectoryW(lpDir)) {
                 int err = Marshal.GetLastWin32Error();
-                throw new IOException("无法删除目录: " + lpDir + " (Win32=" + err + ")");
+                throw FileError("无法删除目录: " + lpDir, err);
             }
         }
     }

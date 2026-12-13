@@ -4,11 +4,11 @@ on:
   workflow_dispatch:
     inputs:
       publish_release:
-        description: Publish the verified installer to a new private Release
+        description: Publish the verified installer to a new GitHub Release
         type: boolean
         default: false
       release_tag:
-        description: New Windows release tag (required when publishing)
+        description: Windows tag matching package.json (vX.Y.Z-windows, required when publishing)
         type: string
         required: false
   push:
@@ -31,8 +31,6 @@ jobs:
     defaults:
       run:
         shell: pwsh
-    env:
-      INSTALLER_NAME: 材料脱敏助手-0.1.1-Windows-x64-Setup.exe
     steps:
       - uses: actions/checkout@v4
         id: source
@@ -53,6 +51,18 @@ jobs:
             /references/runtime/
             /tests/product/*.test.mjs
             /tools/
+
+      - name: Check the release tag and derive the Windows installer name
+        id: version
+        env:
+          PUBLISH_RELEASE: ${{ inputs.publish_release }}
+          RELEASE_TAG: ${{ inputs.release_tag }}
+        run: |
+          $version = (Get-Content -LiteralPath package.json -Encoding utf8 -Raw | ConvertFrom-Json).version
+          if ($version -isnot [string] -or $version -cnotmatch '^[0-9]+\.[0-9]+\.[0-9]+\z') { throw 'Invalid package version' }
+          if ($env:PUBLISH_RELEASE -eq 'true' -and $env:RELEASE_TAG -cne "v${version}-windows") { throw "Expected v${version}-windows" }
+          "APP_VERSION=$version" >> $env:GITHUB_ENV
+          "INSTALLER_NAME=材料脱敏助手-${version}-Windows-x64-Setup.exe" >> $env:GITHUB_ENV
 
       - uses: pnpm/action-setup@v4
         id: pnpm
@@ -177,6 +187,8 @@ jobs:
           $PSNativeCommandUseErrorActionPreference = $true
           $zipSha = $env:ZIP_SHA256
           node tools/installer/verify-full-installer.mjs --installer "releases/installer/$env:INSTALLER_NAME" --zip "$env:RUNNER_TEMP\windows-build\PaddleOCR-offline-full.zip" --sha256 "$zipSha" --report "$env:RUNNER_TEMP\verify-report\full-verify.json"
+          $report = Get-Content -Raw -LiteralPath "$env:RUNNER_TEMP/verify-report/full-verify.json" | ConvertFrom-Json
+          if ($report.installer.trailer.metadata.appVersion -cne $env:APP_VERSION) { throw 'Embedded installer version differs from package.json' }
           Copy-Item -LiteralPath "$env:RUNNER_TEMP/verify-report/full-verify.json" -Destination releases/installer/full-verify.json
 
       - name: Upload verified Windows installer and full report
@@ -193,7 +205,7 @@ jobs:
           retention-days: 30
           compression-level: 0
 
-      - name: Publish verified assets to the private Windows release
+      - name: Publish verified assets to the Windows release
         id: release
         if: ${{ github.event_name == 'workflow_dispatch' && inputs.publish_release == true }}
         env:
@@ -203,12 +215,21 @@ jobs:
         run: |
           $tag = [string]$env:RELEASE_TAG
           if ([string]::IsNullOrWhiteSpace($tag) -or $tag.StartsWith('-')) { throw 'Invalid release tag' }
+          if ($tag -cne "v${env:APP_VERSION}-windows") { throw 'Release tag differs from the Windows package version' }
           $PSNativeCommandUseErrorActionPreference = $true
           git check-ref-format "refs/tags/$tag"
           # GitHub can normalize asset filenames. Keep the Chinese filename as the display label.
           $assets = @("releases/installer/$env:INSTALLER_NAME#$env:INSTALLER_NAME", 'releases/installer/SHA256SUMS.txt')
-          $title = '材料脱敏助手 0.1.1 (Windows x64)'
-          $notes = "Built and verified from $env:GITHUB_SHA (Actions run $env:GITHUB_RUN_ID, attempt $env:GITHUB_RUN_ATTEMPT)."
+          $title = "材料脱敏助手 $env:APP_VERSION (Windows x64)"
+          $sha = (Get-FileHash -Algorithm SHA256 -LiteralPath "releases/installer/$env:INSTALLER_NAME").Hash.ToLowerInvariant()
+          $notes = @"
+          适用于 Windows x64。请下载本页的 EXE 和 SHA256SUMS.txt，核对后再安装。
+
+          - 单份 PDF 最多可识别 1000 页，大文件的处理时间还取决于电脑配置和页面内容。
+          - 改进大卷宗复核、导出和复敏。安装失败时，请保留报错和诊断信息，反馈前请遮住私人路径。
+          - EXE SHA-256 为 $sha
+          - 构建提交为 $env:GITHUB_SHA，Actions 运行编号为 $env:GITHUB_RUN_ID（第 $env:GITHUB_RUN_ATTEMPT 次）。
+          "@
           gh api --method POST "repos/$env:GITHUB_REPOSITORY/git/refs" -f "ref=refs/tags/$tag" -f "sha=$env:GITHUB_SHA" | Out-Null
           gh release create "$tag" @assets --verify-tag --draft --title "$title" --notes "$notes"
           $release = gh release view "$tag" --json assets | ConvertFrom-Json
@@ -220,9 +241,9 @@ jobs:
             }
           }
           $releaseUrl = gh release edit "$tag" --draft=false --verify-tag
-          "[Private Windows release]($releaseUrl)" >> $env:GITHUB_STEP_SUMMARY
+          "[Windows release]($releaseUrl)" >> $env:GITHUB_STEP_SUMMARY
 
-      - name: Record sanitized acceptance or failure trace on the private evidence branch
+      - name: Record sanitized acceptance or failure trace on the evidence branch
         if: always()
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}

@@ -1,10 +1,12 @@
 import assert from 'node:assert/strict';
 import { isUtf8 } from 'node:buffer';
-import { readFileSync } from 'node:fs';
+import { spawnSync } from 'node:child_process';
+import { mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
 import test from 'node:test';
 
 const workflow = new URL('../../.github/workflows/build-windows-installer.yml', import.meta.url);
-const setupName = '材料脱敏助手-0.1.1-Windows-x64-Setup.exe';
 
 function workflowSource() {
   return readFileSync(workflow, 'utf8').replaceAll('\r\n', '\n').replace(/^ *#.*$/gmu, '');
@@ -54,9 +56,40 @@ test('Windows installer workflow builds native tools, packages the product and v
   }
 });
 
+test('Windows derives names from package.json and rejects stale tags before building', { skip: process.platform !== 'win32' }, () => {
+  const source = workflowSource();
+  const versionStep = source.match(/^        id: version\n[^]*?^        run: \|\n((?:^          .*\n)+)/mu);
+  assert.ok(versionStep, 'missing Windows package version preflight');
+  assert.ok(versionStep.index < source.indexOf('pnpm install'));
+  const directory = mkdtempSync(join(tmpdir(), 'installer-version-'));
+  try {
+    writeFileSync(join(directory, 'package.json'), '{"version":"3.14.7"}');
+    const envFile = join(directory, 'github-env');
+    for (const [publish, tag, valid] of [
+      ['true', 'v3.14.6-windows', false], ['true', 'v3.14.7-macos', false], ['true', '', false],
+      ['true', 'v3.14.7-windows', true], ['false', '', true],
+    ]) {
+      writeFileSync(envFile, '');
+      const result = spawnSync('pwsh', ['-NoProfile', '-NonInteractive', '-Command', versionStep[1]], {
+        cwd: directory, encoding: 'utf8',
+        env: { ...process.env, GITHUB_ENV: envFile, PUBLISH_RELEASE: publish, RELEASE_TAG: tag },
+      });
+      assert.ifError(result.error);
+      assert.equal(result.status === 0, valid, tag + ': ' + result.stderr);
+      const lines = readFileSync(envFile, 'utf8').trim().split(/\r?\n/u);
+      if (valid) {
+        assert.ok(lines.includes('APP_VERSION=3.14.7'));
+        assert.ok(lines.includes('INSTALLER_NAME=材料脱敏助手-3.14.7-Windows-x64-Setup.exe'));
+      } else assert.deepEqual(lines, ['']);
+    }
+  } finally {
+    rmSync(directory, { recursive: true, force: true });
+  }
+});
+
 test('Windows installer workflow stores the verified Actions artifact and retains evidence on failure', () => {
   const source = workflowSource().replaceAll('\\', '/');
-  assert.ok(source.includes(setupName), 'Missing installer filename ' + setupName);
+  assert.ok(source.includes('releases/installer/${{ env.INSTALLER_NAME }}'));
   const verify = source.indexOf('tools/installer/verify-full-installer.mjs');
   assert.ok(verify >= 0, 'Missing full installer verification');
   const publishing = source.slice(verify);
@@ -87,6 +120,9 @@ test('Windows publication is explicit and only publishes a new source-bound rele
   assert.match(release, /IsNullOrWhiteSpace|\$tag\s+-(?:eq|ceq)\s+['"]{2}/u);
   assert.match(release, /\$tag\.StartsWith\('-'\)/u);
   assert.match(release, /git check-ref-format "refs\/tags\/\$tag"/u);
+  assert.ok(release.includes('$title = "材料脱敏助手 $env:APP_VERSION (Windows x64)"'));
+  assert.ok(release.includes('$tag -cne "v${env:APP_VERSION}-windows"'));
+  assert.ok(source.includes('installer.trailer.metadata.appVersion -cne $env:APP_VERSION'));
   const tag = release.indexOf('gh api --method POST');
   const create = release.indexOf('gh release create ');
   const verify = release.indexOf('Published asset digest differs');

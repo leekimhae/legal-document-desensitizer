@@ -366,11 +366,24 @@ test('project entry links resolve inside this checkout without requiring local r
   }
 });
 
-test('release links use matching package reports on the homepage and in the index', () => {
-  const repo = 'https://github.com/leekimhae/mac-legal-document-desensitizer';
+test('current downloads follow the platform channel and never pin an old release or its evidence', () => {
+  const repo = 'https://github.com/leekimhae/legal-document-desensitizer';
+  for (const [platform, channel] of [['Windows', '/latest'], ['Mac', '?q=macOS']]) {
+    for (const [page, section] of [['README.md', '安装与试用'], ['docs/记录索引.md', '安装包与平台']]) {
+      const area = read(page).split('## ' + section + '\n')[1]?.split('\n## ')[0];
+      const row = area?.split('\n').find(line => line.startsWith('| ' + platform));
+      assert.ok(row, 'Missing current ' + platform + ' download in ' + page);
+      const links = [...row.matchAll(/\[[^\]\n]+\]\(([^)\n]+)\)/g)].map(([, url]) => url);
+      assert.equal(links[0], repo + '/releases' + channel, 'Stale platform link in ' + page);
+      assert.ok(!links.some(url => /\/releases\/(tag|download)\/|\/reports\/run-/.test(url)));
+    }
+  }
+});
+
+test('archived release links stay paired with their immutable test reports', () => {
+  const repo = 'https://github.com/leekimhae/legal-document-desensitizer';
   const rows = page => read(page).split('\n').filter(line => line.startsWith('|'));
   const links = row => [...row.matchAll(/\[[^\]\n]+\]\(([^)\n]+)\)/g)].map(([, url]) => url);
-  const homeRows = rows('README.md');
   const indexLinks = rows('docs/记录索引.md').map(links);
   for (const platform of ['windows', 'macos']) {
     const suffix = new RegExp('-' + platform + '(?:[.-].+)?$');
@@ -381,14 +394,17 @@ test('release links use matching package reports on the homepage and in the inde
     const report = record.find(url => url.startsWith(repo + '/blob/') &&
       /\/blob\/[0-9a-f]{40}\/reports\/run-\d+\/summary\.md$/.test(url));
     assert.ok(report, 'Missing immutable package report for ' + platform);
-    const home = homeRows.map(links).find(urls => urls.includes(release));
-    assert.ok(home?.includes(report), 'Homepage must pair the ' + platform + ' release with its package report');
+    assert.equal(release, repo + '/releases/tag/v0.1.0-' + platform);
+    assert.ok(report.endsWith('/reports/run-' + (platform === 'windows' ? '47016940935' : '47016941237') + '/summary.md'));
   }
 });
 
 test('agent installation verifies release downloads before trying either platform', () => {
   const guide = read('README.md').split('\n## 用 Agent 安装\n')[1]?.split('\n## ')[0];
   assert.ok(guide, 'Missing Agent installation guide');
+  assert.ok(guide.includes('https://api.github.com/repos/leekimhae/legal-document-desensitizer/releases'));
+  for (const suffix of ['-windows', '-macos']) assert.ok(guide.includes(suffix));
+  assert.doesNotMatch(guide, /\/releases\/(?:latest|tag\/|download\/)/);
   assert.match(guide, /Release[\s\S]+Assets[\s\S]+SHA256SUMS\.txt/);
   for (const [checksum, install] of [
     ['Get-FileHash -Algorithm SHA256', '运行 EXE'],

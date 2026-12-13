@@ -3,7 +3,7 @@ import { spawn, spawnSync } from 'node:child_process';
 import { randomUUID } from 'node:crypto';
 import { once } from 'node:events';
 import {
-  copyFileSync, existsSync, mkdirSync, mkdtempSync, readFileSync, realpathSync, rmdirSync, rmSync, writeFileSync,
+  copyFileSync, existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, realpathSync, rmdirSync, rmSync, writeFileSync,
 } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
@@ -262,6 +262,15 @@ test('assembled PE contains the original ZIP and rejects a one-byte payload chan
     writeFileSync(corrupt, bytes);
     runSetup(box, corrupt, '--verify-only', 'corrupt-verify.log', 2);
     runSetup(box, corrupt, '--silent', 'corrupt-install.log', 2);
+    const failure = JSON.parse(readFileSync(join(box.root, 'corrupt-install.log'), 'utf8'));
+    assert.equal(failure.stage, '校验安装包完整性');
+    assert.equal(failure.extractedFiles, 0);
+    assert.match(failure.error, /SHA-256/u);
+    // A blocked diagnostics directory must never replace the original failure or overwrite a file.
+    const blocked = join(box.local, 'CaseRedactor-SetupLogs');
+    writeFileSync(blocked, 'preserve');
+    run(corrupt, ['--silent', '--dir', box.install, '--registry-subkey', box.subkey], box.env, box.root, 2);
+    assert.equal(readFileSync(blocked, 'utf8'), 'preserve');
     assert.ok(!existsSync(box.install));
     assert.equal(readRegistry(box), null);
   });
@@ -286,6 +295,39 @@ test('setup rejects both a drive root and the isolated case-data root', windowsO
     const { outPath } = await makeInstaller(box, '0.1.0');
     runSetup(box, outPath, '--silent', 'drive-root.log', 4, 'C:\\');
     runSetup(box, outPath, '--silent', 'case-root.log', 4, join(box.local, 'CaseRedactor'));
+    assert.equal(readRegistry(box), null);
+  });
+});
+
+test('setup keeps a separate path-free report per failure even after rolling back all files', windowsOnly, async () => {
+  await withSandbox(async (box) => {
+    const { outPath } = await makeInstaller(box, '0.2.0');
+    const dir = join(box.local, 'CaseRedactor-SetupLogs');
+    mkdirSync(join(box.desktop, product + '.lnk'));
+    const args = ['--silent', '--no-launch', '--dir', box.install, '--desktop-dir', box.desktop,
+      '--start-menu-dir', box.menu, '--registry-subkey', box.subkey];
+    for (let attempt = 1; attempt <= 2; attempt++) {
+      run(outPath, args, box.env, box.root, 1);
+      assert.deepEqual(readdirSync(box.install), []);
+      assert.ok(existsSync(dir), 'no automatic diagnostics after failed installation');
+      const reports = readdirSync(dir);
+      assert.equal(reports.length, attempt);
+      for (const file of reports) {
+        assert.match(file, /^setup-[a-f0-9]{32}\.json$/u);
+        const report = JSON.parse(readFileSync(join(dir, file), 'utf8'));
+        assert.deepEqual(Object.keys(report).sort(), [
+          'appVersion', 'exceptionType', 'exitCode', 'extractedFiles', 'hresult', 'recovery', 'stage', 'win32Error',
+        ]);
+        assert.equal(report.appVersion, '0.2.0');
+        assert.equal(report.stage, '创建桌面快捷方式');
+        assert.equal(report.recovery, 'rolled-back');
+        assert.equal(report.exitCode, 1);
+        assert.equal(report.extractedFiles, 7);
+        assert.equal(report.exceptionType, 'IOException');
+        assert.match(report.hresult, /^0x[0-9A-F]{8}$/u);
+        assert.ok(report.win32Error > 0);
+      }
+    }
     assert.equal(readRegistry(box), null);
   });
 });
@@ -324,6 +366,11 @@ test('upgrading a recorded legacy installation migrates owned shortcuts and rest
     // An occupied destination fails after old links have been retired. Rollback must restore their exact bytes.
     mkdirSync(currentDesktop);
     runSetup(box, outPath, '--silent', 'blocked-upgrade.log', 1);
+    const failure = JSON.parse(readFileSync(join(box.root, 'blocked-upgrade.log'), 'utf8'));
+    assert.equal(failure.stage, '创建桌面快捷方式');
+    assert.equal(failure.recovery, 'rolled-back');
+    assert.ok(failure.win32Error > 0);
+    assert.ok(failure.error.includes('Win32=' + failure.win32Error));
     assert.deepEqual(links.map(digestFile), hashes);
     assert.equal(readFileSync(previous.launcherExe, 'utf8'), 'old launcher');
     rmdirSync(currentDesktop);

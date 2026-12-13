@@ -20,11 +20,11 @@ on:
           - adhoc
           - release
       publish_release:
-        description: Publish the verified arm64 DMG to a new private Release
+        description: Publish the verified arm64 DMG to a new GitHub Release
         type: boolean
         default: false
       release_tag:
-        description: New macOS release tag (required when publishing)
+        description: macOS tag matching package.json (vX.Y.Z-macos, required when publishing)
         type: string
         required: false
   push:
@@ -48,6 +48,7 @@ jobs:
     permissions:
       contents: write
     outputs:
+      app_version: ${{ steps.version.outputs.app_version }}
       dmg_sha256: ${{ steps.dmg.outputs.sha256 }}
       dmg_name: ${{ steps.dmg.outputs.name }}
       artifact_name: macos-dmg-${{ env.ARCH }}
@@ -81,6 +82,21 @@ jobs:
         with:
           node-version: '24'
           cache: 'pnpm'
+
+      - name: Check the macOS release tag against package.json
+        id: version
+        env:
+          PUBLISH_RELEASE: ${{ inputs.publish_release }}
+          RELEASE_TAG: ${{ inputs.release_tag }}
+        run: |
+          set -euo pipefail
+          version=$(node -p "require('./package.json').version")
+          [[ "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]] || { echo "Invalid package version" >&2; exit 1; }
+          if [[ "$PUBLISH_RELEASE" == true && "$RELEASE_TAG" != "v${version}-macos" ]]; then
+            echo "Expected v${version}-macos" >&2
+            exit 1
+          fi
+          echo "app_version=$version" >> "$GITHUB_OUTPUT"
 
       - name: Install locked dependencies and Electron
         run: |
@@ -206,10 +222,12 @@ jobs:
 
       - name: Record the checksum for this run
         env:
+          APP_VERSION: ${{ steps.version.outputs.app_version }}
           DMG_NAME: ${{ steps.dmg.outputs.name }}
           DMG_SHA256: ${{ steps.dmg.outputs.sha256 }}
         working-directory: releases/macos
         run: |
+          [[ "$DMG_NAME" == "材料脱敏助手-${APP_VERSION}-macOS-${ARCH}.dmg" ]] || { echo "Bundle version or architecture mismatch" >&2; exit 1; }
           printf '%s  %s\n' "$DMG_SHA256" "$DMG_NAME" > SHA256SUMS.txt
           /usr/bin/shasum -a 256 -c SHA256SUMS.txt
           cat SHA256SUMS.txt >> "$GITHUB_STEP_SUMMARY"
@@ -373,18 +391,20 @@ jobs:
           name: ${{ needs.build-macos.outputs.artifact_name }}
           path: ${{ runner.temp }}/dmg-artifact
 
-      - name: Publish the private Release and verify both asset digests
+      - name: Publish the Release and verify both asset digests
         working-directory: ${{ runner.temp }}/dmg-artifact
         env:
           RELEASE_TAG: ${{ inputs.release_tag }}
+          APP_VERSION: ${{ needs.build-macos.outputs.app_version }}
           DMG_NAME: ${{ needs.build-macos.outputs.dmg_name }}
           EXPECTED_SHA256: ${{ needs.build-macos.outputs.dmg_sha256 }}
         run: |
           set -euo pipefail
           tag="$RELEASE_TAG"
           [[ -n "$tag" && "$tag" != -* ]] && git check-ref-format "refs/tags/$tag" || { echo "Invalid release tag" >&2; exit 1; }
+          [[ "$tag" == "v${APP_VERSION}-macos" ]] || { echo "Release tag differs from the macOS package version" >&2; exit 1; }
           dmg_name="$DMG_NAME"
-          [[ "$dmg_name" == '材料脱敏助手-0.1.1-macOS-arm64.dmg' ]]
+          [[ "$dmg_name" == "材料脱敏助手-${APP_VERSION}-macOS-arm64.dmg" ]]
           dmg_path="./$dmg_name"
           dmg_sha256=$(sha256sum -- "$dmg_path" | cut -d' ' -f1)
           if [[ "$dmg_sha256" != "$EXPECTED_SHA256" ]]; then
@@ -395,10 +415,13 @@ jobs:
           sums_sha256=$(sha256sum -- SHA256SUMS.txt | cut -d' ' -f1)
           bytes=$(stat -c %s -- "$dmg_path")
 
-          title='材料脱敏助手 0.1.1 (macOS arm64)'
+          title="材料脱敏助手 ${APP_VERSION} (macOS arm64)"
           notes="$RUNNER_TEMP/release-notes.md"
           cat > "$notes" <<EOF
           金桥百信（深圳）律师事务所 李金海
+
+          适用于 Apple 芯片 Mac（macOS 13 或以上）。请下载本页的 DMG 和 SHA256SUMS.txt，核对后再安装。
+          单份 PDF 最多可识别 1000 页。本版改进了大卷宗的复核、导出和复敏。
 
           - 来源 commit SHA: $GITHUB_SHA
           - Actions run ID: $GITHUB_RUN_ID
@@ -407,8 +430,9 @@ jobs:
           EOF
           release_flags=()
           if [[ "$SIGNING_MODE" == adhoc ]]; then
+            title="$title · 内测"
             release_flags+=(--prerelease)
-            printf '\n此为临时签名内测包。请查看验收记录了解 Gatekeeper 结果。\n' >> "$notes"
+            printf '\n此为临时签名内测包，未完成 Developer ID 签名与 Apple 公证。如果 Gatekeeper 拦截，请停止安装并反馈原提示，保留系统保护设置。\n' >> "$notes"
           fi
           assets=("$dmg_path#$dmg_name" SHA256SUMS.txt)
           gh api --method POST "repos/$GITHUB_REPOSITORY/git/refs" -f "ref=refs/tags/$tag" -f "sha=$GITHUB_SHA" >/dev/null
@@ -428,7 +452,7 @@ jobs:
           release_url=$(gh release edit "$tag" --draft=false --verify-tag)
           jq --arg url "$release_url" '. + { $url }' "$RUNNER_TEMP/release-assets.json" > "$RUNNER_TEMP/release.json"
 
-      - name: Record the verified Release on the private evidence branch
+      - name: Record the verified Release on the evidence branch
         env:
           GIT_CONFIG_COUNT: '1'
           GIT_CONFIG_KEY_0: credential.https://github.com.helper

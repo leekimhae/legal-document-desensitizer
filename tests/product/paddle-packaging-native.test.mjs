@@ -20,6 +20,7 @@ const TRUSTED_OCR = [
   `${CORE}/paddle_adapter.py`, `${CORE}/paddle_ocr.py`, `${CORE}/mineru_worker.py`,
   `${CORE}/paddle_documents.py`, `${CORE}/docx_ooxml.py`, `${CORE}/document_sources.py`,
   `${CORE}/mineru_ocr.py`, `${CORE}/ocr_quality.py`, `${CORE}/stdio_runtime.py`, `${CORE}/sidecar_worker.py`,
+  `${CORE}/publication_limits.py`,
 ];
 const scratch = [];
 function owned(prefix) {
@@ -108,6 +109,7 @@ test('native builders derive the initialized model revision from the reviewed Pa
   assert.deepEqual([...ocr.trusted].sort(), [...TRUSTED_OCR].sort());
   assert.equal(ordinary.trusted.some(path => /markitdown|paddle_documents|docx_ooxml/i.test(path)), false);
   assert.ok(ordinary.trusted.includes(`${CORE}/document_sources.py`));
+  assert.ok(ordinary.trusted.includes(`${CORE}/publication_limits.py`));
   assert.equal(ocr.trusted.some(path => /mineru_adapter|mineru_scored|tools\/mineru/.test(path)), false);
   put(root, 'desktop/native/SidecarHost.cs', readFileSync(resolve('desktop/native/SidecarHost.cs'), 'utf8'));
   for (const [builder, name, input] of [[mineruBuilder.buildMineruHost, 'Mineru', ocr],

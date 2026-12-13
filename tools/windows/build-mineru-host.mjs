@@ -19,6 +19,8 @@ export function mineruIntegrityInputs(rootDir = root) {
     'python-core/desensitizer_core/document_sources.py',
     'python-core/desensitizer_core/mineru_worker.py',
     'python-core/desensitizer_core/mineru_ocr.py', 'python-core/desensitizer_core/sidecar_worker.py',
+    // Structured text gets file grants only. sidecar_worker imports these limits at startup.
+    'python-core/desensitizer_core/publication_limits.py',
     'python-core/desensitizer_core/stdio_runtime.py',
     'python-core/desensitizer_core/ocr_quality.py',
   ];

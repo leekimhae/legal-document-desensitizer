@@ -1,13 +1,14 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import { createHash } from 'node:crypto';
-import { mkdtempSync, readdirSync, readFileSync, rmSync } from 'node:fs';
+import { copyFileSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync } from 'node:fs';
+import { spawnSync } from 'node:child_process';
 import { tmpdir } from 'node:os';
-import { join } from 'node:path';
+import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { buildPathBroker } from '../../tools/windows/build-path-broker.mjs';
 import { buildSidecarHost } from '../../tools/windows/build-sidecar-host.mjs';
-import { buildMineruHost } from '../../tools/windows/build-mineru-host.mjs';
+import { buildMineruHost, mineruIntegrityInputs } from '../../tools/windows/build-mineru-host.mjs';
 import { buildSecretPrompt } from '../../tools/windows/build-secret-prompt.mjs';
 import { buildPortableLauncher } from '../../tools/windows/build-portable-launcher.mjs';
 
@@ -15,6 +16,27 @@ const root = fileURLToPath(new URL('../..', import.meta.url));
 const windowsTools = join(root, 'tools/windows');
 
 const digest = (file) => createHash('sha256').update(readFileSync(file)).digest('hex');
+
+// Structured-text jobs only receive the individual files bound into MineruHost.
+// A normal repository import could silently load a new ungranted dependency.
+test('the text worker starts with only its pinned modules and embedded Python', () => {
+  const scratch = mkdtempSync(join(tmpdir(), 'text-import-'));
+  try {
+    for (const relative of mineruIntegrityInputs(root).trusted) {
+      const copy = join(scratch, relative);
+      mkdirSync(dirname(copy), { recursive: true });
+      copyFileSync(join(root, relative), copy);
+    }
+    const result = spawnSync(join(root, '.runtime/python/python.exe'), [
+      '-I', '-B', '-c', 'import sys; sys.path.insert(0, sys.argv[1]); from desensitizer_core import paddle_ocr, paddle_documents',
+      join(scratch, 'python-core'),
+    ], { cwd: scratch, windowsHide: true, timeout: 30000, encoding: 'utf8' });
+    assert.ifError(result.error);
+    assert.equal(result.status, 0, result.stderr);
+  } finally {
+    rmSync(scratch, { recursive: true, force: true });
+  }
+});
 
 // The builders, named on both sides: the file the build path must mention, and the
 // function that compiles it.  Written out rather than discovered, so a walk that silently

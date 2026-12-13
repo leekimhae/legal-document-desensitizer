@@ -101,6 +101,7 @@ test('the manifest binds every module of the engine sensitive package', async ()
 
   // The entries this step added must not have displaced the ones already there.
   for (const path of ['python-core/desensitizer_core/sidecar_worker.py', 'python-core/desensitizer_core/stdio_runtime.py',
+    'python-core/desensitizer_core/publication_limits.py',
     'references/runtime/python-3.12.10-embed-amd64.files.json'])
     assert.ok(pinned.has(path), `${path} is no longer bound`);
   assert.ok([...pinned.keys()].every(path => !path.includes('markitdown')));

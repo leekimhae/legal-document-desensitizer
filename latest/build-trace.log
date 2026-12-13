@@ -1,0 +1,33 @@
+status=cancelled
+source=7a743e4f50cac96479a4ad0514a00f933020c090
+run=https://github.com/leekimhae/legal-document-desensitizer/actions/runs/49136455002/attempts/1
+source=success
+version=success
+pnpm=success
+node=success
+dependencies=success
+native=success
+typecheck=success
+desktop=success
+python=success
+model_inputs=success
+paddle=success
+tests=cancelled
+payload=skipped
+installer=skipped
+verify=skipped
+artifact=skipped
+release=skipped
+--- tests-trace.log (tail) ---
+✔ native hosts rebuild byte-identically so binary-bound evidence cannot go stale (1922.7985ms)
+✔ every native builder on disk is compiled here and named by the build path (1.3105ms)
+✔ the wiring check reports a builder the chain leaves out (0.1474ms)
+✔ launcher, setup and uninstaller embed the brand icon, and installer binaries rebuild byte-for-byte (50589.5938ms)
+✔ assembled PE contains the original ZIP and rejects a one-byte payload change (69553.1471ms)
+✔ setup refuses to wrap a portable ZIP missing the branded launcher (11.5316ms)
+✔ setup rejects both a drive root and the isolated case-data root (74654.2652ms)
+✔ setup keeps a separate path-free report per failure even after rolling back all files (67218.4563ms)
+
+Interrupted while running:
+
+⚠ tests\product\windows-installer.test.mjs (tests\product\windows-installer.test.mjs:1:1)
